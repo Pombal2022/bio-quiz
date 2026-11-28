@@ -1,56 +1,74 @@
 <!DOCTYPE html>
 <html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BIO QUIZ PRO</title>
-<style>body{font-family:Arial;background:#0f172a;color:#fff;text-align:center;padding:20px}input{padding:12px;border-radius:8px;border:none;width:260px;font-size:16px}button{padding:12px 18px;border:none;border-radius:10px;background:#22c55e;color:#fff;font-weight:bold;margin:5px;cursor:pointer;width:260px}.card{background:#1e293b;padding:20px;border-radius:15px;max-width:550px;margin:auto}.opt{background:#334155;padding:12px;margin:8px;border-radius:10px;cursor:pointer;text-align:left}.hidden{display:none!important}</style>
-</head><body>
-<div class="card" id="login"><h1>🧬 BIO QUIZ PRO</h1>
-<input id="nome" placeholder="Teu nome"><br><br>
-<input id="codigo" placeholder="Código de acesso"><br><br>
-<button onclick="entrar()">🚀 ENTRAR NO QUIZ</button>
-<p id="erro" style="color:#f87171"></p>
-<p style="font-size:13px;color:#94a3b8">Código teste: BIO-TESTE-1234</p>
-</div>
-<div class="card hidden" id="quiz"><h2 id="perg"></h2><div id="ops"></div><p id="prog"></p></div>
-<div class="card hidden" id="fim"><h1>🎉 FIM!</h1><h2 id="nota"></h2><button onclick="location.reload()">🔄 Jogar de novo</button></div>
+<title>Quiz Biologia</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f172a;color:#fff;font-family:Arial;padding:16px}
+.card{max-width:520px;margin:auto;background:#1e293b;border-radius:20px;padding:20px}
+h1{text-align:center}input{width:100%;padding:14px;border-radius:12px;border:none;margin:8px 0;font-size:16px}
+button{width:100%;padding:14px;border:none;border-radius:12px;background:#22c55e;color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.opt{display:flex;gap:10px;background:#334155;padding:14px;border-radius:12px;margin:8px 0;cursor:pointer;text-align:left}
+.opt:hover{background:#475569}.letra{background:#22c55e;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.top{display:flex;justify-content:space-between;align-items:center}
+.timer{background:#ef4444;padding:8px 14px;border-radius:20px;font-weight:700}
+.bar{height:10px;background:#334155;border-radius:10px;overflow:hidden;margin:10px 0}
+.bar div{height:100%;background:#22c55e;width:0%}
+.result{background:#0f172a;padding:14px;border-radius:12px;margin:8px 0}
+</style></head><body>
+<div class="card" id="tela"></div>
 <script>
 let lista=[
-{pergunta:"Qual é a unidade básica da vida?",opcoes:["Célula","Átomo","Órgão","Tecido"],correta:0},
-{pergunta:"Qual organela produz energia?",opcoes:["Núcleo","Mitocôndria","Ribossomo","Vacúolo"],correta:1},
-{pergunta:"Qual é a molécula da hereditariedade?",opcoes:["RNA","Proteína","DNA","Glicose"],correta:2},
-{pergunta:"Fotossíntese acontece onde?",opcoes:["Raiz","Folha","Flor","Caule"],correta:1},
-{pergunta:"Qual sangue transporta oxigénio?",opcoes:["Plaquetas","Plasma","Hemácias","Leucócitos"],correta:2}
+{q:"Qual é a unidade básica da vida?",o:["Célula","Átomo","Órgão","Tecido"],c:0},
+{q:"Qual é a organela responsável pela energia da célula?",o:["Núcleo","Mitocôndria","Ribossoma","Vacúolo"],c:1},
+{q:"Qual gás as plantas absorvem na fotossíntese?",o:["Oxigénio","Hidrogénio","Dióxido de carbono","Azoto"],c:2},
+{q:"Qual é a fórmula química da água?",o:["CO2","O2","NaCl","H2O"],c:3},
+{q:"Qual parte da célula controla as atividades?",o:["Núcleo","Membrana","Citoplasma","Cloroplasto"],c:0}
 ];
-let idx=0, pontos=0;
-function podeEntrar(codigo){
-  codigo=codigo.trim().toUpperCase();
-  if(codigo==="BIO-TESTE-1234") return true;
-  try{ if(typeof window.podeEntrarReal==="function") return window.podeEntrarReal(codigo); }catch(e){}
-  return codigo.startsWith("BIO-") && codigo.length>=8;
+let codigos=JSON.parse(localStorage.getItem("codigos_bio")||'["BIO-TESTE-1234","BIO-HVJB-WN5W","BIO-OOBN-2TK7"]');
+let idx=0,acertos=0,tempoTotal=0,tempoPerg=30,intervalo,respostas=[];
+function telaLogin(){
+document.getElementById("tela").innerHTML=`<h1>🧬 Quiz Biologia<br><small style="font-size:14px">10ª Classe</small></h1>
+<input id="nome" placeholder="Teu nome"><input id="cod" placeholder="Teu código ex: BIO-XXXX-XXXX">
+<button onclick="entrar()">🚀 ENTRAR</button><p id="erro" style="color:#f87171;text-align:center"></p>`;
 }
 function entrar(){
-  let n=document.getElementById("nome").value.trim();
-  let c=document.getElementById("codigo").value.trim();
-  if(n.length<2){ document.getElementById("erro").innerText="Escreve o teu nome"; return; }
-  if(!podeEntrar(c)){ document.getElementById("erro").innerText="Código inválido! Usa BIO-TESTE-1234"; return; }
-  document.getElementById("login").classList.add("hidden");
-  document.getElementById("quiz").classList.remove("hidden");
-  mostrar();
+let n=document.getElementById("nome").value.trim(),c=document.getElementById("cod").value.trim().toUpperCase();
+if(n.length<2){document.getElementById("erro").innerText="Escreve teu nome";return}
+if(!codigos.includes(c)){document.getElementById("erro").innerText="Código inválido!";return}
+window.nomeAluno=n;idx=0;acertos=0;tempoTotal=0;respostas=[];mostrar();
 }
 function mostrar(){
-  if(idx>=lista.length){
-    document.getElementById("quiz").classList.add("hidden");
-    document.getElementById("fim").classList.remove("hidden");
-    document.getElementById("nota").innerText="Acertaste "+pontos+" de "+lista.length;
-    return;
-  }
-  let p=lista[idx];
-  document.getElementById("perg").innerText=(idx+1)+". "+p.pergunta;
-  document.getElementById("prog").innerText="Pergunta "+(idx+1)+" de "+lista.length;
-  let div=document.getElementById("ops"); div.innerHTML="";
-  p.opcoes.forEach((o,i)=>{
-    let d=document.createElement("div"); d.className="opt"; d.innerText=o;
-    d.onclick=()=>{ if(i===p.correta) pontos++; idx++; mostrar(); };
-    div.appendChild(d);
-  });
+tempoPerg=30;clearInterval(intervalo);
+let p=lista[idx];
+document.getElementById("tela").innerHTML=`
+<div class="top"><b>Pergunta ${idx+1} de ${lista.length}</b><div class="timer">⏰ <span id="t">30</span>s</div></div>
+<div class="bar"><div id="pb" style="width:${(idx/lista.length)*100}%"></div></div>
+<h2>${p.q}</h2>
+${p.o.map((x,i)=>`<div class="opt" onclick="resp(${i})"><div class="letra">${"ABCD"[i]}</div><div>${x}</div></div>`).join("")}`;
+intervalo=setInterval(()=>{tempoPerg--;tempoTotal++;document.getElementById("t").innerText=tempoPerg;
+if(tempoPerg<=0){resp(-1)}},1000);
 }
+function resp(i){
+clearInterval(intervalo);
+let p=lista[idx];
+let certa=(i===p.c);
+if(certa)acertos++;
+respostas.push({q:p.q,escolha:i===-1?"Sem resposta":p.o[i],certa:p.o[i],ok:certa});
+idx++;
+if(idx<lista.length)mostrar();else fim();
+}
+function fim(){
+let pct=Math.round(acertos/lista.length*100);
+let nota=Math.round(acertos/lista.length*20);
+let msg=pct===100?"🏆 PERFEITO! És craque!":pct>=70?"👏 MUITO BOM! Continua assim!":pct>=50?"🙂 BOM, podes melhorar":"📚 ESTUDA MAIS, vais conseguir!";
+document.getElementById("tela").innerHTML=`
+<h1>🎉 FIM!</h1><div class="result"><h2 style="text-align:center">${window.nomeAluno}</h2>
+<p><b>Acertaste:</b> ${acertos} de ${lista.length}</p>
+<p><b>Desempenho:</b> ${pct}%</p>
+<p><b>Nota:</b> ${nota} / 20 valores</p>
+<p><b>Tempo total:</b> ${tempoTotal} segundos</p>
+<p><b>${msg}</b></p></div>
+${respostas.map((r,i)=>`<div class="result">${i+1}. ${r.q}<br>✅ Certa: ${r.certa}<br>${r.ok?"🟢 Acertaste":"🔴 Tua: "+r.escolha}</div>`).join("")}
+<button onclick="location.reload()">🔄 Jogar de novo</button>`;
+}
+telaLogin();
 </script></body></html>
