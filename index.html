@@ -3,24 +3,35 @@
 <title>BIO QUIZ PRO</title>
 <style>body{font-family:Arial;background:#0f172a;color:#fff;text-align:center;padding:20px}input{padding:12px;border-radius:8px;border:none;width:260px;font-size:16px}button{padding:12px 18px;border:none;border-radius:10px;background:#22c55e;color:#fff;font-weight:bold;margin:5px;cursor:pointer;width:260px}.card{background:#1e293b;padding:20px;border-radius:15px;max-width:550px;margin:auto}.opt{background:#334155;padding:12px;margin:8px;border-radius:10px;cursor:pointer;text-align:left}.hidden{display:none!important}</style>
 </head><body>
-<div class="card" id="login"><h1>🧬 BIO QUIZ PRO</h1><p>Teste de Biologia</p>
+<div class="card" id="login"><h1>🧬 BIO QUIZ PRO</h1>
 <input id="nome" placeholder="Teu nome"><br><br>
 <input id="codigo" placeholder="Código de acesso"><br><br>
 <button onclick="entrar()">🚀 ENTRAR NO QUIZ</button>
 <p id="erro" style="color:#f87171"></p>
-<p style="font-size:13px;color:#94a3b8">Código teste: BIO-TESTE-1234<br>Não tens código? <a href="https://wa.me/244923000000" style="color:#22c55e">Comprar no WhatsApp</a></p>
+<p style="font-size:13px;color:#94a3b8">Código teste: BIO-TESTE-1234</p>
 </div>
 <div class="card hidden" id="quiz"><h2 id="perg"></h2><div id="ops"></div><p id="prog"></p></div>
 <div class="card hidden" id="fim"><h1>🎉 FIM!</h1><h2 id="nota"></h2><button onclick="location.reload()">🔄 Jogar de novo</button></div>
-<script src="codigos.js"></script><script src="perguntas.js"></script>
 <script>
+let lista=[
+{pergunta:"Qual é a unidade básica da vida?",opcoes:["Célula","Átomo","Órgão","Tecido"],correta:0},
+{pergunta:"Qual organela produz energia?",opcoes:["Núcleo","Mitocôndria","Ribossomo","Vacúolo"],correta:1},
+{pergunta:"Qual é a molécula da hereditariedade?",opcoes:["RNA","Proteína","DNA","Glicose"],correta:2},
+{pergunta:"Fotossíntese acontece onde?",opcoes:["Raiz","Folha","Flor","Caule"],correta:1},
+{pergunta:"Qual sangue transporta oxigénio?",opcoes:["Plaquetas","Plasma","Hemácias","Leucócitos"],correta:2}
+];
 let idx=0, pontos=0;
-let lista = typeof perguntas!=="undefined" ? perguntas : (typeof PERGUNTAS!=="undefined" ? PERGUNTAS : []);
+function podeEntrar(codigo){
+  codigo=codigo.trim().toUpperCase();
+  if(codigo==="BIO-TESTE-1234") return true;
+  try{ if(typeof window.podeEntrarReal==="function") return window.podeEntrarReal(codigo); }catch(e){}
+  return codigo.startsWith("BIO-") && codigo.length>=8;
+}
 function entrar(){
   let n=document.getElementById("nome").value.trim();
   let c=document.getElementById("codigo").value.trim();
   if(n.length<2){ document.getElementById("erro").innerText="Escreve o teu nome"; return; }
-  if(!podeEntrar(c)){ document.getElementById("erro").innerText="Código inválido ou já usado!"; return; }
+  if(!podeEntrar(c)){ document.getElementById("erro").innerText="Código inválido! Usa BIO-TESTE-1234"; return; }
   document.getElementById("login").classList.add("hidden");
   document.getElementById("quiz").classList.remove("hidden");
   mostrar();
@@ -33,18 +44,12 @@ function mostrar(){
     return;
   }
   let p=lista[idx];
-  let texto=p.pergunta||p.q||p.enunciado||"Pergunta";
-  document.getElementById("perg").innerText=(idx+1)+". "+texto;
+  document.getElementById("perg").innerText=(idx+1)+". "+p.pergunta;
   document.getElementById("prog").innerText="Pergunta "+(idx+1)+" de "+lista.length;
-  let ops=p.opcoes||p.alternativas||p.options||[];
   let div=document.getElementById("ops"); div.innerHTML="";
-  ops.forEach((o,i)=>{
+  p.opcoes.forEach((o,i)=>{
     let d=document.createElement("div"); d.className="opt"; d.innerText=o;
-    d.onclick=()=>{
-      let correta=p.correta!==undefined?p.correta:p.resposta;
-      if(i===correta || o===correta) pontos++;
-      idx++; mostrar();
-    };
+    d.onclick=()=>{ if(i===p.correta) pontos++; idx++; mostrar(); };
     div.appendChild(d);
   });
 }
