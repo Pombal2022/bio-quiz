@@ -52,7 +52,7 @@ clearInterval(intervalo);
 let p=lista[idx];
 let certa=(i===p.c);
 if(certa)acertos++;
-respostas.push({q:p.q,escolha:i===-1?"Sem resposta":p.o[i],certa:p.o[i],ok:certa});
+respostas.push({q:p.q,escolha:i===-1?"Sem resposta (tempo acabou)":p.o[i],certa:p.o[p.c],ok:certa});
 idx++;
 if(idx<lista.length)mostrar();else fim();
 }
