@@ -6,7 +6,7 @@
 <button class="btn cinza" onclick="window.location.href='index.html'">⬅️ Voltar</button></div>
 
 <div id="tela-adm" class="hidden">
-<h2>🛠️ PAINEL ADM - v21 FINAL</h2>
+<h2>🛠️ PAINEL ADM - v23 FINAL</h2>
 <p>📊 <b id="vendas-total">0 Kz</b> | 👥 <span id="vendas-qtd">0</span> usuários | ✅ <span id="vendas-ativos">0</span> ativos | ❓ <span id="total-q">0</span> perguntas</p>
 <button class="btn cinza" onclick="mudarAbaAdm('perg')">❓ PERGUNTAS</button>
 <button class="btn cinza" onclick="mudarAbaAdm('cod')">👥 USUÁRIOS / CÓDIGOS</button>
@@ -14,7 +14,14 @@
 
 <div id="aba-perg">
 <h3>Adicionar 1 pergunta</h3>
-<select id="adm-ciclo" onchange="mudarCicloAdm()"><option>I Ciclo - MED</option><option>II Ciclo - MED</option><option>II Ciclo - MINSA</option><option>Superior - MESCTI</option></select>
+<select id="adm-ciclo" onchange="mudarCicloAdm()">
+<option>Ensino Primário - MED</option>
+<option>I Ciclo - MED</option>
+<option>II Ciclo - Ensino Geral</option>
+<option>II Ciclo - Técnico Profissional</option>
+<option>Ensino Superior - MESCTI</option>
+<option>Preparatório MINSA</option>
+</select>
 <select id="adm-area"></select><select id="adm-disc"></select>
 <select id="adm-nivel"><option value="1">Nível 1 - Fácil</option><option value="2">Nível 2</option><option value="3">Nível 3</option><option value="4">Nível 4</option></select>
 <textarea id="adm-pergunta" placeholder="Pergunta"></textarea>
@@ -31,7 +38,15 @@
 
 <h3>Lista / Filtros</h3>
 <select id="filtro-nivel" onchange="listarPerguntas()"><option value="Todas">Todos Níveis</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
-<select id="filtro-ciclo" onchange="mudarFiltroArea()"><option value="Todas">Todos Ciclos</option><option>I Ciclo - MED</option><option>II Ciclo - MED</option><option>II Ciclo - MINSA</option><option>Superior - MESCTI</option></select>
+<select id="filtro-ciclo" onchange="mudarFiltroArea()">
+<option value="Todas">Todos Ciclos</option>
+<option>Ensino Primário - MED</option>
+<option>I Ciclo - MED</option>
+<option>II Ciclo - Ensino Geral</option>
+<option>II Ciclo - Técnico Profissional</option>
+<option>Ensino Superior - MESCTI</option>
+<option>Preparatório MINSA</option>
+</select>
 <select id="filtro-area" onchange="listarPerguntas()"><option value="Todas">Todas Áreas</option></select>
 <select id="filtro-disc" onchange="listarPerguntas()"><option value="Todas">Todas Disciplinas</option></select>
 <div id="lista-q"></div>
@@ -41,7 +56,31 @@
 <div id="aba-cod" class="hidden">
 <h3>Gerar Usuário - Só escolhes o PLANO</h3>
 <input id="cod-nome" placeholder="Nome do aluno"><input id="cod-whats" placeholder="WhatsApp aluno ex: 931323434">
-<select id="cod-plano"><option value="MINSA-ENF-M">MINSA Enfermagem - Mensal - 2000 Kz</option><option value="MINSA-ENF-T">MINSA Enfermagem - Trimestral - 5000 Kz</option><option value="MINSA-ANA-M">MINSA Análises Clínicas - Mensal - 2000 Kz</option><option value="MED-GERAL-M">MED Geral - Mensal - 1500 Kz</option><option value="SUP-MED-M">Superior Medicina - Mensal - 3000 Kz</option></select>
+<select id="cod-plano">
+<option value="PRIM-M">Primário - Mensal - 1000 Kz</option>
+<option value="PRIM-T">Primário - Trimestral - 2500 Kz</option>
+<option value="ICICLO-M">I Ciclo - Mensal - 1500 Kz</option>
+<option value="ICICLO-T">I Ciclo - Trimestral - 4000 Kz</option>
+<option value="IICICLO-CFB-M">II Ciclo Geral CFB - Mensal - 2000 Kz</option>
+<option value="IICICLO-CEJ-M">II Ciclo Geral CEJ - Mensal - 2000 Kz</option>
+<option value="IICICLO-CH-M">II Ciclo Geral CH - Mensal - 2000 Kz</option>
+<option value="IICICLO-AV-M">II Ciclo Geral Artes Visuais - Mensal - 2000 Kz</option>
+<option value="TEC-IMAG-M">Técnico IMAG - Mensal - 2000 Kz</option>
+<option value="TEC-INF-M">Técnico Informática - Mensal - 2000 Kz</option>
+<option value="TEC-MAG-M">Magistério - Mensal - 2000 Kz</option>
+<option value="TEC-IND-M">Técnico Industrial - Mensal - 2000 Kz</option>
+<option value="SUP-SAUDE-M">Superior Saúde - Mensal - 3000 Kz</option>
+<option value="SUP-DIR-M">Superior Direito - Mensal - 3000 Kz</option>
+<option value="SUP-ENG-M">Superior Engenharias - Mensal - 3000 Kz</option>
+<option value="SUP-GEST-M">Superior Gestão / Economia - Mensal - 3000 Kz</option>
+<option value="MINSA-ENF-M">🔥 MINSA Enfermagem - Mensal - 2500 Kz</option>
+<option value="MINSA-ENF-T">MINSA Enfermagem - Trimestral - 6000 Kz</option>
+<option value="MINSA-MED-M">MINSA Carreira Médica - Mensal - 3500 Kz</option>
+<option value="MINSA-ANA-M">MINSA Análises Clínicas - Mensal - 2500 Kz</option>
+<option value="MINSA-ANA-T">MINSA Análises Clínicas - Trimestral - 6000 Kz</option>
+<option value="MINSA-APOIO-M">MINSA Apoio Hospitalar - Mensal - 1500 Kz</option>
+<option value="MINSA-GERAL-M">MINSA Regime Geral - Mensal - 2000 Kz</option>
+</select>
 <button class="btn verde" onclick="gerarCodigo()">🎟️ GERAR CÓDIGO / USUÁRIO</button>
 <div id="codigo-gerado" class="hidden card"><b id="codigo-texto"></b><br><span id="codigo-detalhe"></span><br><button class="btn azul" onclick="copiarCodigo()">📋 Copiar</button><button class="btn verde" onclick="enviarCodigoWhats()">💬 Enviar WhatsApp</button></div>
 <h3>Pesquisar - Aluno esqueceu senha</h3>
@@ -52,9 +91,9 @@
 
 <div id="aba-vendas" class="hidden">
 <h3>💰 Controlo de Vendas</h3><p>Total vendido: <b id="vendas-total2">0</b></p><p>Total usuários: <b id="vendas-qtd2">0</b></p>
-<div id="texto-venda" class="card">🧬 BIO QUIZ PRO - Estuda para MED, MINSA e MESCTI! Perguntas de exame, ranking, explicação. Compra teu código no WhatsApp! 2.000 Kz/mês</div>
+<div id="texto-venda" class="card">🧬 BIO QUIZ PRO - Estuda para MED, MINSA e MESCTI! Perguntas de exame, ranking, explicação. Compra teu código no WhatsApp! A partir de 1.000 Kz/mês</div>
 <button class="btn azul" onclick="copiarTextoVenda()">📋 Copiar Texto Venda</button><button class="btn cinza" onclick="exportarCodigos()">📤 Exportar Códigos</button><button class="btn cinza" onclick="recuperarAdmComMestra()">🔑 Esqueci senha ADM - Usar Chave Mestre</button>
 </div>
 <button class="btn cinza" onclick="sairAdm()">⬅️ SAIR ADM</button>
 </div>
-<script src="perguntas.js"></script><script src="codigos.js"></script><script src="app.js?v=21"></script></body></html>
+<script src="perguntas.js"></script><script src="codigos.js"></script><script src="app.js?v=23"></script></body></html>
