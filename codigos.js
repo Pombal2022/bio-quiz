@@ -1,0 +1,22 @@
+let base=[
+{q:"O que estuda a Hematologia?",o:["Sangue","Ossos","Pele","Coração"],c:0,e:"Hematologia estuda o sangue.",ciclo:"II Ciclo - MINSA",area:"Análises Clínicas",disc:"Hematologia",nivel:1},
+{q:"O que é hemograma?",o:["Exame do sangue","Exame da urina","Exame das fezes","Exame do coração"],c:0,e:"Hemograma avalia células do sangue.",ciclo:"II Ciclo - MINSA",area:"Análises Clínicas",disc:"Hematologia",nivel:1},
+{q:"Qual célula transporta oxigénio?",o:["Hemácia","Plaqueta","Neurónio","Leucócito"],c:0,e:"Hemácia / Eritrócito transporta oxigénio.",ciclo:"II Ciclo - MINSA",area:"Análises Clínicas",disc:"Hematologia",nivel:1},
+{q:"O que é hemoglobina?",o:["Proteína do sangue que leva oxigénio","Hormona","Vitamina","Anticorpo"],c:0,e:"Hemoglobina está dentro da hemácia e leva O2.",ciclo:"II Ciclo - MINSA",area:"Análises Clínicas",disc:"Hematologia",nivel:2},
+{q:"O que é anemia?",o:["Baixa de hemoglobina / hemácias","Excesso de açúcar","Febre alta","Pressão alta"],c:0,e:"Anemia = falta de hemoglobina.",ciclo:"II Ciclo - MINSA",area:"Análises Clínicas",disc:"Hematologia",nivel:2},
+{q:"O que fazem as plaquetas?",o:["Coagulação do sangue","Transportar oxigénio","Defender o corpo","Produzir urina"],c:0,e:"Plaquetas fazem a coagulação.",ciclo:"II Ciclo - MINSA",area:"Análises Clínicas",disc:"Hematologia",nivel:1},
+{q:"O que são leucócitos?",o:["Glóbulos brancos - defesa","Glóbulos vermelhos","Plaquetas","Plasma"],c:0,e:"Leucócitos defendem o corpo.",ciclo:"II Ciclo - MINSA",area:"Análises Clínicas",disc:"Hematologia",nivel:1},
+{q:"O que é o plasma?",o:["Parte líquida do sangue","Célula do sangue","Osso","Músculo"],c:0,e:"Plasma é a parte líquida do sangue.",ciclo:"II Ciclo - MINSA",area:"Análises Clínicas",disc:"Hematologia",nivel:1},
+{q:"Qual órgão bombeia sangue?",o:["Fígado","Coração","Pulmão","Rim"],c:1,e:"O coração bombeia sangue.",ciclo:"II Ciclo - MINSA",area:"Enfermagem",disc:"Anatomia",nivel:1},
+{q:"Quais são os sinais vitais?",o:["Temperatura, pulso, respiração, pressão arterial","Altura, peso, cor","Idade, nome, morada","Febre, tosse, dor"],c:0,e:"Sinais vitais: temperatura, pulso, respiração e pressão.",ciclo:"II Ciclo - MINSA",area:"Enfermagem",disc:"Sinais Vitais",nivel:1},
+{q:"Valor normal da temperatura?",o:["36,5°C a 37,5°C","30°C a 32°C","40°C a 42°C","25°C a 26°C"],c:0,e:"Normal: 36,5 a 37,5°C.",ciclo:"II Ciclo - MINSA",area:"Enfermagem",disc:"Sinais Vitais",nivel:1},
+{q:"Qual é a função da insulina?",o:["Baixar açúcar no sangue","Aumentar açúcar","Curar gripe","Aumentar pressão"],c:0,e:"Insulina baixa a glicose.",ciclo:"II Ciclo - MINSA",area:"Enfermagem",disc:"Farmacologia",nivel:1},
+{q:"Via mais rápida de absorção?",o:["Endovenosa","Oral","Tópica","Retal"],c:0,e:"Endovenosa vai direto para o sangue.",ciclo:"II Ciclo - MINSA",area:"Enfermagem",disc:"Farmacologia",nivel:2},
+{q:"O que é gotejamento?",o:["Cálculo da velocidade de soro","Medir febre","Medir pressão","Contar respiração"],c:0,e:"Gotejamento = gotas por minuto do soro.",ciclo:"II Ciclo - MINSA",area:"Enfermagem",disc:"Cálculo de Medicamentos",nivel:2},
+{q:"O que é fotossíntese?",o:["Planta faz glicose com luz, CO2 e água","Animal respira","Planta dorme","Terra gira"],c:0,e:"Fotossíntese: CO2 + H2O + luz = glicose + O2.",ciclo:"I Ciclo - MED",area:"Ensino Geral - I Ciclo",disc:"Biologia",nivel:1},
+{q:"Quanto é 12 x 8?",o:["96","88","108","86"],c:0,e:"12 x 8 = 96",ciclo:"I Ciclo - MED",area:"Ensino Geral - I Ciclo",disc:"Matemática",nivel:1},
+{q:"Capital de Angola?",o:["Luanda","Benguela","Huíla","Cabinda"],c:0,e:"Luanda é a capital.",ciclo:"I Ciclo - MED",area:"Ensino Geral - I Ciclo",disc:"Geografia",nivel:1},
+{q:"H2O é o quê?",o:["Água","Sal","Oxigénio","Açúcar"],c:0,e:"H2O é água.",ciclo:"I Ciclo - MED",area:"Ensino Geral - I Ciclo",disc:"Química",nivel:1},
+{q:"O que é um Ativo?",o:["Tudo que a empresa possui","Dívida","Lucro","Imposto"],c:0,e:"Ativo = bens e direitos.",ciclo:"Superior - MESCTI",area:"Economia e Gestão",disc:"Contabilidade",nivel:1},
+{q:"O que é Direito Constitucional?",o:["Estuda a Constituição","Estuda só crimes","Estuda só empresas","Estuda só família"],c:0,e:"Estuda a Constituição.",ciclo:"Superior - MESCTI",area:"Direito",disc:"Direito Constitucional",nivel:2}
+];

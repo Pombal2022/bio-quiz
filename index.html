@@ -1,121 +1,81 @@
 <!DOCTYPE html>
-<html lang="pt">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bio Quiz Pro - MED, MINSA, Superior</title>
+<html lang="pt"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bio Quiz Pro - Estudo em Casa</title>
+<script src="perguntas.js"></script>
+<script src="codigos.js"></script>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0f172a;color:#fff;min-height:100vh;display:flex;justify-content:center;padding:16px}
-.card{width:100%;max-width:520px;background:#1e293b;border-radius:20px;padding:22px;margin-top:20px}
-h1{font-size:28px;margin:0;text-align:center}
-h1 span{color:#22c55e}
-p.sub{text-align:center;color:#cbd5e1}
-button{width:100%;padding:14px;border:0;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
-.opt{background:#334155;color:#fff;text-align:left}
-.opt.correct{background:#22c55e}
-.opt.wrong{background:#ef4444}
-.primary{background:#22c55e;color:#000}
-.hidden{display:none}
-.badge{display:inline-block;background:#22c55e;color:#000;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold}
-.top{display:flex;justify-content:space-between;margin:14px 0;color:#cbd5e1}
-.progress{height:8px;background:#334155;border-radius:20px;overflow:hidden}
-.bar{height:100%;background:#22c55e;width:0%}
-.explain{background:#0f172a;padding:12px;border-radius:12px;margin-top:12px;font-size:14px;line-height:1.5}
-</style>
-</head>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#1e293b;color:#fff;padding:12px}
+.c{background:#0f172a;padding:18px;border-radius:16px;max-width:620px;margin:auto}
+h1{text-align:center}input,select,button{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:0;font-size:16px}
+button{background:#22c55e;font-weight:bold;cursor:pointer}
+.o{background:#334155;color:#fff;text-align:left}
+.ok{background:#22c55e!important}.er{background:#ef4444!important}
+.h{display:none}.top{display:flex;justify-content:space-between}
+</style></head>
 <body>
-<div class="card" id="home">
-<h1>🧬 Bio <span>Quiz Pro</span></h1>
-<p class="sub">Preparação para MED • MINSA • Ensino Superior<br>Biologia - Angola</p>
-<div style="text-align:center"><span class="badge">30 Perguntas • Com Explicação</span></div>
-<label style="display:block;margin-top:18px">Escolhe a categoria:</label>
-<select id="cat" style="width:100%;padding:13px;border-radius:12px;margin-top:6px;font-size:16px">
-<option value="all">Todas - Mista</option>
-<option value="MED">MED - Magistério / Educação</option>
-<option value="MINSA">MINSA - Saúde / Enfermagem</option>
-<option value="SUP">Superior - Universidade</option>
-</select>
-<button class="primary" onclick="start()">▶ COMEÇAR QUIZ</button>
-<p style="text-align:center;color:#94a3b8;font-size:13px">A & F - Prestação de Serviços | Decoração<br>By André Pombal</p>
+<div class="c" id="login">
+<h1>📚 BIO QUIZ PRO</h1><p style="text-align:center">Estudo em Casa | André Pombal | 🔒 INTRANSMISSÍVEL | 💰 MENSAL</p>
+<input id="nome" placeholder="Teu nome completo">
+<input id="codigo" placeholder="Código de acesso">
+<button onclick="entrar()">ENTRAR 🚀</button>
+<p id="erro" style="color:#f87171;text-align:center"></p>
+<p style="text-align:center;font-size:13px">Código teste: BIO-TESTE-1234</p>
 </div>
 
-<div class="card hidden" id="quiz">
-<div class="top"><span id="qnum">Pergunta 1/10</span><span id="score">Pontos: 0</span></div>
-<div class="progress"><div class="bar" id="bar"></div></div>
-<h2 id="q" style="font-size:20px;line-height:1.4;margin-top:16px"></h2>
-<div id="opts"></div>
-<div id="exp" class="explain hidden"></div>
-<button class="primary hidden" id="next" onclick="nextQ()">Próxima ➜</button>
+<div class="c h" id="menu">
+<div class="top"><b id="saud"></b><button onclick="location.reload()" style="width:auto;background:#ef4444;color:#fff">Sair</button></div>
+<p>✅ Nível: 1 - Básico</p>
+<label>🎓 2º - MINISTÉRIO</label><select id="min" onchange="mudaMin()"></select>
+<label>🏥 3º - CURSO</label><select id="cur" onchange="mudaCur()"></select>
+<label>📚 4º - DISCIPLINA</label><select id="dis"></select>
+<label>🎯 NÍVEL</label><select id="niv"><option value="1">Nível 1 - Fácil</option><option value="2">Nível 2 - Médio</option><option value="3">Nível 3 - Difícil</option><option value="0">Todos misturados</option></select>
+<p id="aviso" style="color:#22c55e"></p>
+<button onclick="comecar()">▶️ COMEÇAR QUIZ</button>
+<button onclick="verRanking()" style="background:#64748b">🏆 VER RANKING</button>
+<button onclick="location.href='adm.html'" style="background:#a855f7">👑 MODO ADM</button>
+<p style="text-align:center;font-size:12px">📋 MED • MINSA • MESCTI • IMAG<br>I Ciclo - MED • II Ciclo - MED • II Ciclo - MINSA • Superior - MESCTI</p>
 </div>
 
-<div class="card hidden" id="result" style="text-align:center">
-<h1>🎉 Resultado</h1>
-<h2 id="final" style="font-size:42px;color:#22c55e"></h2>
-<p id="msg"></p>
-<button class="primary" onclick="location.reload()">🔄 Jogar Novamente</button>
+<div class="c h" id="jogo">
+<div class="top"><span id="prog"></span><b id="pts">0 pts</b><b id="tempo">30s</b></div>
+<div style="background:#334155;height:10px;border-radius:10px;margin:10px 0"><div id="barra" style="background:#22c55e;height:10px;width:0%;border-radius:10px"></div></div>
+<p id="tema" style="color:#22c55e"></p><h2 id="perg"></h2><div id="ops"></div>
+<p id="exp" style="color:#facc15"></p>
+<button id="prox" class="h" onclick="proxima()">➡️ PRÓXIMA</button>
+<button onclick="location.reload()" style="background:#475569">❌ SAIR</button>
 </div>
+
+<div class="c h" id="fim">
+<h1 style="text-align:center">🎉 Fim, <span id="nomeFim"></span>!</h1>
+<h2 style="text-align:center">Nota: <span id="nota" style="color:#22c55e"></span></h2>
+<p id="det" style="text-align:center"></p>
+<button onclick="gerarPDF('certas')" style="background:#2563eb">📄 GERAR MEU PDF - Acertadas</button>
+<button onclick="gerarPDF('tudo')" style="background:#475569">📄 PDF COMPLETO</button>
+<button onclick="location.reload()" style="background:#22c55e">🔄 JOGAR OUTRA VEZ</button>
+</div>
+
+<div class="c h" id="rank"><h2>🏆 RANKING</h2><div id="listaRank"></div><button onclick="voltarMenu()">⬅ VOLTAR</button></div>
 
 <script>
-const Q=[
-{q:"Qual é a unidade básica da vida?",o:["Célula","Átomo","Tecido","Órgão"],a:0,c:"MED",e:"A célula é a unidade estrutural e funcional de todos os seres vivos."},
-{q:"Qual organela produz energia na célula?",o:["Núcleo","Mitocôndria","Ribossoma","Vacúolo"],a:1,c:"MED",e:"A mitocôndria produz ATP, a energia da célula."},
-{q:"Qual é a fórmula da fotossíntese?",o:["CO2 + H2O -> Glicose + O2","O2 + Glicose -> CO2","H2O + O2 -> CO2","CO2 + O2 -> Glicose"],a:0,c:"MED",e:"Plantas usam CO2 e água com luz para produzir glicose e oxigénio."},
-{q:"Qual grupo sanguíneo é dador universal?",o:["AB+","O-","A+","B-"],a:1,c:"MINSA",e:"O- não tem antigénios A, B nem Rh, por isso pode doar a todos."},
-{q:"Qual é a função dos glóbulos brancos?",o:["Transportar O2","Defender o corpo","Coagular sangue","Produzir hormonas"],a:1,c:"MINSA",e:"Os leucócitos defendem o corpo contra infecções."},
-{q:"Onde ocorre a troca gasosa nos pulmões?",o:["Brônquios","Alvéolos","Traqueia","Diafragma"],a:1,c:"MINSA",e:"Nos alvéolos o oxigénio passa para o sangue e o CO2 sai."},
-{q:"Qual é a função do DNA?",o:["Produzir energia","Guardar informação genética","Transportar oxigénio","Defender o corpo"],a:1,c:"SUP",e:"O DNA guarda as instruções para construir e manter o organismo."},
-{q:"Qual processo divide a célula em 2 iguais?",o:["Meiose","Mitose","Fecundação","Osmose"],a:1,c:"SUP",e:"A mitose produz 2 células-filhas idênticas à mãe."},
-{q:"Qual vitamina é produzida pela pele com sol?",o:["Vitamina A","Vitamina C","Vitamina D","Vitamina B12"],a:2,c:"MINSA",e:"A luz solar ajuda a pele a produzir vitamina D, importante para os ossos."},
-{q:"Qual é o maior órgão do corpo humano?",o:["Fígado","Coração","Pele","Pulmão"],a:2,c:"MINSA",e:"A pele é o maior órgão, protege o corpo e regula a temperatura."},
-{q:"O que é a osmose?",o:["Passagem de água","Passagem de sangue","Divisão celular","Digestão"],a:0,c:"SUP",e:"Osmose é a passagem de água através de uma membrana semipermeável."},
-{q:"Qual animal é mamífero?",o:["Tubarão","Golfinho","Pinguim","Lagarto"],a:1,c:"MED",e:"O golfinho é mamífero: respira ar, dá de mamar e tem sangue quente."}
-];
-let list=[],idx=0,pts=0;
-function start(){
-let c=document.getElementById('cat').value;
-list=Q.filter(x=>c=='all'||x.c==c);
-list=list.sort(()=>Math.random()-0.5).slice(0,10);
-document.getElementById('home').classList.add('hidden');
-document.getElementById('quiz').classList.remove('hidden');
-show();
-}
-function show(){
-let q=list[idx];
-document.getElementById('qnum').innerText=`Pergunta ${idx+1}/${list.length}`;
-document.getElementById('score').innerText=`Pontos: ${pts}`;
-document.getElementById('bar').style.width=(idx/list.length*100)+'%';
-document.getElementById('q').innerText=q.q;
-document.getElementById('exp').classList.add('hidden');
-document.getElementById('next').classList.add('hidden');
-let h='';
-q.o.forEach((op,i)=>{h+=`<button class="opt" onclick="check(this,${i})">${'ABCD'[i]}. ${op}</button>`});
-document.getElementById('opts').innerHTML=h;
-}
-function check(btn,i){
-let q=list[idx];
-let btns=document.querySelectorAll('.opt');
-btns.forEach(b=>b.disabled=true);
-if(i==q.a){btn.classList.add('correct');pts+=10;}
-else{btn.classList.add('wrong');btns[q.a].classList.add('correct');}
-document.getElementById('score').innerText=`Pontos: ${pts}`;
-let e=document.getElementById('exp');
-e.innerText='💡 Explicação: '+q.e;
-e.classList.remove('hidden');
-let n=document.getElementById('next');
-n.classList.remove('hidden');
-n.innerText=idx==list.length-1?'Ver Resultado ➜':'Próxima ➜';
-}
-function nextQ(){
-idx++;
-if(idx>=list.length){
-document.getElementById('quiz').classList.add('hidden');
-document.getElementById('result').classList.remove('hidden');
-document.getElementById('final').innerText=pts+'/100';
-document.getElementById('msg').innerText=pts>=70?'Excelente! Estás pronto para o exame! 🎓':pts>=40?'Bom! Continua a estudar, vais conseguir! 💪':'Não desistas! Revê e tenta outra vez! 📚';
-}else show();
-}
+let ESTRUTURA={
+"I Ciclo - MED":{"Ensino Geral - I Ciclo":["Língua Portuguesa","Matemática","Biologia","História","Geografia","Física","Química","Inglês"]},
+"II Ciclo - MED":{"Ciências Físicas e Biológicas":["Biologia","Física","Química","Matemática"],"Ciências Económico-Jurídicas":["Economia","Introdução ao Direito"],"Ciências Humanas":["História","Geografia","Filosofia","Sociologia","Psicologia"],"Artes Visuais":["História das Artes"]},
+"II Ciclo - MINSA":{"Enfermagem":["Anatomia","Farmacologia","Enfermagem","Sinais Vitais","Cálculo de Medicamentos"],"Análises Clínicas":["Hematologia","Microbiologia","Bioquímica","Parasitologia","Imunologia"],"Farmácia":["Farmacologia","Química Farmacêutica"],"Fisioterapia":["Anatomia","Fisioterapia"]},
+"Superior - MESCTI":{"Saúde":["Anatomia","Farmacologia","Enfermagem"],"Direito":["Direito Constitucional","Direito Civil"],"Economia e Gestão":["Economia","Gestão","Contabilidade"],"Informática":["Programação","Redes"]}
+};
+let atual=[],idx=0,pontos=0,nome="",timer,seg=30,certas=[];
+function entrar(){nome=document.getElementById('nome').value.trim();let cod=document.getElementById('codigo').value.trim().toUpperCase();if(!nome)return erro.innerText="Escreve o teu nome!";if(typeof CODIGOS!=="undefined" && !CODIGOS.includes(cod))return erro.innerText="❌ Código inválido!";if(typeof CODIGOS!=="undefined" && CODIGOS.includes(cod) && localStorage.getItem("uso_"+cod) && localStorage.getItem("uso_"+cod)!==nome)return erro.innerText="🔒 Código INTRANSMISSÍVEL! Já usado por outra pessoa.";if(typeof CODIGOS!=="undefined")localStorage.setItem("uso_"+cod,nome);login.classList.add('h');menu.classList.remove('h');saud.innerText="Olá, "+nome;mudaMin();}
+function mudaMin(){min.innerHTML="";Object.keys(ESTRUTURA).forEach(k=>{let o=document.createElement('option');o.text=k;min.add(o)});mudaCur();cur.onchange=mudaCur;}
+function mudaCur(){cur.innerHTML="";Object.keys(ESTRUTURA[min.value]).forEach(k=>{let o=document.createElement('option');o.text=k;cur.add(o)});mudaDis();dis.onchange=atualizaAviso;}
+function mudaDis(){dis.innerHTML="";ESTRUTURA[min.value][cur.value].forEach(k=>{let o=document.createElement('option');o.text=k;dis.add(o)});atualizaAviso();}
+function atualizaAviso(){let n=niv.value;let f=(typeof base!=="undefined"?base:[]).filter(p=>p.ciclo==min.value&&p.area==cur.value&&p.disc==dis.value&&(n=="0"||p.nivel==n));aviso.innerText=f.length?("✅ "+f.length+" perguntas prontas para esta disciplina"): "📚 Ainda não há perguntas para esta disciplina / nível";}
+function comecar(){let n=niv.value;let todas=(typeof base!=="undefined"?base:[]);atual=todas.filter(p=>p.ciclo==min.value&&p.area==cur.value&&p.disc==dis.value&&(n=="0"||p.nivel==n));if(!atual.length)atual=todas.filter(p=>p.ciclo==min.value&&p.area==cur.value);if(!atual.length)atual=todas.slice(0,10);atual=atual.sort(()=>Math.random()-.5).slice(0,10);idx=0;pontos=0;certas=[];menu.classList.add('h');fim.classList.add('h');jogo.classList.remove('h');mostra();}
+function mostra(){clearInterval(timer);seg=30;tempo.innerText=seg+"s";let p=atual[idx];prog.innerText="Pergunta "+(idx+1)+"/"+atual.length;pts.innerText=pontos+" pts";barra.style.width=(idx/atual.length*100)+"%";tema.innerText=min.value+" • "+cur.value+" • "+dis.value+" • Nível "+p.nivel;perg.innerText=p.q;exp.innerText="";prox.classList.add('h');ops.innerHTML="";p.o.forEach((t,i)=>{let b=document.createElement('button');b.className='o';b.innerText=String.fromCharCode(65+i)+") "+t;b.onclick=()=>responder(b,i);ops.appendChild(b)});timer=setInterval(()=>{seg--;tempo.innerText=seg+"s";if(seg<=0){clearInterval(timer);responder(ops.children[p.c],-1);}},30000);}
+function responder(btn,i){clearInterval(timer);let p=atual[idx];document.querySelectorAll('.o').forEach(b=>b.disabled=true);if(i==p.c){btn.classList.add('ok');pontos+=10;certas.push(p);exp.innerText="✅ Certa! "+p.e;}else{if(i>=0)btn.classList.add('er');ops.children[p.c].classList.add('ok');exp.innerText="✅ Certa! Resposta certa: "+String.fromCharCode(65+p.c)+") "+p.o[p.c]+" "+p.e;}pts.innerText=pontos+" pts";prox.classList.remove('h');}
+function proxima(){idx++;if(idx<atual.length)mostra();else{jogo.classList.add('h');fim.classList.remove('h');nomeFim.innerText=nome;let ac=certas.length;nota.innerText=(ac*2)+"/20";det.innerText="Acertaste "+ac+" de "+atual.length+" | Pontos: "+pontos;let r=JSON.parse(localStorage.getItem("rank")||"[]");r.push({nome:nome,pts:pontos,data:new Date().toLocaleDateString()});r.sort((a,b)=>b.pts-a.pts);localStorage.setItem("rank",JSON.stringify(r.slice(0,10)));}}
+function verRanking(){menu.classList.add('h');rank.classList.remove('h');let r=JSON.parse(localStorage.getItem("rank")||"[]");listaRank.innerHTML=r.length?r.map((x,i)=>"<p>"+(i+1)+"º "+x.nome+" - "+x.pts+" pts - "+x.data+"</p>").join(""):"<p>Ainda sem ranking.</p>";}
+function voltarMenu(){rank.classList.add('h');menu.classList.remove('h');}
+function gerarPDF(tipo){let w=window.open('','','width=700,height=800');let lista=(tipo=='certas'?certas:atual);w.document.write("<h1>Bio Quiz Pro - Estudo em Casa</h1><h2>"+nome+" - Nota: "+(certas.length*2)+"/20</h2><p>"+min.value+" • "+cur.value+" • "+dis.value+"</p>"+lista.map((p,i)=>"<p><b>"+(i+1)+". "+p.q+"</b><br>Resposta: "+p.o[p.c]+"<br>Explicação: "+p.e+"</p>").join("")+"<p>André Pombal | Luanda</p>");w.document.close();w.print();}
 </script>
-</body>
-</html>
-
+</body></html>
