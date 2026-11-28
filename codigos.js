@@ -1,4 +1,3 @@
-// ===== CODIGOS.JS - v20 =====
 let codigos=JSON.parse(localStorage.getItem('codigosBio')||'[]');
 const PLANOS=[
  {id:"MINSA-ENF-M", nome:"MINSA Enfermagem - Mensal", ciclo:"II Ciclo - MINSA", area:"Enfermagem", dias:30, preco:2000},
