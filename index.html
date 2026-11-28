@@ -1,72 +1,51 @@
 <!DOCTYPE html>
 <html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BIO QUIZ PRO</title>
-<style>body{font-family:Arial;background:#0f172a;color:#fff;text-align:center;padding:20px}input{width:90%;max-width:350px;padding:14px;margin:8px;border-radius:10px;border:none;font-size:16px}button{padding:14px 20px;border:none;border-radius:10px;background:#22c55e;color:#fff;font-weight:bold;font-size:16px;margin:5px;cursor:pointer}.card{background:#1e293b;padding:20px;border-radius:15px;max-width:500px;margin:auto}.opt{display:block;width:100%;background:#334155;margin:8px 0;text-align:left}.opt:hover{background:#22c55e}.hidden{display:none}</style>
+<style>body{font-family:Arial;background:#0f172a;color:#fff;text-align:center;padding:20px}input{padding:12px;border-radius:8px;border:none;width:260px;font-size:16px}button{padding:12px 18px;border:none;border-radius:10px;background:#22c55e;color:#fff;font-weight:bold;margin:5px;cursor:pointer;width:260px}.card{background:#1e293b;padding:20px;border-radius:15px;max-width:550px;margin:auto}.opt{background:#334155;padding:12px;margin:8px;border-radius:10px;cursor:pointer;text-align:left}.hidden{display:none!important}</style>
 </head><body>
-
-<div class="card" id="telaLogin">
-<h1>🧬 BIO QUIZ PRO</h1><p>Biologia 10ª Classe • Angola</p>
-<input id="nome" placeholder="Teu nome completo">
-<input id="codigo" placeholder="Código de acesso Ex: BIO-1234-5678">
-<button onclick="entrar()">ENTRAR ▶️</button>
+<div class="card" id="login"><h1>🧬 BIO QUIZ PRO</h1><p>Teste de Biologia</p>
+<input id="nome" placeholder="Teu nome"><br><br>
+<input id="codigo" placeholder="Código de acesso"><br><br>
+<button onclick="entrar()">🚀 ENTRAR NO QUIZ</button>
 <p id="erro" style="color:#f87171"></p>
-<p style="font-size:13px">Não tens código? Fala no WhatsApp: 923 000 000<br><a href="adm.html" style="color:#94a3b8">Sou ADM 🔒</a></p>
+<p style="font-size:13px;color:#94a3b8">Código teste: BIO-TESTE-1234<br>Não tens código? <a href="https://wa.me/244923000000" style="color:#22c55e">Comprar no WhatsApp</a></p>
 </div>
-
-<div class="card hidden" id="telaQuiz">
-<h2 id="pergunta"></h2><div id="opcoes"></div>
-<p id="progresso"></p>
-</div>
-
-<div class="card hidden" id="telaFim">
-<h1>🏆 FIM DO QUIZ</h1><h2 id="notaFinal"></h2><p id="msgFinal"></p>
-<button onclick="window.print()">📄 BAIXAR PDF RESULTADO</button><br>
-<button onclick="location.reload()" style="background:#3b82f6">🔄 JOGAR NOVAMENTE</button>
-</div>
-
-<script src="codigos.js"></script>
-<script src="perguntas.js"></script>
+<div class="card hidden" id="quiz"><h2 id="perg"></h2><div id="ops"></div><p id="prog"></p></div>
+<div class="card hidden" id="fim"><h1>🎉 FIM!</h1><h2 id="nota"></h2><button onclick="location.reload()">🔄 Jogar de novo</button></div>
+<script src="codigos.js"></script><script src="perguntas.js"></script>
 <script>
-let aluno="", indice=0, acertos=0;
+let idx=0, pontos=0;
+let lista = typeof perguntas!=="undefined" ? perguntas : (typeof PERGUNTAS!=="undefined" ? PERGUNTAS : []);
 function entrar(){
-  let nome=document.getElementById("nome").value.trim();
-  let cod=document.getElementById("codigo").value.trim().toUpperCase();
-  if(!nome||!cod){document.getElementById("erro").innerText="Preenche nome e código!";return;}
-  // Bloqueio 5 tentativas
-  let tent=parseInt(localStorage.getItem("bio_tentativas")||"0");
-  let bloq=parseInt(localStorage.getItem("bio_bloqueio")||"0");
-  if(tent>=5 && Date.now()-bloq < 15*60*1000){document.getElementById("erro").innerText="Muitas tentativas. Espera 15 min.";return;}
-  if(tent>=5) localStorage.setItem("bio_tentativas","0");
-
-  let r=podeEntrar(cod,nome);
-  if(!r.ok){
-    localStorage.setItem("bio_tentativas", tent+1);
-    if(tent+1>=5) localStorage.setItem("bio_bloqueio", Date.now());
-    document.getElementById("erro").innerText=r.erro; return;
-  }
-  localStorage.setItem("bio_tentativas","0");
-  aluno=nome;
-  document.getElementById("telaLogin").classList.add("hidden");
-  document.getElementById("telaQuiz").classList.remove("hidden");
+  let n=document.getElementById("nome").value.trim();
+  let c=document.getElementById("codigo").value.trim();
+  if(n.length<2){ document.getElementById("erro").innerText="Escreve o teu nome"; return; }
+  if(!podeEntrar(c)){ document.getElementById("erro").innerText="Código inválido ou já usado!"; return; }
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("quiz").classList.remove("hidden");
   mostrar();
 }
 function mostrar(){
-  if(indice>=perguntas.length){fim();return;}
-  let p=perguntas[indice];
-  document.getElementById("pergunta").innerText=(indice+1)+". "+p.pergunta;
-  document.getElementById("progresso").innerText="Pergunta "+(indice+1)+" de "+perguntas.length;
-  let div=document.getElementById("opcoes"); div.innerHTML="";
-  p.opcoes.forEach((o,i)=>{
-    let b=document.createElement("button"); b.className="opt"; b.innerText=o;
-    b.onclick=()=>{ if(i===p.correta) acertos++; indice++; mostrar(); };
-    div.appendChild(b);
+  if(idx>=lista.length){
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("fim").classList.remove("hidden");
+    document.getElementById("nota").innerText="Acertaste "+pontos+" de "+lista.length;
+    return;
+  }
+  let p=lista[idx];
+  let texto=p.pergunta||p.q||p.enunciado||"Pergunta";
+  document.getElementById("perg").innerText=(idx+1)+". "+texto;
+  document.getElementById("prog").innerText="Pergunta "+(idx+1)+" de "+lista.length;
+  let ops=p.opcoes||p.alternativas||p.options||[];
+  let div=document.getElementById("ops"); div.innerHTML="";
+  ops.forEach((o,i)=>{
+    let d=document.createElement("div"); d.className="opt"; d.innerText=o;
+    d.onclick=()=>{
+      let correta=p.correta!==undefined?p.correta:p.resposta;
+      if(i===correta || o===correta) pontos++;
+      idx++; mostrar();
+    };
+    div.appendChild(d);
   });
-}
-function fim(){
-  document.getElementById("telaQuiz").classList.add("hidden");
-  document.getElementById("telaFim").classList.remove("hidden");
-  let nota=Math.round(acertos/perguntas.length*20);
-  document.getElementById("notaFinal").innerText=aluno+" - Nota: "+nota+"/20 ("+acertos+" de "+perguntas.length+")";
-  document.getElementById("msgFinal").innerText= nota>=10 ? "✅ APROVADO! Parabéns!" : "❌ REPROVADO. Estuda mais e tenta de novo.";
 }
 </script></body></html>
