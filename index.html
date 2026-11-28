@@ -1,157 +1,110 @@
 <!DOCTYPE html>
 <html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BioQuiz Oficial - App Completo</title>
+<title>BIO QUIZ PRO v20</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0f172a;color:#fff;font-family:Arial;padding:14px}
-.card{max-width:580px;margin:auto;background:#1e293b;border-radius:20px;padding:18px}
-h1,h2,h3{text-align:center}input,select,textarea{width:100%;padding:12px;border-radius:12px;border:none;margin:6px 0;font-size:15px;background:#fff;color:#000}
-button{width:100%;padding:13px;border:none;border-radius:12px;background:#22c55e;color:#fff;font-weight:700;font-size:15px;cursor:pointer;margin:5px 0}
-.btn2{background:#334155}.btnY{background:#f59e0b;color:#000}.btnRed{background:#ef4444}.btnBlue{background:#3b82f6}
-.opt{display:flex;gap:10px;background:#334155;padding:13px;border-radius:12px;margin:8px 0;cursor:pointer}
-.letra{background:#22c55e;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
-.top{display:flex;justify-content:space-between;align-items:center}.timer{background:#ef4444;padding:8px 14px;border-radius:20px;font-weight:700}
-.bar{height:10px;background:#334155;border-radius:10px;overflow:hidden;margin:10px 0}.bar div{height:100%;background:#22c55e;width:0%}
-.result,.qitem,.box{background:#0f172a;padding:13px;border-radius:12px;margin:8px 0;font-size:14px}
-.auto{background:#22c55e;text-align:center;padding:12px;border-radius:12px;font-weight:700}
-.tag{background:#f59e0b;color:#000;padding:3px 8px;border-radius:10px;font-size:12px;font-weight:700}
-.tag2{background:#22c55e;color:#fff;padding:3px 8px;border-radius:10px;font-size:12px;font-weight:700}
-.tabs{display:flex;gap:5px;flex-wrap:wrap}.tabs button{flex:1;padding:10px;font-size:12px}
-.small{font-size:12px;color:#cbd5e1;text-align:center}.flex{display:flex;gap:6px}.flex button{flex:1}
-table{width:100%;font-size:13px;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #334155;text-align:left}
-</style></head><body><div class="card" id="tela"></div>
-<script>
-let ESTRUTURA={
-"I CICLO - MED":{areas:{"Geral - 7ª, 8ª, 9ª Classe":["Língua Portuguesa","Matemática","Biologia","Química","Física","História","Geografia","Língua Inglesa","Língua Francesa","Educação Física","Educação Moral e Cívica","Educação Visual e Plástica","Informática"]}},
-"II CICLO - TÉCNICO PROFISSIONAL - MED":{areas:{
-"Saúde - Enfermagem":["Língua Portuguesa","Língua Inglesa","Matemática","Física","Química","Biologia","Anatomia e Fisiologia Humana","Patologia","Farmacologia","Enfermagem Médico-Cirúrgica","Enfermagem de Saúde Materno-Infantil","Saúde Pública","Microbiologia","Higiene e Epidemiologia","Psicologia","Sociologia","Informática","Educação Física"],
-"Saúde - Análises Clínicas":["Língua Portuguesa","Língua Inglesa","Matemática","Física","Química","Biologia","Anatomia e Fisiologia Humana","Hematologia","Microbiologia","Parasitologia","Bioquímica Clínica","Imunologia","Análises Clínicas","Patologia","Farmacologia","Saúde Pública","Psicologia","Sociologia","Informática","Educação Física"],
-"Saúde - Farmácia":["Língua Portuguesa","Língua Inglesa","Matemática","Física","Química","Biologia","Anatomia e Fisiologia Humana","Farmacologia","Farmacognosia","Tecnologia Farmacêutica","Química Farmacêutica","Microbiologia","Bioquímica","Saúde Pública","Psicologia","Informática"],
-"Saúde - Fisioterapia":["Língua Portuguesa","Língua Inglesa","Matemática","Física","Química","Biologia","Anatomia e Fisiologia Humana","Cinesiologia","Fisioterapia","Patologia","Reabilitação","Psicologia","Saúde Pública","Informática"],
-"Saúde - Radiologia":["Língua Portuguesa","Matemática","Física","Química","Biologia","Anatomia e Fisiologia Humana","Radiologia","Física das Radiações","Patologia","Informática"],
-"Informática":["Língua Portuguesa","Língua Inglesa","Matemática","Física","Informática","Programação","Redes de Computadores","Base de Dados","Sistemas Operativos","Empreendedorismo"],
-"Contabilidade e Gestão":["Língua Portuguesa","Matemática","Contabilidade","Economia","Direito","Gestão","Informática","Empreendedorismo"],
-"Electricidade":["Língua Portuguesa","Matemática","Física","Electricidade","Electrónica","Instalações Eléctricas","Desenho Técnico"],
-"Mecânica":["Língua Portuguesa","Matemática","Física","Mecânica","Desenho Técnico","Tecnologia Mecânica"],
-"Construção Civil":["Língua Portuguesa","Matemática","Física","Construção Civil","Desenho Técnico","Topografia"]
-}},
-"II CICLO - ENSINO GERAL - MED":{areas:{
-"Ciências Físicas e Biológicas":["Língua Portuguesa","Matemática","Biologia","Química","Física","Geologia","Língua Inglesa","História","Geografia","Filosofia","Educação Física","Informática"],
-"Ciências Humanas":["Língua Portuguesa","História","Geografia","Filosofia","Sociologia","Psicologia","Antropologia","Língua Inglesa","Língua Francesa","Direito"],
-"Ciências Económicas e Jurídicas":["Língua Portuguesa","Matemática","Economia","Direito","Contabilidade","História","Geografia","Filosofia","Informática"]
-}},
-"ENSINO SUPERIOR - MIN. ENSINO SUPERIOR":{areas:{
-"Medicina":["Anatomia Humana","Histologia","Embriologia","Bioquímica","Fisiologia","Farmacologia","Patologia","Microbiologia","Parasitologia","Imunologia","Genética","Semiologia","Clínica Médica","Cirurgia","Pediatria","Ginecologia e Obstetrícia","Saúde Pública"],
-"Enfermagem Superior":["Anatomia e Fisiologia","Bioquímica","Farmacologia","Enfermagem Fundamental","Enfermagem Médico-Cirúrgica","Enfermagem de Saúde Materno-Infantil","Enfermagem Comunitária","Microbiologia","Patologia","Psicologia","Investigação em Enfermagem"],
-"Análises Clínicas Superior":["Hematologia","Microbiologia","Parasitologia","Bioquímica Clínica","Imunologia","Biologia Molecular","Anatomia e Fisiologia","Patologia","Gestão Laboratorial"],
-"Farmácia Superior":["Química Farmacêutica","Farmacologia","Farmacognosia","Tecnologia Farmacêutica","Bioquímica","Microbiologia","Toxicologia","Gestão Farmacêutica"],
-"Fisioterapia Superior":["Anatomia","Fisiologia","Cinesiologia","Biomecânica","Fisioterapia Neurológica","Fisioterapia Ortopédica","Reabilitação"],
-"Biologia":["Biologia Celular","Genética","Ecologia","Botânica","Zoologia","Bioquímica","Microbiologia","Evolução","Biologia Molecular"],
-"Engenharia Informática":["Informática","Programação","Matemática","Física","Redes","Base de Dados","Inteligência Artificial"],
-"Direito":["Direito Constitucional","Direito Civil","Direito Penal","Direito Comercial","Filosofia do Direito"],
-"Economia":["Economia","Matemática","Contabilidade","Estatística","Gestão"]
-}},
-"PREPARATÓRIO MINSA":{areas:{
-"Enfermagem - MINSA":["Biologia","Química","Anatomia","Língua Portuguesa","Matemática","Física","Cultura Geral","Saúde Pública"],
-"Análises Clínicas - MINSA":["Biologia","Química","Hematologia","Matemática","Língua Portuguesa","Física","Microbiologia"],
-"Farmácia - MINSA":["Biologia","Química","Farmacologia","Matemática","Língua Portuguesa","Física"],
-"Fisioterapia - MINSA":["Biologia","Anatomia","Física","Matemática","Língua Portuguesa","Química"],
-"Medicina - MINSA":["Biologia","Química","Anatomia","Matemática","Língua Portuguesa","Física"]
-}}
-};
-let PLANOS=[
-{n:"Pessoas Singulares",p:2500,desc:"1 aluno - 1 disciplina"},
-{n:"Meus Alunos",p:2000,desc:"Alunos do Prof. André - desconto"},
-{n:"Universitário",p:3500,desc:"Ensino Superior - 1 área"},
-{n:"Preparatório MINSA",p:5000,desc:"Ensino Médio + Superior mesma área"},
-{n:"Modo Híbrido",p:1000,desc:"Extra: Online + Presencial"},
-{n:"Escola Saúde - 20 alunos",p:35000,desc:"Pacote escola 20"},
-{n:"Escola Saúde - 30 alunos",p:50000,desc:"Pacote escola 30"},
-{n:"Escola Saúde - 40 alunos",p:65000,desc:"Pacote escola 40"},
-{n:"Escola Saúde - 50 alunos",p:80000,desc:"Pacote escola 50"},
-{n:"Escola Saúde - 100 alunos",p:150000,desc:"Pacote escola 100"}
-];
-let padrao=[
-{q:"Qual é a unidade básica estrutural e funcional de todos os seres vivos?",o:["Átomo","Célula","Órgão","Tecido"],c:1,ciclo:"I CICLO - MED",area:"Geral - 7ª, 8ª, 9ª Classe",disc:"Biologia"},
-{q:"Qual célula NÃO tem núcleo organizado?",o:["Célula animal","Célula vegetal","Célula procariótica","Célula eucariótica"],c:2,ciclo:"I CICLO - MED",area:"Geral - 7ª, 8ª, 9ª Classe",disc:"Biologia"},
-{q:"Qual organela produz energia?",o:["Ribossoma","Mitocôndria","Vacúolo","Lisossoma"],c:1,ciclo:"I CICLO - MED",area:"Geral - 7ª, 8ª, 9ª Classe",disc:"Biologia"},
-{q:"Qual organela faz fotossíntese?",o:["Mitocôndria","Cloroplasto","Núcleo","Complexo de Golgi"],c:1,ciclo:"II CICLO - TÉCNICO PROFISSIONAL - MED",area:"Saúde - Enfermagem",disc:"Biologia"},
-{q:"Onde está o ADN?",o:["No citoplasma","No núcleo","Na mitocôndria apenas","No ribossoma"],c:1,ciclo:"II CICLO - TÉCNICO PROFISSIONAL - MED",area:"Saúde - Enfermagem",disc:"Anatomia e Fisiologia Humana"},
-{q:"O que são enzimas?",o:["Hormonas","Proteínas que aceleram reações","Lípidos","Vitaminas"],c:1,ciclo:"ENSINO SUPERIOR - MIN. ENSINO SUPERIOR",area:"Medicina",disc:"Bioquímica"},
-{q:"Quem é o pai da Genética?",o:["Darwin","Mendel","Lamarck","Watson"],c:1,ciclo:"ENSINO SUPERIOR - MIN. ENSINO SUPERIOR",area:"Biologia",disc:"Genética"},
-{q:"Quem propôs a seleção natural?",o:["Lamarck","Mendel","Darwin","Crick"],c:2,ciclo:"PREPARATÓRIO MINSA",area:"Enfermagem - MINSA",disc:"Biologia"},
-{q:"Na cadeia alimentar quem é produtor?",o:["Leão","Planta","Cobra","Fungo"],c:1,ciclo:"PREPARATÓRIO MINSA",area:"Enfermagem - MINSA",disc:"Biologia"},
-{q:"Qual é a molécula de energia?",o:["ADN","ARN","ATP","Glicose"],c:2,ciclo:"II CICLO - ENSINO GERAL - MED",area:"Ciências Físicas e Biológicas",disc:"Biologia"}
-];
-let lista=JSON.parse(localStorage.getItem("lista_bio_v19")||JSON.stringify(padrao));
-let codigos=JSON.parse(localStorage.getItem("codigos_bio_v19")||'[{"cod":"BIO-TESTE-1234","plano":"Pessoas Singulares","ciclo":"I CICLO - MED","area":"Geral - 7ª, 8ª, 9ª Classe","disc":"Biologia"}]');
-let resultados=JSON.parse(localStorage.getItem("resultados_bio_v19")||"[]");
-let idx=0,acertos=0,tempoTotal=0,tempoPerg=30,intervalo,respostas=[],aba="perguntas";
-let admSel={ciclo:"I CICLO - MED",area:"Geral - 7ª, 8ª, 9ª Classe",disc:"Biologia"};
-function salvar(){localStorage.setItem("lista_bio_v19",JSON.stringify(lista));localStorage.setItem("codigos_bio_v19",JSON.stringify(codigos));localStorage.setItem("resultados_bio_v19",JSON.stringify(resultados))}
-function areasDe(ciclo){return Object.keys(ESTRUTURA[ciclo].areas)}
-function discsDe(ciclo,area){return ESTRUTURA[ciclo].areas[area]||[]}
-function contaDisc(ciclo,area,disc){return lista.filter(x=>x.ciclo===ciclo&&x.area===area&&x.disc===disc).length}
-function telaLogin(){
-document.getElementById("tela").innerHTML=`<h1>🧬 BioQuiz Oficial</h1><p class="small">Programa Oficial • MED • Ensino Superior • MINSA</p>
-<div class="box">👋 Olá! Mete o teu nome e o teu código.<br>🔒 Vais ver <b>só o plano que pagaste</b>.</div>
+body{background:#020617;color:#fff;font-family:Arial;padding:12px;max-width:900px;margin:auto}
+.hidden{display:none}.btn{padding:12px;border:none;border-radius:10px;width:100%;margin:6px 0;font-weight:bold;cursor:pointer}
+.verde{background:#22c55e}.cinza{background:#334155;color:#fff}.vermelho{background:#ef4444;color:#fff}.azul{background:#3b82f6;color:#fff}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;margin:6px 0;box-sizing:border-box}
+.card{background:#0f172a;padding:14px;border-radius:12px;margin:10px 0}.preco-card{border:2px solid #334155}.preco-card.ativo{border-color:#4ade80;background:#14532d}
+</style></head><body>
+
+<div id="tela-inicio">
+<h1>🧬 BIO QUIZ PRO</h1>
+<p id="info-acesso">Escreve nome, escolhe disciplina e começa.</p>
 <input id="nome" placeholder="Teu nome completo">
-<input id="cod" placeholder="Teu código ex: BIO-XXXX-XXXX">
-<button onclick="entrar()">🚀 ENTRAR</button>
-<button class="btn2" onclick="telaADMLogin()">⚙️ MODO ADM</button>
-<p class="small">Não tens código? Fala com o professor.</p><p id="erro" style="color:#f87171;text-align:center"></p>`;
-}
-function entrar(){
-let n=document.getElementById("nome").value.trim(),c=document.getElementById("cod").value.trim().toUpperCase();
-if(n.length<2){document.getElementById("erro").innerText="Escreve teu nome";return}
-let achado=codigos.find(x=>x.cod===c);
-if(!achado){document.getElementById("erro").innerText="Código inválido! Pede código ao professor.";return}
-let ciclo=achado.ciclo,area=achado.area,disc=achado.disc,plano=achado.plano;
-window.nomeAluno=n;window.codAluno=c;window.filtro={ciclo:ciclo,area:area,disc:disc,plano:plano};
-let filtradas=lista.filter(x=>x.ciclo===ciclo&&x.area===area&&x.disc===disc);
-if(filtradas.length===0){document.getElementById("erro").innerText="Ainda não há perguntas para o teu plano: "+ciclo+" / "+area+" / "+disc+". Fala com o professor.";return}
-window.listaJogo=filtradas;idx=0;acertos=0;tempoTotal=0;respostas=[];mostrar();
-}
-function telaADMLogin(){document.getElementById("tela").innerHTML=`<h1>⚙️ ADM</h1><input id="senha" type="password" placeholder="Senha ADM"><button onclick="checkADM()">Entrar</button><button class="btn2" onclick="telaLogin()">⬅ Voltar</button><p id="erro" style="color:#f87171;text-align:center"></p>`}
-function checkADM(){if(document.getElementById("senha").value==="Manuelpombal#1990"){telaADM()}else{document.getElementById("erro").innerText="Senha errada!"}}
-function telaADM(){
-let conteudo="";
-if(aba==="perguntas"){
-conteudo=`<label>CICLO:</label><select onchange="admSel.ciclo=this.value;admSel.area=areasDe(admSel.ciclo)[0];admSel.disc=discsDe(admSel.ciclo,admSel.area)[0];telaADM()">${Object.keys(ESTRUTURA).map(c=>`<option ${admSel.ciclo===c?"selected":""}>${c}</option>`).join("")}</select>
-<label>ÁREA:</label><select onchange="admSel.area=this.value;admSel.disc=discsDe(admSel.ciclo,admSel.area)[0];telaADM()">${areasDe(admSel.ciclo).map(a=>`<option ${admSel.area===a?"selected":""}>${a}</option>`).join("")}</select>
-<label>DISCIPLINA:</label><select onchange="admSel.disc=this.value;telaADM()">${discsDe(admSel.ciclo,admSel.area).map(d=>`<option ${admSel.disc===d?"selected":""}>${d}</option>`).join("")}</select>
-<div class="auto">📝 ${admSel.ciclo}<br>${admSel.area} | ${admSel.disc}<br>Próxima: Nº ${contaDisc(admSel.ciclo,admSel.area,admSel.disc)+1} - Automático | Total: ${lista.length}</div>
-<textarea id="pq" rows="2" placeholder="Pergunta Nº ${contaDisc(admSel.ciclo,admSel.area,admSel.disc)+1}"></textarea>
-<input id="a" placeholder="Opção A"><input id="b" placeholder="Opção B"><input id="c" placeholder="Opção C"><input id="d" placeholder="Opção D">
-<select id="certa"><option value="0">Certa: A</option><option value="1">Certa: B</option><option value="2">Certa: C</option><option value="3">Certa: D</option></select>
-<button onclick="addPerg()">➕ ADICIONAR Nº ${contaDisc(admSel.ciclo,admSel.area,admSel.disc)+1}</button>
-<button class="btn2" onclick="resetar()">🔄 Repor perguntas originais</button>
-<h3>Lista (${lista.length}):</h3>${lista.map((x,i)=>`<div class="qitem"><b>${i+1}.</b> <span class="tag">${x.ciclo}</span> <span class="tag2">${x.area} - ${x.disc}</span><br>${x.q}<br>✅ ${x.o[x.c]}<br><button class="btnRed" style="padding:8px" onclick="apagar(${i})">🗑 Apagar</button></div>`).join("")}`;
-}
-if(aba==="codigos"){
-conteudo=`<div class="auto">Códigos: ${codigos.length}</div>
-<label>Plano:</label><select id="planoCod">${PLANOS.map(p=>`<option>${p.n}</option>`).join("")}</select>
-<label>Ciclo:</label><select id="cicloCod" onchange="document.getElementById('areaCod').value=''">${Object.keys(ESTRUTURA).map(c=>`<option>${c}</option>`).join("")}</select>
-<input id="areaCod" placeholder="Área ex: Saúde - Análises Clínicas"><input id="discCod" placeholder="Disciplina ex: Hematologia">
-<div class="flex"><button onclick="gerarCodigo()">➕ Gerar 1 Código</button><button class="btnY" onclick="gerar5()">➕ Gerar 5</button></div>
-<h3>Códigos:</h3>${codigos.map((c,i)=>`<div class="qitem"><b>${i+1}.</b> ${c.cod}<br><span class="tag">${c.plano}</span> ${c.ciclo} / ${c.area} / ${c.disc}<br><button class="btnRed" style="padding:8px" onclick="apagarCod(${i})">🗑</button></div>`).join("")}`;
-}
-if(aba==="planos"){
-conteudo=`<h3>💰 Planos / Orçamento - SÓ ADM</h3><table><tr><th>Plano</th><th>Preço</th><th>Descrição</th></tr>${PLANOS.map(p=>`<tr><td>${p.n}</td><td><b>${p.p} Kz</b></td><td>${p.desc}</td></tr>`).join("")}</table><div class="box">Modo Híbrido = Online + Presencial. Adiciona 1.000 Kz ao plano escolhido.<br>Escola de Saúde: quanto mais alunos, mais barato por aluno.</div>`;
-}
-if(aba==="resultados"){
-conteudo=`<div class="auto">Jogos: ${resultados.length}</div><button class="btnRed" onclick="limparRes()">🗑 Limpar</button>${resultados.map((r,i)=>`<div class="qitem"><b>${i+1}. ${r.nome}</b> - ${r.cod}<br>${r.ciclo} / ${r.area} / ${r.disc} • Plano: ${r.plano}<br>Nota: ${r.nota}/20 • ${r.acertos}/${r.total} • ${r.pct}% • ${r.tempo}s<br><small>${r.data}</small></div>`).join("")}`;
-}
-document.getElementById("tela").innerHTML=`<h1>⚙️ Painel ADM</h1><div class="tabs"><button class="${aba==="perguntas"?"btnY":"btn2"}" onclick="aba='perguntas';telaADM()">📝 Perguntas</button><button class="${aba==="codigos"?"btnY":"btn2"}" onclick="aba='codigos';telaADM()">🔑 Códigos</button><button class="${aba==="planos"?"btnY":"btn2"}" onclick="aba='planos';telaADM()">💰 Planos</button><button class="${aba==="resultados"?"btnY":"btn2"}" onclick="aba='resultados';telaADM()">🏆 Resultados</button></div>${conteudo}<button class="btn2" onclick="telaLogin()">⬅ Sair</button>`;
-}
-function gerarCodigo(){let s="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let r="";for(let i=0;i<4;i++)r+=s[Math.floor(Math.random()*s.length)];let c="BIO-"+r+"-"+Math.floor(1000+Math.random()*9000);codigos.push({cod:c,plano:document.getElementById("planoCod").value,ciclo:document.getElementById("cicloCod").value,area:document.getElementById("areaCod").value||"Geral - 7ª, 8ª, 9ª Classe",disc:document.getElementById("discCod").value||"Biologia"});salvar();telaADM();alert("Novo: "+c)}
-function gerar5(){for(let i=0;i<5;i++){let s="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let r="";for(let j=0;j<4;j++)r+=s[Math.floor(Math.random()*s.length)];codigos.push({cod:"BIO-"+r+"-"+Math.floor(1000+Math.random()*9000),plano:document.getElementById("planoCod").value,ciclo:document.getElementById("cicloCod").value,area:document.getElementById("areaCod").value||"Geral - 7ª, 8ª, 9ª Classe",disc:document.getElementById("discCod").value||"Biologia"})}salvar();telaADM()}
-function apagarCod(i){if(confirm("Apagar?")){codigos.splice(i,1);salvar();telaADM()}}
-function limparRes(){if(confirm("Limpar?")){resultados=[];salvar();telaADM()}}
-function addPerg(){let q=document.getElementById("pq").value.trim();let a=document.getElementById("a").value.trim(),b=document.getElementById("b").value.trim(),c=document.getElementById("c").value.trim(),d=document.getElementById("d").value.trim();if(!q||!a||!b||!c||!d){alert("Preenche tudo!");return}lista.push({q:q,o:[a,b,c,d],c:parseInt(document.getElementById("certa").value),ciclo:admSel.ciclo,area:admSel.area,disc:admSel.disc});salvar();telaADM();alert("Adicionada!")}
-function apagar(i){if(confirm("Apagar?")){lista.splice(i,1);salvar();telaADM()}}
-function resetar(){if(confirm("Voltar às originais?")){lista=JSON.parse(JSON.stringify(padrao));salvar();telaADM()}}
-function mostrar(){tempoPerg=30;clearInterval(intervalo);let p=window.listaJogo[idx];document.getElementById("tela").innerHTML=`<div class="top"><b>Pergunta ${idx+1} de ${window.listaJogo.length}</b><div class="timer">⏰ <span id="t">30</span>s</div></div><div class="bar"><div style="width:${(idx/window.listaJogo.length)*100}%"></div></div><p><span class="tag">${p.ciclo}</span> <span class="tag2">${p.area} - ${p.disc}</span> • 👤 ${window.nomeAluno} • ${window.filtro.plano}</p><h2>${p.q}</h2>${p.o.map((x,i)=>`<div class="opt" onclick="resp(${i})"><div class="letra">${"ABCD"[i]}</div><div>${x}</div></div>`).join("")}`;intervalo=setInterval(()=>{tempoPerg--;tempoTotal++;document.getElementById("t").innerText=tempoPerg;if(tempoPerg<=0){resp(-1)}},1000)}
-function resp(i){clearInterval(intervalo);let p=window.listaJogo[idx];let certa=(i===p.c);if(certa)acertos++;respostas.push({q:p.q,escolha:i===-1?"Sem resposta":p.o[i],certa:p.o[p.c],ok:certa});idx++;if(idx<window.listaJogo.length)mostrar();else fim()}
-function fim(){let pct=Math.round(acertos/window.listaJogo.length*100);let nota=Math.round(acertos/window.listaJogo.length*20);let msg=pct===100?"🏆 PERFEITO!":pct>=70?"👏 MUITO BOM!":pct>=50?"🙂 BOM":"📚 ESTUDA MAIS";resultados.push({nome:window.nomeAluno,cod:window.codAluno,ciclo:window.filtro.ciclo,area:window.filtro.area,disc:window.filtro.disc,plano:window.filtro.plano,acertos:acertos,total:window.listaJogo.length,pct:pct,nota:nota,tempo:tempoTotal,data:new Date().toLocaleString("pt-AO")});salvar();document.getElementById("tela").innerHTML=`<h1>🎉 FIM!</h1><div class="result"><h2>${window.nomeAluno}</h2><p>${window.filtro.ciclo} / ${window.filtro.area} / ${window.filtro.disc}</p><p><b>Acertaste:</b> ${acertos} de ${window.listaJogo.length}</p><p><b>Nota:</b> ${nota} / 20 • <b>${pct}%</b></p><p><b>Tempo:</b> ${tempoTotal}s</p><p><b>${msg}</b></p></div>${respostas.map((r,i)=>`<div class="result">${i+1}. ${r.q}<br>✅ ${r.certa}<br>${r.ok?"🟢 Acertaste":"🔴 Tua: "+r.escolha}</div>`).join("")}<button onclick="location.reload()">🔄 Jogar de novo</button>`}
-telaLogin();
-</script></body></html>
+<input id="codigo-acesso" placeholder="Teu código ou DEMO">
+<div id="codigo-msg" style="color:#f87171"></div>
+<label>Ciclo</label><select id="sel-ciclo" onchange="mudarCiclo()"><option value="Todos">Todos</option><option>I Ciclo - MED</option><option>II Ciclo - MED</option><option>II Ciclo - MINSA</option><option>Superior - MESCTI</option></select>
+<label>Área / Curso</label><select id="sel-area" onchange="mudarArea()"></select>
+<label>Disciplina</label><select id="sel-disc" onchange="atualizarInfo()"></select>
+<div style="display:flex;gap:6px"><button class="btn cinza" id="nv1" onclick="escolherNivel(1)">N1 Básico</button><button class="btn cinza" id="nv2" onclick="escolherNivel(2)">N2 Interm.</button><button class="btn cinza" id="nv3" onclick="escolherNivel(3)">N3 Avanç.</button><button class="btn cinza" id="nv4" onclick="escolherNivel(4)">N4 Exame</button></div>
+<div id="nivel-sel">✅ Nível: 1 - Básico</div><div id="info-sel">📚 A carregar...</div>
+<div id="plano-sel">✅ Plano: Escolhe em baixo</div>
+<button class="btn verde" onclick="comecar()">▶️ COMEÇAR QUIZ</button>
+<button class="btn cinza" onclick="testarDemo()">🎁 TESTAR DEMO</button>
+<button class="btn cinza" onclick="verRanking()">🏆 RANKING</button>
+<h3>💰 Planos - Clica para escolher</h3>
+<div class="card preco-card" onclick="escolherPlano('MINSA Enfermagem - Mensal - 2000',this)"><b>MINSA Enfermagem - Mensal</b><br>2.000 Kz - Todas disciplinas de Enfermagem</div>
+<div class="card preco-card" onclick="escolherPlano('MINSA Análises Clínicas - Mensal - 2000',this)"><b>MINSA Análises Clínicas - Mensal</b><br>2.000 Kz - Todas disciplinas de Análises</div>
+<div class="card preco-card" onclick="escolherPlano('MED Geral - Mensal - 1500',this)"><b>MED Geral - Mensal</b><br>1.500 Kz</div>
+<div class="card preco-card" onclick="escolherPlano('Superior Medicina - Mensal - 3000',this)"><b>Superior Medicina - Mensal</b><br>3.000 Kz</div>
+<button class="btn azul" onclick="comprarWhatsApp('pessoal')">💬 COMPRAR - WhatsApp Pessoal</button>
+<button class="btn cinza" onclick="comprarWhatsApp('loja')">🏪 COMPRAR - WhatsApp Loja</button>
+<button class="btn cinza" onclick="abrirAdm()">🔐 ÁREA ADM</button>
+</div>
+
+<div id="tela-adm-login" class="hidden">
+<h2>🔐 ADM Login</h2>
+<div id="adm-criar"><input id="nova-senha" placeholder="Criar senha ADM"><input id="nova-mestra" placeholder="Criar CHAVE MESTRE (ex: MESTRE-ANDRE-2026)"><button class="btn verde" onclick="criarSenhaAdm()">CRIAR E ENTRAR</button></div>
+<div id="adm-entrar" class="hidden"><input id="senha-adm" type="password" placeholder="Senha ADM"><button class="btn verde" onclick="entrarAdm()">ENTRAR</button><input id="mestra-adm" placeholder="Ou Chave Mestre"><button class="btn azul" onclick="entrarMestra()">ENTRAR COM MESTRA</button><button class="btn cinza" onclick="recuperarAdmComMestra()">🔑 Esqueci senha ADM - Usar Mestra</button><div id="erro-adm" class="hidden" style="color:red">Senha errada!</div></div>
+<button class="btn cinza" onclick="voltarInicio()">⬅️ Voltar</button>
+</div>
+
+<div id="tela-adm" class="hidden">
+<h2>🛠️ PAINEL ADM - v20</h2>
+<p>📊 <b id="vendas-total">0 Kz</b> | 👥 <span id="vendas-qtd">0</span> usuários | ✅ <span id="vendas-ativos">0</span> ativos | ❓ <span id="total-q">0</span> perguntas</p>
+<button class="btn cinza" id="tab-perg" onclick="mudarAbaAdm('perg')">❓ PERGUNTAS</button>
+<button class="btn cinza" id="tab-cod" onclick="mudarAbaAdm('cod')">👥 USUÁRIOS / CÓDIGOS</button>
+<button class="btn cinza" id="tab-vendas" onclick="mudarAbaAdm('vendas')">💰 CONTROLO</button>
+
+<div id="aba-perg">
+<h3>Adicionar 1 pergunta</h3>
+<select id="adm-ciclo" onchange="mudarCicloAdm()"><option>I Ciclo - MED</option><option>II Ciclo - MED</option><option>II Ciclo - MINSA</option><option>Superior - MESCTI</option></select>
+<select id="adm-area"></select><select id="adm-disc"></select>
+<select id="adm-nivel"><option value="1">Nível 1</option><option value="2">Nível 2</option><option value="3">Nível 3</option><option value="4">Nível 4</option></select>
+<textarea id="adm-pergunta" placeholder="Pergunta"></textarea>
+<input id="adm-o1" placeholder="Opção A"><input id="adm-o2" placeholder="Opção B"><input id="adm-o3" placeholder="Opção C"><input id="adm-o4" placeholder="Opção D">
+<select id="adm-certa"><option value="0">Certa: A</option><option value="1">Certa: B</option><option value="2">Certa: C</option><option value="3">Certa: D</option></select>
+<input id="adm-exp" placeholder="Explicação">
+<button class="btn verde" onclick="adicionarPergunta()">➕ ADICIONAR 1</button>
+<h3>Adicionar AUTOMÁTICO - Muitas de uma vez</h3>
+<textarea id="adm-bloco" rows="6" placeholder="Formato: Pergunta | A | B | C | D | Letra Certa | Explicação&#10;Uma por linha"></textarea>
+<button class="btn azul" onclick="adicionarPerguntasAuto()">⚡ ADICIONAR TUDO AUTOMÁTICO</button>
+<h3>Lista / Filtros</h3>
+<select id="filtro-nivel" onchange="listarPerguntas()"><option value="Todas">Todos Níveis</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+<select id="filtro-ciclo" onchange="mudarFiltroArea()"><option value="Todas">Todos Ciclos</option><option>I Ciclo - MED</option><option>II Ciclo - MED</option><option>II Ciclo - MINSA</option><option>Superior - MESCTI</option></select>
+<select id="filtro-area" onchange="listarPerguntas()"><option value="Todas">Todas Áreas</option></select>
+<select id="filtro-disc" onchange="listarPerguntas()"><option value="Todas">Todas Disciplinas</option></select>
+<div id="lista-q"></div>
+<button class="btn vermelho" onclick="apagarTodas()">🗑️ Apagar TODAS minhas perguntas</button>
+</div>
+
+<div id="aba-cod" class="hidden">
+<h3>Gerar Usuário - Só escolhes o PLANO</h3>
+<input id="cod-nome" placeholder="Nome do aluno">
+<input id="cod-whats" placeholder="WhatsApp aluno ex: 931323434">
+<select id="cod-plano">
+<option value="MINSA-ENF-M">MINSA Enfermagem - Mensal - 2000 Kz</option>
+<option value="MINSA-ENF-T">MINSA Enfermagem - Trimestral - 5000 Kz</option>
+<option value="MINSA-ANA-M">MINSA Análises Clínicas - Mensal - 2000 Kz</option>
+<option value="MED-GERAL-M">MED Geral - Mensal - 1500 Kz</option>
+<option value="SUP-MED-M">Superior Medicina - Mensal - 3000 Kz</option>
+</select>
+<button class="btn verde" onclick="gerarCodigo()">🎟️ GERAR CÓDIGO / USUÁRIO</button>
+<div id="codigo-gerado" class="hidden card"><b id="codigo-texto"></b><br><span id="codigo-detalhe"></span><br><button class="btn azul" onclick="copiarCodigo()">📋 Copiar</button><button class="btn verde" onclick="enviarCodigoWhats()">💬 Enviar WhatsApp</button></div>
+<h3>Pesquisar - Aluno esqueceu senha</h3>
+<input id="pesquisa-usuario" placeholder="Pesquisa por nome..." oninput="pesquisarUsuario()">
+<button class="btn cinza" onclick="filtrarCodigos('todos')">Todos</button>
+<button class="btn cinza" onclick="filtrarCodigos('ativo')">Ativos</button>
+<button class="btn cinza" onclick="filtrarCodigos('expirado')">Expirados</button>
+<div id="lista-codigos"></div>
+<button class="btn vermelho" onclick="apagarCodigos()">🗑️ Apagar todos códigos</button>
+</div>
+
+<div id="aba-vendas" class="hidden">
+<h3>💰 Controlo de Vendas</h3>
+<p>Total vendido: <b id="vendas-total2">0</b></p><p>Total usuários: <b id="vendas-qtd2">0</b></p>
+<div id="texto-venda" class="card">🧬 BIO QUIZ PRO - Estuda para MED, MINSA e MESCTI! Perguntas de exame, ranking, explicação. Compra teu código no WhatsApp! 2.000 Kz/mês</div>
+<button class="btn azul" onclick="copiarTextoVenda()">📋 Copiar Texto Venda</button>
+<button class="btn cinza" onclick="exportarCodigos()">📤 Exportar Códigos</button>
+<button class="btn cinza" onclick="recuperarAdmComMestra()">🔑 Esqueci senha ADM - Usar Chave Mestre</button>
+</div>
+<button class="btn cinza" onclick="sairAdm()">⬅️ SAIR ADM</button>
+</div>
+
+<div id="tela-quiz" class="hidden"><div id="prog"></div><div id="tempo">⏰ 30s</div><div style="background:#334155;height:10px;border-radius:5px"><div id="barra" style="background:#4ade80;height:10px;width:100%"></div></div><h3 id="cab-q"></h3><h2 id="pergunta-texto"></h2><div id="opcoes-box"></div><div id="exp-box" class="hidden card"></div><button id="btn-proxima" class="btn verde hidden" onclick="proxima()">PRÓXIMA ➡️</button></div>
+<div id="tela-fim" class="hidden"><div id="resultado-final"></div><button class="btn verde" onclick="jogarOutraVez()">🔄 Jogar Outra Vez</button><button class="btn cinza" onclick="verRanking()">🏆 Ranking</button></div>
+<div id="tela-ranking" class="hidden"><h2>🏆 Ranking</h2><div id="ranking-box"></div><button class="btn cinza" onclick="voltarInicio()">⬅️ Voltar</button></div>
+<script src="app.js?v=20"></script>
+</body></html>
