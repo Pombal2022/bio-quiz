@@ -1,52 +1,33 @@
-// perguntas.js - v23 - AGRUPAMENTO OFICIAL ANGOLA
-let banco=[], minhasPerguntas=JSON.parse(localStorage.getItem('minhasPerguntas')||'[]');
-let ranking=JSON.parse(localStorage.getItem('rankingBio')||'[]');
-const MAPA={
- "Ensino Primário - MED":{
-  "Ensino Primário - 1ª a 6ª":["Língua Portuguesa","Matemática","Estudo do Meio","Ciências da Natureza","História","Geografia","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica","Língua Inglesa","Língua Nacional"]
- },
- "I Ciclo - MED":{
-  "Ensino Geral - I Ciclo":["Língua Portuguesa","Língua Estrangeira - Inglês","Língua Estrangeira - Francês","Matemática","Biologia","Física","Química","Geografia","História","Educação Física","Educação Moral e Cívica","Educação Visual e Plástica","Educação Laboral","Empreendedorismo"]
- },
- "II Ciclo - Ensino Geral":{
-  "Ciências Físicas e Biológicas":["Biologia","Física","Química","Matemática","Língua Portuguesa","Inglês","Filosofia","História","Geografia","Geometria Descritiva","Educação Física","Informática"],
-  "Ciências Económicas e Jurídicas":["Introdução à Economia","Introdução ao Direito","História","Geografia","Língua Portuguesa","Matemática","Filosofia","Inglês","Sociologia","Psicologia"],
-  "Ciências Humanas":["História","Geografia","Língua Portuguesa","Filosofia","Sociologia","Psicologia","Antropologia","Desenvolvimento Económico e Social","Literatura Angolana","Literatura Universal","Inglês"],
-  "Artes Visuais":["História das Artes","Teoria e Prática do Design","Técnicas de Expressão Artística","Educação Visual e Plástica","Desenho","Língua Portuguesa","História","Filosofia"]
- },
- "II Ciclo - Técnico Profissional":{
-  "IMAG - Administração e Gestão":["Contabilidade","Gestão","Finanças","Comércio","Administração Pública","Gestão de Recursos Humanos","Estatística e Planeamento","Informática de Gestão","Economia"],
-  "Informática":["Informática","Programação","Redes","Gestão de Sistemas Informáticos","Multimédia","Matemática","Língua Portuguesa"],
-  "Industrial - Electricidade / Mecânica":["Electricidade","Electrónica","Mecatrónica","Mecânica","Frio e Climatização","Manutenção Industrial","Física","Matemática"],
-  "Construção Civil":["Construção Civil","Topografia","Desenho Técnico","Matemática","Física"],
-  "Agricultura / Pescas / Alimentar":["Agricultura","Produção Vegetal","Produção Animal","Gestão Agrícola","Recursos Florestais","Agro-Alimentar"],
-  "Saúde - ITS":["Anatomia e Fisiologia Humana","Enfermagem","Análises Clínicas","Farmácia"],
-  "Magistério - Formação de Professores":["Pedagogia","Didáctica","Psicologia","Língua Portuguesa","Matemática","Prática Pedagógica","Ensino Primário"],
-  "Comunicação e Informação":["Comunicação Social","Jornalismo","Marketing","Informática"]
- },
- "Ensino Superior - MESCTI":{
-  "Ciências da Saúde":["Medicina","Enfermagem","Análises Clínicas e Saúde Pública","Ciências Farmacêuticas","Fisioterapia","Nutrição","Medicina Dentária","Saúde Pública"],
-  "Ciências Sociais e Humanas":["Direito","Psicologia","Sociologia","Comunicação Social","Ciências Políticas e Administrativas","Antropologia","Serviço Social","Relações Internacionais"],
-  "Engenharias":["Engenharia Informática","Engenharia Civil","Engenharia de Petróleos","Engenharia Electrotécnica e Telecomunicações","Engenharia Mecânica","Engenharia do Ambiente","Arquitectura e Urbanismo"],
-  "Ciências Económicas e Empresariais":["Economia","Gestão de Empresas","Contabilidade","Gestão de Recursos Humanos","Finanças","Auditoria","Marketing"],
-  "Ciências da Educação":["Pedagogia","Ensino Primário","Educação de Infância","Ensino de Língua Portuguesa","Ciências da Educação Física e Desporto","Educação Especial"],
-  "Ciências Agrárias e Naturais":["Agronomia","Medicina Veterinária","Biologia","Geologia","Química","Física","Matemática"]
- },
- "Preparatório MINSA":{
-  "Carreira Médica":["Medicina - Clínica Geral","Anatomia","Fisiologia","Farmacologia","Patologia","Semiologia","Ética Médica","Cultura Geral / Saúde Angola"],
-  "Carreira Enfermagem":["Sinais Vitais","Cálculos de Medicamentos","Suporte Básico de Vida","Banho no Leito","Administração de Medicação","Enfermagem Médico-Cirúrgica","Enfermagem Pediátrica","Enfermagem Obstétrica","Ética e Deontologia"],
-  "Diagnóstico e Terapêutica - Análises Clínicas":["Hematologia","Bioquímica Clínica","Microbiologia Clínica","Parasitologia","Imunologia","Urinologia","Coproparasitologia","Imunohematologia","Biossegurança"],
-  "Diagnóstico e Terapêutica - Farmácia":["Farmacologia","Farmácia Galénica","Química Farmacêutica","Gestão Farmacêutica"],
-  "Diagnóstico e Terapêutica - Fisioterapia / Radiologia / Outros":["Fisioterapia","Radiologia","Cardiopneumologia","Electromedicina","Estomatologia","Nutrição","Psicologia Clínica","Saúde Ambiental"],
-  "Apoio Hospitalar":["Secretariado Clínico","Vigilância","Condução de Ambulância","Primeiros Socorros","Ética e Atendimento","Maqueiro - Transporte de Doentes"],
-  "Regime Geral / Trabalhador Social":["Administração Pública","Contabilidade","Direito","Gestão de Recursos Humanos","Estatística","Informática","Assistência Social"]
- }
-};
-function norm(p){
- let o=p.o||p.opcoes||[];
- if(typeof o==='object'&&!Array.isArray(o)) o=[o.A||'',o.B||'',o.C||'',o.D||''];
- let c=p.c??p.certa??0;
- if(typeof c==='string'){let l=c.trim().toUpperCase(); if(['A','B','C','D'].includes(l)) c='ABCD'.indexOf(l); else c=parseInt(c)||0;}
- return {id:p.id||Date.now()+Math.random(), nivel:Number(p.nivel||1), ciclo:p.ciclo||'', area:p.area||'', disc:p.disc||p.disciplina||'', q:p.q||p.pergunta||'', o:o, c:Number(c)||0, e:p.e||p.explicacao||''};
-}
-function getBanco(){ return [...banco.map(norm), ...minhasPerguntas.map(norm)]; }
+// codigos.js - v23 - PLANOS por cada um dos 6 grupos oficiais
+let codigos=JSON.parse(localStorage.getItem('codigosBio')||'[]');
+const PLANOS=[
+ // 1. Ensino Primário - MED
+ {id:"PRIM-M", nome:"Primário - Mensal", ciclo:"Ensino Primário - MED", area:"Ensino Primário - 1ª a 6ª", dias:30, preco:1000},
+ {id:"PRIM-T", nome:"Primário - Trimestral", ciclo:"Ensino Primário - MED", area:"Ensino Primário - 1ª a 6ª", dias:90, preco:2500},
+ // 2. I Ciclo - MED
+ {id:"ICICLO-M", nome:"I Ciclo - Mensal", ciclo:"I Ciclo - MED", area:"Ensino Geral - I Ciclo", dias:30, preco:1500},
+ {id:"ICICLO-T", nome:"I Ciclo - Trimestral", ciclo:"I Ciclo - MED", area:"Ensino Geral - I Ciclo", dias:90, preco:4000},
+ // 3. II Ciclo - Ensino Geral
+ {id:"IICICLO-CFB-M", nome:"II Ciclo Geral CFB - Mensal", ciclo:"II Ciclo - Ensino Geral", area:"Ciências Físicas e Biológicas", dias:30, preco:2000},
+ {id:"IICICLO-CEJ-M", nome:"II Ciclo Geral CEJ - Mensal", ciclo:"II Ciclo - Ensino Geral", area:"Ciências Económicas e Jurídicas", dias:30, preco:2000},
+ {id:"IICICLO-CH-M", nome:"II Ciclo Geral CH - Mensal", ciclo:"II Ciclo - Ensino Geral", area:"Ciências Humanas", dias:30, preco:2000},
+ {id:"IICICLO-AV-M", nome:"II Ciclo Geral Artes Visuais - Mensal", ciclo:"II Ciclo - Ensino Geral", area:"Artes Visuais", dias:30, preco:2000},
+ // 4. II Ciclo - Técnico Profissional
+ {id:"TEC-IMAG-M", nome:"Técnico IMAG - Mensal", ciclo:"II Ciclo - Técnico Profissional", area:"IMAG - Administração e Gestão", dias:30, preco:2000},
+ {id:"TEC-INF-M", nome:"Técnico Informática - Mensal", ciclo:"II Ciclo - Técnico Profissional", area:"Informática", dias:30, preco:2000},
+ {id:"TEC-MAG-M", nome:"Magistério - Mensal", ciclo:"II Ciclo - Técnico Profissional", area:"Magistério - Formação de Professores", dias:30, preco:2000},
+ {id:"TEC-IND-M", nome:"Técnico Industrial - Mensal", ciclo:"II Ciclo - Técnico Profissional", area:"Industrial - Electricidade / Mecânica", dias:30, preco:2000},
+ // 5. Ensino Superior - MESCTI
+ {id:"SUP-SAUDE-M", nome:"Superior Saúde - Mensal", ciclo:"Ensino Superior - MESCTI", area:"Ciências da Saúde", dias:30, preco:3000},
+ {id:"SUP-DIR-M", nome:"Superior Direito - Mensal", ciclo:"Ensino Superior - MESCTI", area:"Ciências Sociais e Humanas", dias:30, preco:3000},
+ {id:"SUP-ENG-M", nome:"Superior Engenharias - Mensal", ciclo:"Ensino Superior - MESCTI", area:"Engenharias", dias:30, preco:3000},
+ {id:"SUP-GEST-M", nome:"Superior Gestão / Economia - Mensal", ciclo:"Ensino Superior - MESCTI", area:"Ciências Económicas e Empresariais", dias:30, preco:3000},
+ // 6. Preparatório MINSA - OS MAIS VENDIDOS
+ {id:"MINSA-ENF-M", nome:"MINSA Enfermagem - Mensal", ciclo:"Preparatório MINSA", area:"Carreira Enfermagem", dias:30, preco:2500},
+ {id:"MINSA-ENF-T", nome:"MINSA Enfermagem - Trimestral", ciclo:"Preparatório MINSA", area:"Carreira Enfermagem", dias:90, preco:6000},
+ {id:"MINSA-MED-M", nome:"MINSA Carreira Médica - Mensal", ciclo:"Preparatório MINSA", area:"Carreira Médica", dias:30, preco:3500},
+ {id:"MINSA-ANA-M", nome:"MINSA Análises Clínicas - Mensal", ciclo:"Preparatório MINSA", area:"Diagnóstico e Terapêutica - Análises Clínicas", dias:30, preco:2500},
+ {id:"MINSA-ANA-T", nome:"MINSA Análises Clínicas - Trimestral", ciclo:"Preparatório MINSA", area:"Diagnóstico e Terapêutica - Análises Clínicas", dias:90, preco:6000},
+ {id:"MINSA-APOIO-M", nome:"MINSA Apoio Hospitalar - Mensal", ciclo:"Preparatório MINSA", area:"Apoio Hospitalar", dias:30, preco:1500},
+ {id:"MINSA-GERAL-M", nome:"MINSA Regime Geral - Mensal", ciclo:"Preparatório MINSA", area:"Regime Geral / Trabalhador Social", dias:30, preco:2000},
+];
