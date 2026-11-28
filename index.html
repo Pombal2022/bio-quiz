@@ -1,115 +1,26 @@
-<!DOCTYPE html>
-<html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BIO QUIZ PRO v20</title>
-<style>
-body{background:#020617;color:#fff;font-family:Arial;padding:12px;max-width:900px;margin:auto}
-.hidden{display:none}.btn{padding:12px;border:none;border-radius:10px;width:100%;margin:6px 0;font-weight:bold;cursor:pointer}
-.verde{background:#22c55e}.cinza{background:#334155;color:#fff}.vermelho{background:#ef4444;color:#fff}.azul{background:#3b82f6;color:#fff}
-input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;margin:6px 0;box-sizing:border-box}
-.card{background:#0f172a;padding:14px;border-radius:12px;margin:10px 0}.preco-card{border:2px solid #334155}.preco-card.ativo{border-color:#4ade80;background:#14532d}
-</style></head><body>
-
+<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bio Quiz Pro - Estudo em Casa</title>
+<style>body{background:#020617;color:#fff;font-family:Arial;padding:12px;max-width:900px;margin:auto}.hidden{display:none}.btn{padding:12px;border:none;border-radius:10px;width:100%;margin:6px 0;font-weight:bold;cursor:pointer}.verde{background:#22c55e}.cinza{background:#334155;color:#fff}.vermelho{background:#ef4444;color:#fff}.azul{background:#3b82f6;color:#fff}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;margin:6px 0;box-sizing:border-box}.card{background:#0f172a;padding:14px;border-radius:12px;margin:10px 0}.preco-card{border:2px solid #334155}.preco-card.ativo{border-color:#4ade80;background:#14532d}</style></head><body>
 <div id="tela-inicio">
-<h1>🧬 BIO QUIZ PRO</h1>
-<p id="info-acesso">Escreve nome, escolhe disciplina e começa.</p>
-<input id="nome" placeholder="Teu nome completo">
-<input id="codigo-acesso" placeholder="Teu código ou DEMO">
-<div id="codigo-msg" style="color:#f87171"></div>
+<img src="logo.png" style="width:80px;border-radius:12px"><h1>🧬 BIO QUIZ PRO</h1><p id="info-acesso">Escreve nome, escolhe disciplina e começa.</p>
+<input id="nome" placeholder="Teu nome completo"><input id="codigo-acesso" placeholder="Teu código ou DEMO"><div id="codigo-msg" style="color:#f87171"></div>
 <label>Ciclo</label><select id="sel-ciclo" onchange="mudarCiclo()"><option value="Todos">Todos</option><option>I Ciclo - MED</option><option>II Ciclo - MED</option><option>II Ciclo - MINSA</option><option>Superior - MESCTI</option></select>
 <label>Área / Curso</label><select id="sel-area" onchange="mudarArea()"></select>
 <label>Disciplina</label><select id="sel-disc" onchange="atualizarInfo()"></select>
 <div style="display:flex;gap:6px"><button class="btn cinza" id="nv1" onclick="escolherNivel(1)">N1 Básico</button><button class="btn cinza" id="nv2" onclick="escolherNivel(2)">N2 Interm.</button><button class="btn cinza" id="nv3" onclick="escolherNivel(3)">N3 Avanç.</button><button class="btn cinza" id="nv4" onclick="escolherNivel(4)">N4 Exame</button></div>
-<div id="nivel-sel">✅ Nível: 1 - Básico</div><div id="info-sel">📚 A carregar...</div>
-<div id="plano-sel">✅ Plano: Escolhe em baixo</div>
+<div id="nivel-sel">✅ Nível: 1 - Básico</div><div id="info-sel">📚 A carregar...</div><div id="plano-sel">✅ Plano: Escolhe em baixo</div>
 <button class="btn verde" onclick="comecar()">▶️ COMEÇAR QUIZ</button>
 <button class="btn cinza" onclick="testarDemo()">🎁 TESTAR DEMO</button>
 <button class="btn cinza" onclick="verRanking()">🏆 RANKING</button>
-<h3>💰 Planos - Clica para escolher</h3>
-<div class="card preco-card" onclick="escolherPlano('MINSA Enfermagem - Mensal - 2000',this)"><b>MINSA Enfermagem - Mensal</b><br>2.000 Kz - Todas disciplinas de Enfermagem</div>
-<div class="card preco-card" onclick="escolherPlano('MINSA Análises Clínicas - Mensal - 2000',this)"><b>MINSA Análises Clínicas - Mensal</b><br>2.000 Kz - Todas disciplinas de Análises</div>
+<h3>💰 Planos</h3>
+<div class="card preco-card" onclick="escolherPlano('MINSA Enfermagem - Mensal - 2000',this)"><b>MINSA Enfermagem - Mensal</b><br>2.000 Kz</div>
+<div class="card preco-card" onclick="escolherPlano('MINSA Análises Clínicas - Mensal - 2000',this)"><b>MINSA Análises Clínicas - Mensal</b><br>2.000 Kz</div>
 <div class="card preco-card" onclick="escolherPlano('MED Geral - Mensal - 1500',this)"><b>MED Geral - Mensal</b><br>1.500 Kz</div>
 <div class="card preco-card" onclick="escolherPlano('Superior Medicina - Mensal - 3000',this)"><b>Superior Medicina - Mensal</b><br>3.000 Kz</div>
 <button class="btn azul" onclick="comprarWhatsApp('pessoal')">💬 COMPRAR - WhatsApp Pessoal</button>
 <button class="btn cinza" onclick="comprarWhatsApp('loja')">🏪 COMPRAR - WhatsApp Loja</button>
 <button class="btn cinza" onclick="abrirAdm()">🔐 ÁREA ADM</button>
 </div>
-
-<div id="tela-adm-login" class="hidden">
-<h2>🔐 ADM Login</h2>
-<div id="adm-criar"><input id="nova-senha" placeholder="Criar senha ADM"><input id="nova-mestra" placeholder="Criar CHAVE MESTRE (ex: MESTRE-ANDRE-2026)"><button class="btn verde" onclick="criarSenhaAdm()">CRIAR E ENTRAR</button></div>
-<div id="adm-entrar" class="hidden"><input id="senha-adm" type="password" placeholder="Senha ADM"><button class="btn verde" onclick="entrarAdm()">ENTRAR</button><input id="mestra-adm" placeholder="Ou Chave Mestre"><button class="btn azul" onclick="entrarMestra()">ENTRAR COM MESTRA</button><button class="btn cinza" onclick="recuperarAdmComMestra()">🔑 Esqueci senha ADM - Usar Mestra</button><div id="erro-adm" class="hidden" style="color:red">Senha errada!</div></div>
-<button class="btn cinza" onclick="voltarInicio()">⬅️ Voltar</button>
-</div>
-
-<div id="tela-adm" class="hidden">
-<h2>🛠️ PAINEL ADM - v20</h2>
-<p>📊 <b id="vendas-total">0 Kz</b> | 👥 <span id="vendas-qtd">0</span> usuários | ✅ <span id="vendas-ativos">0</span> ativos | ❓ <span id="total-q">0</span> perguntas</p>
-<button class="btn cinza" id="tab-perg" onclick="mudarAbaAdm('perg')">❓ PERGUNTAS</button>
-<button class="btn cinza" id="tab-cod" onclick="mudarAbaAdm('cod')">👥 USUÁRIOS / CÓDIGOS</button>
-<button class="btn cinza" id="tab-vendas" onclick="mudarAbaAdm('vendas')">💰 CONTROLO</button>
-
-<div id="aba-perg">
-<h3>Adicionar 1 pergunta</h3>
-<select id="adm-ciclo" onchange="mudarCicloAdm()"><option>I Ciclo - MED</option><option>II Ciclo - MED</option><option>II Ciclo - MINSA</option><option>Superior - MESCTI</option></select>
-<select id="adm-area"></select><select id="adm-disc"></select>
-<select id="adm-nivel"><option value="1">Nível 1</option><option value="2">Nível 2</option><option value="3">Nível 3</option><option value="4">Nível 4</option></select>
-<textarea id="adm-pergunta" placeholder="Pergunta"></textarea>
-<input id="adm-o1" placeholder="Opção A"><input id="adm-o2" placeholder="Opção B"><input id="adm-o3" placeholder="Opção C"><input id="adm-o4" placeholder="Opção D">
-<select id="adm-certa"><option value="0">Certa: A</option><option value="1">Certa: B</option><option value="2">Certa: C</option><option value="3">Certa: D</option></select>
-<input id="adm-exp" placeholder="Explicação">
-<button class="btn verde" onclick="adicionarPergunta()">➕ ADICIONAR 1</button>
-<h3>Adicionar AUTOMÁTICO - Muitas de uma vez</h3>
-<textarea id="adm-bloco" rows="6" placeholder="Formato: Pergunta | A | B | C | D | Letra Certa | Explicação&#10;Uma por linha"></textarea>
-<button class="btn azul" onclick="adicionarPerguntasAuto()">⚡ ADICIONAR TUDO AUTOMÁTICO</button>
-<h3>Lista / Filtros</h3>
-<select id="filtro-nivel" onchange="listarPerguntas()"><option value="Todas">Todos Níveis</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
-<select id="filtro-ciclo" onchange="mudarFiltroArea()"><option value="Todas">Todos Ciclos</option><option>I Ciclo - MED</option><option>II Ciclo - MED</option><option>II Ciclo - MINSA</option><option>Superior - MESCTI</option></select>
-<select id="filtro-area" onchange="listarPerguntas()"><option value="Todas">Todas Áreas</option></select>
-<select id="filtro-disc" onchange="listarPerguntas()"><option value="Todas">Todas Disciplinas</option></select>
-<div id="lista-q"></div>
-<button class="btn vermelho" onclick="apagarTodas()">🗑️ Apagar TODAS minhas perguntas</button>
-</div>
-
-<div id="aba-cod" class="hidden">
-<h3>Gerar Usuário - Só escolhes o PLANO</h3>
-<input id="cod-nome" placeholder="Nome do aluno">
-<input id="cod-whats" placeholder="WhatsApp aluno ex: 931323434">
-<select id="cod-plano">
-<option value="MINSA-ENF-M">MINSA Enfermagem - Mensal - 2000 Kz</option>
-<option value="MINSA-ENF-T">MINSA Enfermagem - Trimestral - 5000 Kz</option>
-<option value="MINSA-ANA-M">MINSA Análises Clínicas - Mensal - 2000 Kz</option>
-<option value="MED-GERAL-M">MED Geral - Mensal - 1500 Kz</option>
-<option value="SUP-MED-M">Superior Medicina - Mensal - 3000 Kz</option>
-</select>
-<button class="btn verde" onclick="gerarCodigo()">🎟️ GERAR CÓDIGO / USUÁRIO</button>
-<div id="codigo-gerado" class="hidden card"><b id="codigo-texto"></b><br><span id="codigo-detalhe"></span><br><button class="btn azul" onclick="copiarCodigo()">📋 Copiar</button><button class="btn verde" onclick="enviarCodigoWhats()">💬 Enviar WhatsApp</button></div>
-<h3>Pesquisar - Aluno esqueceu senha</h3>
-<input id="pesquisa-usuario" placeholder="Pesquisa por nome..." oninput="pesquisarUsuario()">
-<button class="btn cinza" onclick="filtrarCodigos('todos')">Todos</button>
-<button class="btn cinza" onclick="filtrarCodigos('ativo')">Ativos</button>
-<button class="btn cinza" onclick="filtrarCodigos('expirado')">Expirados</button>
-<div id="lista-codigos"></div>
-<button class="btn vermelho" onclick="apagarCodigos()">🗑️ Apagar todos códigos</button>
-</div>
-
-<div id="aba-vendas" class="hidden">
-<h3>💰 Controlo de Vendas</h3>
-<p>Total vendido: <b id="vendas-total2">0</b></p><p>Total usuários: <b id="vendas-qtd2">0</b></p>
-<div id="texto-venda" class="card">🧬 BIO QUIZ PRO - Estuda para MED, MINSA e MESCTI! Perguntas de exame, ranking, explicação. Compra teu código no WhatsApp! 2.000 Kz/mês</div>
-<button class="btn azul" onclick="copiarTextoVenda()">📋 Copiar Texto Venda</button>
-<button class="btn cinza" onclick="exportarCodigos()">📤 Exportar Códigos</button>
-<button class="btn cinza" onclick="recuperarAdmComMestra()">🔑 Esqueci senha ADM - Usar Chave Mestre</button>
-</div>
-<button class="btn cinza" onclick="sairAdm()">⬅️ SAIR ADM</button>
-</div>
-
 <div id="tela-quiz" class="hidden"><div id="prog"></div><div id="tempo">⏰ 30s</div><div style="background:#334155;height:10px;border-radius:5px"><div id="barra" style="background:#4ade80;height:10px;width:100%"></div></div><h3 id="cab-q"></h3><h2 id="pergunta-texto"></h2><div id="opcoes-box"></div><div id="exp-box" class="hidden card"></div><button id="btn-proxima" class="btn verde hidden" onclick="proxima()">PRÓXIMA ➡️</button></div>
 <div id="tela-fim" class="hidden"><div id="resultado-final"></div><button class="btn verde" onclick="jogarOutraVez()">🔄 Jogar Outra Vez</button><button class="btn cinza" onclick="verRanking()">🏆 Ranking</button></div>
 <div id="tela-ranking" class="hidden"><h2>🏆 Ranking</h2><div id="ranking-box"></div><button class="btn cinza" onclick="voltarInicio()">⬅️ Voltar</button></div>
-<script src="app.js?v=20"></script>
-  <script src="perguntas.js"></script>
-<script src="codigos.js"></script>
-<script src="app.js?v=20"></script>
-</body>
-</html>
-</body></html>
+<script src="perguntas.js"></script><script src="codigos.js"></script><script src="app.js?v=21"></script></body></html>
