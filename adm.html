@@ -1,111 +1,44 @@
 <!DOCTYPE html>
-<html lang="pt"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ADM - Bio Quiz Pro</title>
-<style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#0f172a;color:#fff;padding:12px}
-.c{background:#1e293b;padding:18px;border-radius:14px;max-width:700px;margin:auto}
-h1{text-align:center;color:#a855f7}input,select,textarea,button{width:100%;padding:12px;margin:6px 0;border-radius:9px;border:0;font-size:15px}
-textarea{height:160px}button{background:#a855f7;font-weight:bold;cursor:pointer;color:#fff}
-.tab{display:flex;gap:6px}.tab button{background:#334155}.tab button.on{background:#a855f7}
-.card{background:#334155;padding:10px;border-radius:10px;margin:8px 0;font-size:14px}
-.small{font-size:12px;color:#cbd5e1}.h{display:none}
-.code{background:#000;padding:10px;border-radius:8px;word-break:break-all;font-size:13px}
-</style></head>
-<body>
-<div class="c" id="lock">
-<h1>👑 ADM - BIO QUIZ PRO</h1>
-<input id="pass" type="password" placeholder="Senha ADM">
-<button onclick="unlock()">ENTRAR NO ADM 🔓</button>
-<p class="small" style="text-align:center">Senha teste: ADM-1234<br><a href="index.html" style="color:#22c55e">⬅ Voltar para o Quiz</a></p>
-<p id="e1" style="color:#f87171;text-align:center"></p>
-</div>
+<html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADM - BIO QUIZ</title>
+<style>body{font-family:Arial;background:#0f172a;color:#fff;text-align:center;padding:20px}input{padding:12px;border-radius:8px;border:none;width:200px}button{padding:12px 18px;border:none;border-radius:10px;background:#22c55e;color:#fff;font-weight:bold;margin:5px;cursor:pointer}.card{background:#1e293b;padding:20px;border-radius:15px;max-width:550px;margin:auto}.cod{background:#020617;padding:12px;margin:8px;border-radius:10px;text-align:left}</style>
+</head><body>
+<div class="card" id="loginAdm"><h1>🔒 PAINEL ADM</h1>
+<input type="password" id="senha" placeholder="Senha"><br><br>
+<button onclick="entrarAdm()">ENTRAR NO ADM</button><p id="e"></p><p>Senha teste: ADM-1234</p></div>
 
-<div class="c h" id="main">
+<div class="card hidden" id="painel">
 <h1>👑 PAINEL ADM</h1>
-<p style="text-align:center">André Pombal | Estudo em Casa</p>
-<div class="tab">
-<button id="t1" class="on" onclick="aba(1)">🔑 CÓDIGOS</button>
-<button id="t2" onclick="aba(2)">✏️ PERGUNTAS</button>
-<button id="t3" onclick="aba(3)">📋 LISTA</button>
+<input id="qtd" type="number" value="5" min="1" max="50">
+<input id="nomeLote" placeholder="Nome do lote Ex: Escola X"><br><br>
+<button onclick="gerar()">⚡ GERAR CÓDIGOS</button>
+<button onclick="copiarTudo()" style="background:#3b82f6">📋 COPIAR TUDO</button>
+<div id="lista"></div>
+<p><a href="index.html" style="color:#94a3b8">⬅ Voltar ao Quiz</a></p>
 </div>
 
-<!-- ABA 1 CODIGOS -->
-<div id="a1">
-<h3>🔑 GERADOR DE CÓDIGOS</h3>
-<label>Quantos códigos?</label><input id="qtd" type="number" value="5">
-<label>Nome do cliente / Turma (opcional)</label><input id="cliente" placeholder="Ex: Maria - Turma Enfermagem">
-<label>Validade</label><select id="valid"><option value="30 dias">30 dias - Mensal</option><option value="90 dias">90 dias - Trimestral</option><option value="365 dias">1 Ano</option><option value="Vitalício">Vitalício</option></select>
-<button onclick="gerarCodigos()" style="background:#22c55e;color:#000">⚡ GERAR CÓDIGOS</button>
-<button onclick="copiarCodigos()" style="background:#2563eb">📋 COPIAR PARA codigos.js - FORMATO VERCEL</button>
-<button onclick="limparCodigos()" style="background:#ef4444">🗑 Limpar códigos</button>
-<p><b>Total de códigos: <span id="totalCod">0</span></b></p>
-<div id="listaCod"></div>
-<p class="small">Depois de copiar, cola no ficheiro <b>codigos.js</b> no GitHub e faz Commit. Assim os códigos novos funcionam no index.html.</p>
-</div>
-
-<!-- ABA 2 PERGUNTAS -->
-<div id="a2" class="h">
-<h3>✏️ INSERIR PERGUNTAS AUTOMATICAMENTE</h3>
-<label>1. MINISTÉRIO / CICLO</label><select id="ciclo" onchange="mudaCiclo()"></select>
-<label>2. CURSO / ÁREA</label><select id="area" onchange="mudaArea()"></select>
-<label>3. DISCIPLINA</label><select id="disc"></select>
-<label>4. NÍVEL</label><select id="nivel"><option value="1">Nível 1 - Fácil</option><option value="2">Nível 2 - Médio</option><option value="3">Nível 3 - Difícil</option></select>
-<p class="small">Formato - cola assim, uma em baixo da outra:<br><b>P: pergunta? | A: certa | B: errada | C: errada | D: errada | E: explicação</b><br>Ou usa o formato das tuas fotos: P: / A: / B: / C: / D: / E:</p>
-<textarea id="txt" placeholder="P: Qual órgão bombeia sangue? | A: Coração | B: Fígado | C: Pulmão | D: Rim | E: O coração bombeia sangue."></textarea>
-<button onclick="importar()" style="background:#22c55e;color:#000">✅ IMPORTAR PERGUNTAS</button>
-<button onclick="testar()" style="background:#facc15;color:#000">🧪 TESTAR ESTAS PERGUNTAS AGORA</button>
-<button onclick="copiarPerguntas()" style="background:#2563eb">📋 COPIAR PARA perguntas.js - FORMATO VERCEL</button>
-<p><b>Total importado: <span id="totalPerg">0</span> perguntas</b></p>
-<div id="preview"></div>
-</div>
-
-<!-- ABA 3 LISTA -->
-<div id="a3" class="h">
-<h3>📋 LISTA DE PERGUNTAS</h3>
-<input id="busca" placeholder="Pesquisar... Ex: Hematologia" oninput="renderLista()">
-<button onclick="limparPerguntas()" style="background:#ef4444">🗑 Apagar TODAS as perguntas</button>
-<div id="listaPerg"></div>
-</div>
-
-<button onclick="location.href='index.html'" style="background:#475569">⬅ SAIR DO ADM</button>
-</div>
-
+<script src="codigos.js"></script>
 <script>
-let ESTRUTURA={
-"I Ciclo - MED":{"Ensino Geral - I Ciclo":["Língua Portuguesa","Matemática","Biologia","História","Geografia","Física","Química","Inglês"]},
-"II Ciclo - MED":{"Ciências Físicas e Biológicas":["Biologia","Física","Química","Matemática"],"Ciências Económico-Jurídicas":["Economia","Introdução ao Direito"],"Ciências Humanas":["História","Geografia","Filosofia","Sociologia","Psicologia"],"Artes Visuais":["História das Artes"]},
-"II Ciclo - MINSA":{"Enfermagem":["Anatomia","Farmacologia","Enfermagem","Sinais Vitais","Cálculo de Medicamentos"],"Análises Clínicas":["Hematologia","Microbiologia","Bioquímica","Parasitologia","Imunologia"],"Farmácia":["Farmacologia","Química Farmacêutica"],"Fisioterapia":["Anatomia","Fisioterapia"]},
-"Superior - MESCTI":{"Saúde":["Anatomia","Farmacologia","Enfermagem"],"Direito":["Direito Constitucional","Direito Civil"],"Economia e Gestão":["Economia","Gestão","Contabilidade"],"Informática":["Programação","Redes"]}
-};
-let codigos=JSON.parse(localStorage.getItem("adm_codigos")||"[]");
-let base=JSON.parse(localStorage.getItem("adm_base")||"[]");
-function unlock(){if(pass.value==="ADM-1234"){lock.classList.add('h');main.classList.remove('h');mudaCiclo();renderCod();renderLista();}else e1.innerText="❌ Senha errada! Usa ADM-1234";}
-function aba(n){[1,2,3].forEach(i=>{document.getElementById('a'+i).classList.toggle('h',i!==n);document.getElementById('t'+i).classList.toggle('on',i===n)});document.getElementById('totalPerg').innerText=base.length;}
-function mudaCiclo(){ciclo.innerHTML="";Object.keys(ESTRUTURA).forEach(k=>{let o=document.createElement('option');o.text=k;ciclo.add(o)});mudaArea();area.onchange=mudaArea;}
-function mudaArea(){area.innerHTML="";Object.keys(ESTRUTURA[ciclo.value]).forEach(k=>{let o=document.createElement('option');o.text=k;area.add(o)});mudaDisc();}
-function mudaDisc(){disc.innerHTML="";ESTRUTURA[ciclo.value][area.value].forEach(k=>{let o=document.createElement('option');o.text=k;disc.add(o)});}
-function gerarCodigos(){let q=parseInt(qtd.value)||5;for(let i=0;i<q;i++){let c="BIO-"+Math.random().toString(36).substring(2,6).toUpperCase()+"-"+Math.floor(1000+Math.random()*9000);codigos.push({codigo:c,cliente:cliente.value||"Sem nome",validade:valid.value,data:new Date().toLocaleDateString()});}localStorage.setItem("adm_codigos",JSON.stringify(codigos));renderCod();alert("✅ "+q+" códigos gerados!");}
-function renderCod(){totalCod.innerText=codigos.length;listaCod.innerHTML=codigos.map((c,i)=>"<div class='card'><b>"+c.codigo+"</b><br>"+c.cliente+" | "+c.validade+" | "+c.data+" <button onclick='apagarCod("+i+")' style='background:#ef4444;padding:5px'>Apagar</button></div>").join("")||"<p>Ainda sem códigos.</p>";}
-function apagarCod(i){codigos.splice(i,1);localStorage.setItem("adm_codigos",JSON.stringify(codigos));renderCod();}
-function limparCodigos(){if(confirm("Apagar todos os códigos?")){codigos=[];localStorage.removeItem("adm_codigos");renderCod();}}
-function copiarCodigos(){let s="let CODIGOS=["+codigos.map(c=>"'"+c.codigo+"'").join(",")+"];\n// Total: "+codigos.length+" códigos - Gerado em "+new Date().toLocaleString();navigator.clipboard.writeText(s).then(()=>alert("✅ CÓDIGOS COPIADOS! Cola no ficheiro codigos.js")); }
-function importar(){
-let texto=txt.value.trim();if(!texto)return alert("Cola as perguntas primeiro!");
-let blocos=texto.split(/\n\s*\n/);let novas=0;
-blocos.forEach(b=>{
-let get=(k)=>{let m=b.match(new RegExp(k+"\\s*:?\\s*(.+?)(?=\\n\\s*[A-E]:|\\||$)","is"));return m?m[1].trim().replace(/\n/g," "):"";};
-// Formato com | : P: ... | A: ... | B: ... etc
-let partes=b.split("|");let obj={};
-if(partes.length>=5){partes.forEach(p=>{let mm=p.trim().match(/^([PABCDE])\s*:\s*(.+)/s);if(mm)obj[mm[1]]=mm[2].trim();});}
-else {obj={P:get("P"),A:get("A"),B:get("B"),C:get("C"),D:get("D"),E:get("E")};}
-if(obj.P&&obj.A&&obj.B){base.push({q:obj.P,o:[obj.A,obj.B,obj.C||"Opção C",obj.D||"Opção D"],c:0,e:obj.E||"",ciclo:ciclo.value,area:area.value,disc:disc.value,nivel:parseInt(nivel.value)});novas++;}
-});
-localStorage.setItem("adm_base",JSON.stringify(base));document.getElementById('totalPerg').innerText=base.length;preview.innerHTML="<p style='color:#22c55e'>✅ "+novas+" perguntas importadas para "+disc.value+" - Nível "+nivel.value+"</p>";txt.value="";renderLista();alert("✅ "+novas+" perguntas importadas! Agora carrega em COPIAR PARA perguntas.js");}
-function copiarPerguntas(){let s="let base="+JSON.stringify(base,null,0)+";";navigator.clipboard.writeText(s).then(()=>alert("✅ "+base.length+" PERGUNTAS COPIADAS! Cola no ficheiro perguntas.js")); }
-function testar(){localStorage.setItem("teste_base",JSON.stringify(base));alert("✅ Para testar: abre o index.html e ele vai usar estas perguntas. Se quiseres testar já, cola em perguntas.js.");}
-function renderLista(){let f=busca.value.toLowerCase();let lista=base.filter(p=>(p.q+p.disc+p.area).toLowerCase().includes(f));document.getElementById('totalPerg').innerText=base.length;listaPerg.innerHTML=lista.map((p,i)=>"<div class='card'><b>"+(i+1)+". ["+p.disc+" - N"+p.nivel+"] "+p.q+"</b><br>✅ "+p.o[0]+"<br><span class='small'>"+p.ciclo+" • "+p.area+" | "+p.e+"</span><br><button onclick='apagarPerg("+base.indexOf(p)+")' style='background:#ef4444;padding:5px'>Apagar</button></div>").join("")||"<p>Ainda sem perguntas.</p>";}
-function apagarPerg(i){base.splice(i,1);localStorage.setItem("adm_base",JSON.stringify(base));renderLista();}
-function limparPerguntas(){if(confirm("Apagar TODAS?")){base=[];localStorage.removeItem("adm_base");renderLista();}}
-</script>
-</body></html>
+let gerados=[];
+function entrarAdm(){
+  if(document.getElementById("senha").value==="ADM-1234"){
+    document.getElementById("loginAdm").classList.add("hidden");
+    document.getElementById("painel").classList.remove("hidden");
+  } else document.getElementById("e").innerText="Senha errada!";
+}
+function gerar(){
+  let q=parseInt(document.getElementById("qtd").value)||5;
+  let lote=document.getElementById("nomeLote").value||"Lote";
+  let div=document.getElementById("lista"); div.innerHTML="";
+  for(let i=0;i<q;i++){
+    let c=gerarCodigoNovo();
+    gerados.push(c);
+    let d=document.createElement("div"); d.className="cod";
+    d.innerHTML="<b>"+c+"</b><br><small>"+lote+" • Válido 30 dias • Intransferível</small><br><button onclick=\"copiar('"+c+"')\">📋 Copiar</button> <button style='background:#25D366' onclick=\"window.open('https://wa.me/?text='+encodeURIComponent('Teu código BIO QUIZ PRO: "+c+" - Válido 30 dias, só para ti!'))\">📲 WhatsApp</button>";
+    div.appendChild(d);
+  }
+  alert(q+" códigos gerados! Já funcionam na hora, sem exportar.");
+}
+function copiar(t){ navigator.clipboard.writeText(t); alert("Copiado: "+t); }
+function copiarTudo(){ navigator.clipboard.writeText(gerados.join("\n")); alert("Todos copiados!"); }
+</script></body></html>
