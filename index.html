@@ -1,34 +1,65 @@
 <!DOCTYPE html>
 <html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quiz Biologia</title>
+<title>Quiz Biologia 10ª Classe</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0f172a;color:#fff;font-family:Arial;padding:16px}
 .card{max-width:520px;margin:auto;background:#1e293b;border-radius:20px;padding:20px}
-h1{text-align:center}input{width:100%;padding:14px;border-radius:12px;border:none;margin:8px 0;font-size:16px}
-button{width:100%;padding:14px;border:none;border-radius:12px;background:#22c55e;color:#fff;font-weight:700;font-size:16px;cursor:pointer}
-.opt{display:flex;gap:10px;background:#334155;padding:14px;border-radius:12px;margin:8px 0;cursor:pointer;text-align:left}
-.opt:hover{background:#475569}.letra{background:#22c55e;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+h1{text-align:center}input,select,textarea{width:100%;padding:12px;border-radius:12px;border:none;margin:6px 0;font-size:15px}
+button{width:100%;padding:14px;border:none;border-radius:12px;background:#22c55e;color:#fff;font-weight:700;font-size:16px;cursor:pointer;margin:6px 0}
+.btn2{background:#334155}.btnRed{background:#ef4444}
+.opt{display:flex;gap:10px;background:#334155;padding:14px;border-radius:12px;margin:8px 0;cursor:pointer}
+.letra{background:#22c55e;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
 .top{display:flex;justify-content:space-between;align-items:center}
 .timer{background:#ef4444;padding:8px 14px;border-radius:20px;font-weight:700}
 .bar{height:10px;background:#334155;border-radius:10px;overflow:hidden;margin:10px 0}
 .bar div{height:100%;background:#22c55e;width:0%}
 .result{background:#0f172a;padding:14px;border-radius:12px;margin:8px 0}
+.qitem{background:#0f172a;padding:12px;border-radius:12px;margin:8px 0;font-size:14px}
 </style></head><body>
 <div class="card" id="tela"></div>
 <script>
-let lista=[
-{q:"Qual é a unidade básica da vida?",o:["Célula","Átomo","Órgão","Tecido"],c:0},
-{q:"Qual é a organela responsável pela energia da célula?",o:["Núcleo","Mitocôndria","Ribossoma","Vacúolo"],c:1},
-{q:"Qual gás as plantas absorvem na fotossíntese?",o:["Oxigénio","Hidrogénio","Dióxido de carbono","Azoto"],c:2},
-{q:"Qual é a fórmula química da água?",o:["CO2","O2","NaCl","H2O"],c:3},
-{q:"Qual parte da célula controla as atividades?",o:["Núcleo","Membrana","Citoplasma","Cloroplasto"],c:0}
+let padrao=[
+{q:"Qual é a unidade básica estrutural e funcional de todos os seres vivos?",o:["Átomo","Célula","Órgão","Tecido"],c:1},
+{q:"Qual célula NÃO tem núcleo organizado?",o:["Célula animal","Célula vegetal","Célula procariótica","Célula eucariótica"],c:2},
+{q:"Qual organela produz energia para a célula?",o:["Ribossoma","Mitocôndria","Vacúolo","Lisossoma"],c:1},
+{q:"Qual organela faz a fotossíntese?",o:["Mitocôndria","Cloroplasto","Núcleo","Complexo de Golgi"],c:1},
+{q:"Qual organela produz proteínas?",o:["Ribossoma","Lisossoma","Vacúolo","Centríolo"],c:0},
+{q:"Qual estrutura só existe na célula vegetal?",o:["Mitocôndria","Núcleo","Parede celular de celulose","Membrana plasmática"],c:2},
+{q:"Qual é a função da membrana plasmática?",o:["Produzir energia","Controlar entrada e saída de substâncias","Fazer fotossíntese","Armazenar ADN"],c:1},
+{q:"O que é osmose?",o:["Passagem de soluto","Passagem de água através de membrana semipermeável","Divisão da célula","Síntese de proteínas"],c:1},
+{q:"Qual organela faz digestão intracelular?",o:["Lisossoma","Mitocôndria","Ribossoma","Cloroplasto"],c:0},
+{q:"Qual parte da célula controla todas as atividades?",o:["Citoplasma","Núcleo","Vacúolo","Membrana"],c:1},
+{q:"O que são enzimas?",o:["Hormonas","Proteínas que aceleram reações químicas","Lípidos","Vitaminas"],c:1},
+{q:"Qual é a equação da fotossíntese?",o:["Glicose + O2 -> CO2 + H2O","CO2 + H2O + Luz -> Glicose + O2","ADN -> ARN -> Proteína","ATP -> ADP + Energia"],c:1},
+{q:"Onde ocorre a respiração celular?",o:["No núcleo","Na mitocôndria","No ribossoma","No vacúolo"],c:1},
+{q:"Qual é a molécula de energia da célula?",o:["ADN","ARN","ATP","Glicose"],c:2},
+{q:"O que é fermentação?",o:["Produção de energia sem oxigénio","Fotossíntese","Divisão celular","Síntese de ADN"],c:0},
+{q:"Qual fator NÃO influencia a atividade enzimática?",o:["Temperatura","pH","Cor da célula","Concentração do substrato"],c:2},
+{q:"Onde está o ADN na célula eucariótica?",o:["No citoplasma","No núcleo","Na mitocôndria apenas","No ribossoma"],c:1},
+{q:"Quem propôs o modelo da dupla hélice do ADN?",o:["Darwin e Lamarck","Watson e Crick","Mendel e Morgan","Schleiden e Schwann"],c:1},
+{q:"Qual base azotada só existe no ARN?",o:["Adenina","Timina","Uracilo","Citosina"],c:2},
+{q:"A replicação do ADN é:",o:["Conservativa","Semiconservativa","Dispersiva","Aleatória"],c:1},
+{q:"Quantas células-filhas resultam da mitose?",o:["1","2","4","8"],c:1},
+{q:"Quantas células-filhas resultam da meiose?",o:["1","2","3","4"],c:3},
+{q:"Qual é a importância da meiose?",o:["Crescimento","Formar gâmetas e variabilidade genética","Cicatrização","Fotossíntese"],c:1},
+{q:"O que é um cromossoma?",o:["Proteína solta","ADN enrolado com proteínas","Mitocôndria","Enzima"],c:1},
+{q:"Quem é o pai da Genética?",o:["Darwin","Mendel","Lamarck","Watson"],c:1},
+{q:"Na 1ª Lei de Mendel, o cruzamento Aa x Aa dá que proporção?",o:["100% Aa","3:1","1:1","9:3:3:1"],c:1},
+{q:"O que é uma mutação?",o:["Divisão celular","Alteração no material genético","Fotossíntese","Digestão"],c:1},
+{q:"Quem propôs a teoria da seleção natural?",o:["Lamarck","Mendel","Darwin","Crick"],c:2},
+{q:"Na cadeia alimentar, quem é o produtor?",o:["Leão","Planta","Cobra","Fungo decompositor"],c:1},
+{q:"O que é mutualismo?",o:["Um ganha e outro perde","Os dois beneficiam","Um come o outro","Nenhum beneficia"],c:1}
 ];
+let lista=JSON.parse(localStorage.getItem("lista_bio")||JSON.stringify(padrao));
 let codigos=JSON.parse(localStorage.getItem("codigos_bio")||'["BIO-TESTE-1234","BIO-HVJB-WN5W","BIO-OOBN-2TK7"]');
 let idx=0,acertos=0,tempoTotal=0,tempoPerg=30,intervalo,respostas=[];
+function salvar(){localStorage.setItem("lista_bio",JSON.stringify(lista))}
 function telaLogin(){
-document.getElementById("tela").innerHTML=`<h1>🧬 Quiz Biologia<br><small style="font-size:14px">10ª Classe</small></h1>
+document.getElementById("tela").innerHTML=`<h1>🧬 Quiz Biologia<br><small>10ª Classe - ${lista.length} Perguntas</small></h1>
 <input id="nome" placeholder="Teu nome"><input id="cod" placeholder="Teu código ex: BIO-XXXX-XXXX">
-<button onclick="entrar()">🚀 ENTRAR</button><p id="erro" style="color:#f87171;text-align:center"></p>`;
+<button onclick="entrar()">🚀 ENTRAR</button>
+<button class="btn2" onclick="telaADMLogin()">⚙️ MODO ADM</button>
+<p id="erro" style="color:#f87171;text-align:center"></p>`;
 }
 function entrar(){
 let n=document.getElementById("nome").value.trim(),c=document.getElementById("cod").value.trim().toUpperCase();
@@ -36,6 +67,33 @@ if(n.length<2){document.getElementById("erro").innerText="Escreve teu nome";retu
 if(!codigos.includes(c)){document.getElementById("erro").innerText="Código inválido!";return}
 window.nomeAluno=n;idx=0;acertos=0;tempoTotal=0;respostas=[];mostrar();
 }
+function telaADMLogin(){
+document.getElementById("tela").innerHTML=`<h1>⚙️ ADM</h1><input id="senha" type="password" placeholder="Senha ADM"><button onclick="checkADM()">Entrar</button><button class="btn2" onclick="telaLogin()">⬅ Voltar</button><p id="erro" style="color:#f87171;text-align:center"></p>`;
+}
+function checkADM(){
+if(document.getElementById("senha").value==="ADM123"){telaADM()}else{document.getElementById("erro").innerText="Senha errada!"}
+}
+function telaADM(){
+document.getElementById("tela").innerHTML=`
+<h1>⚙️ Adicionar Pergunta</h1><p>Total: ${lista.length} perguntas</p>
+<textarea id="pq" rows="2" placeholder="Escreve a pergunta"></textarea>
+<input id="a" placeholder="Opção A"><input id="b" placeholder="Opção B"><input id="c" placeholder="Opção C"><input id="d" placeholder="Opção D">
+<select id="certa"><option value="0">Certa: A</option><option value="1">Certa: B</option><option value="2">Certa: C</option><option value="3">Certa: D</option></select>
+<button onclick="addPerg()">➕ ADICIONAR PERGUNTA</button>
+<button class="btn2" onclick="resetar()">🔄 Repor as 30 originais</button>
+<button class="btn2" onclick="telaLogin()">⬅ Sair do ADM</button>
+<h3>Lista de perguntas:</h3>
+${lista.map((x,i)=>`<div class="qitem"><b>${i+1}.</b> ${x.q}<br>✅ Certa: ${x.o[x.c]} <br><button class="btnRed" style="padding:8px;margin-top:6px" onclick="apagar(${i})">🗑 Apagar</button></div>`).join("")}`;
+}
+function addPerg(){
+let q=document.getElementById("pq").value.trim();
+let a=document.getElementById("a").value.trim(),b=document.getElementById("b").value.trim(),c=document.getElementById("c").value.trim(),d=document.getElementById("d").value.trim();
+if(!q||!a||!b||!c||!d){alert("Preenche tudo!");return}
+lista.push({q:q,o:[a,b,c,d],c:parseInt(document.getElementById("certa").value)});
+salvar();telaADM();alert("Pergunta adicionada!");
+}
+function apagar(i){if(confirm("Apagar esta pergunta?")){lista.splice(i,1);salvar();telaADM();}}
+function resetar(){if(confirm("Voltar às 30 originais?")){lista=JSON.parse(JSON.stringify(padrao));salvar();telaADM();}}
 function mostrar(){
 tempoPerg=30;clearInterval(intervalo);
 let p=lista[idx];
@@ -44,31 +102,19 @@ document.getElementById("tela").innerHTML=`
 <div class="bar"><div id="pb" style="width:${(idx/lista.length)*100}%"></div></div>
 <h2>${p.q}</h2>
 ${p.o.map((x,i)=>`<div class="opt" onclick="resp(${i})"><div class="letra">${"ABCD"[i]}</div><div>${x}</div></div>`).join("")}`;
-intervalo=setInterval(()=>{tempoPerg--;tempoTotal++;document.getElementById("t").innerText=tempoPerg;
-if(tempoPerg<=0){resp(-1)}},1000);
+intervalo=setInterval(()=>{tempoPerg--;tempoTotal++;document.getElementById("t").innerText=tempoPerg;if(tempoPerg<=0){resp(-1)}},1000);
 }
 function resp(i){
 clearInterval(intervalo);
-let p=lista[idx];
-let certa=(i===p.c);
-if(certa)acertos++;
+let p=lista[idx];let certa=(i===p.c);if(certa)acertos++;
 respostas.push({q:p.q,escolha:i===-1?"Sem resposta (tempo acabou)":p.o[i],certa:p.o[p.c],ok:certa});
-idx++;
-if(idx<lista.length)mostrar();else fim();
+idx++;if(idx<lista.length)mostrar();else fim();
 }
 function fim(){
 let pct=Math.round(acertos/lista.length*100);
 let nota=Math.round(acertos/lista.length*20);
-let msg=pct===100?"🏆 PERFEITO! És craque!":pct>=70?"👏 MUITO BOM! Continua assim!":pct>=50?"🙂 BOM, podes melhorar":"📚 ESTUDA MAIS, vais conseguir!";
-document.getElementById("tela").innerHTML=`
-<h1>🎉 FIM!</h1><div class="result"><h2 style="text-align:center">${window.nomeAluno}</h2>
-<p><b>Acertaste:</b> ${acertos} de ${lista.length}</p>
-<p><b>Desempenho:</b> ${pct}%</p>
-<p><b>Nota:</b> ${nota} / 20 valores</p>
-<p><b>Tempo total:</b> ${tempoTotal} segundos</p>
-<p><b>${msg}</b></p></div>
-${respostas.map((r,i)=>`<div class="result">${i+1}. ${r.q}<br>✅ Certa: ${r.certa}<br>${r.ok?"🟢 Acertaste":"🔴 Tua: "+r.escolha}</div>`).join("")}
-<button onclick="location.reload()">🔄 Jogar de novo</button>`;
+let msg=pct===100?"🏆 PERFEITO!":pct>=70?"👏 MUITO BOM!":pct>=50?"🙂 BOM, podes melhorar":"📚 ESTUDA MAIS";
+document.getElementById("tela").innerHTML=`<h1>🎉 FIM!</h1><div class="result"><h2 style="text-align:center">${window.nomeAluno}</h2><p><b>Acertaste:</b> ${acertos} de ${lista.length}</p><p><b>Desempenho:</b> ${pct}%</p><p><b>Nota:</b> ${nota} / 20</p><p><b>Tempo:</b> ${tempoTotal}s</p><p><b>${msg}</b></p></div>${respostas.map((r,i)=>`<div class="result">${i+1}. ${r.q}<br>✅ Certa: ${r.certa}<br>${r.ok?"🟢 Acertaste":"🔴 Tua: "+r.escolha}</div>`).join("")}<button onclick="location.reload()">🔄 Jogar de novo</button>`;
 }
 telaLogin();
 </script></body></html>
