@@ -1,49 +1,331 @@
-// app.js v26 COMPLETO - ATIVA TUDO
-let nivelAtual=1,perguntasAtuais=[],idx=0,pontos=0,timer=null,tempoRest=30,planoSel='',filtroCod='todos';
-function opt(sel,txt){let o=document.createElement('option');o.textContent=txt;sel.appendChild(o);return o;}
-function encherSelects(){let sc=document.getElementById('sel-ciclo');if(!sc)return;let ciclo=sc.value||'Ensino Primário - MED';let sa=document.getElementById('sel-area');sa.innerHTML='';if(ciclo==='Todos'){opt(sa,'Todas');let sd=document.getElementById('sel-disc');sd.innerHTML='';opt(sd,'Todas');atualizarInfo();return;}Object.keys(MAPA[ciclo]||{}).forEach(a=>opt(sa,a));mudarArea();}
-function mudarCiclo(){encherSelects();}
-function mudarArea(){let ciclo=document.getElementById('sel-ciclo').value;let area=document.getElementById('sel-area').value;let sd=document.getElementById('sel-disc');sd.innerHTML='';if(ciclo==='Todos'){opt(sd,'Todas');atualizarInfo();return;}(MAPA[ciclo][area]||[]).forEach(d=>opt(sd,d));atualizarInfo();}
-function escolherNivel(n){nivelAtual=n;let e=document.getElementById('nivel-sel');if(e)e.textContent='✅ Nível: '+n;atualizarInfo();}
-function atualizarInfo(){let ciclo=document.getElementById('sel-ciclo')?.value||'Todos';let area=document.getElementById('sel-area')?.value||'';let disc=document.getElementById('sel-disc')?.value||'';let total=getBanco().filter(p=>(ciclo==='Todos'||p.ciclo===ciclo)&&(area==='Todas'||!area||p.area===area)&&(disc==='Todas'||!disc||p.disc===disc)&&p.nivel===nivelAtual).length;let el=document.getElementById('info-sel');if(el)el.textContent='📚 '+ciclo+' > '+area+' > '+disc+' | N'+nivelAtual+' | '+total+' perguntas';}
-function escolherPlano(txt,el){planoSel=txt;document.querySelectorAll('.preco-card').forEach(c=>c.classList.remove('ativo'));if(el)el.classList.add('ativo');let p=document.getElementById('plano-sel');if(p)p.textContent='✅ Plano: '+txt;}
-function encherAdm(){let c=document.getElementById('adm-ciclo');if(!c)return;let ciclo=c.value;let a=document.getElementById('adm-area');if(!a)return;a.innerHTML='';Object.keys(MAPA[ciclo]||{}).forEach(x=>opt(a,x));encherDiscAdm();}
-function encherDiscAdm(){let ciclo=document.getElementById('adm-ciclo').value;let area=document.getElementById('adm-area').value;let d=document.getElementById('adm-disc');if(!d)return;d.innerHTML='';(MAPA[ciclo]?.[area]||[]).forEach(x=>opt(d,x));}
-function mudarCicloAdm(){encherAdm();}
-function mudarFiltroArea(){let ciclo=document.getElementById('filtro-ciclo').value;let fa=document.getElementById('filtro-area');fa.innerHTML='';opt(fa,'Todas');if(ciclo!=='Todas')Object.keys(MAPA[ciclo]||{}).forEach(x=>opt(fa,x));let fd=document.getElementById('filtro-disc');fd.innerHTML='';opt(fd,'Todas');listarPerguntas();}
-document.addEventListener('change',e=>{if(e.target.id==='adm-area')encherDiscAdm();if(e.target.id==='filtro-area'){let ciclo=document.getElementById('filtro-ciclo').value,area=e.target.value;let fd=document.getElementById('filtro-disc');fd.innerHTML='';opt(fd,'Todas');if(ciclo!=='Todas'&&area!=='Todas')(MAPA[ciclo]?.[area]||[]).forEach(x=>opt(fd,x));}});
-function abrirAdm(){window.location.href='adm.html';}
-function criarSenhaAdm(){let s=document.getElementById('nova-senha').value.trim(),m=document.getElementById('nova-mestra').value.trim();if(!s||!m)return alert('Preenche senha + mestra');localStorage.setItem('senhaAdm',s);localStorage.setItem('chaveMestra',m);alert('Criado!');location.reload();}
-function entrarAdm(){if(document.getElementById('senha-adm').value===localStorage.getItem('senhaAdm')){document.getElementById('tela-adm-login').classList.add('hidden');document.getElementById('tela-adm').classList.remove('hidden');encherAdm();listarPerguntas();listarCodigos();}else document.getElementById('erro-adm').classList.remove('hidden');}
-function entrarMestra(){if(document.getElementById('mestra-adm').value===localStorage.getItem('chaveMestra')){document.getElementById('tela-adm-login').classList.add('hidden');document.getElementById('tela-adm').classList.remove('hidden');encherAdm();listarPerguntas();listarCodigos();}else alert('Mestra errada');}
-function recuperarAdmComMestra(){let m=prompt('Chave Mestre:');if(m===localStorage.getItem('chaveMestra')){let n=prompt('Nova senha ADM:');if(n){localStorage.setItem('senhaAdm',n);alert('Guardada!');}}else alert('Errada');}
-function sairAdm(){document.getElementById('tela-adm').classList.add('hidden');document.getElementById('tela-adm-login').classList.remove('hidden');}
-function mudarAbaAdm(aba){['perg','cod','vendas'].forEach(a=>document.getElementById('aba-'+a).classList.add('hidden'));document.getElementById('aba-'+aba).classList.remove('hidden');if(aba==='perg')encherAdm();if(aba==='cod')listarCodigos();}
-function adicionarPergunta(){let p={ciclo:document.getElementById('adm-ciclo').value,area:document.getElementById('adm-area').value,disc:document.getElementById('adm-disc').value,nivel:Number(document.getElementById('adm-nivel').value),q:document.getElementById('adm-pergunta').value.trim(),o:[document.getElementById('adm-o1').value.trim(),document.getElementById('adm-o2').value.trim(),document.getElementById('adm-o3').value.trim(),document.getElementById('adm-o4').value.trim()],c:Number(document.getElementById('adm-certa').value),e:document.getElementById('adm-exp').value.trim()};if(!p.q||!p.o[0]||!p.o[1])return alert('Preenche pergunta + A + B');minhasPerguntas.push(p);localStorage.setItem('minhasPerguntas',JSON.stringify(minhasPerguntas));alert('✅ '+p.ciclo+' > '+p.area+' > '+p.disc);document.getElementById('adm-pergunta').value='';listarPerguntas();}
-function importarTudoSozinho(){let txt=document.getElementById('adm-bloco').value;if(!txt.trim())return alert('Cola o bloco');let ciclo=document.getElementById('adm-ciclo').value,area=document.getElementById('adm-area').value,disc=document.getElementById('adm-disc').value,nivel=Number(document.getElementById('adm-nivel').value);let n=0;txt.split(/\n\s*\n/).forEach(b=>{let get=k=>{let m=b.match(new RegExp(k+':\\s*([\\s\\S]*?)(?=\\n[A-E]:|$)','i'));return m?m[1].trim():''};let q=get('P');if(!q)return;minhasPerguntas.push({ciclo,area,disc,nivel,q,o:[get('A'),get('B'),get('C'),get('D')],c:0,e:get('E')});n++;});if(n===0){txt.split('\n').forEach(l=>{let p=l.split('|');if(p.length>=6){let L={A:0,B:1,C:2,D:3};minhasPerguntas.push({ciclo,area,disc,nivel,q:p[0].trim(),o:[p[1].trim(),p[2].trim(),p[3].trim(),p[4].trim()],c:L[p[5].trim().toUpperCase()]||0,e:p[6]||''});n++;}});}localStorage.setItem('minhasPerguntas',JSON.stringify(minhasPerguntas));alert('✅ Importadas '+n+' para '+ciclo+' > '+area+' > '+disc);listarPerguntas();}
-function listarPerguntas(){let fc=document.getElementById('filtro-ciclo')?.value||'Todas',fa=document.getElementById('filtro-area')?.value||'Todas',fd=document.getElementById('filtro-disc')?.value||'Todas',fn=document.getElementById('filtro-nivel')?.value||'Todas';let lista=minhasPerguntas.map((p,i)=>({...p,_i:i})).filter(p=>(fc==='Todas'||p.ciclo===fc)&&(fa==='Todas'||p.area===fa)&&(fd==='Todas'||p.disc===fd)&&(fn==='Todas'||String(p.nivel)===fn));let box=document.getElementById('lista-q');if(!box)return;box.innerHTML=lista.length?lista.map(p=>`<div class="card"><b>[N${p.nivel}] ${p.ciclo} > ${p.area} > ${p.disc}</b><br>${p.q}<br><small>Certa: ${'ABCD'[p.c]}</small><br><button class="btn vermelho" onclick="apagarPergunta(${p._i})">Apagar</button></div>`).join(''):'<p>Sem perguntas neste filtro.</p>';let t=document.getElementById('total-q');if(t)t.textContent=minhasPerguntas.length;}
-function apagarPergunta(i){if(confirm('Apagar?')){minhasPerguntas.splice(i,1);localStorage.setItem('minhasPerguntas',JSON.stringify(minhasPerguntas));listarPerguntas();}}
-function apagarTodas(){if(confirm('Apagar TODAS?')){minhasPerguntas=[];localStorage.setItem('minhasPerguntas','[]');listarPerguntas();}}
-function apagarSoMinhas(){apagarTodas();}
-function copiarMinhasPerguntas(){navigator.clipboard.writeText(JSON.stringify(minhasPerguntas));alert('Copiado');}
-function gerarCodigo(){let nome=document.getElementById('cod-nome').value.trim(),whats=document.getElementById('cod-whats').value.trim(),pid=document.getElementById('cod-plano').value;let plano=PLANOS.find(p=>p.id===pid);if(!nome||!plano)return alert('Preenche nome + plano');let codigo='BQ-'+Math.random().toString(36).slice(2,6).toUpperCase();let exp=new Date();exp.setDate(exp.getDate()+plano.dias);let u={nome,whats,codigo,plano:plano.nome,planoId:pid,ciclo:plano.ciclo,area:plano.area,preco:plano.preco,dias:plano.dias,exp:exp.toISOString(),ativo:true};codigos.push(u);localStorage.setItem('codigosBio',JSON.stringify(codigos));document.getElementById('codigo-gerado').classList.remove('hidden');document.getElementById('codigo-texto').textContent='CÓDIGO: '+codigo;document.getElementById('codigo-detalhe').textContent=nome+' | '+plano.nome+' | '+plano.ciclo+' > '+plano.area+' | Até '+exp.toLocaleDateString('pt-PT');listarCodigos();}
-function copiarCodigo(){navigator.clipboard.writeText(document.getElementById('codigo-texto').textContent);alert('Copiado');}
-function enviarCodigoWhats(){window.open('https://wa.me/244'+document.getElementById('cod-whats').value.replace(/\D/g,'')+'?text='+encodeURIComponent(document.getElementById('codigo-texto').textContent),'_blank');}
-function listarCodigos(){let box=document.getElementById('lista-codigos');if(!box)return;let lista=codigos.filter(u=>filtroCod==='todos'||(filtroCod==='ativo'&&new Date(u.exp)>new Date())||(filtroCod==='expirado'&&new Date(u.exp)<=new Date()));box.innerHTML=lista.map(u=>`<div class="card"><b>${u.nome}</b> - ${u.codigo}<br>${u.plano} | ${u.ciclo} > ${u.area}<br>Expira: ${new Date(u.exp).toLocaleDateString('pt-PT')}<br><button class="btn vermelho" onclick="apagarCodigo(${codigos.indexOf(u)})">Apagar</button></div>`).join('')||'<p>Sem usuários</p>';let total=codigos.reduce((s,u)=>s+(u.preco||0),0);['vendas-total','vendas-total2'].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=total+' Kz'});['vendas-qtd','vendas-qtd2'].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=codigos.length});let va=document.getElementById('vendas-ativos');if(va)va.textContent=codigos.filter(u=>new Date(u.exp)>new Date()).length;}
-function apagarCodigo(i){codigos.splice(i,1);localStorage.setItem('codigosBio',JSON.stringify(codigos));listarCodigos();}
-function apagarCodigos(){if(confirm('Apagar todos?')){codigos=[];localStorage.setItem('codigosBio','[]');listarCodigos();}}
-function filtrarCodigos(f){filtroCod=f;listarCodigos();}
-function pesquisarUsuario(){let q=document.getElementById('pesquisa-usuario').value.toLowerCase();if(!q){listarCodigos();return;}let f=codigos.filter(u=>u.nome.toLowerCase().includes(q));document.getElementById('lista-codigos').innerHTML=f.map(u=>`<div class="card"><b>${u.nome}</b> - ${u.codigo}<br>${u.plano}</div>`).join('');}
-function exportarCodigos(){navigator.clipboard.writeText(JSON.stringify(codigos));alert('Exportado');}
-function copiarTextoVenda(){navigator.clipboard.writeText(document.getElementById('texto-venda').textContent);alert('Copiado');}
-function comecar(){let cod=document.getElementById('codigo-acesso').value.trim().toUpperCase();if(cod!=='DEMO'){let u=codigos.find(x=>x.codigo===cod);if(!u){document.getElementById('codigo-msg').textContent='Código não existe';return;}if(new Date(u.exp)<new Date()){document.getElementById('codigo-msg').textContent='Código expirado';return;}}let ciclo=document.getElementById('sel-ciclo').value,area=document.getElementById('sel-area').value,disc=document.getElementById('sel-disc').value;perguntasAtuais=getBanco().filter(p=>(ciclo==='Todos'||p.ciclo===ciclo)&&(area==='Todas'||!area||p.area===area)&&(disc==='Todas'||!disc||p.disc===disc)&&p.nivel===nivelAtual);if(!perguntasAtuais.length)return alert('Sem perguntas aqui ainda.');perguntasAtuais=perguntasAtuais.sort(()=>Math.random()-0.5).slice(0,10);idx=0;pontos=0;document.getElementById('tela-inicio').classList.add('hidden');document.getElementById('tela-quiz').classList.remove('hidden');mostrarPergunta();}
-function testarDemo(){document.getElementById('codigo-acesso').value='DEMO';comecar();}
-function mostrarPergunta(){let p=perguntasAtuais[idx];if(!p)return fim();document.getElementById('prog').textContent='Pergunta '+(idx+1)+' / '+perguntasAtuais.length+' | Pontos: '+pontos;document.getElementById('cab-q').textContent=p.ciclo+' > '+p.area+' > '+p.disc+' | N'+p.nivel;document.getElementById('pergunta-texto').textContent=p.q;document.getElementById('exp-box').classList.add('hidden');document.getElementById('btn-proxima').classList.add('hidden');let box=document.getElementById('opcoes-box');box.innerHTML='';p.o.forEach((op,i)=>{let b=document.createElement('button');b.className='btn cinza';b.textContent='ABCD'[i]+') '+op;b.onclick=()=>responder(i,b);box.appendChild(b);});tempoRest=30;clearInterval(timer);timer=setInterval(()=>{tempoRest--;document.getElementById('tempo').textContent='⏰ '+tempoRest+'s';document.getElementById('barra').style.width=(tempoRest/30*100)+'%';if(tempoRest<=0){clearInterval(timer);responder(-1,null);}},1000);}
-function responder(i,btn){clearInterval(timer);let p=perguntasAtuais[idx];document.querySelectorAll('#opcoes-box button').forEach((b,j)=>{b.disabled=true;if(j===p.c)b.style.background='#22c55e';else if(j===i)b.style.background='#ef4444';});if(i===p.c)pontos+=10;let ex=document.getElementById('exp-box');ex.classList.remove('hidden');ex.innerHTML=(i===p.c?'✅ Certa! +10':'❌ Errada. Certa: '+'ABCD'[p.c]+' - '+p.o[p.c])+'<br><br>💡 '+(p.e||'');document.getElementById('btn-proxima').classList.remove('hidden');}
-function proxima(){idx++;if(idx>=perguntasAtuais.length)fim();else mostrarPergunta();}
-function fim(){document.getElementById('tela-quiz').classList.add('hidden');document.getElementById('tela-fim').classList.remove('hidden');let nome=document.getElementById('nome').value||'Aluno';document.getElementById('resultado-final').innerHTML='<h2>🎉 Fim!</h2><p>'+nome+' - '+pontos+' pontos</p>';ranking.push({nome,pontos,data:new Date().toLocaleDateString('pt-PT')});ranking.sort((a,b)=>b.pontos-a.pontos);ranking=ranking.slice(0,20);localStorage.setItem('rankingBio',JSON.stringify(ranking));}
-function jogarOutraVez(){document.getElementById('tela-fim').classList.add('hidden');document.getElementById('tela-inicio').classList.remove('hidden');}
-function verRanking(){document.getElementById('tela-inicio').classList.add('hidden');document.getElementById('tela-fim').classList.add('hidden');document.getElementById('tela-ranking').classList.remove('hidden');document.getElementById('ranking-box').innerHTML=ranking.map((r,i)=>`<div class="card">${i+1}º ${r.nome} - ${r.pontos} pts</div>`).join('')||'Sem ranking';}
-function voltarInicio(){document.getElementById('tela-ranking').classList.add('hidden');document.getElementById('tela-inicio').classList.remove('hidden');}
-function comprarWhatsApp(){window.open('https://wa.me/244931323434?text='+encodeURIComponent('Olá! Quero comprar BIO QUIZ PRO - Plano: '+planoSel),'_blank');}
-window.onload=()=>{encherSelects();encherAdm();let la=document.getElementById('adm-entrar'),lc=document.getElementById('adm-criar');if(la&&lc&&localStorage.getItem('senhaAdm')){lc.classList.add('hidden');la.classList.remove('hidden');}};
+// ============================================================
+// BIO QUIZ PRO v31 - Lógica principal melhorada
+// ============================================================
+
+let nivelAtual = 1;
+let perguntasAtuais = [];
+let idx = 0;
+let pontos = 0;
+let acertos = 0;
+let timer = null;
+let tempoRest = 30;
+let erradas = [];
+let planoSel = '';
+let streak = 0;
+let maxStreak = 0;
+
+// ---------- UTIL ----------
+function $(id) { return document.getElementById(id); }
+function show(id) {
+  ['tela-inicio','tela-selecao','tela-quiz','tela-fim','tela-revisao'].forEach(t => {
+    const el = $(t);
+    if (el) el.classList.toggle('hidden', t !== id);
+  });
+}
+function opt(sel, txt, val) {
+  const o = document.createElement('option');
+  o.textContent = txt;
+  o.value = val !== undefined ? val : txt;
+  sel.appendChild(o);
+  return o;
+}
+
+// ---------- SELEÇÃO ----------
+function encherSelects() {
+  const sc = $('sel-ciclo');
+  if (!sc) return;
+  sc.innerHTML = '';
+  opt(sc, 'Todos os ciclos', 'Todos');
+  Object.keys(MAPA || {}).forEach(c => opt(sc, c));
+  mudarCiclo();
+}
+
+function mudarCiclo() {
+  const ciclo = $('sel-ciclo').value;
+  const sa = $('sel-area');
+  sa.innerHTML = '';
+  if (ciclo === 'Todos') {
+    opt(sa, 'Todas', 'Todas');
+  } else {
+    opt(sa, 'Todas as áreas', 'Todas');
+    Object.keys(MAPA[ciclo] || {}).forEach(a => opt(sa, a));
+  }
+  mudarArea();
+}
+
+function mudarArea() {
+  const ciclo = $('sel-ciclo').value;
+  const area = $('sel-area').value;
+  const sd = $('sel-disc');
+  sd.innerHTML = '';
+  if (ciclo === 'Todos' || area === 'Todas') {
+    opt(sd, 'Todas', 'Todas');
+  } else {
+    opt(sd, 'Todas as disciplinas', 'Todas');
+    (MAPA[ciclo]?.[area] || []).forEach(d => opt(sd, d));
+  }
+  atualizarInfo();
+}
+
+function escolherNivel(n) {
+  nivelAtual = n;
+  document.querySelectorAll('.nivel-btn').forEach(b => {
+    b.classList.toggle('ativo', Number(b.dataset.n) === n);
+  });
+  atualizarInfo();
+}
+
+function atualizarInfo() {
+  const ciclo = $('sel-ciclo')?.value || 'Todos';
+  const area  = $('sel-area')?.value || 'Todas';
+  const disc  = $('sel-disc')?.value || 'Todas';
+  const total = getBanco().filter(p =>
+    (ciclo === 'Todos' || p.ciclo === ciclo) &&
+    (area === 'Todas' || p.area === area) &&
+    (disc === 'Todas' || p.disc === disc) &&
+    p.nivel === nivelAtual
+  ).length;
+  const el = $('info-sel');
+  if (el) {
+    el.innerHTML = total > 0
+      ? `📚 <strong>${total}</strong> perguntas disponíveis neste filtro (Nível ${nivelAtual})`
+      : `⚠️ Nenhuma pergunta encontrada com estes filtros.`;
+  }
+}
+
+// ---------- LOGIN / CÓDIGO ----------
+function validarCodigo(senha) {
+  if (!senha) return false;
+  if (senha === 'DEMO') return true;
+  try {
+    const arr = getCodigos();
+    const c = arr.find(x => x.codigo === senha && x.ativo);
+    if (!c) return false;
+    if (c.expira && new Date(c.expira) < new Date()) return false;
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function comecar() {
+  const nome = ($('nome').value || '').trim();
+  const senha = ($('codigo-acesso').value || '').trim().toUpperCase();
+  const msg = $('codigo-msg');
+
+  if (!nome) {
+    msg.textContent = 'Escreve o teu nome.';
+    return;
+  }
+  if (!senha) {
+    msg.textContent = 'Escreve a tua senha / código.';
+    return;
+  }
+  if (!validarCodigo(senha)) {
+    msg.textContent = 'Senha inválida ou expirada.';
+    return;
+  }
+
+  msg.textContent = '';
+  localStorage.setItem('aluno_nome', nome);
+  localStorage.setItem('aluno_senha', senha);
+  show('tela-selecao');
+  encherSelects();
+}
+
+// ---------- QUIZ ----------
+function iniciarQuiz() {
+  const ciclo = $('sel-ciclo').value;
+  const area  = $('sel-area').value;
+  const disc  = $('sel-disc').value;
+  const qtd   = parseInt($('sel-qtd').value) || 15;
+
+  let lista = getBanco().filter(p =>
+    (ciclo === 'Todos' || p.ciclo === ciclo) &&
+    (area === 'Todas' || p.area === area) &&
+    (disc === 'Todas' || p.disc === disc) &&
+    p.nivel === nivelAtual
+  );
+
+  if (lista.length === 0) {
+    alert('Não existem perguntas com estes filtros. Escolhe outro nível ou disciplina.');
+    return;
+  }
+
+  // Embaralhar e cortar
+  lista = lista.sort(() => Math.random() - 0.5).slice(0, Math.min(qtd, lista.length));
+
+  perguntasAtuais = lista;
+  idx = 0;
+  pontos = 0;
+  acertos = 0;
+  erradas = [];
+  streak = 0;
+  maxStreak = 0;
+
+  show('tela-quiz');
+  mostrarPergunta();
+}
+
+function mostrarPergunta() {
+  if (idx >= perguntasAtuais.length) {
+    fim();
+    return;
+  }
+
+  const p = perguntasAtuais[idx];
+  const total = perguntasAtuais.length;
+
+  $('contador').textContent = `${idx + 1} / ${total}`;
+  $('pontos-live').innerHTML = `<strong>${pontos}</strong> pts`;
+  $('prog-bar').style.width = ((idx / total) * 100) + '%';
+  $('cab-q').textContent = `${p.disc || ''} · Nível ${p.nivel}`;
+  $('pergunta-texto').textContent = p.q;
+
+  const box = $('opcoes-box');
+  box.innerHTML = '';
+  (p.o || []).forEach((op, i) => {
+    const b = document.createElement('button');
+    b.className = 'opcao';
+    b.textContent = String.fromCharCode(65 + i) + ')  ' + op;
+    b.onclick = () => responder(i, b);
+    box.appendChild(b);
+  });
+
+  $('exp-box').classList.add('hidden');
+  $('btn-proxima').classList.add('hidden');
+
+  tempoRest = 30;
+  $('tempo').textContent = '⏰ 30s';
+  clearInterval(timer);
+  timer = setInterval(() => {
+    tempoRest--;
+    $('tempo').textContent = '⏰ ' + tempoRest + 's';
+    if (tempoRest <= 0) {
+      clearInterval(timer);
+      responder(-1, null);
+    }
+  }, 1000);
+}
+
+function responder(escolha, btn) {
+  clearInterval(timer);
+  const p = perguntasAtuais[idx];
+  const opcoes = document.querySelectorAll('#opcoes-box .opcao');
+
+  opcoes.forEach((b, j) => {
+    b.disabled = true;
+    if (j === p.c) b.classList.add('certa');
+    else if (j === escolha) b.classList.add('errada');
+  });
+
+  const acertou = escolha === p.c;
+  if (acertou) {
+    pontos += 10;
+    acertos++;
+    streak++;
+    if (streak > maxStreak) maxStreak = streak;
+  } else {
+    streak = 0;
+    erradas.push({
+      pergunta: p.q,
+      certa: p.o[p.c],
+      tua: escolha >= 0 ? p.o[escolha] : '(tempo esgotado)',
+      explicacao: p.e || ''
+    });
+  }
+
+  $('pontos-live').innerHTML = `<strong>${pontos}</strong> pts`;
+
+  const exp = $('exp-box');
+  exp.classList.remove('hidden');
+  exp.innerHTML = (acertou
+    ? '✅ <strong>Certa!</strong> +10 pts'
+    : '❌ <strong>Errada.</strong> Resposta certa: <strong>' + String.fromCharCode(65 + p.c) + ') ' + p.o[p.c] + '</strong>')
+    + (p.e ? '<br><br>💡 ' + p.e : '');
+
+  $('btn-proxima').classList.remove('hidden');
+}
+
+function proxima() {
+  idx++;
+  if (idx >= perguntasAtuais.length) fim();
+  else mostrarPergunta();
+}
+
+function fim() {
+  clearInterval(timer);
+  $('prog-bar').style.width = '100%';
+  show('tela-fim');
+
+  const total = perguntasAtuais.length;
+  const perc = total ? Math.round((acertos / total) * 100) : 0;
+  const nome = localStorage.getItem('aluno_nome') || 'Aluno';
+
+  let emoji = '💪';
+  let msg = 'Continua a treinar!';
+  if (perc >= 90) { emoji = '🏆'; msg = 'Excelente! Estás pronto para o exame!'; }
+  else if (perc >= 70) { emoji = '🔥'; msg = 'Muito bom! Quase lá!'; }
+  else if (perc >= 50) { emoji = '👍'; msg = 'Bom trabalho. Revisa as erradas.'; }
+
+  $('resultado-final').innerHTML = `
+    <div class="resultado-grande">${emoji}</div>
+    <h2 style="text-align:center;margin-bottom:4px">${nome}</h2>
+    <p style="text-align:center;color:var(--muted);margin-bottom:16px">${msg}</p>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="num" style="color:var(--green)">${pontos}</div><div class="label">Pontos</div></div>
+      <div class="stat-card"><div class="num">${perc}%</div><div class="label">Precisão</div></div>
+      <div class="stat-card"><div class="num">${acertos}/${total}</div><div class="label">Acertos</div></div>
+      <div class="stat-card"><div class="num" style="color:var(--orange)">${maxStreak}</div><div class="label">Melhor Streak</div></div>
+    </div>
+    ${erradas.length ? `<p style="text-align:center;color:var(--muted);font-size:13px;margin-top:8px">${erradas.length} pergunta(s) errada(s) — podes rever abaixo</p>` : ''}
+  `;
+
+  // Ranking local
+  try {
+    let ranking = JSON.parse(localStorage.getItem('rankingBio') || '[]');
+    ranking.push({ nome, pontos, perc, data: new Date().toLocaleDateString('pt-PT') });
+    ranking.sort((a, b) => b.pontos - a.pontos);
+    ranking = ranking.slice(0, 30);
+    localStorage.setItem('rankingBio', JSON.stringify(ranking));
+  } catch (e) {}
+
+  if (typeof guardarProgresso === 'function') {
+    guardarProgresso(nome, pontos);
+  }
+}
+
+function revisarErradas() {
+  if (!erradas.length) {
+    alert('Não erraste nenhuma! 🎉');
+    return;
+  }
+  show('tela-revisao');
+  const box = $('lista-erradas');
+  box.innerHTML = erradas.map((e, i) => `
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px">#${i + 1}</div>
+      <div style="font-weight:600;margin-bottom:8px">${e.pergunta}</div>
+      <div style="color:var(--red);font-size:14px;margin-bottom:4px">Tua resposta: ${e.tua}</div>
+      <div style="color:var(--green);font-size:14px;margin-bottom:8px">Certa: ${e.certa}</div>
+      ${e.explicacao ? `<div style="font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:8px">💡 ${e.explicacao}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function voltarFim() { show('tela-fim'); }
+function jogarOutraVez() { show('tela-selecao'); atualizarInfo(); }
+function voltarInicio() { show('tela-inicio'); }
+
+function comprarWhatsApp() {
+  const msg = encodeURIComponent('Olá! Quero comprar BIO QUIZ PRO. Qual o melhor plano para mim?');
+  window.open('https://wa.me/244931323434?text=' + msg, '_blank');
+}
+
+// ---------- INIT ----------
+window.addEventListener('DOMContentLoaded', () => {
+  encherSelects();
+  // Pré-preencher nome se já existir
+  const nomeSalvo = localStorage.getItem('aluno_nome');
+  if (nomeSalvo && $('nome')) $('nome').value = nomeSalvo;
+});

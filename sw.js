@@ -1,4 +1,3 @@
-
 // sw.js v28 - Bio Quiz Pro - OFFLINE PRIMEIRO
 const CACHE = 'bioquiz-v28';
 const FILES = [

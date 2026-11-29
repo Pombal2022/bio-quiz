@@ -1,17 +1,348 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bio Quiz Pro</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#020617"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="logo.png"><style>body{background:#020617;color:#fff;font-family:Arial;padding:16px;padding-top:36px;max-width:500px;margin:auto;text-align:center}.hidden{display:none}.btn{padding:16px;border:none;border-radius:14px;width:100%;margin:8px 0;font-weight:bold;cursor:pointer;font-size:17px}.verde{background:#22c55e;color:#fff}.cinza{background:#334155;color:#fff}input,select{width:100%;padding:16px;border-radius:14px;border:1px solid #334155;background:#0f172a;color:#fff;margin:8px 0;box-sizing:border-box;font-size:17px;text-align:center}.card{background:#0f172a;padding:16px;border-radius:14px;margin:10px 0}</style></head><body>
-<div id="tela-inicio">
-<img src="logo.png" style="width:90px;border-radius:16px">
-<h1 style="margin:8px 0">🧬 BIO QUIZ PRO</h1>
-<p style="color:#94a3b8">Estuda para o exame MINSA, MED e MESCTI<br><span style="font-size:12px">✅ Funciona mesmo sem internet</span></p>
-<div id="msg-cliente" class="card" style="display:none"></div>
-<input id="nome" placeholder="Teu nome completo" autocomplete="name">
-<input id="codigo-acesso" placeholder="Escreve a tua senha aqui" autocomplete="off" style="text-transform:uppercase;font-weight:bold;letter-spacing:2px">
-<div id="codigo-msg" style="color:#f87171;min-height:20px"></div>
-<button class="btn verde" onclick="comecar()">▶️ COMEÇAR A JOGAR</button>
-<p style="color:#94a3b8;font-size:13px">Não tens senha? Fala connosco 👇</p>
-<button class="btn cinza" onclick="comprarWhatsApp()">💬 COMPRAR SENHA NO WHATSAPP</button>
-<p style="color:#64748b;font-size:12px;margin-top:12px">1ª vez: abre com internet para descarregar as perguntas.<br>Depois podes jogar offline à vontade.</p>
-</div>
-<div id="tela-quiz" class="hidden"><div id="prog" style="font-weight:bold"></div><div id="tempo">⏰ 30s</div><div style="background:#334155;height:10px;border-radius:5px;margin:8px 0"><div id="barra" style="background:#4ade80;height:10px;width:100%"></div></div><h3 id="cab-q"></h3><h2 id="pergunta-texto"></h2><div id="opcoes-box"></div><div id="exp-box" class="hidden card"></div><button id="btn-proxima" class="btn verde hidden" onclick="proxima()">PRÓXIMA ➡️</button></div>
-<div id="tela-fim" class="hidden"><div id="resultado-final"></div><button class="btn verde" onclick="jogarOutraVez()">🔄 Jogar Outra Vez</button></div>
-<script src="perguntas.js"></script><script src="codigos.js"></script><script src="app.js?v=27"></script><script src="offline.js?v=28"></script></body></html>
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>BIO QUIZ PRO</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#020617">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="logo.png">
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #0f172a;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #22c55e;
+      --green-dark: #16a34a;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --orange: #f59e0b;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 16px;
+      padding-top: 40px;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.45;
+    }
+    .hidden { display: none !important; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 8px 0;
+      transition: transform 0.15s, opacity 0.15s;
+      text-align: center;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-verde { background: var(--green); color: #fff; }
+    .btn-verde:hover { background: var(--green-dark); }
+    .btn-cinza { background: #334155; color: #fff; }
+    .btn-azul { background: var(--blue); color: #fff; }
+    .btn-vermelho { background: var(--red); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #334155;
+      color: var(--text);
+    }
+    input, select {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 16px;
+      margin: 6px 0;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--green); }
+    input::placeholder { color: #64748b; }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin: 10px 0;
+      border: 1px solid var(--border);
+    }
+    .logo {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      margin: 0 auto 12px;
+      display: block;
+      background: linear-gradient(135deg, #0ea5e9, #22c55e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+    }
+    h1 { font-size: 26px; margin-bottom: 4px; text-align: center; }
+    .subtitle { color: var(--muted); text-align: center; font-size: 14px; margin-bottom: 20px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #14532d;
+      color: #86efac;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    /* Quiz */
+    #prog-bar-wrap {
+      height: 8px;
+      background: #1e293b;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+    #prog-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), #4ade80);
+      width: 0%;
+      transition: width 0.3s;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .meta-row strong { color: var(--text); }
+    #pergunta-texto {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 16px 0;
+      line-height: 1.4;
+    }
+    .opcao {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      margin: 8px 0;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .opcao:hover:not(:disabled) { border-color: #475569; background: #1e293b; }
+    .opcao.certa { border-color: var(--green); background: #14532d; }
+    .opcao.errada { border-color: var(--red); background: #450a0a; }
+    .opcao:disabled { cursor: default; }
+    #exp-box {
+      background: #1e293b;
+      border-left: 4px solid var(--blue);
+      padding: 14px;
+      border-radius: 0 12px 12px 0;
+      margin: 14px 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .stat-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .stat-card .num { font-size: 28px; font-weight: 800; }
+    .stat-card .label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    /* Nivel buttons */
+    .niveis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .nivel-btn {
+      padding: 12px 4px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .nivel-btn.ativo {
+      border-color: var(--green);
+      background: #14532d;
+      color: #86efac;
+    }
+    /* Status net */
+    #status-net {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 7px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 9999;
+      transition: opacity 0.3s;
+    }
+    /* Selection chips */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .chip {
+      padding: 8px 12px;
+      border-radius: 20px;
+      background: #1e293b;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .chip.ativo { background: #14532d; border-color: var(--green); color: #86efac; }
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.25s ease; }
+    .resultado-grande {
+      font-size: 48px;
+      font-weight: 800;
+      text-align: center;
+      margin: 12px 0;
+    }
+    .footer-mini {
+      text-align: center;
+      color: #475569;
+      font-size: 11px;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <!-- STATUS REDE -->
+  <div id="status-net" class="hidden"></div>
+
+  <!-- TELA INÍCIO -->
+  <div id="tela-inicio" class="fade-in">
+    <div class="logo">🧬</div>
+    <h1>BIO QUIZ PRO</h1>
+    <p class="subtitle">
+      Estuda para MINSA · MED · MESCTI<br>
+      <span class="badge">✅ Funciona offline</span>
+    </p>
+
+    <input id="nome" placeholder="Teu nome completo" autocomplete="name">
+    <input id="codigo-acesso" placeholder="Escreve a tua senha / código" autocomplete="off"
+           style="text-transform:uppercase;letter-spacing:1.5px;font-weight:700">
+    <div id="codigo-msg" style="color:#f87171;min-height:18px;font-size:13px;text-align:center"></div>
+
+    <button class="btn btn-verde" onclick="comecar()">▶️ COMEÇAR A JOGAR</button>
+
+    <p style="text-align:center;color:var(--muted);font-size:13px;margin:12px 0 4px">Não tens senha?</p>
+    <button class="btn btn-cinza" onclick="comprarWhatsApp()">💬 COMPRAR SENHA NO WHATSAPP</button>
+
+    <div class="footer-mini">
+      1ª vez: abre com internet para descarregar as perguntas.<br>
+      Depois podes jogar offline à vontade.
+    </div>
+  </div>
+
+  <!-- TELA SELEÇÃO -->
+  <div id="tela-selecao" class="hidden fade-in">
+    <h2 style="margin-bottom:12px">📚 Escolhe o que estudar</h2>
+
+    <label style="font-size:13px;color:var(--muted)">Ciclo / Curso</label>
+    <select id="sel-ciclo" onchange="mudarCiclo()"></select>
+
+    <label style="font-size:13px;color:var(--muted)">Área</label>
+    <select id="sel-area" onchange="mudarArea()"></select>
+
+    <label style="font-size:13px;color:var(--muted)">Disciplina</label>
+    <select id="sel-disc" onchange="atualizarInfo()"></select>
+
+    <label style="font-size:13px;color:var(--muted);margin-top:8px;display:block">Nível</label>
+    <div class="niveis">
+      <button class="nivel-btn ativo" data-n="1" onclick="escolherNivel(1)">N1<br>Fácil</button>
+      <button class="nivel-btn" data-n="2" onclick="escolherNivel(2)">N2<br>Médio</button>
+      <button class="nivel-btn" data-n="3" onclick="escolherNivel(3)">N3<br>Difícil</button>
+      <button class="nivel-btn" data-n="4" onclick="escolherNivel(4)">N4<br>Exame</button>
+    </div>
+
+    <label style="font-size:13px;color:var(--muted)">Quantas perguntas?</label>
+    <select id="sel-qtd">
+      <option value="10">10 perguntas</option>
+      <option value="15" selected>15 perguntas</option>
+      <option value="20">20 perguntas</option>
+      <option value="30">30 perguntas</option>
+      <option value="50">50 perguntas</option>
+    </select>
+
+    <div id="info-sel" class="card" style="font-size:13px;color:var(--muted);text-align:center">
+      Seleciona para ver quantas perguntas existem
+    </div>
+
+    <button class="btn btn-verde" onclick="iniciarQuiz()">🚀 COMEÇAR QUIZ</button>
+    <button class="btn btn-cinza" onclick="voltarInicio()">⬅️ Voltar</button>
+  </div>
+
+  <!-- TELA QUIZ -->
+  <div id="tela-quiz" class="hidden">
+    <div class="meta-row">
+      <span id="contador">1 / 15</span>
+      <span id="pontos-live"><strong>0</strong> pts</span>
+      <span id="tempo">⏰ 30s</span>
+    </div>
+    <div id="prog-bar-wrap"><div id="prog-bar"></div></div>
+
+    <div id="cab-q" style="font-size:12px;color:var(--muted);margin-bottom:4px"></div>
+    <h2 id="pergunta-texto"></h2>
+    <div id="opcoes-box"></div>
+    <div id="exp-box" class="hidden"></div>
+    <button id="btn-proxima" class="btn btn-verde hidden" onclick="proxima()">PRÓXIMA ➡️</button>
+  </div>
+
+  <!-- TELA FIM -->
+  <div id="tela-fim" class="hidden fade-in">
+    <div id="resultado-final"></div>
+    <button class="btn btn-verde" onclick="jogarOutraVez()">🔄 Jogar Outra Vez</button>
+    <button class="btn btn-azul" onclick="revisarErradas()">📝 Ver Erradas</button>
+    <button class="btn btn-cinza" onclick="voltarInicio()">🏠 Início</button>
+  </div>
+
+  <!-- TELA REVISÃO -->
+  <div id="tela-revisao" class="hidden fade-in">
+    <h2 style="margin-bottom:12px">📝 Revisão das Erradas</h2>
+    <div id="lista-erradas"></div>
+    <button class="btn btn-cinza" onclick="voltarFim()">⬅️ Voltar ao Resultado</button>
+  </div>
+
+  <script src="perguntas.js"></script>
+  <script src="codigos.js"></script>
+  <script src="app.js"></script>
+  <script src="offline.js"></script>
+</body>
+</html>
