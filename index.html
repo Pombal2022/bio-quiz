@@ -1,348 +1,101 @@
 <!DOCTYPE html>
-<html lang="pt">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>BIO QUIZ PRO</title>
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#020617">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="apple-touch-icon" href="logo.png">
-  <style>
-    :root {
-      --bg: #020617;
-      --card: #0f172a;
-      --border: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --green: #22c55e;
-      --green-dark: #16a34a;
-      --red: #ef4444;
-      --blue: #3b82f6;
-      --orange: #f59e0b;
-      --purple: #a855f7;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      min-height: 100vh;
-      padding: 16px;
-      padding-top: 40px;
-      max-width: 480px;
-      margin: 0 auto;
-      line-height: 1.45;
-    }
-    .hidden { display: none !important; }
-    .btn {
-      display: block;
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 16px;
-      cursor: pointer;
-      margin: 8px 0;
-      transition: transform 0.15s, opacity 0.15s;
-      text-align: center;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-verde { background: var(--green); color: #fff; }
-    .btn-verde:hover { background: var(--green-dark); }
-    .btn-cinza { background: #334155; color: #fff; }
-    .btn-azul { background: var(--blue); color: #fff; }
-    .btn-vermelho { background: var(--red); color: #fff; }
-    .btn-outline {
-      background: transparent;
-      border: 2px solid #334155;
-      color: var(--text);
-    }
-    input, select {
-      width: 100%;
-      padding: 15px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 16px;
-      margin: 6px 0;
-      outline: none;
-    }
-    input:focus, select:focus { border-color: var(--green); }
-    input::placeholder { color: #64748b; }
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 16px;
-      margin: 10px 0;
-      border: 1px solid var(--border);
-    }
-    .logo {
-      width: 88px;
-      height: 88px;
-      border-radius: 20px;
-      margin: 0 auto 12px;
-      display: block;
-      background: linear-gradient(135deg, #0ea5e9, #22c55e);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-    }
-    h1 { font-size: 26px; margin-bottom: 4px; text-align: center; }
-    .subtitle { color: var(--muted); text-align: center; font-size: 14px; margin-bottom: 20px; }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #14532d;
-      color: #86efac;
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    /* Quiz */
-    #prog-bar-wrap {
-      height: 8px;
-      background: #1e293b;
-      border-radius: 4px;
-      overflow: hidden;
-      margin: 8px 0 12px;
-    }
-    #prog-bar {
-      height: 100%;
-      background: linear-gradient(90deg, var(--green), #4ade80);
-      width: 0%;
-      transition: width 0.3s;
-    }
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-    .meta-row strong { color: var(--text); }
-    #pergunta-texto {
-      font-size: 18px;
-      font-weight: 600;
-      margin: 16px 0;
-      line-height: 1.4;
-    }
-    .opcao {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 14px 16px;
-      margin: 8px 0;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 15px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .opcao:hover:not(:disabled) { border-color: #475569; background: #1e293b; }
-    .opcao.certa { border-color: var(--green); background: #14532d; }
-    .opcao.errada { border-color: var(--red); background: #450a0a; }
-    .opcao:disabled { cursor: default; }
-    #exp-box {
-      background: #1e293b;
-      border-left: 4px solid var(--blue);
-      padding: 14px;
-      border-radius: 0 12px 12px 0;
-      margin: 14px 0;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-    /* Stats */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 16px 0;
-    }
-    .stat-card {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-      border: 1px solid var(--border);
-    }
-    .stat-card .num { font-size: 28px; font-weight: 800; }
-    .stat-card .label { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    /* Nivel buttons */
-    .niveis {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 10px 0;
-    }
-    .nivel-btn {
-      padding: 12px 4px;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .nivel-btn.ativo {
-      border-color: var(--green);
-      background: #14532d;
-      color: #86efac;
-    }
-    /* Status net */
-    #status-net {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      padding: 7px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 9999;
-      transition: opacity 0.3s;
-    }
-    /* Selection chips */
-    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
-    .chip {
-      padding: 8px 12px;
-      border-radius: 20px;
-      background: #1e293b;
-      border: 1px solid var(--border);
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .chip.ativo { background: #14532d; border-color: var(--green); color: #86efac; }
-    /* Animations */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .fade-in { animation: fadeIn 0.25s ease; }
-    .resultado-grande {
-      font-size: 48px;
-      font-weight: 800;
-      text-align: center;
-      margin: 12px 0;
-    }
-    .footer-mini {
-      text-align: center;
-      color: #475569;
-      font-size: 11px;
-      margin-top: 24px;
-    }
-  </style>
-</head>
+<html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BIO QUIZ PRO</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#020617">
+<style>body{background:#020617;color:#fff;font-family:Arial;padding:12px;padding-top:36px;max-width:900px;margin:auto;text-align:center}.hidden{display:none}.btn{padding:16px;border-radius:14px;border:0;width:100%;font-size:17px;margin:8px 0;cursor:pointer;font-weight:700}.btn-green{background:#22c55e;color:#fff}.btn-wa{background:#334155;color:#fff}.card{background:#1e293b;border-radius:16px;padding:16px;margin:12px 0;text-align:left}input,select{width:100%;padding:16px;border-radius:14px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:16px;margin:8px 0;box-sizing:border-box}input::placeholder{color:#64748b}.opt{background:#fefce8;color:#111;padding:14px;border-radius:12px;margin:6px 0;display:flex;justify-content:space-between;cursor:pointer}.opt.sel{border:3px solid #22c55e;background:#dcfce7}.badge{background:#22c55e;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px}.badge-empty{background:#64748b;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px}.qbox{background:#fff;color:#111;border-radius:16px;padding:16px;text-align:left}.optQ{background:#f1f5f9;padding:12px;border-radius:12px;margin:8px 0;cursor:pointer}.optQ.certo{background:#bbf7d0}.optQ.errado{background:#fecaca}#timer{color:#dc2626;font-weight:700}#bannerOffline{display:none;background:#b45309;padding:10px;border-radius:10px;margin:8px 0;font-weight:700}#bannerOnline{background:#16a34a;padding:10px;border-radius:10px;margin:8px 0;font-weight:700}.logo{width:140px;height:140px;border-radius:28px;object-fit:cover}</style></head>
 <body>
-  <!-- STATUS REDE -->
-  <div id="status-net" class="hidden"></div>
+<div id="bannerOnline">🟢 Online</div><div id="bannerOffline">🟠 Offline — a usar perguntas guardadas</div>
+<img src="logo.png" class="logo" onerror="this.style.display='none'">
+<h1 style="font-size:36px;margin:10px 0">BIO QUIZ PRO</h1><p style="color:#94a3b8">Estuda para MINSA • MED • MESCTI</p>
+<p style="background:#14532d;display:inline-block;padding:6px 14px;border-radius:20px">✅ Funciona offline</p>
 
-  <!-- TELA INÍCIO -->
-  <div id="tela-inicio" class="fade-in">
-    <div class="logo">🧬</div>
-    <h1>BIO QUIZ PRO</h1>
-    <p class="subtitle">
-      Estuda para MINSA · MED · MESCTI<br>
-      <span class="badge">✅ Funciona offline</span>
-    </p>
+<div id="tela-login" class="card"><input id="nome" placeholder="TESTE" value="TESTE"><input id="senha" placeholder="ESCREVE A TUA SENHA / CÓDIGO"><button class="btn btn-green" onclick="entrar()">▶ COMEÇAR A JOGAR</button><p style="text-align:center;color:#94a3b8">Não tens senha?</p><button class="btn btn-wa" onclick="comprarWhats()">💬 COMPRAR SENHA NO WHATSAPP</button><p id="msgLogin" style="color:#fca5a5;text-align:center"></p><p style="text-align:center;color:#64748b;font-size:13px">1ª vez: abre com internet para descarregar as perguntas.<br>Depois podes jogar offline à vontade.</p></div>
 
-    <input id="nome" placeholder="Teu nome completo" autocomplete="name">
-    <input id="codigo-acesso" placeholder="Escreve a tua senha / código" autocomplete="off"
-           style="text-transform:uppercase;letter-spacing:1.5px;font-weight:700">
-    <div id="codigo-msg" style="color:#f87171;min-height:18px;font-size:13px;text-align:center"></div>
+<div id="tela-escolha" class="card hidden"><h2>📚 Escolhe o que estudar</h2><label>Ciclo</label><select id="ciclo"><option>MINSA</option><option>MED</option><option>MESCTI</option></select><label>Área / Carreira</label><select id="area"></select><label>Disciplina</label><div id="listaDisc"></div><label>Nível</label><select id="nivel"><option value="1">1 - Fácil</option><option value="2">2 - Médio</option><option value="3">3 - Difícil</option><option value="4">4 - Exame</option></select><button class="btn btn-green" onclick="comecar()">🚀 COMEÇAR QUIZ</button></div>
 
-    <button class="btn btn-verde" onclick="comecar()">▶️ COMEÇAR A JOGAR</button>
+<div id="tela-quiz" class="card hidden"><div style="display:flex;justify-content:space-between"><span id="prog"></span><span id="timer"></span></div><div class="qbox"><h2 id="pergunta"></h2><div id="opcoes"></div><p id="explicacao" style="background:#fef9c3;padding:10px;border-radius:10px;display:none"></p><button class="btn btn-green" id="btnProx" style="display:none" onclick="proxima()">Próxima ➡</button></div></div>
 
-    <p style="text-align:center;color:var(--muted);font-size:13px;margin:12px 0 4px">Não tens senha?</p>
-    <button class="btn btn-cinza" onclick="comprarWhatsApp()">💬 COMPRAR SENHA NO WHATSAPP</button>
+<div id="tela-fim" class="card hidden"><h2>🏆 Fim!</h2><p id="resultado"></p><button class="btn btn-green" onclick="location.reload()">Jogar outra vez</button></div>
 
-    <div class="footer-mini">
-      1ª vez: abre com internet para descarregar as perguntas.<br>
-      Depois podes jogar offline à vontade.
-    </div>
-  </div>
+<script>
+// ============ TUDO DENTRO DO INDEX - v34 ============
+// 1. SENHAS - muda aqui as tuas senhas
+var CODIGOS = [{senha:"BIO2026",codigo:"BIO2026"},{senha:"TESTE",codigo:"TESTE"},{senha:"1234",codigo:"1234"}];
+var NUM_WHATS = "244900000000"; // << MUDA PELO TEU NUMERO: 244 + numero, sem + e sem espacos
 
-  <!-- TELA SELEÇÃO -->
-  <div id="tela-selecao" class="hidden fade-in">
-    <h2 style="margin-bottom:12px">📚 Escolhe o que estudar</h2>
+// 2. MAPA COMPLETO - TODAS AS DISCIPLINAS DENTRO - OFICIAL
+var MAPA = {
+  "MINSA": {
+    "Carreira Medica": ["Medicina Geral","Medicina Interna","Pediatria","Ginecologia-Obstetricia","Cirurgia Geral","Anestesiologia","Ortopedia"],
+    "Carreira de Enfermagem": ["Sinais Vitais","Calculos de Medicamentos","Suporte Basico de Vida","Banho no Leito","Cuidados ao Paciente Acamado","Infeccoes Intra-Hospitalares","Cuidados de Enfermagem em Patologias Cirurgicas","Enfermagem e Cuidados Obstetricos","Fundamentos de Enfermagem"],
+    "Carreira de Diagnostico e Terapeutica": ["Fundamento de Analises Clinicas","Hematologia","Bioquimica Clinica","Microbiologia Clinica","Parasitologia","Imunologia","Urinologia","Biosseguranca","Citologia","Histologia","Biologia Molecular","Cardiopneumologia","Electromedicina","Estomatologia","Farmacia","Fisioterapia","Psicologia Clinica","Radiologia e Imagiologia","Nutricao","Sistemas de Informacao e Estatistica em Saude"],
+    "Carreira de Apoio Hospitalar": ["Maqueiro","Secretario Clinico","Vigilante","Condutor de Ambulancia"],
+    "Carreira do Regime Geral": ["Administracao Publica","Contabilidade","Direito","Engenharia Informatica","Gestao de Recursos Humanos"],
+    "Carreira do Trabalhador Social": ["Assistencia Social"]
+  },
+  "MED": {
+    "Ciencias Fisicas e Biologicas - CFB": ["Biologia","Quimica","Fisica","Matematica","Lingua Portuguesa"],
+    "Ciencias Economico-Juridicas - CEJ": ["Economia","Direito","Contabilidade","Matematica","Lingua Portuguesa"],
+    "Ciencias Humanas - CH": ["Historia","Geografia","Filosofia","Lingua Portuguesa","Literatura"],
+    "Artes Visuais": ["Educacao Visual e Plastica","Historia da Arte","Desenho","Lingua Portuguesa"]
+  },
+  "MESCTI": {
+    "Ciencias Exatas": ["Lingua Portuguesa","Biologia","Matematica","Fisica","Quimica","Desenho"],
+    "Ciencias da Saude": ["Lingua Portuguesa","Biologia","Matematica","Quimica","Anatomia","Fisiologia"],
+    "Ciencias Sociais": ["Lingua Portuguesa","Historia","Matematica","Cultura Geral","Direito","Economia","Sociologia","Psicologia"]
+  }
+};
 
-    <label style="font-size:13px;color:var(--muted)">Ciclo / Curso</label>
-    <select id="sel-ciclo" onchange="mudarCiclo()"></select>
+// 3. PERGUNTAS - Formato: [nivel, pergunta, A,B,C,D, certa, exp] | certa: 0=A, 1=B, 2=C, 3=D
+var PERGUNTAS_BLOCOS = {
+  "FUNDAMENTO_ANALISES_CLINICAS": { ciclo:"MINSA", area:"Carreira de Diagnostico e Terapeutica", disciplina:"Fundamento de Analises Clinicas",
+    nivel1: [
+      [1,"O que e o laboratorio de analises clinicas?","Local onde se analisam amostras biologicas para diagnostico","Local onde se vendem medicamentos","Local onde se fazem cirurgias","Local onde se internam doentes",0,"Laboratorio analisa sangue, urina, fezes para ajudar no diagnostico."],
+      [1,"Qual e a principal funcao das analises clinicas?","Ajudar no diagnostico, tratamento e prevencao de doencas","Substituir a consulta medica","Vender medicamentos","Fazer cirurgias",0,"As analises apoiam o medico, nao substituem a consulta."],
+      [1,"Qual e a amostra mais usada no laboratorio?","Sangue","Saliva","Suor","Lagrima",0,"O sangue e a amostra mais pedida."],
+      [1,"O que e o plasma?","Parte liquida do sangue sem celulas, com fibrinogenio","Parte solida do sangue","Globulo vermelho","Globulo branco",0,"Plasma = liquido + fibrinogenio."],
+      [1,"O que e o soro?","Plasma sem fibrinogenio","Plasma com fibrinogenio","Sangue total","Urina filtrada",0,"Quando o sangue coagula, fica o soro."],
+      [1,"Qual e o anticoagulante usado no tubo de hemograma?","EDTA - tubo roxo","Fluoreto - tubo cinza","Citrato - tubo azul","Heparina - tubo verde",0,"EDTA roxo e o tubo do hemograma."],
+      [1,"Qual e a cor do tubo para glicemia?","Cinza - com fluoreto","Roxo - com EDTA","Vermelho - sem anticoagulante","Azul - com citrato",0,"Tubo cinza tem fluoreto."],
+      [1,"Qual e a cor do tubo para coagulacao?","Azul - com citrato","Roxo - com EDTA","Vermelho - sem anticoagulante","Amarelo - com gel",0,"Citrato azul e para TP, TTPa."],
+      [1,"O que e a biosseguranca no laboratorio?","Conjunto de medidas para proteger o tecnico, a amostra e o ambiente","Usar apenas luvas","Lavar as maos 1 vez por dia","Usar bata branca bonita",0,"Biosseguranca = luvas, bata, oculos, descarte correto."],
+      [1,"O que se deve fazer antes de colher sangue?","Lavar as maos e calcar luvas","Comer no laboratorio","Tocar na amostra sem luvas","Usar o mesmo material em 2 doentes",0,"Sempre luvas novas por doente."],
+      [1,"Qual e o primeiro passo na colheita de sangue venoso?","Identificar o doente e confirmar o pedido","Picar logo a veia","Encher o tubo primeiro","Etiquetar depois",0,"Sem identificacao, resultado vai para doente errado."],
+      [1,"Onde se descarta a agulha usada?","Contentor de corto-perfurantes - caixa amarela","Lixo comum","Bacia com agua","Bolso da bata",0,"Agulha nunca vai para lixo comum."],
+      [1,"O que e a amostra biologica?","Material do corpo usado para analise: sangue, urina, fezes","Medicamento","Equipamento","Reagente",0,"Amostra = sangue, urina, fezes, escarro."],
+      [1,"O que e o jejum para analises?","Ficar sem comer por horas antes da colheita, conforme pedido","Nao beber agua nunca","Nao dormir","Nao tomar banho",0,"Glicemia e colesterol pedem jejum de 8 a 12h."],
+      [1,"Qual e a funcao do torniquete na colheita?","Fazer a veia aparecer, apertando acima do local","Parar o sangue para sempre","Doer no doente","Limpar a pele",0,"Torniquete maximo 1 minuto."],
+      [1,"Como se limpa o local da puncao?","Com alcool 70% em movimento circular, de dentro para fora","Com agua suja","Com saliva","Nao se limpa",0,"Alcool 70% circular, esperar secar."],
+      [1,"O que e o hemograma?","Exame que conta e avalia as celulas do sangue","Exame de urina","Exame de fezes","Exame de glicose",0,"Hemograma = globulos, plaquetas."],
+      [1,"O que e a glicemia?","Quantidade de glicose no sangue","Quantidade de gordura no sangue","Quantidade de agua no sangue","Quantidade de ferro no sangue",0,"Glicemia alta = diabetes."],
+      [1,"Qual e o valor normal da glicemia em jejum?","70 a 110 mg/dL","200 a 300 mg/dL","10 a 20 mg/dL","500 a 600 mg/dL",0,"70-110 mg/dL em jejum."],
+      [1,"O que e a urina?","Liquido filtrado pelos rins, eliminado pela bexiga","Sangue limpo","Suor","Saliva",0,"Urina = agua, ureia, sais."],
+      [1,"Qual e o recipiente correto para urina?","Frasco limpo, seco e com tampa","Copo sujo","Saco plastico furado","Garrafa de gasosa usada",0,"Frasco limpo, primeira urina da manha e a melhor."],
+      [1,"O que e a centrifugacao?","Separar partes da amostra usando rotacao rapida","Misturar tudo","Aquecer a amostra","Congelar a amostra",0,"Centrifuga separa plasma das celulas."],
+      [1,"O que se deve fazer se a amostra derramar?","Limpar com lixivia, usar luvas, avisar, seguir biosseguranca","Limpar com a mao sem luvas","Deixar no chao","Provar a amostra",0,"Derrame = risco biologico."],
+      [1,"Qual e o EPI obrigatorio no laboratorio?","Luvas, bata, oculos de protecao e mascara quando preciso","Apenas chinelos","Apenas bone","Nenhum",0,"Sem EPI, nao se trabalha."],
+      [1,"O que e o pedido de analise?","Documento do medico que diz que exames fazer","Receita de bolo","Bilhete de autocarro","Carta de amor",0,"Sem pedido, nao se sabe que exame fazer."]
+    ],
+    nivel2: [], nivel3: [], nivel4: []
+  }
+};
+// Cria automaticamente todas as outras disciplinas do MAPA - para aparecerem na lista com "Brevemente"
+for(var ciclo in MAPA){ for(var area in MAPA[ciclo]){ MAPA[ciclo][area].forEach(function(disc){ var chave=disc.toUpperCase().replace(/ /g,"_").replace(/-/g,"_"); if(!PERGUNTAS_BLOCOS[chave]){ PERGUNTAS_BLOCOS[chave]={ciclo:ciclo,area:area,disciplina:disc,nivel1:[],nivel2:[],nivel3:[],nivel4:[]}; } }); } }
 
-    <label style="font-size:13px;color:var(--muted)">Área</label>
-    <select id="sel-area" onchange="mudarArea()"></select>
-
-    <label style="font-size:13px;color:var(--muted)">Disciplina</label>
-    <select id="sel-disc" onchange="atualizarInfo()"></select>
-
-    <label style="font-size:13px;color:var(--muted);margin-top:8px;display:block">Nível</label>
-    <div class="niveis">
-      <button class="nivel-btn ativo" data-n="1" onclick="escolherNivel(1)">N1<br>Fácil</button>
-      <button class="nivel-btn" data-n="2" onclick="escolherNivel(2)">N2<br>Médio</button>
-      <button class="nivel-btn" data-n="3" onclick="escolherNivel(3)">N3<br>Difícil</button>
-      <button class="nivel-btn" data-n="4" onclick="escolherNivel(4)">N4<br>Exame</button>
-    </div>
-
-    <label style="font-size:13px;color:var(--muted)">Quantas perguntas?</label>
-    <select id="sel-qtd">
-      <option value="10">10 perguntas</option>
-      <option value="15" selected>15 perguntas</option>
-      <option value="20">20 perguntas</option>
-      <option value="30">30 perguntas</option>
-      <option value="50">50 perguntas</option>
-    </select>
-
-    <div id="info-sel" class="card" style="font-size:13px;color:var(--muted);text-align:center">
-      Seleciona para ver quantas perguntas existem
-    </div>
-
-    <button class="btn btn-verde" onclick="iniciarQuiz()">🚀 COMEÇAR QUIZ</button>
-    <button class="btn btn-cinza" onclick="voltarInicio()">⬅️ Voltar</button>
-  </div>
-
-  <!-- TELA QUIZ -->
-  <div id="tela-quiz" class="hidden">
-    <div class="meta-row">
-      <span id="contador">1 / 15</span>
-      <span id="pontos-live"><strong>0</strong> pts</span>
-      <span id="tempo">⏰ 30s</span>
-    </div>
-    <div id="prog-bar-wrap"><div id="prog-bar"></div></div>
-
-    <div id="cab-q" style="font-size:12px;color:var(--muted);margin-bottom:4px"></div>
-    <h2 id="pergunta-texto"></h2>
-    <div id="opcoes-box"></div>
-    <div id="exp-box" class="hidden"></div>
-    <button id="btn-proxima" class="btn btn-verde hidden" onclick="proxima()">PRÓXIMA ➡️</button>
-  </div>
-
-  <!-- TELA FIM -->
-  <div id="tela-fim" class="hidden fade-in">
-    <div id="resultado-final"></div>
-    <button class="btn btn-verde" onclick="jogarOutraVez()">🔄 Jogar Outra Vez</button>
-    <button class="btn btn-azul" onclick="revisarErradas()">📝 Ver Erradas</button>
-    <button class="btn btn-cinza" onclick="voltarInicio()">🏠 Início</button>
-  </div>
-
-  <!-- TELA REVISÃO -->
-  <div id="tela-revisao" class="hidden fade-in">
-    <h2 style="margin-bottom:12px">📝 Revisão das Erradas</h2>
-    <div id="lista-erradas"></div>
-    <button class="btn btn-cinza" onclick="voltarFim()">⬅️ Voltar ao Resultado</button>
-  </div>
-
-  <script src="perguntas.js"></script>
-  <script src="codigos.js"></script>
-  <script src="app.js"></script>
-  <script src="offline.js"></script>
-</body>
-</html>
+// 4. REGRAS DO JOGO + LOGIN + WHATSAPP + OFFLINE - tudo dentro
+var DISC_SELECIONADA="TODAS", PERGUNTAS_FILTRADAS=[], IDX=0, PONTOS=0, TEMPO;
+function contarPerguntas(chave,nivel){ var b=PERGUNTAS_BLOCOS[chave]; if(!b) return 0; var c=0; (b["nivel"+nivel]||[]).forEach(function(q){ if(q[1]) c++; }); return c; }
+function chaveDe(d){ return d.toUpperCase().replace(/ /g,"_").replace(/-/g,"_"); }
+function comprarWhats(){ var nome=document.getElementById("nome").value||"Aluno"; window.open("https://wa.me/"+NUM_WHATS+"?text="+encodeURIComponent("Ola! Quero comprar senha do BIO QUIZ PRO. Nome: "+nome)," _blank"); }
+function atualizarBanner(){ var on=navigator.onLine; document.getElementById("bannerOnline").style.display=on?"block":"none"; document.getElementById("bannerOffline").style.display=on?"none":"block"; }
+window.addEventListener("online",atualizarBanner); window.addEventListener("offline",atualizarBanner);
+function carregarAreas(){ var ciclo=document.getElementById("ciclo").value; var a=document.getElementById("area"); a.innerHTML=Object.keys(MAPA[ciclo]||{}).map(function(x){ return "<option>"+x+"</option>"; }).join(""); carregarDisciplinas(); }
+function carregarDisciplinas(){ var div=document.getElementById("listaDisc"); div.innerHTML=""; var ciclo=document.getElementById("ciclo").value; var area=document.getElementById("area").value; var nivel=document.getElementById("nivel").value; var lista=(MAPA[ciclo]&&MAPA[ciclo][area])||[]; var total=0; lista.forEach(function(d){ total+=contarPerguntas(chaveDe(d),nivel); }); var d0=document.createElement("div"); d0.className="opt sel"; d0.innerHTML="<span>Todas - "+area+"</span><span class='badge'>"+total+" perguntas</span>"; d0.onclick=function(){ selecionar(this,"TODAS"); }; div.appendChild(d0); lista.forEach(function(d){ var chave=chaveDe(d); var n=contarPerguntas(chave,nivel); var el=document.createElement("div"); el.className="opt"; el.innerHTML="<span>"+d+"</span>"+(n>0?"<span class='badge'>"+n+" perguntas</span>":"<span class='badge-empty'>Brevemente</span>"); el.onclick=function(){ if(n===0){ alert("Ainda vazia. Escolhe Fundamento de Analises Clinicas N1."); return; } selecionar(this,chave); }; div.appendChild(el); }); DISC_SELECIONADA="TODAS"; }
+function selecionar(el,chave){ document.querySelectorAll("#listaDisc .opt").forEach(function(o){o.classList.remove("sel")}); el.classList.add("sel"); DISC_SELECIONADA=chave; }
+function entrar(){ var nome=document.getElementById("nome").value.trim(); var senha=document.getElementById("senha").value.trim(); if(!nome){ document.getElementById("msgLogin").innerText="Escreve o teu nome."; return; } var ok=CODIGOS.find(function(c){ return c.senha===senha||c.codigo===senha; }); if(!ok){ document.getElementById("msgLogin").innerText="Senha errada. Clica em Comprar Senha no WhatsApp."; return; } localStorage.setItem("bio_nome",nome); document.getElementById("tela-login").style.display="none"; document.getElementById("tela-escolha").style.display="block"; carregarAreas(); }
+function comecar(){ var ciclo=document.getElementById("ciclo").value; var area=document.getElementById("area").value; var nivel=parseInt(document.getElementById("nivel").value); PERGUNTAS_FILTRADAS=[]; if(DISC_SELECIONADA==="TODAS"){ (MAPA[ciclo][area]||[]).forEach(function(d){ var b=PERGUNTAS_BLOCOS[chaveDe(d)]; (b["nivel"+nivel]||[]).forEach(function(q){ if(q[1]) PERGUNTAS_FILTRADAS.push(q); }); }); } else { var b=PERGUNTAS_BLOCOS[DISC_SELECIONADA]; (b["nivel"+nivel]||[]).forEach(function(q){ if(q[1]) PERGUNTAS_FILTRADAS.push(q); }); } if(PERGUNTAS_FILTRADAS.length===0){ alert("Sem perguntas. Escolhe MINSA > Carreira de Diagnostico e Terapeutica > Fundamento N1."); return; } IDX=0; PONTOS=0; document.getElementById("tela-escolha").style.display="none"; document.getElementById("tela-quiz").style.display="block"; mostrar(); }
+function mostrar(){ var q=PERGUNTAS_FILTRADAS[IDX]; document.getElementById("prog").innerText=(IDX+1)+"/"+PERGUNTAS_FILTRADAS.length; document.getElementById("pergunta").innerText=q[1]; document.getElementById("explicacao").style.display="none"; document.getElementById("btnProx").style.display="none"; var op=document.getElementById("opcoes"); op.innerHTML=""; for(var i=0;i<4;i++){ (function(i){ var d=document.createElement("div"); d.className="optQ"; d.innerText=["A) ","B) ","C) ","D) "][i]+q[2+i]; d.onclick=function(){ clearInterval(TEMPO); if(i===q[6]){ d.classList.add("certo"); PONTOS+=10; } else { d.classList.add("errado"); } document.getElementById("explicacao").innerText="💡 "+q[7]; document.getElementById("explicacao").style.display="block"; document.getElementById("btnProx").style.display="block"; }; op.appendChild(d); })(i); } var t=30; clearInterval(TEMPO); document.getElementById("timer").innerText=t+"s"; TEMPO=setInterval(function(){ t--; document.getElementById("timer").innerText=t+"s"; if(t<=0){ clearInterval(TEMPO); document.getElementById("btnProx").style.display="block"; } },1000); }
+function proxima(){ clearInterval(TEMPO); IDX++; if(IDX>=PERGUNTAS_FILTRADAS.length){ document.getElementById("tela-quiz").style.display="none"; document.getElementById("tela-fim").style.display="block"; document.getElementById("resultado").innerText="Pontos: "+PONTOS+" / "+(PERGUNTAS_FILTRADAS.length*10); } else mostrar(); }
+document.addEventListener("DOMContentLoaded",function(){ atualizarBanner(); var nv=document.getElementById("nivel"); if(nv) nv.addEventListener("change",carregarDisciplinas); var ar=document.getElementById("area"); if(ar) ar.addEventListener("change",carregarDisciplinas); var ci=document.getElementById("ciclo"); if(ci) ci.addEventListener("change",carregarAreas); });
+</script>
+<script>if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }</script>
+</body></html>
