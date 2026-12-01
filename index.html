@@ -1,116 +1,283 @@
-<!DOCTYPE html>
-<html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BIO QUIZ PRO</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#020617">
-<style>body{background:#020617;color:#fff;font-family:Arial;padding:12px;padding-top:36px;max-width:900px;margin:auto;text-align:center}.hidden{display:none}.btn{padding:16px;border-radius:14px;border:0;width:100%;font-size:17px;margin:8px 0;cursor:pointer;font-weight:700}.btn-green{background:#22c55e;color:#fff}.btn-wa{background:#334155;color:#fff}.card{background:#1e293b;border-radius:16px;padding:16px;margin:12px 0;text-align:left}input,select{width:100%;padding:16px;border-radius:14px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:16px;margin:8px 0;box-sizing:border-box}input::placeholder{color:#64748b}.opt{background:#fefce8;color:#111;padding:14px;border-radius:12px;margin:6px 0;display:flex;justify-content:space-between;cursor:pointer}.opt.sel{border:3px solid #22c55e;background:#dcfce7}.badge{background:#22c55e;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px}.badge-empty{background:#64748b;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px}.qbox{background:#fff;color:#111;border-radius:16px;padding:16px;text-align:left}.optQ{background:#f1f5f9;padding:12px;border-radius:12px;margin:8px 0;cursor:pointer}.optQ.certo{background:#bbf7d0}.optQ.errado{background:#fecaca}#timer{color:#dc2626;font-weight:700}#bannerOffline{display:none;background:#b45309;padding:10px;border-radius:10px;margin:8px 0;font-weight:700}#bannerOnline{background:#16a34a;padding:10px;border-radius:10px;margin:8px 0;font-weight:700}.logo{width:140px;height:140px;border-radius:28px;object-fit:cover}</style></head>
+<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BIOMED MASTER PRO - TODAS AS ÁREAS</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#020617;color:#e2e8f0}.top{background:linear-gradient(90deg,#0f172a,#0e7490);padding:14px;text-align:center}.logo{font-size:28px;font-weight:900}.sub{opacity:.8}.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:16px;margin:12px}.mut{color:#94a3b8;font-size:13px}input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:15px}button{width:100%;padding:13px;border:0;border-radius:12px;background:#06b6d4;color:#fff;font-weight:800;font-size:15px;margin-top:8px;cursor:pointer}.ghost{background:#334155}.green{background:#22c55e;color:#000}.hide{display:none}.disciplina{background:#0f172a;padding:13px;border-radius:12px;margin:8px 0;cursor:pointer;border:1px solid #334155}.opt{background:#0f172a;padding:13px;border-radius:12px;margin:8px 0;cursor:pointer;border:1px solid #475569}.opt.correct{background:#16a34a}.opt.wrong{background:#dc2626}.priceBox{display:flex;gap:8px}.price{flex:1;background:#0f172a;border:2px solid #06b6d4;border-radius:14px;padding:10px;text-align:center}.price.promo{border-color:#facc15}.price b{font-size:18px}.wa{background:#25D366;color:#000}.minDiv{border:2px solid #06b6d4;border-radius:16px;padding:14px;margin:14px 0}.areaDiv{border:1px solid #475569;border-radius:12px;padding:12px;margin:10px 0}</style></head>
 <body>
-<div id="bannerOnline">🟢 Online</div><div id="bannerOffline">🟠 Offline — a usar perguntas guardadas</div>
-<img src="logo.png" class="logo" onerror="this.style.display='none'">
-<h1 style="font-size:36px;margin:10px 0">BIO QUIZ PRO</h1><p style="color:#94a3b8">Estuda para MINSA • MED • MESCTI</p>
-<p style="background:#14532d;display:inline-block;padding:6px 14px;border-radius:20px">✅ Funciona offline</p>
+<div class="top"><div class="logo">🧬 BIOMED MASTER PRO</div><div class="sub"><span id="totalGeral">...</span> Perguntas • MINSA • MED • MESCTI • Todas as Áreas</div></div>
 
-<div id="tela-login" class="card"><input id="nome" placeholder="TESTE" value="TESTE"><input id="senha" placeholder="ESCREVE A TUA SENHA / CÓDIGO"><button class="btn btn-green" onclick="entrar()">▶ COMEÇAR A JOGAR</button><p style="text-align:center;color:#94a3b8">Não tens senha?</p><button class="btn btn-wa" onclick="comprarWhats()">💬 COMPRAR SENHA NO WHATSAPP</button><p id="msgLogin" style="color:#fca5a5;text-align:center"></p><p style="text-align:center;color:#64748b;font-size:13px">1ª vez: abre com internet para descarregar as perguntas.<br>Depois podes jogar offline à vontade.</p></div>
+<div id="login" class="card"><h2>🔐 Acesso da Aluna</h2><input id="codigoInput" placeholder="Ex: BIO-XXXX-30D-X"><button onclick="entrar()">Entrar no APP →</button><button class="ghost" onclick="document.getElementById('admLogin').classList.toggle('hide')">⚙️ Sou ADM</button><div id="admLogin" class="hide"><input id="senhaADM" type="password" placeholder="Senha ADM"><button onclick="entrarADM()">Entrar no Painel ADM</button></div><div style="margin-top:14px"><div class="mut" style="text-align:center;margin-bottom:8px">💰 PLANOS:</div><div class="priceBox"><div class="price"><div>🎓 Universitário</div><b>4.000 Kz</b><div class="mut">/mês</div></div><div class="price"><div>👤 Singular</div><b>3.500 Kz</b><div class="mut">/mês</div></div><div class="price promo"><div>⭐ Meu Aluno</div><b>2.000 Kz</b><div class="mut">SUPER PROMO</div></div></div></div><button class="wa" onclick="window.open('https://wa.me/244923000000?text=Ol%C3%A1%20quero%20comprar%20o%20BIOMED%20MASTER%20PRO')">💬 Não tens código? Compra já no WhatsApp</button></div>
 
-<div id="tela-escolha" class="card hidden"><h2>📚 Escolhe o que estudar</h2><label>Ciclo</label><select id="ciclo"><option>MINSA</option><option>MED</option><option>MESCTI</option></select><label>Área / Carreira</label><select id="area"></select><label>Disciplina</label><div id="listaDisc"></div><label>Nível</label><select id="nivel"><option value="1">1 - Fácil</option><option value="2">2 - Médio</option><option value="3">3 - Difícil</option><option value="4">4 - Exame</option></select><button class="btn btn-green" onclick="comecar()">🚀 COMEÇAR QUIZ</button></div>
+<div id="home" class="card hide"><h2 id="saudacao">Olá 👋</h2><p class="mut" id="infoCodigo"></p><div id="listaCiclos"></div><button class="ghost" onclick="sair()">Sair</button></div>
+<div id="discs" class="card hide"><button class="ghost" onclick="voltarHome()">← Voltar</button><h2 id="tituloCiclo"></h2><div id="listaDiscs"></div></div>
+<div id="niveis" class="card hide"><button class="ghost" onclick="voltarHome()">← Voltar</button><h2 id="tituloDisc"></h2><p class="mut">Escolhe o nível. Nível 1 = base, Nível 4 = Exame.</p><div id="listaNiveis"></div></div>
+<div id="quiz" class="card hide"><div style="display:flex;justify-content:space-between"><span id="quizInfo"></span><span id="timer" style="font-weight:900;color:#facc15">⏱ 60:00</span></div><div style="background:#334155;height:8px;border-radius:99px;margin:10px 0"><div id="barra" style="height:8px;background:#06b6d4;border-radius:99px;width:0%"></div></div><h3 id="perguntaTxt"></h3><div id="opcoes"></div><div id="explicacao" class="card hide" style="background:#064e3b"></div><button id="btnProx" class="hide" onclick="proxima()">Próxima →</button><button class="ghost" onclick="sairQuiz()">Sair do Quiz</button></div>
+<div id="resultado" class="card hide"><h2 id="resTitulo"></h2><p id="resDetalhe"></p><div id="resRanking"></div><button onclick="voltarHome()">← Voltar</button><button class="ghost" onclick="irInicio()">🏠 Ir para início</button></div>
 
-<div id="tela-quiz" class="card hidden"><div style="display:flex;justify-content:space-between"><span id="prog"></span><span id="timer"></span></div><div class="qbox"><h2 id="pergunta"></h2><div id="opcoes"></div><p id="explicacao" style="background:#fef9c3;padding:10px;border-radius:10px;display:none"></p><button class="btn btn-green" id="btnProx" style="display:none" onclick="proxima()">Próxima ➡</button></div></div>
-
-<div id="tela-fim" class="card hidden"><h2>🏆 Fim!</h2><p id="resultado"></p><button class="btn btn-green" onclick="location.reload()">Jogar outra vez</button></div>
+<div id="admArea" class="card hide"><h2>⚙️ Painel ADM</h2><p class="mut" id="totalQ"></p><button class="ghost" onclick="mostrarContagemNoConsole()">📊 Ver Contagem Real por Disciplina / Nível</button><div id="contagemDetalhe" class="card hide" style="background:#0f172a"></div><h3>🔑 Gerar Código</h3><select id="tipoPlano"><option value="Universitario">Universitário - 4.000 Kz</option><option value="Singular">Singular - 3.500 Kz</option><option value="Meu Aluno PROMO">Meu Aluno PROMO - 2.000 Kz</option></select><input id="nomeAluna" placeholder="Nome da aluna"><button class="green" onclick="gerarSenha()">+ Gerar Código</button><div id="novaSenha" class="mut"></div><div id="listaSenhas"></div><p class="mut">⚠️ Para funcionar noutro telefone, copia para CODIGOS_FIXOS no código.</p><hr><h2>➕ Adicionar Pergunta</h2><label>Área</label><select id="admAreaSel" onchange="atualizarDiscADM()"></select><label>Disciplina</label><select id="admDiscSel" onchange="atualizarNumeroADM()"></select><label>Nível</label><select id="admNivel" onchange="atualizarNumeroADM()"><option value="Nivel1">🟢 Nível 1</option><option value="Nivel2">🟡 Nível 2</option><option value="Nivel3">🔴 Nível 3</option><option value="Nivel4">🏆 Nível 4 - Exame</option></select><label>Nº automático</label><input id="admNumero" readonly style="background:#22c55e;color:#000;font-weight:900;text-align:center"><label>Pergunta</label><input id="admPerg"><label>A</label><input id="admA"><label>B</label><input id="admB"><label>C</label><input id="admC"><label>D</label><input id="admD"><label>Correta?</label><select id="admCorreta"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select><label>Explicação</label><input id="admExp"><button onclick="adicionarPerguntaADM()">💾 Guardar + Exportar Automaticamente</button><div id="exportBox" class="card hide" style="background:#0f172a"><div class="mut">✅ Exportação - cola na caixa certa:</div><textarea id="exportTxt" rows="4" style="width:100%;background:#000;color:#22c55e;padding:10px;border-radius:10px;margin-top:10px"></textarea><button onclick="copiarExport()">📋 Copiar Exportação</button></div><div id="listaCustom" class="mut" style="margin-top:10px"></div><button class="ghost" onclick="exportarTodas()">📦 Exportar TODAS de uma vez</button><button class="ghost" onclick="voltarHome()">← Sair do ADM</button></div>
 
 <script>
-// ============ TUDO DENTRO DO INDEX - v34 ============
-// 1. SENHAS - muda aqui as tuas senhas
-var CODIGOS = [{senha:"Manuelpombal#1990",codigo:"Pombal@2022"},{senha:"TESTE",codigo:"TESTE"},{senha:"1234",codigo:"1234"}];
-var NUM_WHATS = "244950379385"; // << MUDA PELO TEU NUMERO: 244 + numero, sem + e sem espacos
-
-// 2. MAPA COMPLETO - TODAS AS DISCIPLINAS DENTRO - OFICIAL
-var MAPA = {
-  "MINSA": {
-    "Carreira Medica": ["Medicina Geral","Medicina Interna","Pediatria","Ginecologia-Obstetricia","Cirurgia Geral","Anestesiologia","Ortopedia"],
-    "Carreira de Enfermagem": ["Sinais Vitais","Calculos de Medicamentos","Suporte Basico de Vida","Banho no Leito","Cuidados ao Paciente Acamado","Infeccoes Intra-Hospitalares","Cuidados de Enfermagem em Patologias Cirurgicas","Enfermagem e Cuidados Obstetricos","Fundamentos de Enfermagem"],
-    "Carreira de Diagnostico e Terapeutica": ["Fundamento de Analises Clinicas","Hematologia","Bioquimica Clinica","Microbiologia Clinica","Parasitologia","Imunologia","Urinologia","Biosseguranca","Citologia","Histologia","Biologia Molecular","Cardiopneumologia","Electromedicina","Estomatologia","Farmacia","Fisioterapia","Psicologia Clinica","Radiologia e Imagiologia","Nutricao","Sistemas de Informacao e Estatistica em Saude"],
-    "Carreira de Apoio Hospitalar": ["Maqueiro","Secretario Clinico","Vigilante","Condutor de Ambulancia"],
-    "Carreira do Regime Geral": ["Administracao Publica","Contabilidade","Direito","Engenharia Informatica","Gestao de Recursos Humanos"],
-    "Carreira do Trabalhador Social": ["Assistencia Social"]
-  },
-  "MED": {
-    "Ciencias Fisicas e Biologicas - CFB": ["Biologia","Quimica","Fisica","Matematica","Lingua Portuguesa"],
-    "Ciencias Economico-Juridicas - CEJ": ["Economia","Direito","Contabilidade","Matematica","Lingua Portuguesa"],
-    "Ciencias Humanas - CH": ["Historia","Geografia","Filosofia","Lingua Portuguesa","Literatura"],
-    "Artes Visuais": ["Educacao Visual e Plastica","Historia da Arte","Desenho","Lingua Portuguesa"]
-  },
-  "MESCTI": {
-    "Ciencias Exatas": ["Lingua Portuguesa","Biologia","Matematica","Fisica","Quimica","Desenho"],
-    "Ciencias da Saude": ["Lingua Portuguesa","Biologia","Matematica","Quimica","Anatomia","Fisiologia"],
-    "Ciencias Sociais": ["Lingua Portuguesa","Historia","Matematica","Cultura Geral","Direito","Economia","Sociologia","Psicologia"]
-  }
-};
-
-// 3. PERGUNTAS - Formato: [nivel, pergunta, A,B,C,D, certa, exp] | certa: 0=A, 1=B, 2=C, 3=D
-var PERGUNTAS_BLOCOS = {
-  "FUNDAMENTO_ANALISES_CLINICAS": { ciclo:"MINSA", area:"Carreira de Diagnostico e Terapeutica", disciplina:"Fundamento de Analises Clinicas",
-    nivel1: [
-      [1,"O que e o laboratorio de analises clinicas?","Local onde se analisam amostras biologicas para diagnostico","Local onde se vendem medicamentos","Local onde se fazem cirurgias","Local onde se internam doentes",0,"Laboratorio analisa sangue, urina, fezes para ajudar no diagnostico."],
-      [1,"Qual e a principal funcao das analises clinicas?","Ajudar no diagnostico, tratamento e prevencao de doencas","Substituir a consulta medica","Vender medicamentos","Fazer cirurgias",0,"As analises apoiam o medico, nao substituem a consulta."],
-      [1,"Qual e a amostra mais usada no laboratorio?","Sangue","Saliva","Suor","Lagrima",0,"O sangue e a amostra mais pedida."],
-      [1,"O que e o plasma?","Parte liquida do sangue sem celulas, com fibrinogenio","Parte solida do sangue","Globulo vermelho","Globulo branco",0,"Plasma = liquido + fibrinogenio."],
-      [1,"O que e o soro?","Plasma sem fibrinogenio","Plasma com fibrinogenio","Sangue total","Urina filtrada",0,"Quando o sangue coagula, fica o soro."],
-      [1,"Qual e o anticoagulante usado no tubo de hemograma?","EDTA - tubo roxo","Fluoreto - tubo cinza","Citrato - tubo azul","Heparina - tubo verde",0,"EDTA roxo e o tubo do hemograma."],
-      [1,"Qual e a cor do tubo para glicemia?","Cinza - com fluoreto","Roxo - com EDTA","Vermelho - sem anticoagulante","Azul - com citrato",0,"Tubo cinza tem fluoreto."],
-      [1,"Qual e a cor do tubo para coagulacao?","Azul - com citrato","Roxo - com EDTA","Vermelho - sem anticoagulante","Amarelo - com gel",0,"Citrato azul e para TP, TTPa."],
-      [1,"O que e a biosseguranca no laboratorio?","Conjunto de medidas para proteger o tecnico, a amostra e o ambiente","Usar apenas luvas","Lavar as maos 1 vez por dia","Usar bata branca bonita",0,"Biosseguranca = luvas, bata, oculos, descarte correto."],
-      [1,"O que se deve fazer antes de colher sangue?","Lavar as maos e calcar luvas","Comer no laboratorio","Tocar na amostra sem luvas","Usar o mesmo material em 2 doentes",0,"Sempre luvas novas por doente."],
-      [1,"Qual e o primeiro passo na colheita de sangue venoso?","Identificar o doente e confirmar o pedido","Picar logo a veia","Encher o tubo primeiro","Etiquetar depois",0,"Sem identificacao, resultado vai para doente errado."],
-      [1,"Onde se descarta a agulha usada?","Contentor de corto-perfurantes - caixa amarela","Lixo comum","Bacia com agua","Bolso da bata",0,"Agulha nunca vai para lixo comum."],
-      [1,"O que e a amostra biologica?","Material do corpo usado para analise: sangue, urina, fezes","Medicamento","Equipamento","Reagente",0,"Amostra = sangue, urina, fezes, escarro."],
-      [1,"O que e o jejum para analises?","Ficar sem comer por horas antes da colheita, conforme pedido","Nao beber agua nunca","Nao dormir","Nao tomar banho",0,"Glicemia e colesterol pedem jejum de 8 a 12h."],
-      [1,"Qual e a funcao do torniquete na colheita?","Fazer a veia aparecer, apertando acima do local","Parar o sangue para sempre","Doer no doente","Limpar a pele",0,"Torniquete maximo 1 minuto."],
-      [1,"Como se limpa o local da puncao?","Com alcool 70% em movimento circular, de dentro para fora","Com agua suja","Com saliva","Nao se limpa",0,"Alcool 70% circular, esperar secar."],
-      [1,"O que e o hemograma?","Exame que conta e avalia as celulas do sangue","Exame de urina","Exame de fezes","Exame de glicose",0,"Hemograma = globulos, plaquetas."],
-      [1,"O que e a glicemia?","Quantidade de glicose no sangue","Quantidade de gordura no sangue","Quantidade de agua no sangue","Quantidade de ferro no sangue",0,"Glicemia alta = diabetes."],
-      [1,"Qual e o valor normal da glicemia em jejum?","70 a 110 mg/dL","200 a 300 mg/dL","10 a 20 mg/dL","500 a 600 mg/dL",0,"70-110 mg/dL em jejum."],
-      [1,"O que e a urina?","Liquido filtrado pelos rins, eliminado pela bexiga","Sangue limpo","Suor","Saliva",0,"Urina = agua, ureia, sais."],
-      [1,"Qual e o recipiente correto para urina?","Frasco limpo, seco e com tampa","Copo sujo","Saco plastico furado","Garrafa de gasosa usada",0,"Frasco limpo, primeira urina da manha e a melhor."],
-      [1,"O que e a centrifugacao?","Separar partes da amostra usando rotacao rapida","Misturar tudo","Aquecer a amostra","Congelar a amostra",0,"Centrifuga separa plasma das celulas."],
-      [1,"O que se deve fazer se a amostra derramar?","Limpar com lixivia, usar luvas, avisar, seguir biosseguranca","Limpar com a mao sem luvas","Deixar no chao","Provar a amostra",0,"Derrame = risco biologico."],
-      [1,"Qual e o EPI obrigatorio no laboratorio?","Luvas, bata, oculos de protecao e mascara quando preciso","Apenas chinelos","Apenas bone","Nenhum",0,"Sem EPI, nao se trabalha."],
-      [1,"O que e o pedido de analise?","Documento do medico que diz que exames fazer","Receita de bolo","Bilhete de autocarro","Carta de amor",0,"Sem pedido, nao se sabe que exame fazer."]
-    ],
-    nivel2: [], nivel3: [], nivel4: []
-  }
-};
-// Cria automaticamente todas as outras disciplinas do MAPA - para aparecerem na lista com "Brevemente"
-for(var ciclo in MAPA){ for(var area in MAPA[ciclo]){ MAPA[ciclo][area].forEach(function(disc){ var chave=disc.toUpperCase().replace(/ /g,"_").replace(/-/g,"_"); if(!PERGUNTAS_BLOCOS[chave]){ PERGUNTAS_BLOCOS[chave]={ciclo:ciclo,area:area,disciplina:disc,nivel1:[],nivel2:[],nivel3:[],nivel4:[]}; } }); } }
-
-// 4. REGRAS DO JOGO + LOGIN + WHATSAPP + OFFLINE - tudo dentro
-var DISC_SELECIONADA="TODAS", PERGUNTAS_FILTRADAS=[], IDX=0, PONTOS=0, TEMPO;
-function contarPerguntas(chave,nivel){ var b=PERGUNTAS_BLOCOS[chave]; if(!b) return 0; var c=0; (b["nivel"+nivel]||[]).forEach(function(q){ if(q[1]) c++; }); return c; }
-function chaveDe(d){ return d.toUpperCase().replace(/ /g,"_").replace(/-/g,"_"); }
-function comprarWhats(){ var nome=document.getElementById("nome").value||"Aluno"; window.open("https://wa.me/"+NUM_WHATS+"?text="+encodeURIComponent("Ola! Quero comprar senha do BIO QUIZ PRO. Nome: "+nome)," _blank"); }
-function atualizarBanner(){ var on=navigator.onLine; document.getElementById("bannerOnline").style.display=on?"block":"none"; document.getElementById("bannerOffline").style.display=on?"none":"block"; }
-window.addEventListener("online",atualizarBanner); window.addEventListener("offline",atualizarBanner);
-function carregarAreas(){ var ciclo=document.getElementById("ciclo").value; var a=document.getElementById("area"); a.innerHTML=Object.keys(MAPA[ciclo]||{}).map(function(x){ return "<option>"+x+"</option>"; }).join(""); carregarDisciplinas(); }
-function carregarDisciplinas(){ var div=document.getElementById("listaDisc"); div.innerHTML=""; var ciclo=document.getElementById("ciclo").value; var area=document.getElementById("area").value; var nivel=document.getElementById("nivel").value; var lista=(MAPA[ciclo]&&MAPA[ciclo][area])||[]; var total=0; lista.forEach(function(d){ total+=contarPerguntas(chaveDe(d),nivel); }); var d0=document.createElement("div"); d0.className="opt sel"; d0.innerHTML="<span>Todas - "+area+"</span><span class='badge'>"+total+" perguntas</span>"; d0.onclick=function(){ selecionar(this,"TODAS"); }; div.appendChild(d0); lista.forEach(function(d){ var chave=chaveDe(d); var n=contarPerguntas(chave,nivel); var el=document.createElement("div"); el.className="opt"; el.innerHTML="<span>"+d+"</span>"+(n>0?"<span class='badge'>"+n+" perguntas</span>":"<span class='badge-empty'>Brevemente</span>"); el.onclick=function(){ if(n===0){ alert("Ainda vazia. Escolhe Fundamento de Analises Clinicas N1."); return; } selecionar(this,chave); }; div.appendChild(el); }); DISC_SELECIONADA="TODAS"; }
-function selecionar(el,chave){ document.querySelectorAll("#listaDisc .opt").forEach(function(o){o.classList.remove("sel")}); el.classList.add("sel"); DISC_SELECIONADA=chave; }
-function entrar(){
-  var nome=document.getElementById("nome").value.trim();
-  var senha=document.getElementById("senha").value.trim().toUpperCase();
-  if(!nome){ document.getElementById("msgLogin").innerText="Escreve o teu nome."; return; }
-  var ok=false;
-  for(var i=0;i<CODIGOS.length;i++){
-    var s1=(CODIGOS[i].senha||"").toUpperCase();
-    var s2=(CODIGOS[i].codigo||"").toUpperCase();
-    if(senha===s1||senha===s2){ ok=true; break; }
-  }
-  if(!ok){ document.getElementById("msgLogin").innerText="Senha errada. Tenta TESTE em maiusculas."; return; }
-  localStorage.setItem("bio_nome",nome);
-  document.getElementById("tela-login").style.display="none";
-  document.getElementById("tela-escolha").style.display="block";
-  carregarAreas();
+// ============================================================
+// AMBIENTE LIMPO - TODAS AS ÁREAS - PRONTO A COLAR
+// FORMATO: ["Pergunta","A","B","C","D",0,"Explicação","Disciplina","NivelX"],
+// 0=A, 1=B, 2=C, 3=D
+// ============================================================
+const ESTRUTURA={
+"MINSA - Concurso Público":{
+"Análises Clínicas - MINSA":["Hematologia","Bioquimica Clinica","Microbiologia","Parasitologia","Imunologia","Urinologia","Fundamento de Analises Clinicas","Biossegurança","Controlo de Qualidade","Cultura Geral MINSA","Ética e Deontologia","Língua Portuguesa MINSA","Matemática / Raciocínio Lógico","História e Geografia de Angola","Informática"],
+"Enfermagem - MINSA":["Anatomia","Fisiologia","Farmacologia","Enfermagem Médico-Cirúrgica","Saúde Materno-Infantil","Saúde Pública","Ética e Deontologia","Cultura Geral MINSA"],
+"Farmácia - MINSA":["Farmacologia","Bioquimica Clinica","Microbiologia","Gestão Farmacêutica","Cultura Geral MINSA"]
+},
+"MED - Ensino Médio Técnico de Saúde":{
+"Análises Clínicas - MED":["Hematologia","Bioquimica Clinica","Microbiologia","Parasitologia","Imunologia","Urinologia","Fundamento de Analises Clinicas","Biossegurança","Controlo de Qualidade","Técnicas Laboratoriais","Anatomia e Fisiologia Humana","Patologia","Semiologia","Ética e Deontologia","Saúde Comunitária"],
+"Enfermagem - MED":["Anatomia","Fisiologia","Farmacologia","Enfermagem Médico-Cirúrgica","Saúde Materno-Infantil","Saúde Pública","Ética e Deontologia","Técnicas de Enfermagem"],
+"Farmácia - MED":["Farmacologia","Bioquimica Clinica","Microbiologia","Gestão Farmacêutica","Técnicas Farmacêuticas","Ética e Deontologia"]
+},
+"MESCTI - Ensino Superior, Ciências e Tecnologias":{
+"1º Ano - Licenciatura":["Anatomia","Fisiologia","Biologia Celular","Bioquímica Geral","Química Geral","Histologia","Genética","Língua Portuguesa Universitária","Inglês Técnico","Informática"],
+"2º Ano - Licenciatura":["Hematologia","Bioquimica Clinica","Microbiologia","Parasitologia","Imunologia","Urinologia","Patologia Geral","Bioestatística","Metodologia de Investigação"],
+"3º Ano - Licenciatura":["Hematologia Avançada","Bioquimica Clinica Avançada","Microbiologia Avançada","Imunologia Avançada","Parasitologia Avançada","Citologia","Biologia Molecular","Epidemiologia","Toxicologia","Nutrição"],
+"4º Ano - Licenciatura / Final":["Fundamento de Analises Clinicas","Gestão Laboratorial","Controlo de Qualidade","Biossegurança","Saúde Pública","Saúde Ambiental","Ética e Bioética","Investigação Científica","Estágio - Casos Práticos"]
 }
-  function comecar(){ var ciclo=document.getElementById("ciclo").value; var area=document.getElementById("area").value; var nivel=parseInt(document.getElementById("nivel").value); PERGUNTAS_FILTRADAS=[]; if(DISC_SELECIONADA==="TODAS"){ (MAPA[ciclo][area]||[]).forEach(function(d){ var b=PERGUNTAS_BLOCOS[chaveDe(d)]; (b["nivel"+nivel]||[]).forEach(function(q){ if(q[1]) PERGUNTAS_FILTRADAS.push(q); }); }); } else { var b=PERGUNTAS_BLOCOS[DISC_SELECIONADA]; (b["nivel"+nivel]||[]).forEach(function(q){ if(q[1]) PERGUNTAS_FILTRADAS.push(q); }); } if(PERGUNTAS_FILTRADAS.length===0){ alert("Sem perguntas. Escolhe MINSA > Carreira de Diagnostico e Terapeutica > Fundamento N1."); return; } IDX=0; PONTOS=0; document.getElementById("tela-escolha").style.display="none"; document.getElementById("tela-quiz").style.display="block"; mostrar(); }
-function mostrar(){ var q=PERGUNTAS_FILTRADAS[IDX]; document.getElementById("prog").innerText=(IDX+1)+"/"+PERGUNTAS_FILTRADAS.length; document.getElementById("pergunta").innerText=q[1]; document.getElementById("explicacao").style.display="none"; document.getElementById("btnProx").style.display="none"; var op=document.getElementById("opcoes"); op.innerHTML=""; for(var i=0;i<4;i++){ (function(i){ var d=document.createElement("div"); d.className="optQ"; d.innerText=["A) ","B) ","C) ","D) "][i]+q[2+i]; d.onclick=function(){ clearInterval(TEMPO); if(i===q[6]){ d.classList.add("certo"); PONTOS+=10; } else { d.classList.add("errado"); } document.getElementById("explicacao").innerText="💡 "+q[7]; document.getElementById("explicacao").style.display="block"; document.getElementById("btnProx").style.display="block"; }; op.appendChild(d); })(i); } var t=30; clearInterval(TEMPO); document.getElementById("timer").innerText=t+"s"; TEMPO=setInterval(function(){ t--; document.getElementById("timer").innerText=t+"s"; if(t<=0){ clearInterval(TEMPO); document.getElementById("btnProx").style.display="block"; } },1000); }
-function proxima(){ clearInterval(TEMPO); IDX++; if(IDX>=PERGUNTAS_FILTRADAS.length){ document.getElementById("tela-quiz").style.display="none"; document.getElementById("tela-fim").style.display="block"; document.getElementById("resultado").innerText="Pontos: "+PONTOS+" / "+(PERGUNTAS_FILTRADAS.length*10); } else mostrar(); }
-document.addEventListener("DOMContentLoaded",function(){ atualizarBanner(); var nv=document.getElementById("nivel"); if(nv) nv.addEventListener("change",carregarDisciplinas); var ar=document.getElementById("area"); if(ar) ar.addEventListener("change",carregarDisciplinas); var ci=document.getElementById("ciclo"); if(ci) ci.addEventListener("change",carregarAreas); });
-</script>
-<script>if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }</script>
-</body></html>
+};
+
+const CODIGOS_FIXOS=[
+  {codigo:"BIO-POMBAL-30D-A", plano:"Meu Aluno PROMO", nome:"Aluna 1"},
+  {codigo:"BIO-2026-30D-B", plano:"Singular", nome:"Aluna 2"},
+  {codigo:"BIO-TESTE-30D-C", plano:"Teste", nome:"Aluna Teste"},
+  // cola aqui novas senhas fixas - {codigo:"BIO-NOME-30D-X", plano:"Meu Aluno PROMO", nome:"Nome"},
+];
+const SENHA_ADM="Manuelpombal#1990";
+
+// ============================================================
+// ===== BANCO PRINCIPAL - ANÁLISES CLÍNICAS - 15 DISCIPLINAS =====
+// Estas são as que já têm 5 perguntas de exemplo no Nivel1
+// As outras áreas abaixo estão vazias, prontas a colar
+// ============================================================
+const Hematologia_Nivel1=[
+["Qual é a função principal da hemoglobina?","Transportar oxigénio","Produzir insulina","Combater vírus","Filtrar urina",0,"Hemoglobina transporta O2.","Hematologia","Nivel1"],
+["Valor normal de hemoglobina na mulher?","12-16 g/dL","5-7 g/dL","20-25 g/dL","2-4 g/dL",0,"Mulher 12-16, Homem 13-17.","Hematologia","Nivel1"],
+["Qual leucócito aumenta na alergia?","Eosinófilo","Neutrófilo","Monócito","Plaqueta",0,"Eosinofilia = alergia.","Hematologia","Nivel1"],
+["O que é anemia ferropriva?","Falta de ferro","Falta de cálcio","Excesso de ferro","Falta de água",0,"Ferro baixo = hemoglobina baixa.","Hematologia","Nivel1"],
+["Qual tubo usa EDTA para hemograma?","Tampa roxa","Tampa vermelha","Tampa azul","Tampa cinzenta",0,"EDTA = hemograma, tampa roxa.","Hematologia","Nivel1"],
+// cola aqui - Hematologia Nivel1 restantes até 25
+];
+const Hematologia_Nivel2=[ // cola aqui - Hematologia Nivel2 ];
+const Hematologia_Nivel3=[ // cola aqui - Hematologia Nivel3 ];
+const Hematologia_Nivel4=[ // cola aqui - Hematologia Nivel4 - Exame ];
+const Bioquimica_Nivel1=[
+["Qual exame mede glicose?","Glicemia","Ureia","Creatinina","Hemograma",0,"Glicemia jejum 70-99.","Bioquimica Clinica","Nivel1"],
+["Valor normal glicemia jejum?","70-99 mg/dL","200-300 mg/dL","10-20 mg/dL","500 mg/dL",0,"Acima 126 = diabetes.","Bioquimica Clinica","Nivel1"],
+["Qual órgão produz insulina?","Pâncreas","Fígado","Rim","Baço",0,"Células beta.","Bioquimica Clinica","Nivel1"],
+["O que é LDL?","Mau colesterol","Bom colesterol","Açúcar","Vitamina",0,"LDL alto = risco.","Bioquimica Clinica","Nivel1"],
+["Jejum para glicemia?","8-12 horas","1 hora","24 horas","Sem jejum",0,"8-12h.","Bioquimica Clinica","Nivel1"],
+// cola aqui - Bioquimica Nivel1 restantes
+];
+const Bioquimica_Nivel2=[ // cola aqui ];
+const Bioquimica_Nivel3=[ // cola aqui ];
+const Bioquimica_Nivel4=[ // cola aqui - Exame ];
+const Microbiologia_Nivel1=[
+["Qual bactéria causa tuberculose?","Mycobacterium tuberculosis","Staphylococcus aureus","E. coli","Salmonella",0,"BK.","Microbiologia","Nivel1"],
+["Gram positivo fica?","Roxo","Rosa","Verde","Amarelo",0,"Gram + roxo.","Microbiologia","Nivel1"],
+["Meio para urocultura?","CLED / MacConkey","Ágar sangue só","Sabouraud","Tiossulfato",0,"CLED.","Microbiologia","Nivel1"],
+["O que é cultura?","Crescimento de microrganismos","Exame de sangue","Exame de urina","Raio X",0,"Isola agente.","Microbiologia","Nivel1"],
+["O que é antibiograma?","Teste de sensibilidade ao antibiótico","Exame de urina","Teste de gravidez","Exame de sangue",0,"Vê qual antibiótico funciona.","Microbiologia","Nivel1"],
+// cola aqui - Microbiologia Nivel1 restantes
+];
+const Microbiologia_Nivel2=[ // cola aqui ]; const Microbiologia_Nivel3=[ // cola aqui ]; const Microbiologia_Nivel4=[ // cola aqui - Exame ];
+const Parasitologia_Nivel1=[
+["Qual parasita causa malária?","Plasmodium","Giardia","Ascaris","Entamoeba",0,"Anopheles.","Parasitologia","Nivel1"],
+["Exame diagnostica malária?","Gota espessa","Hemograma","Glicemia","Ureia",0,"Gota espessa.","Parasitologia","Nivel1"],
+["Giardia afeta?","Intestino","Pulmão","Coração","Rim",0,"Diarreia.","Parasitologia","Nivel1"],
+["Ascaris é?","Verme intestinal","Bactéria","Vírus","Fungo",0,"Lombriga.","Parasitologia","Nivel1"],
+["Qual parasita causa amebíase?","Entamoeba histolytica","Plasmodium","Giardia","Taenia",0,"Diarreia com sangue.","Parasitologia","Nivel1"],
+// cola aqui - Parasitologia Nivel1 restantes
+];
+const Parasitologia_Nivel2=[ // cola aqui ]; const Parasitologia_Nivel3=[ // cola aqui ]; const Parasitologia_Nivel4=[ // cola aqui - Exame ];
+const Imunologia_Nivel1=[
+["Anticorpo primeiro?","IgM","IgG","IgA","IgE",0,"IgM = aguda.","Imunologia","Nivel1"],
+["IgE aumenta em?","Alergia","Diabetes","Anemia","Fratura",0,"Alergia.","Imunologia","Nivel1"],
+["O que é vacina?","Imunização que cria memória","Antibiótico","Analgésico","Vitamina",0,"Treina imune.","Imunologia","Nivel1"],
+["Teste rápido HIV detecta?","Anticorpos","Glicose","Ferro","Cálcio",0,"Anticorpos.","Imunologia","Nivel1"],
+["O que é anticorpo?","Proteína que defende o corpo","Bactéria","Vírus","Hormona",0,"Linfócito B.","Imunologia","Nivel1"],
+// cola aqui - Imunologia Nivel1 restantes
+];
+const Imunologia_Nivel2=[ // cola aqui ]; const Imunologia_Nivel3=[ // cola aqui ]; const Imunologia_Nivel4=[ // cola aqui - Exame ];
+const Urinologia_Nivel1=[
+["Cor normal urina?","Amarelo claro","Vermelho","Preto","Azul",0,"Urobilina.","Urinologia","Nivel1"],
+["Proteína na urina?","Proteinúria","Glicosúria","Hematúria","Piúria",0,"Renal.","Urinologia","Nivel1"],
+["pH normal urina?","4,5 - 8,0","1 - 2","10 - 12","0",0,"Ligeiramente ácida.","Urinologia","Nivel1"],
+["Sangue na urina?","Hematúria","Proteinúria","Glicosúria","Piúria",0,"Sangue.","Urinologia","Nivel1"],
+["Exame urina tipo I?","Urina II / EAS","Hemograma","Glicemia","Urocultura",0,"EAS.","Urinologia","Nivel1"],
+// cola aqui - Urinologia Nivel1 restantes
+];
+const Urinologia_Nivel2=[ // cola aqui ]; const Urinologia_Nivel3=[ // cola aqui ]; const Urinologia_Nivel4=[ // cola aqui - Exame ];
+const Fundamento_Nivel1=[
+["Tubo EDTA?","Tampa roxa","Tampa vermelha","Tampa azul","Tampa cinzenta",0,"Hemograma.","Fundamento de Analises Clinicas","Nivel1"],
+["Jejum glicemia?","8-12 horas","1 hora","24 horas","Sem jejum",0,"8-12h.","Fundamento de Analises Clinicas","Nivel1"],
+["Antes de colher sangue?","Identificar o paciente","Dar comida","Dar água","Dormir",0,"Evita troca.","Fundamento de Analises Clinicas","Nivel1"],
+["O que é amostra?","Material colhido para exame","Remédio","Vacina","Resultado",0,"Sangue, urina.","Fundamento de Analises Clinicas","Nivel1"],
+["Primeiro passo laboratório?","Receção e identificação da amostra","Deitar fora","Dar resultado","Lavar mãos",0,"Sem identificação, sem exame.","Fundamento de Analises Clinicas","Nivel1"],
+// cola aqui - Fundamento Nivel1 restantes
+];
+const Fundamento_Nivel2=[ // cola aqui ]; const Fundamento_Nivel3=[ // cola aqui ]; const Fundamento_Nivel4=[ // cola aqui - Exame ];
+const Biosseguranca_Nivel1=[
+["O que é EPI?","Equipamento de Proteção Individual","Exame de sangue","Máquina","Remédio",0,"Luvas, bata.","Biossegurança","Nivel1"],
+["Depois de picar agulha?","Lavar e notificar","Esconder","Continuar","Lixo comum",0,"Notificar.","Biossegurança","Nivel1"],
+["Onde deitar agulha?","Contentor de corto-perfurantes","Lixo comum","Chão","Bolso",0,"Contentor.","Biossegurança","Nivel1"],
+["Lavar as mãos antes?","Sim, sempre","Não","Só às vezes","Só se suja",0,"Previne infeção.","Biossegurança","Nivel1"],
+["Sangue na bancada?","Desinfetar com lixívia","Pano seco","Ignorar","Deitar água",0,"Lixívia 0,5%.","Biossegurança","Nivel1"],
+// cola aqui - Biossegurança Nivel1 restantes
+];
+const Biosseguranca_Nivel2=[ // cola aqui ]; const Biosseguranca_Nivel3=[ // cola aqui ]; const Biosseguranca_Nivel4=[ // cola aqui - Exame ];
+const Controlo_Nivel1=[
+["Para que serve controlo?","Garantir resultado certo","Aumentar preço","Demorar mais","Gastar reagente",0,"Resultado fiável.","Controlo de Qualidade","Nivel1"],
+["Controlo deve ser feito?","Todos os dias / cada série","Uma vez por ano","Nunca","Só quando falha",0,"Diário.","Controlo de Qualidade","Nivel1"],
+["Se controlo falhar?","Não libertar, repetir","Libertar na mesma","Esconder","Deitar fora",0,"Repetir.","Controlo de Qualidade","Nivel1"],
+["O que é valor de referência?","Intervalo normal saudável","Valor doente","Valor errado","Preço",0,"Ex: 70-99.","Controlo de Qualidade","Nivel1"],
+["O que é calibrador?","Material para ajustar a máquina","Paciente","Reagente sujo","Lixo",0,"Acertar máquina.","Controlo de Qualidade","Nivel1"],
+// cola aqui - Controlo Nivel1 restantes
+];
+const Controlo_Nivel2=[ // cola aqui ]; const Controlo_Nivel3=[ // cola aqui ]; const Controlo_Nivel4=[ // cola aqui - Exame ];
+const Tecnicas_Nivel1=[
+["Centrifugar tubos?","Equilibrados","Diferentes","Abertos","Cheios de água",0,"Equilíbrio.","Técnicas Laboratoriais","Nivel1"],
+["Pipeta serve para?","Medir volume exato","Cortar","Aquecer","Centrifugar",0,"Volume.","Técnicas Laboratoriais","Nivel1"],
+["Microscópio serve para?","Ver microrganismos e células","Ouvir","Medir peso","Aquecer",0,"Amplia.","Técnicas Laboratoriais","Nivel1"],
+["Antes de usar microscópio?","Limpar lentes","Partir","Molhar","Deitar",0,"Lente limpa.","Técnicas Laboratoriais","Nivel1"],
+["Soro é obtido de tubo?","Sem anticoagulante, após coagular","Com EDTA","Com heparina","Com citrato",0,"Sem anticoagulante.","Técnicas Laboratoriais","Nivel1"],
+// cola aqui - Tecnicas Nivel1 restantes
+];
+const Tecnicas_Nivel2=[ // cola aqui ]; const Tecnicas_Nivel3=[ // cola aqui ]; const Tecnicas_Nivel4=[ // cola aqui - Exame ];
+const Anatomia_Nivel1=[
+["Qual órgão bombeia sangue?","Coração","Fígado","Rim","Pulmão",0,"Bombeia.","Anatomia e Fisiologia Humana","Nivel1"],
+["Qual órgão filtra sangue?","Rim","Coração","Pulmão","Baço",0,"Urina.","Anatomia e Fisiologia Humana","Nivel1"],
+["Litros de sangue adulto?","4-6 litros","1 litro","10 litros","20 litros",0,"Média 5.","Anatomia e Fisiologia Humana","Nivel1"],
+["Onde produz células sangue?","Medula óssea","Fígado","Pulmão","Rim",0,"Medula.","Anatomia e Fisiologia Humana","Nivel1"],
+["Função pulmão?","Troca de oxigénio e CO2","Filtrar sangue","Produzir urina","Digere",0,"Respiração.","Anatomia e Fisiologia Humana","Nivel1"],
+// cola aqui - Anatomia Nivel1 restantes
+];
+const Anatomia_Nivel2=[ // cola aqui ]; const Anatomia_Nivel3=[ // cola aqui ]; const Anatomia_Nivel4=[ // cola aqui - Exame ];
+const Patologia_Nivel1=[
+["O que é inflamação?","Resposta do corpo à lesão","Doença do sangue","Falta de ferro","Excesso de açúcar",0,"Dor, calor.","Patologia","Nivel1"],
+["O que é infeção?","Entrada e multiplicação de microrganismo","Falta de água","Fratura","Alergia",0,"Microrganismo.","Patologia","Nivel1"],
+["Febre é?","Aumento da temperatura","Falta de sangue","Dor de cabeça","Fome",0,"Acima 37,5.","Patologia","Nivel1"],
+["O que é anemia?","Baixa de hemoglobina","Aumento de açúcar","Falta de água","Excesso de ferro",0,"Palidez.","Patologia","Nivel1"],
+["O que é edema?","Acúmulo de líquido nos tecidos","Falta de sangue","Dor","Febre",0,"Inchaço.","Patologia","Nivel1"],
+// cola aqui - Patologia Nivel1 restantes
+];
+const Patologia_Nivel2=[ // cola aqui ]; const Patologia_Nivel3=[ // cola aqui ]; const Patologia_Nivel4=[ // cola aqui - Exame ];
+const Semiologia_Nivel1=[
+["O que é sintoma?","O que o paciente sente","O que o médico vê","Exame","Remédio",0,"Dor.","Semiologia","Nivel1"],
+["O que é sinal?","O que o profissional observa","O que o paciente sente","Remédio","Exame",0,"Febre.","Semiologia","Nivel1"],
+["Primeiro passo anamnese?","Perguntar queixa principal","Dar remédio","Fazer exame","Medir febre",0,"Queixa.","Semiologia","Nivel1"],
+["Dor no peito pode ser?","Problema cardíaco","Só fome","Só cansaço","Nada",0,"Valorizar.","Semiologia","Nivel1"],
+["Icterícia é?","Pele e olhos amarelos","Pele vermelha","Pele branca","Pele azul",0,"Fígado.","Semiologia","Nivel1"],
+// cola aqui - Semiologia Nivel1 restantes
+];
+const Semiologia_Nivel2=[ // cola aqui ]; const Semiologia_Nivel3=[ // cola aqui ]; const Semiologia_Nivel4=[ // cola aqui - Exame ];
+const Etica_Nivel1=[
+["Manter segredo paciente?","Sim, sempre","Não","Só às vezes","Só se for rico",0,"Sigilo.","Ética e Deontologia","Nivel1"],
+["Divulgar resultado grupo WhatsApp?","Não","Sim","Só se amigo","Só se família",0,"Proibido.","Ética e Deontologia","Nivel1"],
+["Paciente tem direito a?","Ser informado e respeitado","Ser maltratado","Ser ignorado","Ser enganado",0,"Respeito.","Ética e Deontologia","Nivel1"],
+["Se errar colheita?","Assumir e corrigir","Esconder","Culpar outro","Fugir",0,"Assumir.","Ética e Deontologia","Nivel1"],
+["Cobrar extra resultado rápido?","Não, sem autorização","Sim, sempre","Sim, se quiser","Sim, se amigo",0,"Antiético.","Ética e Deontologia","Nivel1"],
+// cola aqui - Etica Nivel1 restantes
+];
+const Etica_Nivel2=[ // cola aqui ]; const Etica_Nivel3=[ // cola aqui ]; const Etica_Nivel4=[ // cola aqui - Exame ];
+const SaudeCom_Nivel1=[
+["O que é saúde comunitária?","Saúde da comunidade, prevenção","Só hospital","Só remédio","Só exame",0,"Prevenção.","Saúde Comunitária","Nivel1"],
+["Vacinação é?","Prevenção","Tratamento","Exame","Cirurgia",0,"Previne.","Saúde Comunitária","Nivel1"],
+["Água suja pode causar?","Cólera, diarreia","Diabetes","Fratura","Alergia",0,"Hídricas.","Saúde Comunitária","Nivel1"],
+["Mosquiteiro previne?","Malária","Diabetes","Fratura","Anemia",0,"Prevenção.","Saúde Comunitária","Nivel1"],
+["Lavar as mãos previne?","Muitas infeções","Nada","Só fome","Só febre",0,"Mais eficaz.","Saúde Comunitária","Nivel1"],
+// cola aqui - Saude Comunitaria Nivel1 restantes
+];
+const SaudeCom_Nivel2=[ // cola aqui ]; const SaudeCom_Nivel3=[ // cola aqui ]; const SaudeCom_Nivel4=[ // cola aqui - Exame ];
+
+// ============================================================
+// ===== OUTRAS ÁREAS - CAIXAS VAZIAS PRONTAS A COLAR =====
+// Para colar, usa o mesmo formato. Exemplo para Enfermagem MINSA:
+// ["Pergunta","A","B","C","D",0,"Explicação","Anatomia","Nivel1"],
+// NÃO precisas criar novo nome de variável - o sistema lê pela Disciplina + Nivel
+// Estas caixas abaixo são marcadores para tu saberes onde colar no BANCO_EXTRA
+// ============================================================
+// --- MINSA - Cultura Geral MINSA ---
+const CulturaGeralMINSA_Nivel1=[ // cola aqui - Cultura Geral MINSA Nivel1 ];
+const CulturaGeralMINSA_Nivel2=[ // cola aqui ]; const CulturaGeralMINSA_Nivel3=[ // cola aqui ]; const CulturaGeralMINSA_Nivel4=[ // cola aqui - Exame ];
+// --- MINSA - Língua Portuguesa MINSA ---
+const LinguaPortMINSA_Nivel1=[ // cola aqui - Língua Portuguesa MINSA Nivel1 ]; const LinguaPortMINSA_Nivel2=[ // cola aqui ]; const LinguaPortMINSA_Nivel3=[ // cola aqui ]; const LinguaPortMINSA_Nivel4=[ // cola aqui - Exame ];
+// --- MINSA - Matemática MINSA ---
+const MatematicaMINSA_Nivel1=[ // cola aqui - Matemática MINSA Nivel1 ]; const MatematicaMINSA_Nivel2=[ // cola aqui ]; const MatematicaMINSA_Nivel3=[ // cola aqui ]; const MatematicaMINSA_Nivel4=[ // cola aqui - Exame ];
+// --- MINSA - História e Geografia ---
+const HistoriaGeo_Nivel1=[ // cola aqui - História e Geografia Nivel1 ]; const HistoriaGeo_Nivel2=[ // cola aqui ]; const HistoriaGeo_Nivel3=[ // cola aqui ]; const HistoriaGeo_Nivel4=[ // cola aqui - Exame ];
+// --- MINSA - Informática ---
+const Informatica_Nivel1=[ // cola aqui - Informática Nivel1 ]; const Informatica_Nivel2=[ // cola aqui ]; const Informatica_Nivel3=[ // cola aqui ]; const Informatica_Nivel4=[ // cola aqui - Exame ];
+// --- ENFERMAGEM - Todas ---
+const AnatomiaEnf_Nivel1=[ // cola aqui - Anatomia Nivel1 ]; const AnatomiaEnf_Nivel2=[ // cola aqui ]; const AnatomiaEnf_Nivel3=[ // cola aqui ]; const AnatomiaEnf_Nivel4=[ // cola aqui - Exame ];
+const Fisiologia_Nivel1=[ // cola aqui - Fisiologia Nivel1 ]; const Fisiologia_Nivel2=[ // cola aqui ]; const Fisiologia_Nivel3=[ // cola aqui ]; const Fisiologia_Nivel4=[ // cola aqui - Exame ];
+const Farmacologia_Nivel1=[ // cola aqui - Farmacologia Nivel1 ]; const Farmacologia_Nivel2=[ // cola aqui ]; const Farmacologia_Nivel3=[ // cola aqui ]; const Farmacologia_Nivel4=[ // cola aqui - Exame ];
+const EnfMedCir_Nivel1=[ // cola aqui - Enfermagem Médico-Cirúrgica Nivel1 ]; const EnfMedCir_Nivel2=[ // cola aqui ]; const EnfMedCir_Nivel3=[ // cola aqui ]; const EnfMedCir_Nivel4=[ // cola aqui - Exame ];
+const SaudeMaterno_Nivel1=[ // cola aqui - Saúde Materno-Infantil Nivel1 ]; const SaudeMaterno_Nivel2=[ // cola aqui ]; const SaudeMaterno_Nivel3=[ // cola aqui ]; const SaudeMaterno_Nivel4=[ // cola aqui - Exame ];
+const SaudePublica_Nivel1=[ // cola aqui - Saúde Pública Nivel1 ]; const SaudePublica_Nivel2=[ // cola aqui ]; const SaudePublica_Nivel3=[ // cola aqui ]; const SaudePublica_Nivel4=[ // cola aqui - Exame ];
+const TecnicasEnf_Nivel1=[ // cola aqui - Técnicas de Enfermagem Nivel1 ]; const TecnicasEnf_Nivel2=[ // cola aqui ]; const TecnicasEnf_Nivel3=[ // cola aqui ]; const TecnicasEnf_Nivel4=[ // cola aqui - Exame ];
+// --- FARMÁCIA ---
+const GestaoFarm_Nivel1=[ // cola aqui - Gestão Farmacêutica Nivel1 ]; const GestaoFarm_Nivel2=[ // cola aqui ]; const GestaoFarm_Nivel3=[ // cola aqui ]; const GestaoFarm_Nivel4=[ // cola aqui - Exame ];
+const TecnicasFarm_Nivel1=[ // cola aqui - Técnicas Farmacêuticas Nivel1 ]; const TecnicasFarm_Nivel2=[ // cola aqui ]; const TecnicasFarm_Nivel3=[ // cola aqui ]; const TecnicasFarm_Nivel4=[ // cola aqui - Exame ];
+// --- MESCTI - 1º ANO ---
+const BiologiaCel_Nivel1=[ // cola aqui - Biologia Celular Nivel1 ]; const BiologiaCel_Nivel2=[ // cola aqui ]; const BiologiaCel_Nivel3=[ // cola aqui ]; const BiologiaCel_Nivel4=[ // cola aqui - Exame ];
+const BioquimicaGeral_Nivel1=[ // cola aqui - Bioquímica Geral Nivel1 ]; const BioquimicaGeral_Nivel2=[ // cola aqui ]; const BioquimicaGeral_Nivel3=[ // cola aqui ]; const BioquimicaGeral_Nivel4=[ // cola aqui - Exame ];
+const QuimicaGeral_Nivel1=[ // cola aqui - Química Geral Nivel1 ]; const QuimicaGeral_Nivel2=[ // cola aqui ]; const QuimicaGeral_Nivel3=[ // cola aqui ]; const QuimicaGeral_Nivel4=[ // cola aqui - Exame ];
+const Histologia_Nivel1=[ // cola aqui - Histologia Nivel1 ]; const Histologia_Nivel2=[ // cola aqui ]; const Histologia_Nivel3=[ // cola aqui ]; const Histologia_Nivel4=[ // cola aqui - Exame ];
+const Genetica_Nivel1=[ // cola aqui - Genética Nivel1 ]; const Genetica_Nivel2=[ // cola aqui ]; const Genetica_Nivel3=[ // cola aqui ]; const Genetica_Nivel4=[ // cola aqui - Exame ];
+const LinguaUniv_Nivel1=[ // cola aqui - Língua Portuguesa Universitária Nivel1 ]; const LinguaUniv_Nivel2=[ // cola aqui ]; const LinguaUniv_Nivel3=[ // cola aqui ]; const LinguaUniv_Nivel4=[ // cola aqui - Exame ];
+const InglesTec_Nivel1=[ // cola aqui - Inglês Técnico Nivel1 ]; const InglesTec_Nivel2=[ // cola aqui ]; const InglesTec_Nivel3=[ // cola aqui ]; const InglesTec_Nivel4=[ // cola aqui - Exame ];
+// --- MESCTI - 2º / 3º / 4º ANO ---
+const PatologiaGeral_Nivel1=[ // cola aqui - Patologia Geral Nivel1 ]; const PatologiaGeral_Nivel2=[ // cola aqui ]; const PatologiaGeral_Nivel3=[ // cola aqui ]; const PatologiaGeral_Nivel4=[ // cola aqui - Exame ];
+const Bioestatistica_Nivel1=[ // cola aqui - Bioestatística Nivel1 ]; const Bioestatistica_Nivel2=[ // cola aqui ]; const Bioestatistica_Nivel3=[ // cola aqui ]; const Bioestatistica_Nivel4=[ // cola aqui - Exame ];
+const Metodologia_Nivel1=[ // cola aqui - Metodologia Nivel1 ]; const Metodologia_Nivel2=[ // cola aqui ]; const Metodologia_Nivel3=[ // cola aqui ]; const Metodologia_Nivel4=[ // cola aqui - Exame ];
+const HematologiaAv_Nivel1=[ // cola aqui - Hematologia Avançada Nivel1 ]; const HematologiaAv_Nivel2=[ // cola aqui ]; const HematologiaAv_Nivel3=[ // cola aqui ]; const HematologiaAv_Nivel4=[ // cola aqui - Exame ];
+const BioquimicaAv_Nivel1=[ // cola aqui - Bioquimica Avançada Nivel1 ]; const BioquimicaAv_Nivel2=[ // cola aqui ]; const BioquimicaAv_Nivel3=[ // cola aqui ]; const BioquimicaAv_Nivel4=[ // cola aqui - Exame ];
+const MicrobiologiaAv_Nivel1=[ // cola aqui - Microbiologia Avançada Nivel1 ]; const MicrobiologiaAv_Nivel2=[ // cola aqui ]; const MicrobiologiaAv_Nivel3=[ // cola aqui ]; const MicrobiologiaAv_Nivel4=[ // cola aqui - Exame ];
+const ImunologiaAv_Nivel1=[ // cola aqui - Imunologia Avançada Nivel1 ]; const ImunologiaAv_Nivel2=[ // cola aqui ]; const ImunologiaAv_Nivel3=[ // cola aqui ]; const ImunologiaAv_Nivel4=[ // cola aqui - Exame ];
+const ParasitologiaAv_Nivel1=[ // cola aqui - Parasitologia Avançada Nivel1 ]; const ParasitologiaAv_Nivel2=[ // cola aqui ]; const ParasitologiaAv_Nivel3=[ // cola aqui ]; const ParasitologiaAv_Nivel4=[ // cola aqui - Exame ];
+const Citologia_Nivel1=[ // cola aqui - Citologia Nivel1 ]; const Citologia_Nivel2=[ // cola aqui ]; const Citologia_Nivel3=[ // cola aqui ]; const Citologia_Nivel4=[ // cola aqui - Exame ];
+const BiologiaMol_Nivel1=[ // cola aqui - Biologia Molecular Nivel1 ]; const BiologiaMol_Nivel2=[ // cola aqui ]; const BiologiaMol_Nivel3=[ // cola aqui ]; const BiologiaMol_Nivel4=[ // cola aqui - Exame ];
+const Epidemiologia_Nivel1=[ // cola aqui - Epidemiologia Nivel1 ]; const Epidemiologia_Nivel2=[ // cola aqui ]; const Epidemiologia_Nivel3=[ // cola aqui ]; const Epidemiologia_Nivel4=[ // cola aqui - Exame ];
+const Toxicologia_Nivel1=[ // cola aqui - Toxicologia Nivel1 ]; const Toxicologia_Nivel2=[ // cola aqui ]; const Toxicologia_Nivel3=[ // cola aqui ]; const Toxicologia_Nivel4=[ // cola aqui - Exame ];
+const Nutricao_Nivel1=[ // cola aqui - Nutrição Nivel1 ]; const Nutricao_Nivel2=[ // cola aqui ]; const Nutricao_Nivel3=[ // cola aqui ]; const Nutricao_Nivel4=[ // cola aqui - Exame ];
+const GestaoLab_Nivel1=[ // cola aqui - Gestão Laboratorial Nivel1 ]; const GestaoLab_Nivel2=[ // cola aqui ]; const GestaoLab_Nivel3=[ // cola aqui ]; const GestaoLab_Nivel4=[ // cola aqui - Exame ];
+const SaudeAmbiental_Nivel1=[ // cola aqui - Saúde Ambiental Nivel1 ]; const SaudeAmbiental_Nivel2=[ // cola aqui ]; const SaudeAmbiental_Nivel3=[ // cola aqui ]; const SaudeAmbiental_Nivel4=[ // cola aqui - Exame ];
+const EticaBioetica_Nivel1=[ // cola aqui - Ética e Bioética Nivel1 ]; const EticaBioetica_Nivel2=[ // cola aqui ]; const EticaBioetica_Nivel3=[ // cola aqui ]; const EticaBioetica_Nivel4=[ // cola aqui - Exame ];
+const Investigacao_Nivel1=[ // cola aqui - Investigação Científica Nivel1 ]; const Investigacao_Nivel2=[ // cola aqui ]; const Investigacao_Nivel3=[ // cola aqui ]; const Investigacao_Nivel4=[ // cola aqui - Exame ];
+const Estagio_Nivel1=[ // cola aqui - Estágio Casos Práticos Nivel1 ]; const Estagio_Nivel2=[ // cola aqui ]; const Estagio_Nivel3=[ // cola aqui ]; const Estagio_Nivel4=[ // cola aqui - Exame ];
+
+// ===== JUNTA TUDO - NÃO MEXER =====
+const BANCO = [].concat(Hematologia_Nivel1,Hematologia_Nivel2,Hematologia_Nivel3,Hematologia_Nivel4,Bioquimica_Nivel1,Bioquimica_Nivel2,Bioquimica_Nivel3,Bioquimica_Nivel4,Microbiologia_Nivel1,Microbiologia_Nivel2,Microbiologia_Nivel3,Microbiologia_Nivel4,Parasitologia_Nivel1,Parasitologia_Nivel2,Parasitologia_Nivel3,Parasitologia_Nivel4,Imunologia_Nivel1,Imunologia_Nivel2,Imunologia_Nivel3,Imunologia_Nivel4,Urinologia_Nivel1,Urinologia_Nivel2,Urinologia_Nivel3,Urinologia_Nivel4,Fundamento_Nivel1,Fundamento_Nivel2,Fundamento_Nivel3,Fundamento_Nivel4,Biosseguranca_Nivel1,Biosseguranca_Nivel2,Biosseguranca_Nivel3,Biosseguranca_Nivel4,Controlo_Nivel1,Controlo_Nivel2,Controlo_Nivel3,Controlo_Nivel4,Tecnicas_Nivel1,Tecnicas_Nivel2,Tecnicas_Nivel3,Tecnicas_Nivel4,Anatomia_Nivel1,Anatomia_Nivel2,Anatomia_Nivel3,Anatomia_Nivel4,Patologia_Nivel1,Patologia_Nivel2,Patologia_Nivel3,Patologia_Nivel4,Semiologia_Nivel1,Semiologia_Nivel2,Semiologia_Nivel3,Semiologia_Nivel4,Etica_Nivel1,Etica_Nivel2,Etica_Nivel3,Etica_Nivel4,SaudeCom_Nivel1,SaudeCom_Nivel2,SaudeCom_Nivel3,SaudeCom_Nivel4,CulturaGeralMINSA_Nivel1,CulturaGeralMINSA_Nivel2,CulturaGeralMINSA_Nivel3,CulturaGeralMINSA_Nivel4,LinguaPortMINSA_Nivel1,LinguaPortMINSA_Nivel2,LinguaPortMINSA_Nivel3,LinguaPortMINSA_Nivel4,MatematicaMINSA_Nivel1,MatematicaMINSA_Nivel2,MatematicaMINSA_Nivel3,MatematicaMINSA_Nivel4,HistoriaGeo_Nivel1,HistoriaGeo_Nivel2,HistoriaGeo_Nivel3,HistoriaGeo_Nivel4,Informatica_Nivel1,Informatica_Nivel2,Informatica_Nivel3,Informatica_Nivel4,AnatomiaEnf_Nivel1,AnatomiaEnf_Nivel2,AnatomiaEnf_Nivel3,AnatomiaEnf_Nivel4,Fisiologia_Nivel1,Fisiologia_Nivel2,Fisiologia_Nivel3,Fisiologia_Nivel4,Farmacologia_Nivel1,Farmacologia_Nivel2,Farmacologia_Nivel3,Farmacologia_Nivel4,EnfMedCir_Nivel1,EnfMedCir_Nivel2,EnfMedCir_Nivel3,EnfMedCir_Nivel4,SaudeMaterno_Nivel1,SaudeMaterno_Nivel2,SaudeMaterno_Nivel3,SaudeMaterno_Nivel4,SaudePublica_Nivel1,SaudePublica_Nivel2,SaudePublica_Nivel3,SaudePublica_Nivel4,TecnicasEnf_Nivel1,TecnicasEnf_Nivel2,TecnicasEnf_Nivel3,TecnicasEnf_Nivel4,GestaoFarm_Nivel1,GestaoFarm_Nivel2,GestaoFarm_Nivel3,GestaoFarm_Nivel4,TecnicasFarm_Nivel1,TecnicasFarm_Nivel2,TecnicasFarm_Nivel3,TecnicasFarm_Nivel4,BiologiaCel_Nivel1,BiologiaCel_Nivel2,BiologiaCel_Nivel3,BiologiaCel_Nivel4,BioquimicaGeral_Nivel1,BioquimicaGeral_Nivel2,BioquimicaGeral_Nivel3,BioquimicaGeral_Nivel4,QuimicaGeral_Nivel1,QuimicaGeral_Nivel2,QuimicaGeral_Nivel3,QuimicaGeral_Nivel4,Histologia_Nivel1,Histologia_Nivel2,Histologia_Nivel3,Histologia_Nivel4,Genetica_Nivel1,Genetica_Nivel2,Genetica_Nivel3,Genetica_Nivel4,LinguaUniv_Nivel1,LinguaUniv_Nivel2,LinguaUniv_Nivel3,LinguaUniv_Nivel4,InglesTec_Nivel1,InglesTec_Nivel2,InglesTec_Nivel3,InglesTec_Nivel4,PatologiaGeral_Nivel1,PatologiaGeral_Nivel2,PatologiaGeral_Nivel3,PatologiaGeral_Nivel4,Bioestatistica_Nivel1,Bioestatistica_Nivel2,Bioestatistica_Nivel3,Bioestatistica_Nivel4,Metodologia_Nivel1,Metodologia_Nivel2,Metodologia_Nivel3,Metodologia_Nivel4,HematologiaAv_Nivel1,HematologiaAv_Nivel2,HematologiaAv_Nivel3,HematologiaAv_Nivel4,BioquimicaAv_Nivel1,BioquimicaAv_Nivel2,BioquimicaAv_Nivel3,BioquimicaAv_Nivel4,MicrobiologiaAv_Nivel1,MicrobiologiaAv_Nivel2,MicrobiologiaAv_Nivel3,MicrobiologiaAv_Nivel4,ImunologiaAv_Nivel1,ImunologiaAv_Nivel2,ImunologiaAv_Nivel3,ImunologiaAv_Nivel4,ParasitologiaAv_Nivel1,ParasitologiaAv_Nivel2,ParasitologiaAv_Nivel3,ParasitologiaAv_Nivel4,Citologia_Nivel1,Citologia_Nivel2,Citologia_Nivel3,Citologia_Nivel4,BiologiaMol_Nivel1,BiologiaMol_Nivel2,BiologiaMol_Nivel3,BiologiaMol_Nivel4,Epidemiologia_Nivel1,Epidemiologia_Nivel2,Epidemiologia_Nivel3,Epidemiologia_Nivel4,Toxicologia_Nivel1,Toxicologia_Nivel2,Toxicologia_Nivel3,Toxicologia_Nivel4,Nutricao_Nivel1,Nutricao_Nivel2,Nutricao_Nivel3,Nutricao_Nivel4,GestaoLab_Nivel1,GestaoLab_Nivel2,GestaoLab_Nivel3,GestaoLab_Nivel4,SaudeAmbiental_Nivel1,SaudeAmbiental_Nivel2,SaudeAmbiental_Nivel3,SaudeAmbiental_Nivel4,EticaBioetica_Nivel1,EticaBioetica_Nivel2,EticaBioetica_Nivel3,EticaBioetica_Nivel4,Investigacao_Nivel1,Investigacao_Nivel2,Investigacao_Nivel3,Investigacao_Nivel4,Estagio_Nivel1,Estagio_Nivel2,Estagio_Nivel3,Estagio_Nivel4);
+
+let perguntas=[],idx=0,certas=0,ordem=[],timerInt,tempoRest=3600,codigoAtual=null,disciplinaAtual="";
+function getCustom(){return JSON.parse(localStorage.getItem("bio_custom")||"[]");}
+function getSenhas(){return JSON.parse(localStorage.getItem("bio_senhas")||"[]");}
+function contarPerguntas(){let todas=BANCO.concat(getCustom());let total=todas.length;let el=document.getElementById("totalGeral");if(el)el.innerText=total;let el2=document.getElementById("totalQ");if(el2)el2.innerText=total+" perguntas no total";let porDisc={};todas.forEach(function(q){let chave=q[7]+" | "+q[8];porDisc[chave]=(porDisc[chave]||0)+1;});return{total:total,porDisc:porDisc};}
+function mostrarContagemNoConsole(){let c=contarPerguntas();let html="<b>TOTAL GERAL: "+c.total+" perguntas</b><br><br>";Object.keys(c.porDisc).sort().forEach(function(d){html+=d+": <b>"+c.porDisc[d]+"</b><br>";});let box=document.getElementById("contagemDetalhe");box.innerHTML=html;box.classList.remove("hide");}
+function show(id){["login","home","discs","niveis","quiz","resultado","admArea"].forEach(function(x){document.getElementById(x).classList.add("hide")});document.getElementById(id).classList.remove("hide");}
+function entrar(){let c=document.getElementById("codigoInput").value.trim().toUpperCase();if(c==="TESTE"){codigoAtual={codigo:"TESTE",plano:"Teste",nome:"Aluna Teste"};irHome();return;}let fixo=CODIGOS_FIXOS.find(function(s){return s.codigo===c;});if(fixo){codigoAtual=fixo;irHome();return;}let lista=getSenhas();let ach=lista.find(function(s){return s.codigo===c;});if(!ach)return alert("Código inválido. Compra no WhatsApp.");codigoAtual=ach;irHome();}
+function irHome(){contarPerguntas();document.getElementById("saudacao").innerText="Olá "+(codigoAtual.nome||"Aluna")+" 👋";document.getElementById("infoCodigo").innerText="Plano: "+codigoAtual.plano+" • Código: "+codigoAtual.codigo;let html="";Object.keys(ESTRUTURA).forEach(function(min){html+="<div class='minDiv'><h2>"+min+"</h2>";Object.keys(ESTRUTURA[min]).forEach(function(area){html+="<div class='areaDiv'><b>"+area+"</b><div class='mut'>Toca para ver disciplinas</div><button class='ghost' onclick=\"abrirCiclo('"+min+"','"+area+"')\">Ver Disciplinas →</button></div>";});html+="</div>";});document.getElementById("listaCiclos").innerHTML=html;show("home");}
+function abrirCiclo(min,area){document.getElementById("tituloCiclo").innerText=min+" - "+area;let html="";ESTRUTURA[min][area].forEach(function(d){let total=BANCO.concat(getCustom()).filter(function(q){return q[7]===d;}).length;html+="<div class='disciplina' onclick=\"abrirNiveis('"+d+"')\"><b>"+d+"</b><div class='mut'>"+total+" perguntas • Toca para escolher nível</div></div>";});document.getElementById("listaDiscs").innerHTML=html;show("discs");}
+function voltarHome(){irHome();}function irInicio(){show("login");}function sair(){codigoAtual=null;show("login");}
+function abrirNiveis(disc){disciplinaAtual=disc;document.getElementById("tituloDisc").innerText=disc;let niveis=[["Nivel1","🟢 Nível 1"],["Nivel2","🟡 Nível 2"],["Nivel3","🔴 Nível 3"],["Nivel4","🏆 Nível 4 - Exame"]];let html="";niveis.forEach(function(n){let total=BANCO.concat(getCustom()).filter(function(q){return q[7]===disc&&q[8]===n[0];}).length;let txt=total>0?total+" perguntas": "0 perguntas - À espera de conteúdo";html+="<div class='disciplina' onclick=\"abrirDisc('"+disc+"','"+n[0]+"')\"><b>"+n[1]+"</b><div class='mut'>"+txt+"</div></div>";});document.getElementById("listaNiveis").innerHTML=html;show("niveis");}
+function abrirDisc(disc,nivel){let todas=BANCO.concat(getCustom()).filter(function(q){return q[7]===disc&&q[8]===nivel;});if(!todas.length)return alert("Ainda não há perguntas neste nível. Cola aqui no código ou adiciona no ADM.");perguntas=todas.sort(function(){return Math.random()-0.5}).slice(0,25);idx=0;certas=0;tempoRest=3600;show("quiz");mostrarPergunta();clearInterval(timerInt);timerInt=setInterval(function(){tempoRest--;let m=Math.floor(tempoRest/60),s=tempoRest%60;document.getElementById("timer").innerText="⏱ "+m+":"+(s<10?"0"+s:s);if(tempoRest<=0){clearInterval(timerInt);finalizar();}},1000);}
+function mostrarPergunta(){let q=perguntas[idx];document.getElementById("quizInfo").innerText="Pergunta "+(idx+1)+" / "+perguntas.length+" • "+disciplinaAtual;document.getElementById("barra").style.width=((idx/perguntas.length)*100)+"%";document.getElementById("perguntaTxt").innerText=q[0];document.getElementById("explicacao").classList.add("hide");document.getElementById("btnProx").classList.add("hide");ordem=[0,1,2,3].sort(function(){return Math.random()-0.5});let html="";ordem.forEach(function(o,i){html+="<div class='opt' onclick='responder(this,"+o+")'>"+["A","B","C","D"][i]+") "+q[1+o]+"</div>";});document.getElementById("opcoes").innerHTML=html;}
+function responder(el,esc){let q=perguntas[idx];document.querySelectorAll(".opt").forEach(function(o){o.style.pointerEvents="none";});if(esc===q[5]){el.classList.add("correct");certas++;}else{el.classList.add("wrong");document.querySelectorAll(".opt").forEach(function(o){if(o.innerText.startsWith(["A","B","C","D"][ordem.indexOf(q[5])]+")"))o.classList.add("correct");});}let ex=document.getElementById("explicacao");ex.innerText="💡 "+q[6];ex.classList.remove("hide");document.getElementById("btnProx").classList.remove("hide");}
+function proxima(){idx++;if(idx>=perguntas.length)finalizar();else mostrarPergunta();}
+function sairQuiz(){clearInterval(timerInt);irHome();}
+function finalizar(){clearInterval(timerInt);let perc=Math.round((certas/perguntas.length)*100);document.getElementById("resTitulo").innerText=perc>=50?"✅ Aprovado! "+perc+"%":"❌ Reprovado - "+perc+"%";document.getElementById("resDetalhe").innerText=certas+" certas em "+perguntas.length+" • "+(certas*10)+" pontos";document.getElementById("resRanking").innerHTML="<div class='mut'>🏆 Nível: "+(perc>=90?"Mestre Biomédico":perc>=70?"Avançado":perc>=50?"Intermédio":"Precisa estudar mais")+"</div>";show("resultado");}
+function entrarADM(){if(document.getElementById("senhaADM").value===SENHA_ADM){show("admArea");contarPerguntas();mostrarSenhasADM();initADMSelects();mostrarCustomADM();}else alert("Senha ADM errada");}
+function gerarSenha(){let plano=document.getElementById("tipoPlano").value;let nome=document.getElementById("nomeAluna").value||"Aluna";let cod="BIO-"+Math.random().toString(36).substring(2,6).toUpperCase()+"-30D-"+Math.random().toString(36).substring(2,3).toUpperCase();let lista=getSenhas();lista.push({codigo:cod,plano:plano,nome:nome,usado:false,device:""});localStorage.setItem("bio_senhas",JSON.stringify(lista));document.getElementById("novaSenha").innerHTML="<b style='color:#22c55e;font-size:18px'>"+cod+" - "+plano+" - "+nome+"</b><br><span class='mut'>⚠️ Copia para CODIGOS_FIXOS para funcionar noutro telefone.</span>";mostrarSenhasADM();}
+function copiarSenha(t){if(navigator.clipboard)navigator.clipboard.writeText(t);alert("Copiado: "+t);}
+function mostrarSenhasADM(){let lista=getSenhas();document.getElementById("listaSenhas").innerHTML=lista.map(function(s){return "<div class='mut'>"+s.codigo+" - "+s.plano+" - "+s.nome+" <a href='#' onclick=\"copiarSenha('"+s.codigo+"');return false;\">Copiar</a></div>";}).join("");}
+function initADMSelects(){const areaSel=document.getElementById("admAreaSel");if(!areaSel||areaSel.options.length)return;let areas=[];Object.keys(ESTRUTURA).forEach(function(ciclo){Object.keys(ESTRUTURA[ciclo]).forEach(function(area){if(areas.indexOf(area)===-1)areas.push(area);});});areas.forEach(function(a){const o=document.createElement("option");o.value=a;o.text=a;areaSel.appendChild(o);});atualizarDiscADM();}
+function atualizarDiscADM(){const area=document.getElementById("admAreaSel").value;const discSel=document.getElementById("admDiscSel");discSel.innerHTML="";let discs=[];Object.keys(ESTRUTURA).forEach(function(ciclo){if(ESTRUTURA[ciclo][area])discs=ESTRUTURA[ciclo][area];});discs.forEach(function(d){const o=document.createElement("option");o.value=d;o.text=d;discSel.appendChild(o);});atualizarNumeroADM();}
+function atualizarNumeroADM(){const disc=document.getElementById("admDiscSel").value;const nivel=document.getElementById("admNivel").value;const total=BANCO.filter(function(q){return q[7]===disc&&q[8]===nivel;}).length+getCustom().filter(function(q){return q[7]===disc&&q[8]===nivel;}).length;document.getElementById("admNumero").value="Pergunta Nº "+(total+1)+" em "+disc+" - "+nivel;}
+function adicionarPerguntaADM(){const p=document.getElementById("admPerg").value.trim();const a=document.getElementById("admA").value.trim();const b=document.getElementById("admB").value.trim();const c=document.getElementById("admC").value.trim();const d=document.getElementById("admD").value.trim();const disc=document.getElementById("admDiscSel").value;const nivel=document.getElementById("admNivel").value;const correta=parseInt(document.getElementById("admCorreta").value);const exp=document.getElementById("admExp").value.trim()||"Estuda esta matéria.";if(!p||!a||!b||!c||!d)return alert("Preenche a pergunta e as 4 opções!");let lista=getCustom();lista.push([p,a,b,c,d,correta,exp,disc,nivel]);localStorage.setItem("bio_custom",JSON.stringify(lista));const linha='["'+p.replace(/"/g,"'")+'","'+a.replace(/"/g,"'")+'","'+b.replace(/"/g,"'")+'","'+c.replace(/"/g,"'")+'","'+d.replace(/"/g,"'")+'",'+correta+',"'+exp.replace(/"/g,"'")+'","'+disc+'","'+nivel+'"],';document.getElementById("exportBox").classList.remove("hide");document.getElementById("exportTxt").value=linha;if(navigator.clipboard)navigator.clipboard.writeText(linha);contarPerguntas();alert("✅ Guardada! Cola na caixa: "+disc+" - "+nivel);document.getElementById("admPerg").value="";document.getElementById("admA").value="";document.getElementById("admB").value="";document.getElementById("admC").value="";document.getElementById("admD").value="";document.getElementById("admExp").value="";mostrarCustomADM();atualizarNumeroADM();}
+function mostrarCustomADM(){let lista=getCustom();document.getElementById("listaCustom").innerHTML=lista.length?"<b>Tu adicionaste:</b><br>"+lista.map(function(q,i){return (i+1)+". "+q[0]+" - "+q[7]+" - "+q[8]+" <a href='#' onclick='apagarCustom("+i+");return false;' style='color:#ef4444'>[Apagar]</a>";}).join("<br>"):"Ainda não adicionaste nenhuma.";}
+function apagarCustom(i){let lista=getCustom();lista.splice(i,1);localStorage.setItem("bio_custom",JSON.stringify(lista));mostrarCustomADM();atualizarNumeroADM();contarPerguntas();}
+function copiarExport(){let t=document.getElementById("exportTxt").value;if(navigator.clipboard)navigator.clipboard.writeText(t);alert("Copiado!");}
+function exportarTodas(){let lista=getCustom();if(!lista.length)return alert("Adiciona primeiro uma pergunta.");let txt=lista.map(function(q){return '["'+q[0].replace(/"/g,"'")+'","'+q[1].replace(/"/g,"'")+'","'+q[2].replace(/"/g,"'")+'","'+q[3].replace(/"/g,"'")+'","'+q[4].replace(/"/g,"'")+'",'+q[5]+',"'+q[6].replace(/"/g,"'")+'","'+q[7]+'","'+q[8]+'"],';}).join("\n");document.getElementById("exportBox").classList.remove("hide");document.getElementById("exportTxt").value=txt;if(navigator.clipboard)navigator.clipboard.writeText(txt);alert("Todas exportadas e copiadas!");}
+contarPerguntas();
+</script></body></html>
