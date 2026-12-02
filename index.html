@@ -6,7 +6,7 @@
 <title>BIOMED MASTER PRO</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#0b1f3a;color:#fff;min-height:100vh}
+body{background:#0b1f3a;color:#fff;min-height:100vh;padding-bottom:80px}
 .header{background:#0f2a4d;padding:16px;text-align:center;border-bottom:3px solid #00c2ff}
 .header h1{font-size:22px;color:#00c2ff}
 .header p{font-size:12px;color:#ccc}
@@ -26,9 +26,9 @@ button.success{background:#00c853;color:#fff}
 .timer{font-size:28px;text-align:center;color:#00c2ff;font-weight:bold}
 .timer.danger{color:#ff3b30}
 .small{font-size:12px;color:#ccc}
-.badge{background:#00c2ff;color:#000;padding:2px 8px;border-radius:10px;font-size:12px}
 table{width:100%;font-size:12px;border-collapse:collapse}
 td,th{border:1px solid #1e4a7a;padding:6px;text-align:left}
+#btnVoltarFixo button{box-shadow:0 4px 12px rgba(0,0,0,0.5)}
 </style>
 </head>
 <body>
@@ -38,7 +38,10 @@ td,th{border:1px solid #1e4a7a;padding:6px;text-align:left}
 </div>
 <div class="container">
 
-<!-- LOGIN -->
+<div id="btnVoltarFixo" class="hidden" style="position:fixed;bottom:16px;left:16px;right:16px;z-index:999">
+<button onclick="voltarInicio()">🏠 Voltar ao Início</button>
+</div>
+
 <div id="telaLogin" class="card">
 <h2>Entrar no APP</h2>
 <input id="codigoInput" placeholder="Código: BIO-NOME-30D-XXXX ou TESTE">
@@ -49,7 +52,6 @@ td,th{border:1px solid #1e4a7a;padding:6px;text-align:left}
 <p class="small">Teste: TESTE | ADM: Manuelpombal#1990</p>
 </div>
 
-<!-- ADM LOGIN -->
 <div id="telaADMLogin" class="card hidden">
 <h2>Painel ADM</h2>
 <input id="admSenha" type="password" placeholder="Senha ADM">
@@ -57,37 +59,31 @@ td,th{border:1px solid #1e4a7a;padding:6px;text-align:left}
 <button class="sec" onclick="mostrar('telaLogin')">Voltar</button>
 </div>
 
-<!-- AREAS -->
 <div id="telaAreas" class="card hidden">
 <h2>Escolhe a Área</h2>
 <button onclick="escolherArea('MINSA')">MINSA - Concurso Público</button>
 <button onclick="escolherArea('MED')">MED - Ensino Médio Técnico</button>
 <button onclick="escolherArea('MESCTI')">MESCTI - Ensino Superior</button>
-<button class="sec" onclick="mostrar('telaLogin')">Sair</button>
 </div>
 
-<!-- CURSOS -->
 <div id="telaCursos" class="card hidden">
 <h2 id="tituloCursos">Cursos</h2>
 <div id="listaCursos"></div>
 <button class="sec" onclick="mostrar('telaAreas')">Voltar</button>
 </div>
 
-<!-- DISCIPLINAS -->
 <div id="telaDisciplinas" class="card hidden">
 <h2 id="tituloDisciplinas">Disciplinas</h2>
 <div id="listaDisciplinas"></div>
 <button class="sec" onclick="mostrar('telaCursos')">Voltar</button>
 </div>
 
-<!-- NIVEIS -->
 <div id="telaNiveis" class="card hidden">
 <h2 id="tituloNiveis">Níveis</h2>
 <div id="listaNiveis"></div>
 <button class="sec" onclick="mostrar('telaDisciplinas')">Voltar</button>
 </div>
 
-<!-- QUIZ -->
 <div id="telaQuiz" class="card hidden">
 <div class="timer" id="timer">25</div>
 <div class="bar"><div id="barra"></div></div>
@@ -98,45 +94,31 @@ td,th{border:1px solid #1e4a7a;padding:6px;text-align:left}
 <button id="btnProxima" class="hidden" onclick="proxima()">Próxima</button>
 </div>
 
-<!-- RESULTADO -->
 <div id="telaResultado" class="card hidden">
 <h2>Resultado Final</h2>
 <div id="resultadoTexto"></div>
-<button onclick="mostrar('telaAreas')">Voltar ao Início</button>
+<button onclick="voltarInicio()">🏠 Voltar ao Início</button>
 </div>
 
-<!-- ESTUDO -->
 <div id="telaEstudo" class="card hidden">
 <h2>📚 Secção de Estudo - Auto Blank</h2>
 <p class="small">Cola aqui um texto de estudo. O APP esconde automaticamente as palavras-chave.</p>
-<textarea id="textoEstudo" rows="6" placeholder="Cola aqui o texto... Ex: A hemoglobina transporta oxigénio no sangue. A hematologia estuda o sangue."></textarea>
+<textarea id="textoEstudo" rows="6" placeholder="Cola aqui o texto... Ex: A hemoglobina transporta oxigénio no sangue."></textarea>
 <button onclick="gerarBlank()">Gerar Auto Blank</button>
 <div id="textoBlank" style="background:#0b1f3a;padding:12px;border-radius:8px;margin-top:10px;white-space:pre-wrap"></div>
 <button class="sec" onclick="mostrarRespostas()">Mostrar Respostas</button>
-<button class="sec" onclick="mostrar('telaLogin')">Voltar</button>
 </div>
 
-<!-- ADM PAINEL -->
 <div id="telaADM" class="card hidden">
 <h2>⚙️ Painel ADM</h2>
-
 <h3>1. Gerador de Códigos Intransmissível</h3>
 <input id="nomeAluna" placeholder="Nome da aluna: Maria">
-<select id="planoADM">
-<option value="2000">Meu Aluno - 2000 Kz</option>
-<option value="3500">Singular - 3500 Kz</option>
-<option value="4000">Universitário - 4000 Kz</option>
-</select>
-<select id="diasADM">
-<option value="30">30 dias</option>
-<option value="60">60 dias</option>
-<option value="90">90 dias</option>
-</select>
+<select id="planoADM"><option value="2000">Meu Aluno - 2000 Kz</option><option value="3500">Singular - 3500 Kz</option><option value="4000">Universitário - 4000 Kz</option></select>
+<select id="diasADM"><option value="30">30 dias</option><option value="60">60 dias</option><option value="90">90 dias</option></select>
 <button onclick="gerarCodigo()">Gerar Código Intransmissível</button>
 <div id="codigoGerado" style="background:#0b1f3a;padding:10px;border-radius:8px;word-break:break-all"></div>
-
 <h3>2. Adicionar Pergunta - Local Exacto 1 a 25</h3>
-<select id="admArea" onchange="carregarCursosADM()"><option value="MINSA">MINSA</option><option value="MED">MED</option><option value="MESCTI">MESCTI</option></select>
+<select id="admArea"><option value="MINSA">MINSA</option><option value="MED">MED</option><option value="MESCTI">MESCTI</option></select>
 <select id="admCurso"></select>
 <select id="admDisciplina"></select>
 <select id="admNivel"><option value="Nivel1">Nível 1</option><option value="Nivel2">Nível 2</option><option value="Nivel3">Nível 3</option></select>
@@ -150,21 +132,15 @@ td,th{border:1px solid #1e4a7a;padding:6px;text-align:left}
 <select id="admCorreta"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
 <input id="admExplicacao" placeholder="Explicação">
 <button onclick="adicionarPergunta()">Adicionar Pergunta</button>
-
 <h3>3. Usuários e Controlo</h3>
 <div id="listaUsuarios"></div>
-
 <h3>4. Exportar</h3>
 <button onclick="exportarPerguntas()">Exportar Perguntas Novas</button>
 <textarea id="exportTexto" rows="6" class="hidden"></textarea>
-
-<button class="sec" onclick="mostrar('telaLogin')">Sair do ADM</button>
 </div>
 
 </div>
-
 <script>
-// ===== DADOS =====
 const CURSOS = ["Análises Clínicas","Enfermagem","Farmácia","Radiologia","Fisioterapia","Nutrição"];
 const DISCIPLINAS = {
 "Análises Clínicas": ["Hematologia","Bioquímica Clínica","Microbiologia","Parasitologia","Imunologia","Urinologia","Fundamento de Análises Clínicas","Biossegurança","Controlo de Qualidade","Técnicas Laboratoriais","Anatomia e Fisiologia Humana","Patologia","Semiologia","Ética e Deontologia","Saúde Comunitária","Cultura Geral MINSA","Língua Portuguesa MINSA","Matemática MINSA","História e Geografia de Angola","Informática"],
@@ -174,257 +150,47 @@ const DISCIPLINAS = {
 "Fisioterapia": ["Anatomia","Fisiologia","Cinesiologia","Fisioterapia Geral","Ética e Deontologia","Anatomia e Fisiologia Humana","Saúde Comunitária","Cultura Geral MINSA"],
 "Nutrição": ["Nutrição Humana","Bioquímica da Nutrição","Dietética","Saúde Pública","Ética e Deontologia","Anatomia e Fisiologia Humana","Saúde Comunitária","Cultura Geral MINSA"]
 };
-
-// Perguntas: [Pergunta, A,B,C,D, Correta 0-3, Explicação, Disciplina, Nivel]
-let PERGUNTAS = {
-MINSA:{}, MED:{}, MESCTI:{}
-};
-// Inicializa vazio 1-25
-CURSOS.forEach(c=>{
-  ["MINSA","MED","MESCTI"].forEach(area=>{
-    if(!PERGUNTAS[area][c]) PERGUNTAS[area][c]={};
-    DISCIPLINAS[c].forEach(d=>{
-      PERGUNTAS[area][c][d]={Nivel1:Array(25).fill(null),Nivel2:Array(25).fill(null),Nivel3:Array(25).fill(null)};
-    });
-  });
-});
-// Perguntas de exemplo
+let PERGUNTAS={MINSA:{},MED:{},MESCTI:{}};
+CURSOS.forEach(c=>{["MINSA","MED","MESCTI"].forEach(area=>{if(!PERGUNTAS[area][c])PERGUNTAS[area][c]={};DISCIPLINAS[c].forEach(d=>{PERGUNTAS[area][c][d]={Nivel1:Array(25).fill(null),Nivel2:Array(25).fill(null),Nivel3:Array(25).fill(null)};});});});
 PERGUNTAS.MED["Análises Clínicas"]["Hematologia"].Nivel1[0]=["Qual é a função principal da hemoglobina?","Transportar oxigénio","Produzir insulina","Combater vírus","Filtrar urina",0,"Hemoglobina transporta O2.","Hematologia","Nivel1"];
 PERGUNTAS.MED["Análises Clínicas"]["Hematologia"].Nivel1[1]=["Qual célula produz anticorpos?","Linfócito B","Hemácia","Plaqueta","Neutrófilo",0,"Linfócito B produz anticorpos.","Hematologia","Nivel1"];
 PERGUNTAS.MED["Análises Clínicas"]["Bioquímica Clínica"].Nivel1[0]=["Qual enzima indica lesão hepática?","ALT","Amilase","Lipase","CK",0,"ALT é hepática.","Bioquímica Clínica","Nivel1"];
 PERGUNTAS.MED["Enfermagem"]["Anatomia"].Nivel1[0]=["Onde fica o coração?","Tórax","Abdómen","Crânio","Pelve",0,"Coração fica no tórax.","Anatomia","Nivel1"];
 PERGUNTAS.MED["Farmácia"]["Farmacologia"].Nivel1[0]=["O que é farmacologia?","Estudo dos fármacos","Estudo do sangue","Estudo dos ossos","Estudo da urina",0,"Farmacologia estuda fármacos.","Farmacologia","Nivel1"];
 PERGUNTAS.MESCTI["Análises Clínicas"]["Hematologia"].Nivel1[0]=["Qual é o valor normal de hemoglobina no homem?","13-17 g/dL","5-7 g/dL","20-25 g/dL","2-4 g/dL",0,"Homem: 13-17 g/dL.","Hematologia","Nivel1"];
-
-// Carrega perguntas do ADM guardadas
-let salvas = JSON.parse(localStorage.getItem("perguntasADM")||"[]");
-salvas.forEach(p=>{
-  try{ PERGUNTAS[p.area][p.curso][p.disciplina][p.nivel][p.numero-1]=p.dados; }catch(e){}
-});
-
-// Códigos
-let CODIGOS = JSON.parse(localStorage.getItem("codigosADM")||"[]");
-if(CODIGOS.length==0){
-  CODIGOS=[
-    {codigo:"BIO-POMBAL-30D-A",nome:"Aluna 1",plano:"2000",expira:Date.now()+30*24*3600*1000,device:null},
-    {codigo:"BIO-2026-30D-B",nome:"Aluna 2",plano:"3500",expira:Date.now()+30*24*3600*1000,device:null},
-    {codigo:"BIO-TESTE-30D-C",nome:"Teste",plano:"Teste",expira:Date.now()+365*24*3600*1000,device:null}
-  ];
-  localStorage.setItem("codigosADM",JSON.stringify(CODIGOS));
-}
-
-let areaAtual="", cursoAtual="", disciplinaAtual="", nivelAtual="";
-let quiz=[], idx=0, acertos=0, tempoTotal=0, timerInterval=null, tempoRestante=25;
-let tentativasADM=0;
-
-function mostrar(id){
-  ["telaLogin","telaADMLogin","telaAreas","telaCursos","telaDisciplinas","telaNiveis","telaQuiz","telaResultado","telaEstudo","telaADM"].forEach(t=>document.getElementById(t).classList.add("hidden"));
-  document.getElementById(id).classList.remove("hidden");
-  window.scrollTo(0,0);
-}
-function getDeviceId(){
-  let id=localStorage.getItem("deviceId");
-  if(!id){id=Math.random().toString(36).substring(2)+Date.now().toString(36);localStorage.setItem("deviceId",id);}
-  return id;
-}
-function entrar(){
-  let cod=document.getElementById("codigoInput").value.trim().toUpperCase();
-  if(cod==="TESTE"){ mostrar("telaAreas"); return; }
-  let encontrado=CODIGOS.find(c=>c.codigo.toUpperCase()===cod);
-  if(!encontrado){ alert("Senha inválida ou expirada."); return; }
-  if(Date.now()>encontrado.expira){ alert("Código expirado."); return; }
-  let dev=getDeviceId();
-  if(encontrado.device && encontrado.device!==dev){ alert("Código já usado noutro dispositivo. Código intransmissível."); return; }
-  if(!encontrado.device){ encontrado.device=dev; localStorage.setItem("codigosADM",JSON.stringify(CODIGOS)); }
-  mostrar("telaAreas");
-}
-function entrarADM(){
-  let s=document.getElementById("admSenha").value;
-  if(s==="Manuelpombal#1990"){ tentativasADM=0; mostrar("telaADM"); carregarCursosADM(); listarUsuarios(); }
-  else{ tentativasADM++; if(tentativasADM>=3){ alert("Bloqueado por 5 minutos."); tentativasADM=0; } else alert("Senha ADM incorrecta. Tentativa "+tentativasADM+"/3"); }
-}
-function escolherArea(a){
-  areaAtual=a;
-  document.getElementById("tituloCursos").innerText=a+" - Cursos";
-  let html="";
-  CURSOS.forEach(c=>{ html+=`<button onclick="escolherCurso('${c}')">${c}</button>`; });
-  document.getElementById("listaCursos").innerHTML=html;
-  mostrar("telaCursos");
-}
-function escolherCurso(c){
-  cursoAtual=c;
-  document.getElementById("tituloDisciplinas").innerText=c;
-  let html="";
-  DISCIPLINAS[c].forEach(d=>{ html+=`<button onclick="escolherDisciplina('${d}')">${d}</button>`; });
-  document.getElementById("listaDisciplinas").innerHTML=html;
-  mostrar("telaDisciplinas");
-}
-function escolherDisciplina(d){
-  disciplinaAtual=d;
-  document.getElementById("tituloNiveis").innerText=d;
-  let html="";
-  ["Nivel1","Nivel2","Nivel3"].forEach(n=>{
-    let total=PERGUNTAS[areaAtual][cursoAtual][d][n].filter(x=>x).length;
-    html+=`<button onclick="iniciarQuiz('${n}')">${n} - ${total}/25 perguntas</button>`;
-  });
-  document.getElementById("listaNiveis").innerHTML=html;
-  mostrar("telaNiveis");
-}
-function iniciarQuiz(nivel){
-  nivelAtual=nivel;
-  let lista=PERGUNTAS[areaAtual][cursoAtual][disciplinaAtual][nivel].filter(x=>x);
-  if(lista.length==0){ alert("Ainda não há perguntas neste nível. ADM precisa adicionar."); return; }
-  quiz=lista.sort(()=>Math.random()-0.5);
-  idx=0; acertos=0; tempoTotal=0;
-  mostrar("telaQuiz");
-  mostrarPergunta();
-}
-function mostrarPergunta(){
-  clearInterval(timerInterval);
-  tempoRestante=25;
-  document.getElementById("timer").innerText=tempoRestante;
-  document.getElementById("timer").classList.remove("danger");
-  document.getElementById("explicacao").innerText="";
-  document.getElementById("btnProxima").classList.add("hidden");
-  let q=quiz[idx];
-  document.getElementById("quizInfo").innerText=`Pergunta ${idx+1}/${quiz.length} - ${disciplinaAtual} - ${nivelAtual}`;
-  document.getElementById("barra").style.width=((idx)/quiz.length*100)+"%";
-  document.getElementById("pergunta").innerText=q[0];
-  let opts=[q[1],q[2],q[3],q[4]];
-  let indices=[0,1,2,3].sort(()=>Math.random()-0.5);
-  let html="";
-  indices.forEach(i=>{ html+=`<div class="opt" onclick="responder(this,${i===q[5]})">${opts[i]}</div>`; });
-  document.getElementById("opcoes").innerHTML=html;
-  timerInterval=setInterval(()=>{
-    tempoRestante--;
-    document.getElementById("timer").innerText=tempoRestante;
-    if(tempoRestante<=5) document.getElementById("timer").classList.add("danger");
-    if(tempoRestante<=0){ clearInterval(timerInterval); tempoTotal+=25; document.getElementById("explicacao").innerText="⏰ Tempo esgotado! Resposta: "+opts[q[5]]+" - "+q[6]; document.getElementById("btnProxima").classList.remove("hidden"); }
-  },1000);
-}
-function responder(el,correta){
-  clearInterval(timerInterval);
-  tempoTotal+= (25-tempoRestante);
-  let q=quiz[idx];
-  if(correta){ el.classList.add("correct"); acertos++; } else { el.classList.add("wrong"); }
-  document.getElementById("explicacao").innerText=(correta?"✅ Correcto! ":"❌ Errado! ")+q[6];
-  document.getElementById("btnProxima").classList.remove("hidden");
-  document.querySelectorAll(".opt").forEach(o=>o.style.pointerEvents="none");
-}
-function proxima(){
-  idx++;
-  if(idx>=quiz.length){
-    let perc=Math.round(acertos/quiz.length*100);
-    let nivel=perc>=90?"Mestre Biomédico":perc>=70?"Avançado":perc>=50?"Intermédio":"Precisa estudar mais";
-    document.getElementById("resultadoTexto").innerHTML=`<p>Total: ${quiz.length}</p><p>Acertos: ${acertos}</p><p>Percentagem: ${perc}%</p><p>Nível: <b>${nivel}</b></p><p>Tempo total: ${Math.round(tempoTotal/60)} min</p><p>Disciplina: ${disciplinaAtual}</p>`;
-    // Guarda desempenho
-    let hist=JSON.parse(localStorage.getItem("desempenho")||"[]");
-    hist.push({data:new Date().toLocaleString(),area:areaAtual,curso:cursoAtual,disciplina:disciplinaAtual,nivel:nivelAtual,acertos:acertos,total:quiz.length,perc:perc});
-    localStorage.setItem("desempenho",JSON.stringify(hist));
-    mostrar("telaResultado");
-  } else mostrarPergunta();
-}
-// ESTUDO AUTO BLANK
+let salvas=JSON.parse(localStorage.getItem("perguntasADM")||"[]");
+salvas.forEach(p=>{try{PERGUNTAS[p.area][p.curso][p.disciplina][p.nivel][p.numero-1]=p.dados;}catch(e){}});
+let CODIGOS=JSON.parse(localStorage.getItem("codigosADM")||"[]");
+if(CODIGOS.length==0){CODIGOS=[{codigo:"BIO-POMBAL-30D-A",nome:"Aluna 1",plano:"2000",expira:Date.now()+30*24*3600*1000,device:null},{codigo:"BIO-2026-30D-B",nome:"Aluna 2",plano:"3500",expira:Date.now()+30*24*3600*1000,device:null},{codigo:"BIO-TESTE-30D-C",nome:"Teste",plano:"Teste",expira:Date.now()+365*24*3600*1000,device:null}];localStorage.setItem("codigosADM",JSON.stringify(CODIGOS));}
+let areaAtual="",cursoAtual="",disciplinaAtual="",nivelAtual="",quiz=[],idx=0,acertos=0,tempoTotal=0,timerInterval=null,tempoRestante=25,tentativasADM=0;
+function mostrar(id){["telaLogin","telaADMLogin","telaAreas","telaCursos","telaDisciplinas","telaNiveis","telaQuiz","telaResultado","telaEstudo","telaADM"].forEach(t=>document.getElementById(t).classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo(0,0);if(id==="telaLogin"||id==="telaADMLogin"){document.getElementById("btnVoltarFixo").classList.add("hidden");}else{document.getElementById("btnVoltarFixo").classList.remove("hidden");}}
+function voltarInicio(){clearInterval(timerInterval);mostrar("telaLogin");document.getElementById("codigoInput").value="";}
+function getDeviceId(){let id=localStorage.getItem("deviceId");if(!id){id=Math.random().toString(36).substring(2)+Date.now().toString(36);localStorage.setItem("deviceId",id);}return id;}
+function entrar(){let cod=document.getElementById("codigoInput").value.trim().toUpperCase();if(cod==="TESTE"){mostrar("telaAreas");return;}let encontrado=CODIGOS.find(c=>c.codigo.toUpperCase()===cod);if(!encontrado){alert("Senha inválida ou expirada.");return;}if(Date.now()>encontrado.expira){alert("Código expirado.");return;}let dev=getDeviceId();if(encontrado.device&&encontrado.device!==dev){alert("Código já usado noutro dispositivo. Código intransmissível.");return;}if(!encontrado.device){encontrado.device=dev;localStorage.setItem("codigosADM",JSON.stringify(CODIGOS));}mostrar("telaAreas");}
+function entrarADM(){let s=document.getElementById("admSenha").value;if(s==="Manuelpombal#1990"){tentativasADM=0;mostrar("telaADM");carregarCursosADM();listarUsuarios();}else{tentativasADM++;if(tentativasADM>=3){alert("Bloqueado por 5 minutos.");tentativasADM=0;}else alert("Senha ADM incorrecta. Tentativa "+tentativasADM+"/3");}}
+function escolherArea(a){areaAtual=a;document.getElementById("tituloCursos").innerText=a+" - Cursos";let html="";CURSOS.forEach(c=>{html+=`<button onclick="escolherCurso('${c}')">${c}</button>`;});document.getElementById("listaCursos").innerHTML=html;mostrar("telaCursos");}
+function escolherCurso(c){cursoAtual=c;document.getElementById("tituloDisciplinas").innerText=c;let html="";DISCIPLINAS[c].forEach(d=>{html+=`<button onclick="escolherDisciplina('${d}')">${d}</button>`;});document.getElementById("listaDisciplinas").innerHTML=html;mostrar("telaDisciplinas");}
+function escolherDisciplina(d){disciplinaAtual=d;document.getElementById("tituloNiveis").innerText=d;let html="";["Nivel1","Nivel2","Nivel3"].forEach(n=>{let total=PERGUNTAS[areaAtual][cursoAtual][d][n].filter(x=>x).length;html+=`<button onclick="iniciarQuiz('${n}')">${n} - ${total}/25 perguntas</button>`;});document.getElementById("listaNiveis").innerHTML=html;mostrar("telaNiveis");}
+function iniciarQuiz(nivel){nivelAtual=nivel;let lista=PERGUNTAS[areaAtual][cursoAtual][disciplinaAtual][nivel].filter(x=>x);if(lista.length==0){alert("Ainda não há perguntas neste nível. ADM precisa adicionar.");return;}quiz=lista.sort(()=>Math.random()-0.5);idx=0;acertos=0;tempoTotal=0;mostrar("telaQuiz");mostrarPergunta();}
+function mostrarPergunta(){clearInterval(timerInterval);tempoRestante=25;document.getElementById("timer").innerText=tempoRestante;document.getElementById("timer").classList.remove("danger");document.getElementById("explicacao").innerText="";document.getElementById("btnProxima").classList.add("hidden");let q=quiz[idx];document.getElementById("quizInfo").innerText=`Pergunta ${idx+1}/${quiz.length} - ${disciplinaAtual} - ${nivelAtual}`;document.getElementById("barra").style.width=((idx)/quiz.length*100)+"%";document.getElementById("pergunta").innerText=q[0];let opts=[q[1],q[2],q[3],q[4]];let indices=[0,1,2,3].sort(()=>Math.random()-0.5);let html="";indices.forEach(i=>{html+=`<div class="opt" onclick="responder(this,${i===q[5]})">${opts[i]}</div>`;});document.getElementById("opcoes").innerHTML=html;timerInterval=setInterval(()=>{tempoRestante--;document.getElementById("timer").innerText=tempoRestante;if(tempoRestante<=5)document.getElementById("timer").classList.add("danger");if(tempoRestante<=0){clearInterval(timerInterval);tempoTotal+=25;document.getElementById("explicacao").innerText="⏰ Tempo esgotado! Resposta: "+opts[q[5]]+" - "+q[6];document.getElementById("btnProxima").classList.remove("hidden");}},1000);}
+function responder(el,correta){clearInterval(timerInterval);tempoTotal+=(25-tempoRestante);let q=quiz[idx];if(correta){el.classList.add("correct");acertos++;}else{el.classList.add("wrong");}document.getElementById("explicacao").innerText=(correta?"✅ Correcto! ":"❌ Errado! ")+q[6];document.getElementById("btnProxima").classList.remove("hidden");document.querySelectorAll(".opt").forEach(o=>o.style.pointerEvents="none");}
+function proxima(){idx++;if(idx>=quiz.length){let perc=Math.round(acertos/quiz.length*100);let nivel=perc>=90?"Mestre Biomédico":perc>=70?"Avançado":perc>=50?"Intermédio":"Precisa estudar mais";document.getElementById("resultadoTexto").innerHTML=`<p>Total: ${quiz.length}</p><p>Acertos: ${acertos}</p><p>Percentagem: ${perc}%</p><p>Nível: <b>${nivel}</b></p><p>Tempo total: ${Math.round(tempoTotal/60)} min</p><p>Disciplina: ${disciplinaAtual}</p>`;let hist=JSON.parse(localStorage.getItem("desempenho")||"[]");hist.push({data:new Date().toLocaleString(),area:areaAtual,curso:cursoAtual,disciplina:disciplinaAtual,nivel:nivelAtual,acertos:acertos,total:quiz.length,perc:perc});localStorage.setItem("desempenho",JSON.stringify(hist));mostrar("telaResultado");}else mostrarPergunta();}
 const PALAVRAS=["hemoglobina","hematologia","bioquímica","microbiologia","parasitologia","imunologia","urinologia","oxigénio","sangue","anticorpos","linfócito","enzima","proteína","glicose","insulina","bactéria","vírus","fungo","parasita","célula","tecido","órgão","sistema","doença","diagnóstico","laboratório","amostra","resultado","normal","anormal"];
 let textoOriginal="";
-function gerarBlank(){
-  textoOriginal=document.getElementById("textoEstudo").value;
-  if(!textoOriginal){ alert("Cola um texto primeiro."); return; }
-  let t=textoOriginal;
-  PALAVRAS.forEach(p=>{ let re=new RegExp("\\b"+p+"\\b","gi"); t=t.replace(re,"____"); });
-  document.getElementById("textoBlank").innerText=t;
-}
-function mostrarRespostas(){ document.getElementById("textoBlank").innerText=textoOriginal; }
-
-// ADM
-function carregarCursosADM(){
-  let area=document.getElementById("admArea").value;
-  let cursoSel=document.getElementById("admCurso");
-  cursoSel.innerHTML=CURSOS.map(c=>`<option value="${c}">${c}</option>`).join("");
-  carregarDisciplinasADM();
-}
-function carregarDisciplinasADM(){
-  let curso=document.getElementById("admCurso").value;
-  let discSel=document.getElementById("admDisciplina");
-  discSel.innerHTML=DISCIPLINAS[curso].map(d=>`<option value="${d}">${d}</option>`).join("");
-  atualizarNumeroADM();
-}
+function gerarBlank(){textoOriginal=document.getElementById("textoEstudo").value;if(!textoOriginal){alert("Cola um texto primeiro.");return;}let t=textoOriginal;PALAVRAS.forEach(p=>{let re=new RegExp("\\b"+p+"\\b","gi");t=t.replace(re,"____");});document.getElementById("textoBlank").innerText=t;}
+function mostrarRespostas(){document.getElementById("textoBlank").innerText=textoOriginal;}
+function carregarCursosADM(){let area=document.getElementById("admArea").value;let cursoSel=document.getElementById("admCurso");cursoSel.innerHTML=CURSOS.map(c=>`<option value="${c}">${c}</option>`).join("");carregarDisciplinasADM();}
+function carregarDisciplinasADM(){let curso=document.getElementById("admCurso").value;let discSel=document.getElementById("admDisciplina");discSel.innerHTML=DISCIPLINAS[curso].map(d=>`<option value="${d}">${d}</option>`).join("");atualizarNumeroADM();}
 document.getElementById("admCurso").addEventListener("change",carregarDisciplinasADM);
 document.getElementById("admDisciplina").addEventListener("change",atualizarNumeroADM);
 document.getElementById("admNivel").addEventListener("change",atualizarNumeroADM);
 document.getElementById("admArea").addEventListener("change",carregarCursosADM);
-function atualizarNumeroADM(){
-  let area=document.getElementById("admArea").value;
-  let curso=document.getElementById("admCurso").value;
-  let disc=document.getElementById("admDisciplina").value;
-  let nivel=document.getElementById("admNivel").value;
-  let sel=document.getElementById("admNumero");
-  let html="";
-  for(let i=1;i<=25;i++){
-    let existe=PERGUNTAS[area][curso][disc][nivel][i-1]?" - OCUPADO":" - LIVRE";
-    html+=`<option value="${i}">${i}${existe}</option>`;
-  }
-  sel.innerHTML=html;
-  let total=PERGUNTAS[area][curso][disc][nivel].filter(x=>x).length;
-  document.getElementById("contadorPerguntas").innerText=`${disc} - ${nivel} - ${total}/25 preenchidas`;
-}
-function gerarCodigo(){
-  let nome=document.getElementById("nomeAluna").value.trim().toUpperCase().replace(/\s+/g,"")||"ALUNA";
-  let dias=parseInt(document.getElementById("diasADM").value);
-  let plano=document.getElementById("planoADM").value;
-  let rand=Math.random().toString(36).substring(2,6).toUpperCase();
-  let codigo=`BIO-${nome}-${dias}D-${rand}`;
-  let novo={codigo:codigo,nome:nome,plano:plano,expira:Date.now()+dias*24*3600*1000,device:null};
-  CODIGOS.push(novo);
-  localStorage.setItem("codigosADM",JSON.stringify(CODIGOS));
-  document.getElementById("codigoGerado").innerHTML=`<b>${codigo}</b><br>Plano: ${plano} Kz - ${dias} dias<br>Expira: ${new Date(novo.expira).toLocaleDateString()}<br><span class="small">Intransmissível: só funciona no 1º telemóvel que usar.</span>`;
-  listarUsuarios();
-}
-function adicionarPergunta(){
-  let area=document.getElementById("admArea").value;
-  let curso=document.getElementById("admCurso").value;
-  let disc=document.getElementById("admDisciplina").value;
-  let nivel=document.getElementById("admNivel").value;
-  let num=parseInt(document.getElementById("admNumero").value);
-  let q=[document.getElementById("admPergunta").value,document.getElementById("admA").value,document.getElementById("admB").value,document.getElementById("admC").value,document.getElementById("admD").value,parseInt(document.getElementById("admCorreta").value),document.getElementById("admExplicacao").value,disc,nivel];
-  if(!q[0]||!q[1]||!q[2]||!q[3]||!q[4]){ alert("Preenche pergunta e 4 opções."); return; }
-  if(PERGUNTAS[area][curso][disc][nivel][num-1] && !confirm("Já existe pergunta no número "+num+". Substituir?")) return;
-  PERGUNTAS[area][curso][disc][nivel][num-1]=q;
-  let salvas=JSON.parse(localStorage.getItem("perguntasADM")||"[]");
-  salvas.push({area:area,curso:curso,disciplina:disc,nivel:nivel,numero:num,dados:q});
-  localStorage.setItem("perguntasADM",JSON.stringify(salvas));
-  alert("Pergunta adicionada em "+area+" > "+curso+" > "+disc+" > "+nivel+" > Nº "+num);
-  atualizarNumeroADM();
-  document.getElementById("admPergunta").value=""; document.getElementById("admA").value=""; document.getElementById("admB").value=""; document.getElementById("admC").value=""; document.getElementById("admD").value=""; document.getElementById("admExplicacao").value="";
-}
-function listarUsuarios(){
-  let html="<table><tr><th>Código</th><th>Nome</th><th>Expira</th><th>Ação</th></tr>";
-  CODIGOS.forEach((c,i)=>{
-    html+=`<tr><td>${c.codigo}</td><td>${c.nome}</td><td>${new Date(c.expira).toLocaleDateString()}</td><td><button class="danger" onclick="removerUsuario(${i})">Remover</button></td></tr>`;
-  });
-  html+="</table>";
-  let hist=JSON.parse(localStorage.getItem("desempenho")||"[]");
-  if(hist.length>0){
-    html+="<h4>Desempenho</h4><table><tr><th>Data</th><th>Disciplina</th><th>%</th></tr>";
-    hist.slice(-5).forEach(h=>{ html+=`<tr><td>${h.data}</td><td>${h.disciplina}</td><td>${h.perc}%</td></tr>`; });
-    html+="</table>";
-  }
-  document.getElementById("listaUsuarios").innerHTML=html;
-}
-function removerUsuario(i){
-  if(confirm("Remover "+CODIGOS[i].codigo+"?")){
-    CODIGOS.splice(i,1);
-    localStorage.setItem("codigosADM",JSON.stringify(CODIGOS));
-    listarUsuarios();
-  }
-}
-function exportarPerguntas(){
-  let salvas=JSON.parse(localStorage.getItem("perguntasADM")||"[]");
-  let txt="PERGUNTAS NOVAS:\n"+JSON.stringify(salvas,null,2);
-  document.getElementById("exportTexto").value=txt;
-  document.getElementById("exportTexto").classList.remove("hidden");
-  alert("Copia o texto e cola no index.html no GitHub para actualizar todas as alunas.");
-}
+function atualizarNumeroADM(){let area=document.getElementById("admArea").value;let curso=document.getElementById("admCurso").value;let disc=document.getElementById("admDisciplina").value;let nivel=document.getElementById("admNivel").value;let sel=document.getElementById("admNumero");let html="";for(let i=1;i<=25;i++){let existe=PERGUNTAS[area][curso][disc][nivel][i-1]?" - OCUPADO":" - LIVRE";html+=`<option value="${i}">${i}${existe}</option>`;}sel.innerHTML=html;let total=PERGUNTAS[area][curso][disc][nivel].filter(x=>x).length;document.getElementById("contadorPerguntas").innerText=`${disc} - ${nivel} - ${total}/25 preenchidas`;}
+function gerarCodigo(){let nome=document.getElementById("nomeAluna").value.trim().toUpperCase().replace(/\s+/g,"")||"ALUNA";let dias=parseInt(document.getElementById("diasADM").value);let plano=document.getElementById("planoADM").value;let rand=Math.random().toString(36).substring(2,6).toUpperCase();let codigo=`BIO-${nome}-${dias}D-${rand}`;let novo={codigo:codigo,nome:nome,plano:plano,expira:Date.now()+dias*24*3600*1000,device:null};CODIGOS.push(novo);localStorage.setItem("codigosADM",JSON.stringify(CODIGOS));document.getElementById("codigoGerado").innerHTML=`<b>${codigo}</b><br>Plano: ${plano} Kz - ${dias} dias<br>Expira: ${new Date(novo.expira).toLocaleDateString()}<br><span class="small">Intransmissível: só funciona no 1º telemóvel que usar.</span>`;listarUsuarios();}
+function adicionarPergunta(){let area=document.getElementById("admArea").value;let curso=document.getElementById("admCurso").value;let disc=document.getElementById("admDisciplina").value;let nivel=document.getElementById("admNivel").value;let num=parseInt(document.getElementById("admNumero").value);let q=[document.getElementById("admPergunta").value,document.getElementById("admA").value,document.getElementById("admB").value,document.getElementById("admC").value,document.getElementById("admD").value,parseInt(document.getElementById("admCorreta").value),document.getElementById("admExplicacao").value,disc,nivel];if(!q[0]||!q[1]||!q[2]||!q[3]||!q[4]){alert("Preenche pergunta e 4 opções.");return;}if(PERGUNTAS[area][curso][disc][nivel][num-1]&&!confirm("Já existe pergunta no número "+num+". Substituir?"))return;PERGUNTAS[area][curso][disc][nivel][num-1]=q;let salvas=JSON.parse(localStorage.getItem("perguntasADM")||"[]");salvas.push({area:area,curso:curso,disciplina:disc,nivel:nivel,numero:num,dados:q});localStorage.setItem("perguntasADM",JSON.stringify(salvas));alert("Pergunta adicionada em "+area+" > "+curso+" > "+disc+" > "+nivel+" > Nº "+num);atualizarNumeroADM();document.getElementById("admPergunta").value="";document.getElementById("admA").value="";document.getElementById("admB").value="";document.getElementById("admC").value="";document.getElementById("admD").value="";document.getElementById("admExplicacao").value="";}
+function listarUsuarios(){let html="<table><tr><th>Código</th><th>Nome</th><th>Expira</th><th>Ação</th></tr>";CODIGOS.forEach((c,i)=>{html+=`<tr><td>${c.codigo}</td><td>${c.nome}</td><td>${new Date(c.expira).toLocaleDateString()}</td><td><button class="danger" onclick="removerUsuario(${i})">Remover</button></td></tr>`;});html+="</table>";let hist=JSON.parse(localStorage.getItem("desempenho")||"[]");if(hist.length>0){html+="<h4>Desempenho</h4><table><tr><th>Data</th><th>Disciplina</th><th>%</th></tr>";hist.slice(-5).forEach(h=>{html+=`<tr><td>${h.data}</td><td>${h.disciplina}</td><td>${h.perc}%</td></tr>`;});html+="</table>";}document.getElementById("listaUsuarios").innerHTML=html;}
+function removerUsuario(i){if(confirm("Remover "+CODIGOS[i].codigo+"?")){CODIGOS.splice(i,1);localStorage.setItem("codigosADM",JSON.stringify(CODIGOS));listarUsuarios();}}
+function exportarPerguntas(){let salvas=JSON.parse(localStorage.getItem("perguntasADM")||"[]");let txt="PERGUNTAS NOVAS:\n"+JSON.stringify(salvas,null,2);document.getElementById("exportTexto").value=txt;document.getElementById("exportTexto").classList.remove("hidden");alert("Copia o texto e cola no index.html no GitHub para actualizar todas as alunas.");}
 carregarCursosADM();
 </script>
 </body>
