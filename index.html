@@ -45,8 +45,14 @@
 <div class="nav" id="nav" style="display:none"><div id="nav-home" onclick="mostra('home')">🏠<br>Home</div><div id="nav-praticar" onclick="mostra('praticar')">📝<br>Praticar</div><div id="nav-desafios" onclick="mostra('desafios')">🔥<br>Desafios</div><div id="nav-ranking" onclick="mostra('ranking')">🏆<br>Ranking</div><div id="nav-perfil" onclick="mostra('perfil')">👤<br>Perfil</div></div>
 
 <script>
-const firebaseConfig = { apiKey: "AIzaSyA8zU1BwBfRuxBHxbOydUvh_q4EQR1wNes", authDomain: "bio-quiz-2022.firebaseapp.com", projectId: "bio-quiz-2022", storageBucket: "bio-quiz-2022.firebasestorage.app", messagingSenderId: "194047107483", appId: "1:194047107483:web:6604e6e81ba95a7b74413e", measurementId: "G-W8WF98HRJC" };
-firebase.initializeApp(firebaseConfig); const db = firebase.firestore();
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
 let todas=[
 {q:"Oxiúros são causados por qual parasita?",o:["Enterobius vermicularis","Ascaris lumbricoides","Giardia lamblia","Plasmodium falciparum"],a:0,cat:"BIOMED"},
 {q:"Qual medicamento mata oxiúros?",o:["Albendazol","Amoxicilina","Paracetamol","Ciprofloxacino"],a:0,cat:"BIOMED"},
