@@ -1,50 +1,71 @@
 <!DOCTYPE html>
-<html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Brainy Angola - EduQuiz</title>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bio Quiz Angola - MED & MESCTI</title>
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f0f4ff;padding-bottom:80px}
-.top{background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;padding:20px;border-radius:0 0 28px 28px}
-.card{background:#fff;margin:12px;border-radius:20px;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
-.btn{width:100%;padding:14px;border:none;border-radius:14px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:8px}
-.btn-blue{background:#2563eb;color:#fff}.btn-orange{background:#f97316;color:#fff}.btn-gray{background:#e5e7eb;color:#111}
-.opt{width:100%;padding:16px;margin:8px 0;border:2px solid #2563eb;border-radius:14px;background:#fff;font-size:16px;font-weight:bold;color:#111;text-align:left;cursor:pointer;display:block}
-.opt.certo{background:#22c55e;color:#fff;border-color:#22c55e}.opt.errado{background:#ef4444;color:#fff;border-color:#ef4444}
-.badge{display:inline-block;background:#fef3c7;padding:6px 12px;border-radius:20px;font-size:13px;margin:2px}
-.bar{height:12px;background:#e5e7eb;border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#facc15,#f97316)}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 4px;border-top:1px solid #eee;z-index:99}
-.nav div{text-align:center;font-size:12px;cursor:pointer;padding:4px 8px;border-radius:10px}.nav div.ativo{background:#dbeafe}
-.hide{display:none}
-#timer{font-size:28px;font-weight:bold;color:#f97316;text-align:center}
-.topbtn{background:rgba(255,255,255,.25);border:none;color:#fff;padding:8px 12px;border-radius:10px;font-weight:bold;cursor:pointer}
-.rank{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee}
-</style></head><body>
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#f0f4f8;color:#111}
+header{background:#16a34a;color:#fff;padding:18px;text-align:center}
+header h1{margin:0;font-size:22px} header p{margin:5px 0 0;font-size:13px;opacity:.9}
+.tela{display:none;padding:18px;max-width:700px;margin:0 auto}
+.tela.active{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.card{background:#fff;border-radius:16px;padding:18px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.1);cursor:pointer}
+.card:active{transform:scale(.97)}
+.card .icone{font-size:38px} .card h3{margin:8px 0 4px;font-size:17px} .card p{font-size:12px;color:#666;margin:0}
+button{cursor:pointer} .btn-voltar{background:#fff;border:1px solid #ddd;padding:8px 14px;border-radius:10px}
+.btn-jogar{background:#22c55e;color:#fff;border:none;padding:15px;width:100%;border-radius:12px;font-size:18px;font-weight:bold;margin-top:15px}
+.pergunta{background:#fff;padding:16px;border-radius:14px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.opcao{display:block;width:100%;text-align:left;background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:10px;margin-top:8px;font-size:15px}
+.opcao.certa{background:#dcfce7;border-color:#22c55e}
+.opcao.errada{background:#fee2e2;border-color:#ef4444}
+#pontos{font-weight:bold;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<header><h1>🧬 Bio Quiz Angola</h1><p>MED • MESCTI • Currículo Oficial de Angola</p></header>
 
-<div id="login"><div class="top" style="text-align:center"><div style="font-size:60px">🧠</div><h1>Brainy Angola</h1><p>Welcome Back!</p></div>
-<div class="card"><h3>Entrar</h3><input id="nome" placeholder="Teu nome ex: Pombal" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd"><br><button class="btn btn-blue" onclick="entrar()">Entrar ➜</button></div></div>
+<!-- TELA 1 -->
+<div id="tela-ministerio" class="tela active">
+<h2>🏛️ Escolhe o Ministério</h2>
+<div class="grid">
+<div class="card" onclick="escolherMinisterio('MED')"><div class="icone">📚</div><h3>MED</h3><p>Ministério da Educação<br>Primário, I Ciclo, II Ciclo Geral e Técnico</p></div>
+<div class="card" onclick="escolherMinisterio('MESCTI')"><div class="icone">🎓</div><h3>MESCTI</h3><p>Ensino Superior<br>Ciências e Tecnologias</p></div>
+</div>
+</div>
 
-<div id="home" class="hide"><div class="top"><h2 id="ola">Olá, Pombal! 👋</h2><p>Take care of your brain</p><div style="background:rgba(255,255,255,.2);padding:12px;border-radius:16px">🔥 Streak: <b>7 dias</b> | ⭐ Estrelas: <b id="estrelasTxt">320</b> | 🏆 XP: <b id="xpTxt">850</b><div class="bar" style="margin-top:8px"><div class="fill" style="width:65%"></div></div></div></div>
-<div class="card"><h3>⚡ Continuar de onde parou</h3><p id="continuarTxt">Nenhum jogo em andamento</p><button class="btn btn-orange" onclick="continuarJogo()">Continuar Quiz ➜</button></div>
-<div class="card"><h3>📚 Escolhe a Área - Todas Iguais</h3>
-<button class="btn btn-blue" onclick="comecar('BIOMED')">🧬 BIOMED / MINSA - 25 perguntas</button>
-<button class="btn btn-blue" onclick="comecar('MAT')">🔢 Matemática - 25 perguntas</button>
-<button class="btn btn-blue" onclick="comecar('PORT')">📖 Língua Portuguesa - 25 perguntas</button>
-<button class="btn btn-blue" onclick="comecar('ANGOLA')">🇦🇴 Cultura Geral Angola - 25 perguntas</button>
-<button class="btn btn-blue" onclick="comecar('MIX')">🎲 MISTO - Todas as áreas</button></div>
-<div class="card"><h3>🏅 Badges</h3><span class="badge">🥇 Primeira Estrela</span><span class="badge">🧠 Genius</span><span class="badge">🔥 7 Dias Seguidos</span></div></div>
+<!-- TELA 2 -->
+<div id="tela-curso" class="tela">
+<button class="btn-voltar" onclick="mostrarTela('tela-ministerio')">⬅ Voltar</button>
+<h2 id="titulo-curso">Escolhe o Curso</h2>
+<div id="lista-cursos" class="grid"></div>
+</div>
 
-<div id="praticar" class="hide"><div class="top"><h2>📝 Praticar</h2><p>Todas as áreas com a mesma estrutura</p></div><div class="card"><button class="btn btn-blue" onclick="comecar('BIOMED')">🧬 BIOMED</button><button class="btn btn-blue" onclick="comecar('MAT')">🔢 Matemática</button><button class="btn btn-blue" onclick="comecar('PORT')">📖 Português</button><button class="btn btn-blue" onclick="comecar('ANGOLA')">🇦🇴 Angola</button><button class="btn btn-blue" onclick="comecar('MIX')">🎲 MISTO</button></div></div>
-<div id="desafios" class="hide"><div class="top"><h2>🔥 Desafios</h2></div><div class="card"><h3>🎯 Desafio Diário</h3><p>5 perguntas - +100 XP se acertares 4+</p><button class="btn btn-orange" onclick="desafioDiario()">Começar Desafio Diário</button></div><div class="card"><h3>⚡ Blitz 60s</h3><p>Máximo em 60s</p><button class="btn btn-blue" onclick="blitz()">Começar Blitz 60s</button></div></div>
-<div id="ranking" class="hide"><div class="top"><h2>🏆 Ranking Real</h2><p>Jogadores reais de Angola - atualiza sozinho</p></div><div class="card" id="rankingLista"><p>A carregar ranking real...</p></div><button class="btn btn-gray" style="margin:12px" onclick="carregarRanking()">🔄 Atualizar Ranking</button></div>
-<div id="perfil" class="hide"><div class="top"><h2>👤 Perfil</h2><p id="perfilNome">André Pombal</p></div><div class="card"><p>⭐ Estrelas: <b id="perfilEstrelas">320</b></p><p>🏆 XP: <b id="perfilXP">850</b></p><p>✅ Jogos feitos: <b id="jogosFeitos">0</b></p><button class="btn btn-gray" onclick="limparDados()">Limpar Progresso</button></div></div>
+<!-- TELA 3 -->
+<div id="tela-classe" class="tela">
+<button class="btn-voltar" onclick="mostrarTela('tela-curso')">⬅ Voltar</button>
+<h2 id="titulo-classe">Escolhe a Classe / Ano</h2>
+<div id="lista-classes" class="grid"></div>
+</div>
 
-<div id="quiz" class="hide"><div class="card" style="background:#1e1b4b;color:#fff"><div style="display:flex;justify-content:space-between;align-items:center"><button class="topbtn" onclick="sairQuiz()">⬅ Voltar / Sair</button><span id="qnum">Question 1/25</span><span>💡 Tip</span></div><div id="timer">25</div><h2 id="pergunta" style="text-align:center"></h2></div><div class="card" id="opts"></div><div class="card"><p id="feedback" style="text-align:center;font-weight:bold"></p><button class="btn btn-orange hide" id="nextBtn" onclick="proxima()">Next ➜</button><button class="btn btn-gray" onclick="sairQuiz()">⬅ Sair do Quiz</button></div></div>
-<div id="result" class="hide"><div class="card" style="text-align:center"><h1>🎉 Parabéns!</h1><h2 id="score"></h2><p id="msg"></p><button class="btn btn-blue" onclick="voltar()">Voltar à Home</button><button class="btn btn-orange" onclick="jogarNovamente()">🔁 Jogar Novamente</button><button class="btn btn-gray" onclick="mostra('ranking')">🏆 Ver Ranking Real</button></div></div>
+<!-- TELA 4 -->
+<div id="tela-disciplina" class="tela">
+<button class="btn-voltar" onclick="mostrarTela('tela-classe')">⬅ Voltar</button>
+<h2 id="titulo-disciplina">Escolhe a Disciplina</h2>
+<div id="lista-disciplinas" class="grid"></div>
+</div>
 
-<div class="nav" id="nav" style="display:none"><div id="nav-home" onclick="mostra('home')">🏠<br>Home</div><div id="nav-praticar" onclick="mostra('praticar')">📝<br>Praticar</div><div id="nav-desafios" onclick="mostra('desafios')">🔥<br>Desafios</div><div id="nav-ranking" onclick="mostra('ranking')">🏆<br>Ranking</div><div id="nav-perfil" onclick="mostra('perfil')">👤<br>Perfil</div></div>
+<!-- TELA 5 JOGAR -->
+<div id="tela-jogar" class="tela">
+<button class="btn-voltar" onclick="mostrarTela('tela-disciplina')">⬅ Voltar</button>
+<h2 id="titulo-jogar">Vamos Jogar!</h2>
+<p id="resumo-escolha"></p>
+<div id="pontos">Pontos: 0 | Pergunta 1</div>
+<button class="btn-jogar" onclick="comecarJogo()">▶️ COMEÇAR QUIZ</button>
+<div id="area-perguntas"></div>
+</div>
 
-<script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -58,133 +79,166 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-  
-let todas=[
-{q:"Oxiúros são causados por qual parasita?",o:["Enterobius vermicularis","Ascaris lumbricoides","Giardia lamblia","Plasmodium falciparum"],a:0,cat:"BIOMED"},
-{q:"Qual medicamento mata oxiúros?",o:["Albendazol","Amoxicilina","Paracetamol","Ciprofloxacino"],a:0,cat:"BIOMED"},
-{q:"Antibiótico mata verme?",o:["Não, só bactéria","Sim, mata tudo","Sim, se for forte","Só com vitamina"],a:0,cat:"BIOMED"},
-{q:"Qual é a célula que transporta oxigénio?",o:["Hemácia","Neurónio","Plaqueta","Osteócito"],a:0,cat:"BIOMED"},
-{q:"Qual órgão produz insulina?",o:["Pâncreas","Fígado","Rim","Baço"],a:0,cat:"BIOMED"},
-{q:"Malária é transmitida por?",o:["Mosquito Anopheles","Água suja","Beijo","Ar"],a:0,cat:"BIOMED"},
-{q:"Qual o agente da tuberculose?",o:["Mycobacterium tuberculosis","Staphylococcus aureus","E. coli","Salmonella"],a:0,cat:"BIOMED"},
-{q:"Pressão normal é?",o:["120/80 mmHg","200/120 mmHg","90/200 mmHg","70/40 mmHg"],a:0,cat:"BIOMED"},
-{q:"Qual vitamina falta na anemia?",o:["Ferro / B12","Vitamina C","Vitamina D","Vitamina A"],a:0,cat:"BIOMED"},
-{q:"HIV ataca qual célula?",o:["Linfócito T CD4","Hemácia","Plaqueta","Neurónio"],a:0,cat:"BIOMED"},
-{q:"Qual exame para diabetes?",o:["Glicemia","Hemograma","Urina","Raio X"],a:0,cat:"BIOMED"},
-{q:"Febre amarela é transmitida por?",o:["Mosquito Aedes","Cão","Rato","Água"],a:0,cat:"BIOMED"},
-{q:"Qual é o pH do sangue?",o:["7.35 - 7.45","5.0 - 6.0","8.5 - 9.0","2.0 - 3.0"],a:0,cat:"BIOMED"},
-{q:"Cólera causa?",o:["Diarreia grave","Tosse","Dor de cabeça","Febre alta"],a:0,cat:"BIOMED"},
-{q:"Qual parasita causa lombriga?",o:["Ascaris lumbricoides","Taenia solium","Entamoeba","Trypanosoma"],a:0,cat:"BIOMED"},
-{q:"Qual é a função do rim?",o:["Filtrar sangue e fazer urina","Produzir sangue","Digerir comida","Respirar"],a:0,cat:"BIOMED"},
-{q:"Hepatite B afeta?",o:["Fígado","Coração","Pulmão","Rim"],a:0,cat:"BIOMED"},
-{q:"Qual é o grupo sanguíneo doador universal?",o:["O negativo","AB positivo","A positivo","B negativo"],a:0,cat:"BIOMED"},
-{q:"Meningite é inflamação de?",o:["Meninges","Coração","Fígado","Pulmão"],a:0,cat:"BIOMED"},
-{q:"Qual antibiótico é para pneumonia?",o:["Amoxicilina","Albendazol","Mebendazol","Omeprazol"],a:0,cat:"BIOMED"},
-{q:"Sinal de desidratação?",o:["Boca seca e pouca urina","Febre alta","Tosse","Dor no peito"],a:0,cat:"BIOMED"},
-{q:"Qual é a unidade da célula?",o:["Célula é unidade básica da vida","Átomo","Tecido","Órgão"],a:0,cat:"BIOMED"},
-{q:"Mitocôndria produz?",o:["Energia ATP","Proteína","DNA","Hormona"],a:0,cat:"BIOMED"},
-{q:"Núcleo guarda?",o:["DNA","Energia","Cálcio","Gordura"],a:0,cat:"BIOMED"},
-{q:"Qual é o vetor da doença do sono?",o:["Mosca tsé-tsé","Mosquito","Carrapato","Pulga"],a:0,cat:"BIOMED"},
-{q:"7 x 8 = ?",o:["56","54","48","64"],a:0,cat:"MAT"},
-{q:"12 + 15 = ?",o:["27","25","30","17"],a:0,cat:"MAT"},
-{q:"100 - 37 = ?",o:["63","67","73","53"],a:0,cat:"MAT"},
-{q:"9 x 9 = ?",o:["81","72","99","90"],a:0,cat:"MAT"},
-{q:"50% de 200 = ?",o:["100","50","150","200"],a:0,cat:"MAT"},
-{q:"2 + 3 x 4 = ?",o:["14","20","10","12"],a:0,cat:"MAT"},
-{q:"Qual é o próximo: 2,4,6,8...?",o:["10","9","12","11"],a:0,cat:"MAT"},
-{q:"Raiz quadrada de 81?",o:["9","8","7","81"],a:0,cat:"MAT"},
-{q:"1/2 + 1/2 = ?",o:["1","2","1/4","0"],a:0,cat:"MAT"},
-{q:"15% de 100 = ?",o:["15","10","20","25"],a:0,cat:"MAT"},
-{q:"Qual é par?",o:["24","25","27","31"],a:0,cat:"MAT"},
-{q:"3³ = ?",o:["27","9","18","12"],a:0,cat:"MAT"},
-{q:"Perímetro quadrado lado 5?",o:["20","25","10","15"],a:0,cat:"MAT"},
-{q:"Área quadrado lado 5?",o:["25","20","10","15"],a:0,cat:"MAT"},
-{q:"10 x 0 = ?",o:["0","10","1","100"],a:0,cat:"MAT"},
-{q:"Qual é o maior?",o:["0.9","0.5","0.1","0.09"],a:0,cat:"MAT"},
-{q:"25 / 5 = ?",o:["5","4","6","25"],a:0,cat:"MAT"},
-{q:"2 horas em minutos?",o:["120","60","180","90"],a:0,cat:"MAT"},
-{q:"1 kg = ?",o:["1000 g","100 g","10 g","10000 g"],a:0,cat:"MAT"},
-{q:"Qual é primo?",o:["7","9","8","10"],a:0,cat:"MAT"},
-{q:"0.5 = ?",o:["1/2","1/4","2/1","3/4"],a:0,cat:"MAT"},
-{q:"Triângulo tem quantos lados?",o:["3","4","5","6"],a:0,cat:"MAT"},
-{q:"1000 - 999 = ?",o:["1","0","9","11"],a:0,cat:"MAT"},
-{q:"8 x 6 = ?",o:["48","42","56","36"],a:0,cat:"MAT"},
-{q:"Metade de 50?",o:["25","20","30","15"],a:0,cat:"MAT"},
-{q:"Plural de 'cão'?",o:["Cães","Cãos","Cãe","Cãoes"],a:0,cat:"PORT"},
-{q:"Sinónimo de 'rápido'?",o:["Veloz","Lento","Fraco","Triste"],a:0,cat:"PORT"},
-{q:"Antónimo de 'alto'?",o:["Baixo","Grande","Forte","Largo"],a:0,cat:"PORT"},
-{q:"Qual é verbo?",o:["Correr","Casa","Bonito","Ontem"],a:0,cat:"PORT"},
-{q:"Qual é substantivo?",o:["Escola","Correr","Muito","Hoje"],a:0,cat:"PORT"},
-{q:"'Eu ___ estudante'?",o:["Sou","É","São","Ser"],a:0,cat:"PORT"},
-{q:"Feminino de 'professor'?",o:["Professora","Professoro","Professoraa","Professorinha"],a:0,cat:"PORT"},
-{q:"Qual frase está correcta?",o:["Eu vou à escola","Eu vou na escola","Eu vou a escola","Eu vou para escola"],a:0,cat:"PORT"},
-{q:"'Muito bom' é?",o:["Advérbio","Verbo","Substantivo","Pronome"],a:0,cat:"PORT"},
-{q:"Plural de 'pão'?",o:["Pães","Pãos","Pãoes","Pãe"],a:0,cat:"PORT"},
-{q:"Qual é adjetivo?",o:["Bonito","Correr","Casa","Ontem"],a:0,cat:"PORT"},
-{q:"'Eles ___ felizes'?",o:["São","É","Sou","És"],a:0,cat:"PORT"},
-{q:"Sinónimo de 'alegre'?",o:["Feliz","Triste","Zangado","Cansado"],a:0,cat:"PORT"},
-{q:"Qual é pronome?",o:["Eu","Casa","Correr","Bonito"],a:0,cat:"PORT"},
-{q:"'Ontem eu ___'?",o:["Fui","Vou","Irei","Ir"],a:0,cat:"PORT"},
-{q:"Diminutivo de 'casa'?",o:["Casinha","Casão","Casota","Casinhaa"],a:0,cat:"PORT"},
-{q:"'Água' é?",o:["Substantivo feminino","Verbo","Adjetivo","Advérbio"],a:0,cat:"PORT"},
-{q:"Qual tem acento?",o:["Óculos","Oculos","Oculoss","Oculu"],a:0,cat:"PORT"},
-{q:"'Ele ___ comer'?",o:["Vai","Vão","Vou","Ir"],a:0,cat:"PORT"},
-{q:"Antónimo de 'quente'?",o:["Frio","Morno","Quentinho","Calor"],a:0,cat:"PORT"},
-{q:"'Livro' é?",o:["Substantivo","Verbo","Adjetivo","Pronome"],a:0,cat:"PORT"},
-{q:"Plural de 'flor'?",o:["Flores","Flors","Flore","Floress"],a:0,cat:"PORT"},
-{q:"Qual é frase interrogativa?",o:["Onde vais?","Vou ali.","Ele é bom.","Que dia lindo!"],a:0,cat:"PORT"},
-{q:"'Nós ___'?",o:["Vamos","Vai","Vou","Vais"],a:0,cat:"PORT"},
-{q:"Sinónimo de 'grande'?",o:["Enorme","Pequeno","Curto","Fino"],a:0,cat:"PORT"},
-{q:"Capital de Angola?",o:["Luanda","Benguela","Huíla","Cabinda"],a:0,cat:"ANGOLA"},
-{q:"Moeda de Angola?",o:["Kwanza","Real","Dólar","Euro"],a:0,cat:"ANGOLA"},
-{q:"Língua oficial de Angola?",o:["Português","Inglês","Francês","Kimbundu"],a:0,cat:"ANGOLA"},
-{q:"Angola fica em que continente?",o:["África","Europa","Ásia","América"],a:0,cat:"ANGOLA"},
-{q:"Rio mais longo de Angola?",o:["Kwanza","Congo","Zaire","Cunene"],a:0,cat:"ANGOLA"},
-{q:"Independência de Angola foi em?",o:["11 Nov 1975","11 Nov 1970","25 Abr 1974","1 Jan 1980"],a:0,cat:"ANGOLA"},
-{q:"Primeiro Presidente de Angola?",o:["Agostinho Neto","José Eduardo","João Lourenço","Holden Roberto"],a:0,cat:"ANGOLA"},
-{q:"Província do petróleo?",o:["Cabinda","Huambo","Bié","Malanje"],a:0,cat:"ANGOLA"},
-{q:"Qual é a segunda maior cidade?",o:["Huambo","Luanda","Benguela","Lubango"],a:0,cat:"ANGOLA"},
-{q:"O que significa 'Muxima'?",o:["Coração","Água","Terra","Sol"],a:0,cat:"ANGOLA"},
-{q:"Quedas de Kalandula ficam em?",o:["Malanje","Luanda","Benguela","Huíla"],a:0,cat:"ANGOLA"},
-{q:"Angola tem quantas províncias?",o:["21","18","15","12"],a:0,cat:"ANGOLA"},
-{q:"Palanca Negra é?",o:["Animal símbolo","Rio","Montanha","Cidade"],a:0,cat:"ANGOLA"},
-{q:"Qual é o prato típico?",o:["Muamba de galinha","Feijoada","Sushi","Pizza"],a:0,cat:"ANGOLA"},
-{q:"'Kizomba' é?",o:["Dança / Música","Comida","Rio","Animal"],a:0,cat:"ANGOLA"},
-{q:"Moxico é?",o:["Maior província","Menor província","Capital","Rio"],a:0,cat:"ANGOLA"},
-{q:"Oceano que banha Angola?",o:["Atlântico","Pacífico","Índico","Ártico"],a:0,cat:"ANGOLA"},
-{q:"Huíla capital é?",o:["Lubango","Benguela","Huambo","Namibe"],a:0,cat:"ANGOLA"},
-{q:"Qual é o hino?",o:["Angola Avante","Pátria Amada","Avante Angola","Hino da Liberdade"],a:0,cat:"ANGOLA"},
-{q:"Benguela capital é?",o:["Benguela","Lobito","Huambo","Luanda"],a:0,cat:"ANGOLA"},
-{q:"Kwanza é também?",o:["Rio e Moeda","Só rio","Só moeda","Cidade"],a:0,cat:"ANGOLA"},
-{q:"Qual língua nacional é mais falada?",o:["Umbundu","Kikongo","Tchokwe","Nganguela"],a:0,cat:"ANGOLA"},
-{q:"Tundavala fica em?",o:["Huíla","Luanda","Malanje","Cabinda"],a:0,cat:"ANGOLA"},
-{q:"Angola faz fronteira com?",o:["Namíbia e Zâmbia","Brasil e Peru","França e Espanha","Quénia e Tanzânia"],a:0,cat:"ANGOLA"},
-{q:"Dia da Independência celebra-se?",o:["11 de Novembro","11 de Outubro","25 de Abril","1 de Janeiro"],a:0,cat:"ANGOLA"}
-];
-let lista=[],idx=0,score=0,timerInt,tempo=25,catAtual='BIOMED',ultimaCat='BIOMED',meuNome='Pombal',meuXP=850;
-function esconderTudo(){['home','praticar','desafios','ranking','perfil','quiz','result'].forEach(id=>document.getElementById(id).classList.add('hide'));}
-function mostra(pag){esconderTudo();document.getElementById(pag).classList.remove('hide');document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('ativo'));let n=document.getElementById('nav-'+pag);if(n)n.classList.add('ativo');if(pag=='ranking')carregarRanking();atualizarContinuar();}
-function entrar(){meuNome=document.getElementById('nome').value||'Pombal';localStorage.setItem('nome',meuNome);document.getElementById('ola').innerText='Olá, '+meuNome+'! 👋';document.getElementById('perfilNome').innerText=meuNome;document.getElementById('login').classList.add('hide');document.getElementById('nav').style.display='flex';mostra('home');}
-function embaralhar(arr){for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
-function preparar(cat){let base=cat=='MIX'?todas:todas.filter(x=>x.cat==cat);return embaralhar(base.map(q=>{let ops=q.o.map((t,i)=>({t,certo:i==q.a}));embaralhar(ops);return {q:q.q,o:ops.map(x=>x.t),a:ops.findIndex(x=>x.certo),cat:q.cat}}));}
-function salvar(){localStorage.setItem('save',JSON.stringify({lista,idx,score,cat:catAtual}));atualizarContinuar();}
-function atualizarContinuar(){let s=JSON.parse(localStorage.getItem('save')||'null');let el=document.getElementById('continuarTxt');if(el){if(s && s.idx < s.lista.length){el.innerText=s.cat+' - Estavas na pergunta '+(s.idx+1)+' / '+s.lista.length;}else el.innerText='Nenhum jogo em andamento';}}
-function comecar(cat){let s=JSON.parse(localStorage.getItem('save')||'null');if(s && s.cat==cat && s.idx < s.lista.length){if(confirm('Tens jogo por terminar em '+cat+' - Pergunta '+(s.idx+1)+' / '+s.lista.length+'\n\nOK = CONTINUAR\nCancelar = RECOMEÇAR')){lista=s.lista;idx=s.idx;score=s.score;catAtual=cat;ultimaCat=cat;esconderTudo();document.getElementById('quiz').classList.remove('hide');mostrar();return;}}lista=preparar(cat);idx=0;score=0;catAtual=cat;ultimaCat=cat;esconderTudo();document.getElementById('quiz').classList.remove('hide');mostrar();salvar();}
-function continuarJogo(){let s=JSON.parse(localStorage.getItem('save')||'null');if(!s){alert('Nenhum jogo guardado');mostra('praticar');return;}comecar(s.cat);}
-function desafioDiario(){lista=preparar('MIX').slice(0,5);idx=0;score=0;catAtual='DESAFIO';esconderTudo();document.getElementById('quiz').classList.remove('hide');mostrar();}
-function blitz(){lista=preparar('MIX');idx=0;score=0;catAtual='BLITZ';esconderTudo();document.getElementById('quiz').classList.remove('hide');mostrarBlitz();}
-function mostrar(){clearInterval(timerInt);tempo=25;document.getElementById('timer').innerText=tempo;timerInt=setInterval(()=>{tempo--;document.getElementById('timer').innerText=tempo;if(tempo<=0){clearInterval(timerInt);proxima();}},1000);let p=lista[idx];document.getElementById('qnum').innerText='Question '+(idx+1)+'/'+lista.length;document.getElementById('pergunta').innerText=p.q;document.getElementById('feedback').innerText='';document.getElementById('nextBtn').classList.add('hide');let h='';p.o.forEach((op,i)=>{h+='<button class="opt" onclick="resp(this,'+i+')"> '+['A','B','C','D'][i]+' - '+op+'</button>'});document.getElementById('opts').innerHTML=h;}
-function mostrarBlitz(){clearInterval(timerInt);tempo=60;document.getElementById('timer').innerText='⚡ '+tempo+'s';timerInt=setInterval(()=>{tempo--;document.getElementById('timer').innerText='⚡ '+tempo+'s';if(tempo<=0){clearInterval(timerInt);terminar();}},1000);let p=lista[idx];document.getElementById('qnum').innerText='Blitz '+(idx+1);document.getElementById('pergunta').innerText=p.q;document.getElementById('feedback').innerText='';document.getElementById('nextBtn').classList.add('hide');let h='';p.o.forEach((op,i)=>{h+='<button class="opt" onclick="respBlitz(this,'+i+')"> '+['A','B','C','D'][i]+' - '+op+'</button>'});document.getElementById('opts').innerHTML=h;}
-function resp(el,i){clearInterval(timerInt);let p=lista[idx];let btns=document.querySelectorAll('.opt');btns.forEach(b=>b.disabled=true);if(i==p.a){el.classList.add('certo');document.getElementById('feedback').innerText='Correct! +50 XP ⭐';score++;}else{el.classList.add('errado');btns[p.a].classList.add('certo');document.getElementById('feedback').innerText='Errado! Certa: '+p.o[p.a];}document.getElementById('nextBtn').classList.remove('hide');salvar();}
-function respBlitz(el,i){let p=lista[idx];if(i==p.a){score++;document.getElementById('feedback').innerText='Certo! 🎉';}else{document.getElementById('feedback').innerText='Errado!';}idx++;if(idx>=lista.length)idx=0;mostrarBlitz();}
-function proxima(){idx++;if(idx>=lista.length){terminar();}else{mostrar();salvar();}}
-function terminar(){clearInterval(timerInt);localStorage.removeItem('save');esconderTudo();document.getElementById('result').classList.remove('hide');document.getElementById('score').innerText=score+' / '+lista.length+' acertadas';document.getElementById('msg').innerText=score>=lista.length*0.7?'És um Genius! 🧠':'Continua, vais conseguir! 💪';meuXP+=score*50;document.getElementById('xpTxt').innerText=meuXP;document.getElementById('perfilXP').innerText=meuXP;enviarRanking();let jogos=parseInt(localStorage.getItem('jogos')||'0')+1;localStorage.setItem('jogos',jogos);document.getElementById('jogosFeitos').innerText=jogos;}
-function enviarRanking(){try{db.collection('ranking').doc(meuNome).set({nome:meuNome,xp:meuXP,ultimoJogo:new Date(),area:catAtual},{merge:true});}catch(e){console.log(e);}}
-function carregarRanking(){let el=document.getElementById('rankingLista');el.innerHTML='A carregar...';db.collection('ranking').orderBy('xp','desc').limit(20).get().then(snap=>{if(snap.empty){el.innerHTML='<p>Ainda não há jogadores. Sê o primeiro! 🏆</p>';return;}let h='';let pos=1;snap.forEach(doc=>{let d=doc.data();let medal=pos==1?'🥇':pos==2?'🥈':pos==3?'🥉':pos+'.';h+='<div class="rank"><b>'+medal+' '+d.nome+'</b><b>'+d.xp+' XP</b></div>';pos++;});el.innerHTML=h;}).catch(e=>{el.innerHTML='<p>Sem internet / Cria o Firestore Database em modo de teste no Firebase.</p>';});}
-function sairQuiz(){if(confirm('Queres sair? Progresso fica guardado.')){salvar();mostra('home');}}
-function voltar(){mostra('home');}
-function jogarNovamente(){comecar(ultimaCat);}
-function limparDados(){if(confirm('Apagar tudo?')){localStorage.clear();location.reload();}}
-let nS=localStorage.getItem('nome');if(nS){document.getElementById('nome').value=nS;}
-atualizarContinuar();
-</script></body></html>
+
+// GRELHA COMPLETA - TUDO JUNTO
+const CURRICULO = {
+  "MED": {
+    "Primário (1ª-6ª)": {
+      "1ª Classe": ["Estudo do Meio","Língua Portuguesa","Matemática"],
+      "2ª Classe": ["Estudo do Meio","Língua Portuguesa","Matemática"],
+      "3ª Classe": ["Estudo do Meio","Língua Portuguesa","Matemática"],
+      "4ª Classe": ["Estudo do Meio","Língua Portuguesa","Matemática"],
+      "5ª Classe": ["Ciências da Natureza","Língua Portuguesa","Matemática"],
+      "6ª Classe": ["Ciências da Natureza","Língua Portuguesa","Matemática"]
+    },
+    "I Ciclo (7ª-9ª)": {
+      "7ª Classe": ["Biologia","Física","Química","Matemática","Língua Portuguesa","Geografia","História","Inglês"],
+      "8ª Classe": ["Biologia","Física","Química","Matemática","Língua Portuguesa","Geografia","História","Inglês"],
+      "9ª Classe": ["Biologia","Física","Química","Matemática","Língua Portuguesa","Geografia","História","Inglês"]
+    },
+    "II Ciclo Geral - Ciências Físicas e Biológicas": {
+      "10ª Classe": ["Biologia","Física","Química","Matemática","Língua Portuguesa"],
+      "11ª Classe": ["Biologia","Física","Química","Matemática","Filosofia"],
+      "12ª Classe": ["Biologia","Física","Química","Matemática","Filosofia"]
+    },
+    "II Ciclo Geral - Económico-Jurídicas": {
+      "10ª Classe": ["Introdução à Economia","Introdução ao Direito","História","Geografia Económica"],
+      "11ª Classe": ["Economia","Direito","História","Filosofia"],
+      "12ª Classe": ["Economia","Direito","História","Filosofia"]
+    },
+    "II Ciclo Geral - Ciências Humanas": {
+      "10ª Classe": ["História","Geografia","Língua Portuguesa","Filosofia"],
+      "11ª Classe": ["História","Geografia","Literatura Angolana","Filosofia"],
+      "12ª Classe": ["História","Geografia","Literatura Universal","Filosofia"]
+    },
+    "Técnico - Análises Clínicas": {
+      "10ª Classe": ["Hematologia","Bioquímica Clínica","Microbiologia"],
+      "11ª Classe": ["Parasitologia","Imunologia","Farmacologia"],
+      "12ª Classe": ["Urinálise","Coprologia","Imunohematologia"],
+      "13ª Classe": ["Estágio","Projecto Tecnológico"]
+    },
+    "Técnico - Enfermagem": {
+      "10ª Classe": ["Anatomia","Fisiologia","Farmacologia"],
+      "11ª Classe": ["Enfermagem Geral","Saúde da Mulher","Saúde da Criança"],
+      "12ª Classe": ["Saúde do Adulto","Saúde Mental","Enfermagem Comunitária"]
+    },
+    "Técnico - Informática": {
+      "10ª Classe": ["Técnicas de Programação","Arquitectura de Computadores","Matemática"],
+      "11ª Classe": ["Redes de Computadores","Base de Dados","Programação"],
+      "12ª Classe": ["Sistemas de Informação","Programação Web","Estágio"]
+    },
+    "Técnico - Contabilidade e Gestão": {
+      "10ª Classe": ["Contabilidade Geral","Introdução à Economia","Matemática"],
+      "11ª Classe": ["Contabilidade Financeira","Fiscalidade","Direito Comercial"],
+      "12ª Classe": ["Auditoria","Gestão Financeira","Empreendedorismo"]
+    },
+    "Técnico - Farmácia": {
+      "10ª Classe": ["Farmacologia","Química Farmacêutica","Botânica"],
+      "11ª Classe": ["Farmacologia Clínica","Tecnologia Farmacêutica"],
+      "12ª Classe": ["Estágio","Legislação Farmacêutica"]
+    },
+    "Magistério - Formação de Professores": {
+      "10ª Classe": ["Psicologia","Pedagogia","Didáctica","Língua Portuguesa"],
+      "11ª Classe": ["Didáctica da Matemática","Didáctica das Ciências","Psicologia"],
+      "12ª Classe": ["Prática Pedagógica","Didáctica Integrada"]
+    }
+  },
+  "MESCTI": {
+    "Medicina": {
+      "1º Ano": ["Anatomia I","Bioquímica I","Fisiologia I","Biologia Celular"],
+      "2º Ano": ["Farmacologia I","Patologia","Microbiologia","Parasitologia"],
+      "3º Ano": ["Semiologia","Farmacologia II","Imunologia"]
+    },
+    "Enfermagem Superior": {
+      "1º Ano": ["Anatomia I","Bioestatística","Biologia Celular","Epidemiologia"],
+      "2º Ano": ["Bioquímica","Fisiologia","Farmacologia","Imunologia"],
+      "3º Ano": ["Enfermagem Saúde da Criança","Enfermagem Saúde da Mulher","Enfermagem Saúde do Adulto"]
+    },
+    "Análises Clínicas Superior": {
+      "1º Ano": ["Hematologia","Bioquímica","Microbiologia"],
+      "2º Ano": ["Parasitologia","Imunologia","Química Clínica"]
+    },
+    "Direito": {
+      "1º Ano": ["Direito Civil","Direito Constitucional","História do Direito"],
+      "2º Ano": ["Direito Penal","Direito Comercial","Direito Administrativo"]
+    },
+    "Engenharia Informática": {
+      "1º Ano": ["Matemática","Física","Programação I"],
+      "2º Ano": ["Base de Dados","Redes de Computadores","Programação II"]
+    },
+    "Gestão de Empresas": {
+      "1º Ano": ["Economia","Contabilidade","Gestão"],
+      "2º Ano": ["Marketing","Finanças","Gestão de Recursos Humanos"]
+    }
+  }
+};
+
+let sel = {ministerio:"",curso:"",classe:"",disciplina:""};
+let pontos = 0; let perguntasAtuais = []; let indice = 0;
+
+function mostrarTela(id){ document.querySelectorAll('.tela').forEach(t=>t.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+function escolherMinisterio(min){
+  sel.ministerio=min;
+  document.getElementById('titulo-curso').innerText = min+" - Escolhe o Curso";
+  const div=document.getElementById('lista-cursos'); div.innerHTML="";
+  Object.keys(CURRICULO[min]).forEach(c=>{
+    div.innerHTML+=`<div class="card" onclick="escolherCurso('${c}')"><h3>${c}</h3><p>Clica para ver classes</p></div>`;
+  });
+  mostrarTela('tela-curso');
+}
+function escolherCurso(c){
+  sel.curso=c;
+  document.getElementById('titulo-classe').innerText = c+" - Escolhe a Classe";
+  const div=document.getElementById('lista-classes'); div.innerHTML="";
+  Object.keys(CURRICULO[sel.ministerio][c]).forEach(cl=>{
+    div.innerHTML+=`<div class="card" onclick="escolherClasse('${cl}')"><h3>${cl}</h3><p>Ver disciplinas</p></div>`;
+  });
+  mostrarTela('tela-classe');
+}
+function escolherClasse(cl){
+  sel.classe=cl;
+  document.getElementById('titulo-disciplina').innerText = sel.curso+" - "+cl;
+  const div=document.getElementById('lista-disciplinas'); div.innerHTML="";
+  CURRICULO[sel.ministerio][sel.curso][cl].forEach(d=>{
+    div.innerHTML+=`<div class="card" onclick="escolherDisciplina('${d}')"><h3>${d}</h3><p>${cl}</p></div>`;
+  });
+  mostrarTela('tela-disciplina');
+}
+function escolherDisciplina(d){
+  sel.disciplina=d;
+  document.getElementById('resumo-escolha').innerText = `${sel.ministerio} > ${sel.curso} > ${sel.classe} > ${d}`;
+  document.getElementById('titulo-jogar').innerText = d+" - "+sel.classe;
+  document.getElementById('area-perguntas').innerHTML="";
+  mostrarTela('tela-jogar');
+}
+async function comecarJogo(){
+  document.getElementById('area-perguntas').innerHTML="<p>A carregar perguntas...</p>";
+  try{
+    const snap = await db.collection("perguntas").where("disciplina","==",sel.disciplina).where("classe","==",sel.classe).limit(10).get();
+    perguntasAtuais=[]; snap.forEach(doc=>perguntasAtuais.push(doc.data()));
+    if(perguntasAtuais.length===0){
+      // Perguntas de exemplo se ainda não há no Firebase
+      perguntasAtuais=[{pergunta:`Pergunta de exemplo de ${sel.disciplina} - ${sel.classe}`,opcoes:["Opção A","Opção B","Opção C","Opção D"],correta:0}];
+    }
+    pontos=0; indice=0; mostrarPergunta();
+  }catch(e){ document.getElementById('area-perguntas').innerHTML="<p>Erro a carregar. Verifica o Firebase.</p>"; }
+}
+function mostrarPergunta(){
+  const p=perguntasAtuais[indice];
+  document.getElementById('pontos').innerText=`Pontos: ${pontos} | Pergunta ${indice+1} de ${perguntasAtuais.length}`;
+  let html=`<div class="pergunta"><h3>${p.pergunta}</h3>`;
+  p.opcoes.forEach((op,i)=>{ html+=`<button class="opcao" onclick="responder(${i},this)">${op}</button>`; });
+  html+=`</div>`; document.getElementById('area-perguntas').innerHTML=html;
+}
+function responder(i,btn){
+  const p=perguntasAtuais[indice];
+  if(i===p.correta){ pontos+=10; btn.classList.add('certa'); } else { btn.classList.add('errada'); }
+  setTimeout(()=>{
+    indice++;
+    if(indice<perguntasAtuais.length) mostrarPergunta();
+    else document.getElementById('area-perguntas').innerHTML=`<div class="pergunta"><h2>🎉 Fim! Pontos: ${pontos}</h2><p>${sel.ministerio} > ${sel.curso} > ${sel.classe} > ${sel.disciplina}</p><button class="btn-jogar" onclick="comecarJogo()">🔁 Jogar Novamente</button></div>`;
+  },800);
+}
+</script>
+</body>
+</html>
