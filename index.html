@@ -3,100 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brain Angola - MED & MESCTI</title>
+<title>Bio Quiz Angola - MED & MESCTI</title>
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#f0f4f8;color:#111}
-header{background:#16a34a;color:#fff;padding:18px;text-align:center}
-header h1{margin:0;font-size:22px} header p{margin:5px 0 0;font-size:13px;opacity:.9}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#111;padding-bottom:30px}
+header{background:linear-gradient(135deg,#16a34a,#059669,#0d9488);color:#fff;padding:22px 18px 28px;text-align:center;border-radius:0 0 24px 24px;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+header h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px}
+header p{margin:6px 0 0;font-size:13px;opacity:.9}
 .tela{display:none;padding:18px;max-width:700px;margin:0 auto}
-.tela.active{display:block}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
-.card{background:#fff;border-radius:16px;padding:18px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.1);cursor:pointer}
+.tela.active{display:block;animation:entrar .3s ease}
+@keyframes entrar{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tela h2{font-size:22px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.card{background:#fff;border-radius:20px;padding:20px 14px;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.08);cursor:pointer;border:1px solid #f1f5f9;transition:.2s}
 .card:active{transform:scale(.97)}
-.card .icone{font-size:38px} .card h3{margin:8px 0 4px;font-size:17px} .card p{font-size:12px;color:#666;margin:0}
-button{cursor:pointer} .btn-voltar{background:#fff;border:1px solid #ddd;padding:8px 14px;border-radius:10px}
-.btn-jogar{background:#22c55e;color:#fff;border:none;padding:15px;width:100%;border-radius:12px;font-size:18px;font-weight:bold;margin-top:15px}
-.btn-adm{background:#111;color:#fff;border:none;padding:8px 16px;border-radius:20px;margin-top:10px}
-.pergunta{background:#fff;padding:16px;border-radius:14px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.opcao{display:block;width:100%;text-align:left;background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:10px;margin-top:8px;font-size:15px}
+.card:hover{box-shadow:0 10px 22px rgba(0,0,0,.12)}
+.card .icone{font-size:44px}
+.card h3{margin:10px 0 4px;font-size:18px;font-weight:800}
+.card p{font-size:12.5px;color:#64748b;margin:0;line-height:1.4}
+button{cursor:pointer}
+.btn-voltar{background:#fff;border:1px solid #e2e8f0;padding:9px 15px;border-radius:20px;font-weight:600}
+.btn-jogar{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;padding:16px;width:100%;border-radius:14px;font-size:18px;font-weight:800;margin-top:15px;box-shadow:0 6px 14px rgba(34,197,94,.35)}
+.btn-adm{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);padding:8px 18px;border-radius:20px;margin-top:12px;font-weight:700}
+.pergunta{background:#fff;padding:18px;border-radius:18px;margin-top:12px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.pergunta h3{font-size:17px;line-height:1.4}
+.opcao{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #e2e8f0;padding:13px 14px;border-radius:12px;margin-top:9px;font-size:15px;font-weight:600}
 .opcao.certa{background:#dcfce7;border-color:#22c55e}
 .opcao.errada{background:#fee2e2;border-color:#ef4444}
-#pontos{font-weight:bold;text-align:center;margin-top:10px}
-input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border-radius:10px;border:1px solid #ddd;font-size:15px}
-label{font-weight:bold;font-size:14px}
+#pontos{font-weight:800;text-align:center;margin-top:12px;background:#fff;padding:10px;border-radius:12px}
+input,select,textarea{width:100%;padding:13px;margin:6px 0 12px;border-radius:12px;border:2px solid #e2e8f0;font-size:15px;background:#fff}
+label{font-weight:700;font-size:14px}
+.badge{display:inline-block;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-top:6px}
 </style>
 </head>
 <body>
 <header>
 <h1>🧬 Bio Quiz Angola</h1>
 <p>MED • MESCTI • Currículo Oficial de Angola</p>
+<div><span class="badge">🏆 Jogar • Aprender • Vencer</span></div>
 <button class="btn-adm" onclick="mostrarTela('tela-admin-login')">🔐 ADM</button>
 </header>
 
-<!-- TELA 1 MINISTERIO -->
 <div id="tela-ministerio" class="tela active">
 <h2>🏛️ Escolhe o Ministério</h2>
+<p style="color:#64748b">Escolhe onde queres estudar hoje</p>
 <div class="grid">
 <div class="card" onclick="escolherMinisterio('MED')"><div class="icone">📚</div><h3>MED</h3><p>Ministério da Educação<br>Primário, I Ciclo, II Ciclo Geral e Técnico Profissional</p></div>
 <div class="card" onclick="escolherMinisterio('MESCTI')"><div class="icone">🎓</div><h3>MESCTI</h3><p>Ensino Superior<br>Ciências e Tecnologias</p></div>
 </div>
 </div>
 
-<!-- TELA 2 CURSO -->
 <div id="tela-curso" class="tela">
 <button class="btn-voltar" onclick="mostrarTela('tela-ministerio')">⬅ Voltar</button>
 <h2 id="titulo-curso">Escolhe o Curso</h2>
 <div id="lista-cursos" class="grid"></div>
 </div>
 
-<!-- TELA 3 CLASSE -->
 <div id="tela-classe" class="tela">
 <button class="btn-voltar" onclick="mostrarTela('tela-curso')">⬅ Voltar</button>
 <h2 id="titulo-classe">Escolhe a Classe / Ano</h2>
 <div id="lista-classes" class="grid"></div>
 </div>
 
-<!-- TELA 4 DISCIPLINA -->
 <div id="tela-disciplina" class="tela">
 <button class="btn-voltar" onclick="mostrarTela('tela-classe')">⬅ Voltar</button>
 <h2 id="titulo-disciplina">Escolhe a Disciplina</h2>
 <div id="lista-disciplinas" class="grid"></div>
 </div>
 
-<!-- TELA 5 JOGAR -->
 <div id="tela-jogar" class="tela">
 <button class="btn-voltar" onclick="mostrarTela('tela-disciplina')">⬅ Voltar</button>
 <h2 id="titulo-jogar">Vamos Jogar!</h2>
-<p id="resumo-escolha"></p>
+<p id="resumo-escolha" style="color:#64748b"></p>
 <div id="pontos">Pontos: 0 | Pergunta 1</div>
 <button class="btn-jogar" onclick="comecarJogo()">▶️ COMEÇAR QUIZ</button>
 <div id="area-perguntas"></div>
 </div>
 
-<!-- ADM LOGIN -->
 <div id="tela-admin-login" class="tela">
 <button class="btn-voltar" onclick="mostrarTela('tela-ministerio')">⬅ Voltar</button>
 <h2>🔐 Área ADM</h2>
-<p>Só para o administrador</p>
+<p style="color:#64748b">Só para o administrador</p>
 <input id="senha-adm" type="password" placeholder="Senha ADM">
 <button class="btn-jogar" onclick="entrarADM()">Entrar</button>
 <p style="font-size:12px;color:#999;text-align:center">Senha inicial: admin123</p>
 </div>
 
-<!-- ADM PAINEL -->
 <div id="tela-admin" class="tela">
 <button class="btn-voltar" onclick="mostrarTela('tela-ministerio')">⬅ Sair do ADM</button>
 <h2>🛠️ Painel ADM - Adicionar Pergunta</h2>
 <label>Ministério</label>
 <select id="adm-ministerio" onchange="admAtualizarCursos()"><option value="MED">MED</option><option value="MESCTI">MESCTI</option></select>
-<label>Curso</label>
-<select id="adm-curso" onchange="admAtualizarClasses()"></select>
-<label>Classe / Ano</label>
-<select id="adm-classe" onchange="admAtualizarDisciplinas()"></select>
-<label>Disciplina</label>
-<select id="adm-disciplina"></select>
-<label>Pergunta</label>
-<textarea id="adm-pergunta" placeholder="Ex: Qual é a função dos glóbulos vermelhos?"></textarea>
+<label>Curso</label><select id="adm-curso" onchange="admAtualizarClasses()"></select>
+<label>Classe / Ano</label><select id="adm-classe" onchange="admAtualizarDisciplinas()"></select>
+<label>Disciplina</label><select id="adm-disciplina"></select>
+<label>Pergunta</label><textarea id="adm-pergunta" placeholder="Ex: Qual é a função dos glóbulos vermelhos?"></textarea>
 <label>Opção A</label><input id="adm-op1" placeholder="Opção A">
 <label>Opção B</label><input id="adm-op2" placeholder="Opção B">
 <label>Opção C</label><input id="adm-op3" placeholder="Opção C">
@@ -325,8 +326,6 @@ function responder(i,btn){
     else document.getElementById('area-perguntas').innerHTML=`<div class="pergunta"><h2>🎉 Fim! Pontos: ${pontos}</h2><p>${sel.ministerio} > ${sel.curso} > ${sel.classe} > ${sel.disciplina}</p><button class="btn-jogar" onclick="comecarJogo()">🔁 Jogar Novamente</button></div>`;
   },800);
 }
-
-// ===== ADM =====
 const SENHA_ADM = "admin123";
 function entrarADM(){
   const s = document.getElementById('senha-adm').value;
