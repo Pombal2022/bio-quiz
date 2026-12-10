@@ -8,7 +8,7 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#111;padding-bottom:30px}
 header{background:linear-gradient(135deg,#16a34a,#059669,#0d9488);color:#fff;padding:22px 18px 28px;text-align:center;border-radius:0 0 24px 24px;box-shadow:0 8px 20px rgba(0,0,0,.15)}
-header h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px}
+header h1{margin:0;font-size:26px;font-weight:800}
 header p{margin:6px 0 0;font-size:13px;opacity:.9}
 .tela{display:none;padding:18px;max-width:700px;margin:0 auto}
 .tela.active{display:block;animation:entrar .3s ease}
@@ -46,7 +46,7 @@ label{font-weight:700;font-size:14px}
 
 <div id="tela-ministerio" class="tela active">
 <h2>🏛️ Escolhe o Ministério</h2>
-<p style="color:#64748b">Escolhe onde queres estudar hoje</p>
+<p style="color:#64748b">Ministério > Ciclo > Curso > Classe > Disciplina</p>
 <div class="grid">
 <div class="card" onclick="escolherMinisterio('MED')"><div class="icone">📚</div><h3>MED</h3><p>Ministério da Educação<br>Primário, I Ciclo, II Ciclo Geral e Técnico Profissional</p></div>
 <div class="card" onclick="escolherMinisterio('MESCTI')"><div class="icone">🎓</div><h3>MESCTI</h3><p>Ensino Superior<br>Ciências e Tecnologias</p></div>
@@ -55,7 +55,7 @@ label{font-weight:700;font-size:14px}
 
 <div id="tela-curso" class="tela">
 <button class="btn-voltar" onclick="mostrarTela('tela-ministerio')">⬅ Voltar</button>
-<h2 id="titulo-curso">Escolhe o Curso</h2>
+<h2 id="titulo-curso">Escolhe o Ciclo / Curso</h2>
 <div id="lista-cursos" class="grid"></div>
 </div>
 
@@ -94,7 +94,7 @@ label{font-weight:700;font-size:14px}
 <h2>🛠️ Painel ADM - Adicionar Pergunta</h2>
 <label>Ministério</label>
 <select id="adm-ministerio" onchange="admAtualizarCursos()"><option value="MED">MED</option><option value="MESCTI">MESCTI</option></select>
-<label>Curso</label><select id="adm-curso" onchange="admAtualizarClasses()"></select>
+<label>Ciclo / Curso</label><select id="adm-curso" onchange="admAtualizarClasses()"></select>
 <label>Classe / Ano</label><select id="adm-classe" onchange="admAtualizarDisciplinas()"></select>
 <label>Disciplina</label><select id="adm-disciplina"></select>
 <label>Pergunta</label><textarea id="adm-pergunta" placeholder="Ex: Qual é a função dos glóbulos vermelhos?"></textarea>
@@ -127,136 +127,159 @@ const db = firebase.firestore();
 
 const CURRICULO = {
   "MED": {
-    "Primário (1ª-6ª)": {
-      "1ª Classe": ["Estudo do Meio","Língua Portuguesa","Matemática","Educação Manual e Plástica","Educação Física"],
-      "2ª Classe": ["Estudo do Meio","Língua Portuguesa","Matemática","Educação Manual e Plástica","Educação Física"],
-      "3ª Classe": ["Estudo do Meio","Língua Portuguesa","Matemática","Educação Manual e Plástica","Educação Física"],
-      "4ª Classe": ["Estudo do Meio","Língua Portuguesa","Matemática","Educação Manual e Plástica","Educação Física"],
-      "5ª Classe": ["Ciências da Natureza","Língua Portuguesa","Matemática","Educação Manual e Plástica","Educação Física"],
-      "6ª Classe": ["Ciências da Natureza","Língua Portuguesa","Matemática","Educação Manual e Plástica","Educação Física"]
+    "Primário - 1ª à 6ª Classe": {
+      "1ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica"],
+      "2ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica"],
+      "3ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica"],
+      "4ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica"],
+      "5ª Classe": ["Língua Portuguesa","Matemática","Ciências da Natureza","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica"],
+      "6ª Classe": ["Língua Portuguesa","Matemática","Ciências da Natureza","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica"]
     },
-    "I Ciclo (7ª-9ª)": {
-      "7ª Classe": ["Biologia","Física","Química","Matemática","Língua Portuguesa","Geografia","História","Inglês","Educação Física"],
-      "8ª Classe": ["Biologia","Física","Química","Matemática","Língua Portuguesa","Geografia","História","Inglês","Educação Física"],
-      "9ª Classe": ["Biologia","Física","Química","Matemática","Língua Portuguesa","Geografia","História","Inglês","Educação Física"]
+    "I Ciclo - 7ª, 8ª, 9ª Classe": {
+      "7ª Classe": ["Língua Portuguesa","Língua Inglesa","Língua Francesa","Matemática","Biologia","Física","Química","Geografia","História","Educação Visual e Plástica","Educação Laboral","Educação Física","Educação Moral e Cívica"],
+      "8ª Classe": ["Língua Portuguesa","Língua Inglesa","Língua Francesa","Matemática","Biologia","Física","Química","Geografia","História","Educação Visual e Plástica","Educação Laboral","Educação Física","Educação Moral e Cívica"],
+      "9ª Classe": ["Língua Portuguesa","Língua Inglesa","Língua Francesa","Matemática","Biologia","Física","Química","Geografia","História","Educação Visual e Plástica","Educação Laboral","Educação Física","Educação Moral e Cívica"]
     },
     "II Ciclo Geral - Ciências Físicas e Biológicas": {
-      "10ª Classe": ["Biologia","Física","Química","Matemática","Língua Portuguesa","Geografia","História"],
-      "11ª Classe": ["Biologia","Física","Química","Matemática","Filosofia","Geografia"],
-      "12ª Classe": ["Biologia","Física","Química","Matemática","Filosofia","Geografia"]
+      "10ª Classe": ["Língua Portuguesa","Língua Inglesa","Língua Francesa","Matemática","Física","Química","Biologia","Geografia","História","Informática","Educação Física"],
+      "11ª Classe": ["Língua Portuguesa","Língua Inglesa","Matemática","Física","Química","Biologia","Geografia","História","Filosofia","Geometria Descritiva","Sociologia","Psicologia","Educação Física"],
+      "12ª Classe": ["Língua Portuguesa","Língua Inglesa","Matemática","Física","Química","Biologia","Geografia","História","Filosofia","Geometria Descritiva","Sociologia","Psicologia","Educação Física"]
     },
     "II Ciclo Geral - Económico-Jurídicas": {
-      "10ª Classe": ["Introdução à Economia","Introdução ao Direito","História","Geografia Económica","Língua Portuguesa","Matemática"],
-      "11ª Classe": ["Economia","Direito","História","Filosofia","Sociologia"],
-      "12ª Classe": ["Economia","Direito","História","Filosofia","Desenvolvimento Económico e Social"]
+      "10ª Classe": ["Língua Portuguesa","Língua Inglesa","Língua Francesa","Matemática","Introdução à Economia","Introdução ao Direito","História","Geografia Económica","Informática","Educação Física"],
+      "11ª Classe": ["Língua Portuguesa","Língua Inglesa","Matemática","Economia","Direito","História","Geografia","Filosofia","Sociologia","Psicologia","Educação Física"],
+      "12ª Classe": ["Língua Portuguesa","Língua Inglesa","Matemática","Economia","Direito","História","Geografia","Filosofia","Desenvolvimento Económico e Social","Sociologia","Psicologia","Antropologia"]
     },
     "II Ciclo Geral - Ciências Humanas": {
-      "10ª Classe": ["História","Geografia","Língua Portuguesa","Filosofia","Inglês"],
-      "11ª Classe": ["História","Geografia","Literatura Angolana","Filosofia","Sociologia"],
-      "12ª Classe": ["História","Geografia","Literatura Universal","Filosofia","Antropologia"]
+      "10ª Classe": ["Língua Portuguesa","Língua Inglesa","Língua Francesa","Matemática","História","Geografia","Filosofia","Informática","Educação Física"],
+      "11ª Classe": ["Língua Portuguesa","Literatura Angolana","História","Geografia","Filosofia","Sociologia","Psicologia","Antropologia","Educação Física"],
+      "12ª Classe": ["Língua Portuguesa","Literatura Universal","História","Geografia","Filosofia","Sociologia","Psicologia","Antropologia","Educação Física"]
     },
     "II Ciclo Geral - Artes Visuais": {
-      "10ª Classe": ["História das Artes","Desenho","Teoria do Design","Língua Portuguesa"],
-      "11ª Classe": ["Pintura","Escultura","História das Artes","Geometria Descritiva"],
-      "12ª Classe": ["Pintura","Escultura","História das Artes","Geometria Descritiva"]
+      "10ª Classe": ["Língua Portuguesa","História das Artes","Teoria do Design","Desenho","Geometria Descritiva","Educação Física"],
+      "11ª Classe": ["Língua Portuguesa","História das Artes","Pintura","Escultura","Desenho","Geometria Descritiva","Técnicas de Expressão Artística"],
+      "12ª Classe": ["Língua Portuguesa","História das Artes","Pintura","Escultura","Desenho","Geometria Descritiva","Técnicas de Expressão Artística"]
     },
     "Técnico - Análises Clínicas": {
-      "10ª Classe": ["Hematologia","Bioquímica Clínica","Microbiologia","Anatomia e Fisiologia","Língua Portuguesa","Matemática"],
-      "11ª Classe": ["Parasitologia","Imunologia","Farmacologia","Hematologia II","Epidemiologia"],
-      "12ª Classe": ["Urinálise","Coprologia","Imunohematologia","Química Clínica","Microbiologia II"],
-      "13ª Classe": ["Estágio","Projecto Tecnológico","Empreendedorismo"]
+      "10ª Classe": ["Língua Portuguesa","Língua Inglesa","Matemática","Física","Química","Biologia","Anatomia e Fisiologia Humana","Hematologia I","Bioquímica Clínica I","Microbiologia I","FAI","Educação Física","Empreendedorismo"],
+      "11ª Classe": ["Hematologia II","Bioquímica Clínica II","Microbiologia II","Parasitologia","Imunologia","Farmacologia","Epidemiologia e Estatística","Psicologia Geral","Ética e Deontologia","Informática"],
+      "12ª Classe": ["Hematologia III","Urinálise","Coprologia","Imunohematologia","Química Clínica","Microbiologia Clínica","Citologia","IEC","Projecto Tecnológico"],
+      "13ª Classe": ["Estágio Profissional","Projecto Tecnológico","Empreendedorismo","Legislação Laboratorial"]
     },
     "Técnico - Enfermagem": {
-      "10ª Classe": ["Anatomia","Fisiologia","Farmacologia","Psicologia Geral"],
-      "11ª Classe": ["Enfermagem Geral","Saúde da Mulher","Saúde da Criança","Nutrição"],
-      "12ª Classe": ["Saúde do Adulto","Saúde Mental","Enfermagem Comunitária","Ética e Deontologia"],
-      "13ª Classe": ["Estágio","Projecto Tecnológico"]
+      "10ª Classe": ["Língua Portuguesa","Matemática","Biologia","Anatomia","Fisiologia","Farmacologia","Psicologia Geral","FAI","Educação Física"],
+      "11ª Classe": ["Enfermagem Geral","Saúde da Mulher","Saúde da Criança","Nutrição","Saúde Mental","Ética e Deontologia","Microbiologia"],
+      "12ª Classe": ["Saúde do Adulto","Saúde do Idoso","Enfermagem Comunitária","Enfermagem Cirúrgica","Administração em Enfermagem","Projecto"],
+      "13ª Classe": ["Estágio Profissional","Projecto Tecnológico","Empreendedorismo"]
     },
     "Técnico - Farmácia": {
-      "10ª Classe": ["Farmacologia","Química Farmacêutica","Botânica","Anatomia"],
-      "11ª Classe": ["Farmacologia Clínica","Tecnologia Farmacêutica","Microbiologia"],
-      "12ª Classe": ["Estágio","Legislação Farmacêutica","Empreendedorismo"]
+      "10ª Classe": ["Língua Portuguesa","Matemática","Química","Biologia","Anatomia","Farmacologia I","Botânica","FAI"],
+      "11ª Classe": ["Farmacologia II","Química Farmacêutica","Tecnologia Farmacêutica","Microbiologia","Legislação Farmacêutica"],
+      "12ª Classe": ["Farmacologia Clínica","Gestão Farmacêutica","Toxicologia","Projecto","Informática"],
+      "13ª Classe": ["Estágio Profissional","Projecto Tecnológico"]
+    },
+    "Técnico - Fisioterapia": {
+      "10ª Classe": ["Anatomia","Fisiologia","Biologia","Psicologia","Língua Portuguesa","Matemática"],
+      "11ª Classe": ["Cinesiologia","Massoterapia","Fisioterapia Respiratória","Fisioterapia Neurológica"],
+      "12ª Classe": ["Fisioterapia Ortopédica","Fisioterapia Desportiva","Estágio","Projecto"]
     },
     "Técnico - Informática": {
-      "10ª Classe": ["Técnicas de Programação","Arquitectura de Computadores","Matemática","Física"],
-      "11ª Classe": ["Redes de Computadores","Base de Dados","Programação","Informática de Gestão"],
-      "12ª Classe": ["Sistemas de Informação","Programação Web","Estágio"],
-      "13ª Classe": ["Estágio","Projecto Tecnológico"]
+      "10ª Classe": ["Língua Portuguesa","Matemática","Física","Técnicas e Linguagens de Programação","Arquitectura de Computadores","FAI","Educação Física"],
+      "11ª Classe": ["Redes de Computadores","Base de Dados","Programação","Sistemas de Exploração","Informática de Gestão"],
+      "12ª Classe": ["Sistemas de Informação","Programação Web","Manutenção de Computadores","Projecto"],
+      "13ª Classe": ["Estágio","Projecto Tecnológico","Empreendedorismo"]
     },
     "Técnico - Contabilidade e Gestão": {
-      "10ª Classe": ["Contabilidade Geral","Introdução à Economia","Matemática","Informática de Gestão"],
-      "11ª Classe": ["Contabilidade Financeira","Fiscalidade","Direito Comercial","Noções de Direito"],
-      "12ª Classe": ["Auditoria","Gestão Financeira","Empreendedorismo","Contabilidade Analítica"]
+      "10ª Classe": ["Língua Portuguesa","Matemática","Introdução à Economia","Contabilidade Geral","Informática de Gestão","FAI"],
+      "11ª Classe": ["Contabilidade Financeira","Fiscalidade","Direito Comercial","Noções de Direito","Gestão"],
+      "12ª Classe": ["Auditoria","Gestão Financeira","Contabilidade Analítica","Empreendedorismo","Projecto"],
+      "13ª Classe": ["Estágio","Projecto Tecnológico"]
     },
     "Técnico - Electricidade / Electrónica": {
-      "10ª Classe": ["Electrotecnia","Matemática","Física","Desenho Técnico"],
-      "11ª Classe": ["Electrónica Analógica","Electrónica Digital","Automação"],
-      "12ª Classe": ["Instrumentação","Telecomunicações","Práticas Oficinais"]
+      "10ª Classe": ["Língua Portuguesa","Matemática","Física","Electrotecnia","Desenho Técnico","FAI"],
+      "11ª Classe": ["Electrónica Analógica","Electrónica Digital","Automação","Química","Informática"],
+      "12ª Classe": ["Instrumentação","Telecomunicações","Instalações Eléctricas","Práticas Oficinais","Projecto"],
+      "13ª Classe": ["Estágio","Projecto Tecnológico"]
     },
     "Técnico - Construção Civil": {
-      "10ª Classe": ["Desenho Técnico","Materiais de Construção","Matemática","Física"],
-      "11ª Classe": ["Topografia","Mecânica dos Solos","Construção"],
-      "12ª Classe": ["Orçamentação","Projecto de Construção","Estágio"]
+      "10ª Classe": ["Língua Portuguesa","Matemática","Física","Desenho Técnico","Materiais de Construção","FAI"],
+      "11ª Classe": ["Topografia","Mecânica dos Solos","Construção","Resistência de Materiais"],
+      "12ª Classe": ["Orçamentação","Projecto de Construção","Hidráulica","Projecto"],
+      "13ª Classe": ["Estágio","Projecto Tecnológico"]
     },
     "Técnico - Agronomia": {
-      "10ª Classe": ["Biologia","Química Agrícola","Solos","Produção Vegetal"],
-      "11ª Classe": ["Produção Animal","Irrigação","Protecção Vegetal"],
-      "12ª Classe": ["Gestão Agrícola","Estágio","Empreendedorismo"]
+      "10ª Classe": ["Língua Portuguesa","Matemática","Biologia","Química Agrícola","Solos","Produção Vegetal"],
+      "11ª Classe": ["Produção Animal","Irrigação","Protecção Vegetal","Mecanização Agrícola"],
+      "12ª Classe": ["Gestão Agrícola","Extensão Rural","Projecto","Empreendedorismo"],
+      "13ª Classe": ["Estágio","Projecto Tecnológico"]
     },
     "Magistério - Formação de Professores": {
-      "10ª Classe": ["Psicologia","Pedagogia","Didáctica","Língua Portuguesa","Matemática"],
-      "11ª Classe": ["Didáctica da Matemática","Didáctica das Ciências","Psicologia","Expressão Musical"],
-      "12ª Classe": ["Prática Pedagógica","Didáctica Integrada","Expressão Plástica"],
-      "13ª Classe": ["Estágio Pedagógico","Projecto"]
+      "10ª Classe": ["Língua Portuguesa","Matemática","Psicologia","Pedagogia","Didáctica","Ciências da Natureza","Expressão Musical","Expressão Plástica"],
+      "11ª Classe": ["Didáctica da Língua Portuguesa","Didáctica da Matemática","Didáctica das Ciências","Psicologia da Aprendizagem","Expressão Motora"],
+      "12ª Classe": ["Prática Pedagógica","Didáctica Integrada","Avaliação das Aprendizagens","Expressão Dramática"],
+      "13ª Classe": ["Estágio Pedagógico","Projecto","Seminário"]
     }
   },
   "MESCTI": {
     "Medicina": {
-      "1º Ano": ["Anatomia I","Bioquímica I","Fisiologia I","Biologia Celular","Histologia"],
-      "2º Ano": ["Farmacologia I","Patologia","Microbiologia","Parasitologia","Imunologia"],
-      "3º Ano": ["Semiologia","Farmacologia II","Imunologia","Epidemiologia"],
-      "4º Ano": ["Clínica Médica","Cirurgia","Pediatria","Ginecologia"]
+      "1º Ano": ["Anatomia I","Bioquímica I","Fisiologia I","Biologia Celular e Molecular","Histologia e Embriologia","Bioestatística","Metodologia da Investigação","Língua Portuguesa","Inglês","Sociologia"],
+      "2º Ano": ["Anatomia II","Bioquímica II","Fisiologia II","Farmacologia I","Microbiologia","Parasitologia","Imunologia","Patologia","Genética Humana"],
+      "3º Ano": ["Semiologia","Farmacologia II","Epidemiologia","Saúde Pública","Nutrição","Psicologia Médica"],
+      "4º Ano": ["Clínica Médica","Cirurgia","Pediatria","Ginecologia e Obstetrícia","Ortopedia"],
+      "5º Ano": ["Medicina Interna","Cirurgia Avançada","Pediatria Avançada","Saúde Comunitária","Estágio Clínico"],
+      "6º Ano": ["Internato","Estágio Supervisionado","Monografia"]
     },
     "Enfermagem Superior": {
-      "1º Ano": ["Anatomia I","Bioestatística","Biologia Celular","Epidemiologia","Psicologia"],
-      "2º Ano": ["Bioquímica","Fisiologia","Farmacologia","Imunologia","Parasitologia"],
-      "3º Ano": ["Enfermagem Saúde da Criança","Enfermagem Saúde da Mulher","Enfermagem Saúde do Adulto","Enfermagem Saúde Mental"],
-      "4º Ano": ["Enfermagem Centro Cirúrgico","Enfermagem UTI","Estágio Supervisionado"]
+      "1º Ano": ["Anatomia I","Biologia Celular e Molecular I","Bioestatística e Informática I","Epidemiologia I","Metodologia da Investigação","Língua Portuguesa","Sociologia Geral","Demografia","Psicologia"],
+      "2º Ano": ["Anatomia II","Biologia Celular II","Bioestatística II","Epidemiologia II","Inglês","Bioética","Microbiologia","História e Legislação"],
+      "3º Ano": ["Bioquímica I","Fisiologia I","Histologia e Embriologia I","Farmacologia I","Imunologia","Neuroanatomia","Genética Humana","Semiologia","Semiotécnica I"],
+      "4º Ano": ["Bioquímica II","Fisiologia II","Histologia II","Farmacologia II","Parasitologia","Processos Patológicos","Nutrição","Semiotécnica II"],
+      "5º Ano": ["Enfermagem Saúde da Criança","Enfermagem Saúde da Mulher","Enfermagem Saúde do Adulto","Enfermagem Saúde Mental","Didáctica Aplicada","Saúde Ambiental","Enfermagem Doenças Transmissíveis"],
+      "6º Ano": ["Enfermagem Centro Cirúrgico","Enfermagem Saúde do Idoso","Meios de Diagnóstico","Enfermagem Psiquiátrica","Enfermagem UTI","Exercício da Enfermagem"],
+      "7º Ano": ["Estágio Supervisionado","Monografia"],
+      "8º Ano": ["Estágio Supervisionado","Monografia"]
     },
     "Análises Clínicas Superior": {
-      "1º Ano": ["Hematologia","Bioquímica","Microbiologia","Anatomia"],
-      "2º Ano": ["Parasitologia","Imunologia","Química Clínica","Imunohematologia"],
-      "3º Ano": ["Urinálise","Coprologia","Hematologia Avançada","Estágio"]
+      "1º Ano": ["Anatomia I","Fisiologia I","Bioquímica I","Biologia Celular e Molecular","Hematologia I","Microbiologia I","Bioestatística","Metodologia da Investigação","Língua Portuguesa","Inglês"],
+      "2º Ano": ["Hematologia II","Bioquímica II","Química Clínica","Microbiologia II","Parasitologia","Imunologia","Imunohematologia","Fisiologia II","Genética Humana","Epidemiologia","Farmacologia"],
+      "3º Ano": ["Urinálise","Coprologia","Hematologia Avançada","Citologia","Bacteriologia Clínica","Virologia","Micologia","Controlo de Qualidade","Estágio I","Gestão Laboratorial"],
+      "4º Ano": ["Estágio Supervisionado","Monografia","Biossegurança","Gestão da Qualidade"]
     },
     "Farmácia Superior": {
-      "1º Ano": ["Química Geral","Biologia Celular","Anatomia","Bioquímica"],
-      "2º Ano": ["Farmacologia","Química Farmacêutica","Microbiologia"],
-      "3º Ano": ["Tecnologia Farmacêutica","Farmacologia Clínica","Estágio"]
+      "1º Ano": ["Química Geral","Biologia Celular","Anatomia","Bioquímica","Matemática","Física"],
+      "2º Ano": ["Farmacologia I","Química Farmacêutica","Microbiologia","Fisiologia","Botânica Farmacêutica"],
+      "3º Ano": ["Tecnologia Farmacêutica","Farmacologia Clínica","Toxicologia","Farmacognosia","Estágio"],
+      "4º Ano": ["Estágio Supervisionado","Monografia","Gestão Farmacêutica"]
     },
     "Direito": {
-      "1º Ano": ["Direito Civil","Direito Constitucional","História do Direito","Introdução ao Direito"],
-      "2º Ano": ["Direito Penal","Direito Comercial","Direito Administrativo","Direito do Trabalho"],
-      "3º Ano": ["Direito Fiscal","Direito Internacional","Direito da Família"]
+      "1º Ano": ["Introdução ao Direito","Direito Civil I","Direito Constitucional I","História do Direito","Língua Portuguesa","Filosofia do Direito"],
+      "2º Ano": ["Direito Penal I","Direito Comercial","Direito Administrativo","Direito do Trabalho","Direito Civil II"],
+      "3º Ano": ["Direito Fiscal","Direito Internacional","Direito da Família","Direito Penal II","Direito Processual"],
+      "4º Ano": ["Direito Constitucional II","Prática Jurídica","Estágio","Monografia"]
     },
     "Economia / Gestão": {
-      "1º Ano": ["Economia","Contabilidade","Gestão","Matemática"],
-      "2º Ano": ["Marketing","Finanças","Gestão de Recursos Humanos","Estatística"],
-      "3º Ano": ["Auditoria","Gestão Estratégica","Empreendedorismo"]
+      "1º Ano": ["Economia I","Contabilidade I","Gestão I","Matemática I","Língua Portuguesa","Informática"],
+      "2º Ano": ["Marketing","Finanças","Gestão de Recursos Humanos","Estatística","Contabilidade II","Direito Comercial"],
+      "3º Ano": ["Auditoria","Gestão Estratégica","Empreendedorismo","Economia II","Projecto"],
+      "4º Ano": ["Estágio","Monografia","Gestão Financeira Avançada"]
     },
     "Engenharia Informática": {
-      "1º Ano": ["Matemática","Física","Programação I","Arquitectura de Computadores"],
-      "2º Ano": ["Base de Dados","Redes de Computadores","Programação II","Sistemas Operativos"],
-      "3º Ano": ["Inteligência Artificial","Engenharia de Software","Segurança Informática"]
+      "1º Ano": ["Matemática I","Física I","Programação I","Arquitectura de Computadores","Lógica","Inglês"],
+      "2º Ano": ["Base de Dados","Redes de Computadores","Programação II","Sistemas Operativos","Matemática II"],
+      "3º Ano": ["Inteligência Artificial","Engenharia de Software","Segurança Informática","Sistemas Distribuídos"],
+      "4º Ano": ["Projecto Final","Estágio","Empreendedorismo"]
     },
     "Engenharia Civil": {
-      "1º Ano": ["Matemática","Física","Desenho Técnico","Geologia"],
-      "2º Ano": ["Resistência de Materiais","Mecânica dos Solos","Topografia"],
-      "3º Ano": ["Estruturas","Hidráulica","Gestão de Obras"]
+      "1º Ano": ["Matemática I","Física I","Desenho Técnico","Geologia","Química"],
+      "2º Ano": ["Resistência de Materiais","Mecânica dos Solos","Topografia","Hidráulica"],
+      "3º Ano": ["Estruturas","Gestão de Obras","Betão Armado","Vias de Comunicação"],
+      "4º Ano": ["Projecto Final","Estágio","Gestão de Projectos"]
     },
     "Biologia": {
-      "1º Ano": ["Biologia Celular","Botânica","Zoologia","Química"],
-      "2º Ano": ["Genética","Ecologia","Microbiologia","Bioquímica"],
-      "3º Ano": ["Biologia Molecular","Fisiologia Vegetal","Evolução"]
+      "1º Ano": ["Biologia Celular","Botânica","Zoologia","Química","Matemática","Física"],
+      "2º Ano": ["Genética","Ecologia","Microbiologia","Bioquímica","Fisiologia"],
+      "3º Ano": ["Biologia Molecular","Fisiologia Vegetal","Evolução","Biotecnologia"],
+      "4º Ano": ["Estágio","Monografia","Biologia da Conservação"]
     }
   }
 };
@@ -267,7 +290,7 @@ let pontos = 0; let perguntasAtuais = []; let indice = 0;
 function mostrarTela(id){ document.querySelectorAll('.tela').forEach(t=>t.classList.remove('active')); document.getElementById(id).classList.add('active'); }
 function escolherMinisterio(min){
   sel.ministerio=min;
-  document.getElementById('titulo-curso').innerText = min+" - Escolhe o Curso";
+  document.getElementById('titulo-curso').innerText = min+" - Escolhe o Ciclo / Curso";
   const div=document.getElementById('lista-cursos'); div.innerHTML="";
   Object.keys(CURRICULO[min]).forEach(c=>{
     div.innerHTML+=`<div class="card" onclick="escolherCurso('${c}')"><h3>${c}</h3><p>Clica para ver classes</p></div>`;
