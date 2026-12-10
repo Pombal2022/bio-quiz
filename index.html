@@ -4,48 +4,78 @@
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f0f4ff;padding-bottom:80px}
 .top{background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;padding:20px;border-radius:0 0 28px 28px}
-.top h2{margin:0}.card{background:#fff;margin:12px;border-radius:20px;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.card{background:#fff;margin:12px;border-radius:20px;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
 .btn{width:100%;padding:14px;border:none;border-radius:14px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:8px}
-.btn-blue{background:#2563eb;color:#fff}.btn-orange{background:#f97316;color:#fff}
+.btn-blue{background:#2563eb;color:#fff}.btn-orange{background:#f97316;color:#fff}.btn-gray{background:#e5e7eb;color:#111}
 .opt{width:100%;padding:16px;margin:8px 0;border:2px solid #2563eb;border-radius:14px;background:#fff;font-size:16px;font-weight:bold;color:#111;text-align:left;cursor:pointer;display:block}
 .opt.certo{background:#22c55e;color:#fff;border-color:#22c55e}.opt.errado{background:#ef4444;color:#fff;border-color:#ef4444}
 .badge{display:inline-block;background:#fef3c7;padding:6px 12px;border-radius:20px;font-size:13px;margin:2px}
 .bar{height:12px;background:#e5e7eb;border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#facc15,#f97316)}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 4px;border-top:1px solid #eee;z-index:99}
+.nav div{text-align:center;font-size:12px;cursor:pointer;padding:4px 8px;border-radius:10px}.nav div.ativo{background:#dbeafe}
 .hide{display:none}
 #timer{font-size:28px;font-weight:bold;color:#f97316;text-align:center}
+.topbtn{background:rgba(255,255,255,.25);border:none;color:#fff;padding:8px 12px;border-radius:10px;font-weight:bold;cursor:pointer}
+.rank{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee}
 </style></head><body>
 
 <div id="login">
 <div class="top" style="text-align:center"><div style="font-size:60px">🧠</div><h1>Brainy Angola</h1><p>Welcome Back! Pronto para treinar hoje?</p></div>
 <div class="card"><h3>Entrar</h3><input id="nome" placeholder="Teu nome ex: Pombal" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd"><br>
-<button class="btn btn-blue" onclick="entrar()">Entrar ➜</button>
-<p style="font-size:12px;text-align:center">Código de ativação: DEMO-2026 (para teste)</p></div>
+<button class="btn btn-blue" onclick="entrar()">Entrar ➜</button></div>
 </div>
 
 <div id="home" class="hide">
 <div class="top"><h2 id="ola">Olá, Pombal! 👋</h2><p>Take care of your brain - Treina hoje!</p>
-<div style="background:rgba(255,255,255,.2);padding:12px;border-radius:16px">🔥 Streak: <b>7 dias</b> | ⭐ Estrelas: <b>320</b> | 🏆 Nível: <b>L2 Math Explorer</b><div class="bar" style="margin-top:8px"><div class="fill" style="width:65%"></div></div><small>XP 850 / 1200</small></div></div>
-<div class="card"><h3>⚡ Continuar de onde parou</h3><p>BIOMED - Parasitologia: Oxiúros</p><button class="btn btn-orange" onclick="comecar('BIOMED')">Continuar Quiz ➜</button></div>
+<div style="background:rgba(255,255,255,.2);padding:12px;border-radius:16px">🔥 Streak: <b id="streakTxt">7 dias</b> | ⭐ Estrelas: <b id="estrelasTxt">320</b> | 🏆 Nível: <b>L2</b><div class="bar" style="margin-top:8px"><div class="fill" style="width:65%"></div></div><small>XP <span id="xpTxt">850</span> / 1200</small></div></div>
+<div class="card"><h3>⚡ Continuar de onde parou</h3><p id="continuarTxt">Nenhum jogo em andamento</p><button class="btn btn-orange" onclick="continuarJogo()">Continuar Quiz ➜</button></div>
 <div class="card"><h3>📚 Escolhe a Área</h3>
 <button class="btn btn-blue" onclick="comecar('BIOMED')">🧬 BIOMED / MINSA - 25 perguntas</button>
 <button class="btn btn-blue" onclick="comecar('MAT')">🔢 Matemática - 25 perguntas</button>
 <button class="btn btn-blue" onclick="comecar('PORT')">📖 Língua Portuguesa - 25 perguntas</button>
 <button class="btn btn-blue" onclick="comecar('ANGOLA')">🇦🇴 Cultura Geral Angola - 25 perguntas</button>
 </div>
-<div class="card"><h3>🏅 Badges</h3><span class="badge">🥇 Primeira Estrela</span><span class="badge">🧠 Mestre de Tabelas</span><span class="badge">🔥 7 Dias Seguidos</span><span class="badge">⭐ Top Achiever</span></div>
-<div class="card"><h3>📊 Teu Progresso</h3><p>Perguntas acertadas: <b>142</b> | Precisão: <b>78%</b></p><p>Hoje: 5/10 perguntas</p></div>
+<div class="card"><h3>🏅 Badges</h3><span class="badge">🥇 Primeira Estrela</span><span class="badge">🧠 Mestre de Tabelas</span><span class="badge">🔥 7 Dias Seguidos</span></div>
+</div>
+
+<div id="praticar" class="hide">
+<div class="top"><h2>📝 Praticar</h2><p>Escolhe uma área para treinar</p></div>
+<div class="card"><button class="btn btn-blue" onclick="comecar('BIOMED')">🧬 BIOMED</button><button class="btn btn-blue" onclick="comecar('MAT')">🔢 Matemática</button><button class="btn btn-blue" onclick="comecar('PORT')">📖 Português</button><button class="btn btn-blue" onclick="comecar('ANGOLA')">🇦🇴 Angola</button><button class="btn btn-gray" onclick="comecar('MIX')">🎲 MISTO - Todas as áreas</button></div>
+</div>
+
+<div id="desafios" class="hide">
+<div class="top"><h2>🔥 Desafios</h2><p>Ganha mais XP e Estrelas</p></div>
+<div class="card"><h3>🎯 Desafio Diário</h3><p>5 perguntas, ganha +100 XP se acertares 4+</p><button class="btn btn-orange" onclick="desafioDiario()">Começar Desafio Diário</button></div>
+<div class="card"><h3>⚡ Blitz 60s</h3><p>Responde o máximo em 60 segundos!</p><button class="btn btn-blue" onclick="blitz()">Começar Blitz 60s</button></div>
+</div>
+
+<div id="ranking" class="hide">
+<div class="top"><h2>🏆 Ranking</h2><p>Top jogadores de Angola</p></div>
+<div class="card"><div class="rank"><b>1. 🥇 André Pombal</b><b>850 XP</b></div><div class="rank"><span>2. 🥈 Maria Luís</span><span>720 XP</span></div><div class="rank"><span>3. 🥉 João Kiala</span><span>680 XP</span></div><div class="rank"><span>4. Ana Domingos</span><span>540 XP</span></div><div class="rank"><span>5. Pedro Neto</span><span>490 XP</span></div></div>
+</div>
+
+<div id="perfil" class="hide">
+<div class="top"><h2>👤 Perfil</h2><p id="perfilNome">André Pombal</p></div>
+<div class="card"><p>⭐ Estrelas: <b id="perfilEstrelas">320</b></p><p>🔥 Streak: <b>7 dias</b></p><p>🏆 XP: <b id="perfilXP">850</b></p><p>✅ Jogos feitos: <b id="jogosFeitos">0</b></p><button class="btn btn-gray" onclick="limparDados()">Limpar Progresso</button></div>
 </div>
 
 <div id="quiz" class="hide">
-<div class="card" style="background:#1e1b4b;color:#fff"><div style="display:flex;justify-content:space-between"><span id="qnum">Question 1/10</span><span>💡 Tip</span></div><div id="timer">25</div><h2 id="pergunta" style="text-align:center"></h2></div>
+<div class="card" style="background:#1e1b4b;color:#fff">
+<div style="display:flex;justify-content:space-between;align-items:center"><button class="topbtn" onclick="sairQuiz()">⬅ Voltar / Sair</button><span id="qnum">Question 1/25</span><span>💡 Tip</span></div>
+<div id="timer">25</div><h2 id="pergunta" style="text-align:center"></h2></div>
 <div class="card" id="opts"></div>
-<div class="card"><p id="feedback" style="text-align:center;font-weight:bold"></p><button class="btn btn-orange hide" id="nextBtn" onclick="proxima()">Next ➜</button></div>
+<div class="card"><p id="feedback" style="text-align:center;font-weight:bold"></p><button class="btn btn-orange hide" id="nextBtn" onclick="proxima()">Next ➜</button><button class="btn btn-gray" onclick="sairQuiz()">⬅ Sair do Quiz</button></div>
 </div>
 
-<div id="result" class="hide"><div class="card" style="text-align:center"><h1>🎉 Parabéns!</h1><h2 id="score"></h2><p id="msg"></p><p>+50 XP | +1 Estrela ⭐</p><button class="btn btn-blue" onclick="voltar()">Voltar à Home</button></div></div>
+<div id="result" class="hide"><div class="card" style="text-align:center"><h1>🎉 Parabéns!</h1><h2 id="score"></h2><p id="msg"></p><p>+50 XP | +1 Estrela ⭐</p><button class="btn btn-blue" onclick="voltar()">Voltar à Home</button><button class="btn btn-orange" onclick="jogarNovamente()">🔁 Jogar Novamente</button></div></div>
 
-<div class="nav" id="nav" style="display:none"><span onclick="voltar()">🏠 Home</span><span onclick="comecar('BIOMED')">📝 Praticar</span><span>🔥 Desafios</span><span>🏆 Ranking</span><span>👤 Perfil</span></div>
+<div class="nav" id="nav" style="display:none">
+<div id="nav-home" onclick="mostra('home')">🏠<br>Home</div>
+<div id="nav-praticar" onclick="mostra('praticar')">📝<br>Praticar</div>
+<div id="nav-desafios" onclick="mostra('desafios')">🔥<br>Desafios</div>
+<div id="nav-ranking" onclick="mostra('ranking')">🏆<br>Ranking</div>
+<div id="nav-perfil" onclick="mostra('perfil')">👤<br>Perfil</div>
+</div>
 
 <script>
 let todas=[
@@ -150,14 +180,38 @@ let todas=[
 {q:"Angola faz fronteira com?",o:["Namíbia e Zâmbia","Brasil e Peru","França e Espanha","Quénia e Tanzânia"],a:0,cat:"ANGOLA"},
 {q:"Dia da Independência celebra-se?",o:["11 de Novembro","11 de Outubro","25 de Abril","1 de Janeiro"],a:0,cat:"ANGOLA"}
 ];
-let lista=[],idx=0,score=0,timerInt,tempo=25;
-function entrar(){let n=document.getElementById('nome').value||'Pombal';document.getElementById('ola').innerText='Olá, '+n+'! 👋';document.getElementById('login').classList.add('hide');document.getElementById('home').classList.remove('hide');document.getElementById('nav').style.display='flex';}
+let lista=[],idx=0,score=0,timerInt,tempo=25,catAtual='BIOMED',ultimaCat='BIOMED';
+function esconderTudo(){['home','praticar','desafios','ranking','perfil','quiz','result'].forEach(id=>document.getElementById(id).classList.add('hide'));}
+function mostra(pag){esconderTudo();document.getElementById(pag).classList.remove('hide');document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('ativo'));let n=document.getElementById('nav-'+pag);if(n)n.classList.add('ativo');atualizarContinuar();}
+function entrar(){let n=document.getElementById('nome').value||'Pombal';localStorage.setItem('nome',n);document.getElementById('ola').innerText='Olá, '+n+'! 👋';document.getElementById('perfilNome').innerText=n;document.getElementById('login').classList.add('hide');document.getElementById('nav').style.display='flex';mostra('home');}
 function embaralhar(arr){for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
-function comecar(cat){lista=embaralhar(todas.filter(x=>x.cat==cat).map(q=>{let ops=q.o.map((t,i)=>({t,certo:i==q.a}));embaralhar(ops);return {q:q.q,o:ops.map(x=>x.t),a:ops.findIndex(x=>x.certo),cat:q.cat}}));idx=0;score=0;document.getElementById('home').classList.add('hide');document.getElementById('result').classList.add('hide');document.getElementById('quiz').classList.remove('hide');mostrar();}
+function preparar(cat){let base=cat=='MIX'?todas:todas.filter(x=>x.cat==cat);return embaralhar(base.map(q=>{let ops=q.o.map((t,i)=>({t,certo:i==q.a}));embaralhar(ops);return {q:q.q,o:ops.map(x=>x.t),a:ops.findIndex(x=>x.certo),cat:q.cat}}));}
+function salvar(){localStorage.setItem('save',JSON.stringify({lista,idx,score,cat:catAtual}));atualizarContinuar();}
+function atualizarContinuar(){let s=JSON.parse(localStorage.getItem('save')||'null');let el=document.getElementById('continuarTxt');if(el){if(s && s.idx < s.lista.length){el.innerText=s.cat+' - Estavas na pergunta '+(s.idx+1)+' / '+s.lista.length+' - '+s.score+' certas';}else el.innerText='Nenhum jogo em andamento';}}
+function comecar(cat){
+let s=JSON.parse(localStorage.getItem('save')||'null');
+if(s && s.cat==cat && s.idx < s.lista.length){
+  if(confirm('Tens um jogo por terminar em '+cat+' - Pergunta '+(s.idx+1)+' / '+s.lista.length+'\n\nOK = CONTINUAR onde paraste\nCancelar = RECOMEÇAR do zero')){
+    lista=s.lista;idx=s.idx;score=s.score;catAtual=cat;ultimaCat=cat;esconderTudo();document.getElementById('quiz').classList.remove('hide');mostrar();return;
+  }
+}
+lista=preparar(cat);idx=0;score=0;catAtual=cat;ultimaCat=cat;esconderTudo();document.getElementById('quiz').classList.remove('hide');mostrar();salvar();
+}
+function continuarJogo(){let s=JSON.parse(localStorage.getItem('save')||'null');if(!s){alert('Nenhum jogo guardado. Escolhe uma área.');mostra('praticar');return;}comecar(s.cat);}
+function desafioDiario(){lista=preparar('MIX').slice(0,5);idx=0;score=0;catAtual='DESAFIO';esconderTudo();document.getElementById('quiz').classList.remove('hide');mostrar();}
+function blitz(){tempo=60;lista=preparar('MIX');idx=0;score=0;catAtual='BLITZ';esconderTudo();document.getElementById('quiz').classList.remove('hide');mostrarBlitz();}
 function mostrar(){clearInterval(timerInt);tempo=25;document.getElementById('timer').innerText=tempo;timerInt=setInterval(()=>{tempo--;document.getElementById('timer').innerText=tempo;if(tempo<=0){clearInterval(timerInt);proxima();}},1000);
 let p=lista[idx];document.getElementById('qnum').innerText='Question '+(idx+1)+'/'+lista.length;document.getElementById('pergunta').innerText=p.q;document.getElementById('feedback').innerText='';document.getElementById('nextBtn').classList.add('hide');
 let h='';p.o.forEach((op,i)=>{h+='<button class="opt" onclick="resp(this,'+i+')"> '+['A','B','C','D'][i]+' - '+op+'</button>'});document.getElementById('opts').innerHTML=h;}
-function resp(el,i){clearInterval(timerInt);let p=lista[idx];let btns=document.querySelectorAll('.opt');btns.forEach(b=>b.disabled=true);if(i==p.a){el.classList.add('certo');document.getElementById('feedback').innerText='Correct! +50 XP ⭐';score++;}else{el.classList.add('errado');btns[p.a].classList.add('certo');document.getElementById('feedback').innerText='Errado! Resposta certa: '+p.o[p.a];}document.getElementById('nextBtn').classList.remove('hide');}
-function proxima(){idx++;if(idx>=lista.length){document.getElementById('quiz').classList.add('hide');document.getElementById('result').classList.remove('hide');document.getElementById('score').innerText=score+' / '+lista.length+' acertadas';document.getElementById('msg').innerText=score>=lista.length*0.7?'És um Genius! 🧠':'Continua, vais conseguir! 💪';}else mostrar();}
-function voltar(){document.getElementById('quiz').classList.add('hide');document.getElementById('result').classList.add('hide');document.getElementById('home').classList.remove('hide');}
+function mostrarBlitz(){clearInterval(timerInt);tempo=60;document.getElementById('timer').innerText='⚡ '+tempo+'s';timerInt=setInterval(()=>{tempo--;document.getElementById('timer').innerText='⚡ '+tempo+'s';if(tempo<=0){clearInterval(timerInt);terminar();}},1000);let p=lista[idx];document.getElementById('qnum').innerText='Blitz '+(idx+1);document.getElementById('pergunta').innerText=p.q;document.getElementById('feedback').innerText='';document.getElementById('nextBtn').classList.add('hide');let h='';p.o.forEach((op,i)=>{h+='<button class="opt" onclick="respBlitz(this,'+i+')"> '+['A','B','C','D'][i]+' - '+op+'</button>'});document.getElementById('opts').innerHTML=h;}
+function resp(el,i){clearInterval(timerInt);let p=lista[idx];let btns=document.querySelectorAll('.opt');btns.forEach(b=>b.disabled=true);if(i==p.a){el.classList.add('certo');document.getElementById('feedback').innerText='Correct! +50 XP ⭐';score++;}else{el.classList.add('errado');btns[p.a].classList.add('certo');document.getElementById('feedback').innerText='Errado! Resposta certa: '+p.o[p.a];}document.getElementById('nextBtn').classList.remove('hide');salvar();}
+function respBlitz(el,i){let p=lista[idx];if(i==p.a){score++;document.getElementById('feedback').innerText='Certo! 🎉';}else{document.getElementById('feedback').innerText='Errado!';}idx++;if(idx>=lista.length)idx=0;mostrarBlitz();}
+function proxima(){idx++;if(idx>=lista.length){terminar();}else{mostrar();salvar();}}
+function terminar(){clearInterval(timerInt);localStorage.removeItem('save');esconderTudo();document.getElementById('result').classList.remove('hide');document.getElementById('score').innerText=score+' / '+lista.length+' acertadas';document.getElementById('msg').innerText=score>=lista.length*0.7?'És um Genius! 🧠':'Continua, vais conseguir! 💪';let jogos=parseInt(localStorage.getItem('jogos')||'0')+1;localStorage.setItem('jogos',jogos);document.getElementById('jogosFeitos').innerText=jogos;}
+function sairQuiz(){if(confirm('Queres sair? O teu progresso fica guardado e podes CONTINUAR depois.')){salvar();mostra('home');}}
+function voltar(){mostra('home');}
+function jogarNovamente(){comecar(ultimaCat);}
+function limparDados(){if(confirm('Apagar tudo?')){localStorage.clear();location.reload();}}
+let nomeSalvo=localStorage.getItem('nome');if(nomeSalvo){document.getElementById('nome').value=nomeSalvo;}
+atualizarContinuar();
 </script></body></html>
