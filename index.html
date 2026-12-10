@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brainy Angola - EduQuiz</title>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f0f4ff;padding-bottom:80px}
 .top{background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;padding:20px;border-radius:0 0 28px 28px}
@@ -19,65 +21,32 @@
 .rank{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee}
 </style></head><body>
 
-<div id="login">
-<div class="top" style="text-align:center"><div style="font-size:60px">🧠</div><h1>Brainy Angola</h1><p>Welcome Back! Pronto para treinar hoje?</p></div>
-<div class="card"><h3>Entrar</h3><input id="nome" placeholder="Teu nome ex: Pombal" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd"><br>
-<button class="btn btn-blue" onclick="entrar()">Entrar ➜</button></div>
-</div>
+<div id="login"><div class="top" style="text-align:center"><div style="font-size:60px">🧠</div><h1>Brainy Angola</h1><p>Welcome Back!</p></div>
+<div class="card"><h3>Entrar</h3><input id="nome" placeholder="Teu nome ex: Pombal" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd"><br><button class="btn btn-blue" onclick="entrar()">Entrar ➜</button></div></div>
 
-<div id="home" class="hide">
-<div class="top"><h2 id="ola">Olá, Pombal! 👋</h2><p>Take care of your brain - Treina hoje!</p>
-<div style="background:rgba(255,255,255,.2);padding:12px;border-radius:16px">🔥 Streak: <b id="streakTxt">7 dias</b> | ⭐ Estrelas: <b id="estrelasTxt">320</b> | 🏆 Nível: <b>L2</b><div class="bar" style="margin-top:8px"><div class="fill" style="width:65%"></div></div><small>XP <span id="xpTxt">850</span> / 1200</small></div></div>
+<div id="home" class="hide"><div class="top"><h2 id="ola">Olá, Pombal! 👋</h2><p>Take care of your brain</p><div style="background:rgba(255,255,255,.2);padding:12px;border-radius:16px">🔥 Streak: <b>7 dias</b> | ⭐ Estrelas: <b id="estrelasTxt">320</b> | 🏆 XP: <b id="xpTxt">850</b><div class="bar" style="margin-top:8px"><div class="fill" style="width:65%"></div></div></div></div>
 <div class="card"><h3>⚡ Continuar de onde parou</h3><p id="continuarTxt">Nenhum jogo em andamento</p><button class="btn btn-orange" onclick="continuarJogo()">Continuar Quiz ➜</button></div>
-<div class="card"><h3>📚 Escolhe a Área</h3>
+<div class="card"><h3>📚 Escolhe a Área - Todas Iguais</h3>
 <button class="btn btn-blue" onclick="comecar('BIOMED')">🧬 BIOMED / MINSA - 25 perguntas</button>
 <button class="btn btn-blue" onclick="comecar('MAT')">🔢 Matemática - 25 perguntas</button>
 <button class="btn btn-blue" onclick="comecar('PORT')">📖 Língua Portuguesa - 25 perguntas</button>
 <button class="btn btn-blue" onclick="comecar('ANGOLA')">🇦🇴 Cultura Geral Angola - 25 perguntas</button>
-</div>
-<div class="card"><h3>🏅 Badges</h3><span class="badge">🥇 Primeira Estrela</span><span class="badge">🧠 Mestre de Tabelas</span><span class="badge">🔥 7 Dias Seguidos</span></div>
-</div>
+<button class="btn btn-blue" onclick="comecar('MIX')">🎲 MISTO - Todas as áreas</button></div>
+<div class="card"><h3>🏅 Badges</h3><span class="badge">🥇 Primeira Estrela</span><span class="badge">🧠 Genius</span><span class="badge">🔥 7 Dias Seguidos</span></div></div>
 
-<div id="praticar" class="hide">
-<div class="top"><h2>📝 Praticar</h2><p>Escolhe uma área para treinar</p></div>
-<div class="card"><button class="btn btn-blue" onclick="comecar('BIOMED')">🧬 BIOMED</button><button class="btn btn-blue" onclick="comecar('MAT')">🔢 Matemática</button><button class="btn btn-blue" onclick="comecar('PORT')">📖 Português</button><button class="btn btn-blue" onclick="comecar('ANGOLA')">🇦🇴 Angola</button><button class="btn btn-gray" onclick="comecar('MIX')">🎲 MISTO - Todas as áreas</button></div>
-</div>
+<div id="praticar" class="hide"><div class="top"><h2>📝 Praticar</h2><p>Todas as áreas com a mesma estrutura</p></div><div class="card"><button class="btn btn-blue" onclick="comecar('BIOMED')">🧬 BIOMED</button><button class="btn btn-blue" onclick="comecar('MAT')">🔢 Matemática</button><button class="btn btn-blue" onclick="comecar('PORT')">📖 Português</button><button class="btn btn-blue" onclick="comecar('ANGOLA')">🇦🇴 Angola</button><button class="btn btn-blue" onclick="comecar('MIX')">🎲 MISTO</button></div></div>
+<div id="desafios" class="hide"><div class="top"><h2>🔥 Desafios</h2></div><div class="card"><h3>🎯 Desafio Diário</h3><p>5 perguntas - +100 XP se acertares 4+</p><button class="btn btn-orange" onclick="desafioDiario()">Começar Desafio Diário</button></div><div class="card"><h3>⚡ Blitz 60s</h3><p>Máximo em 60s</p><button class="btn btn-blue" onclick="blitz()">Começar Blitz 60s</button></div></div>
+<div id="ranking" class="hide"><div class="top"><h2>🏆 Ranking Real</h2><p>Jogadores reais de Angola - atualiza sozinho</p></div><div class="card" id="rankingLista"><p>A carregar ranking real...</p></div><button class="btn btn-gray" style="margin:12px" onclick="carregarRanking()">🔄 Atualizar Ranking</button></div>
+<div id="perfil" class="hide"><div class="top"><h2>👤 Perfil</h2><p id="perfilNome">André Pombal</p></div><div class="card"><p>⭐ Estrelas: <b id="perfilEstrelas">320</b></p><p>🏆 XP: <b id="perfilXP">850</b></p><p>✅ Jogos feitos: <b id="jogosFeitos">0</b></p><button class="btn btn-gray" onclick="limparDados()">Limpar Progresso</button></div></div>
 
-<div id="desafios" class="hide">
-<div class="top"><h2>🔥 Desafios</h2><p>Ganha mais XP e Estrelas</p></div>
-<div class="card"><h3>🎯 Desafio Diário</h3><p>5 perguntas, ganha +100 XP se acertares 4+</p><button class="btn btn-orange" onclick="desafioDiario()">Começar Desafio Diário</button></div>
-<div class="card"><h3>⚡ Blitz 60s</h3><p>Responde o máximo em 60 segundos!</p><button class="btn btn-blue" onclick="blitz()">Começar Blitz 60s</button></div>
-</div>
+<div id="quiz" class="hide"><div class="card" style="background:#1e1b4b;color:#fff"><div style="display:flex;justify-content:space-between;align-items:center"><button class="topbtn" onclick="sairQuiz()">⬅ Voltar / Sair</button><span id="qnum">Question 1/25</span><span>💡 Tip</span></div><div id="timer">25</div><h2 id="pergunta" style="text-align:center"></h2></div><div class="card" id="opts"></div><div class="card"><p id="feedback" style="text-align:center;font-weight:bold"></p><button class="btn btn-orange hide" id="nextBtn" onclick="proxima()">Next ➜</button><button class="btn btn-gray" onclick="sairQuiz()">⬅ Sair do Quiz</button></div></div>
+<div id="result" class="hide"><div class="card" style="text-align:center"><h1>🎉 Parabéns!</h1><h2 id="score"></h2><p id="msg"></p><button class="btn btn-blue" onclick="voltar()">Voltar à Home</button><button class="btn btn-orange" onclick="jogarNovamente()">🔁 Jogar Novamente</button><button class="btn btn-gray" onclick="mostra('ranking')">🏆 Ver Ranking Real</button></div></div>
 
-<div id="ranking" class="hide">
-<div class="top"><h2>🏆 Ranking</h2><p>Top jogadores de Angola</p></div>
-<div class="card"><div class="rank"><b>1. 🥇 André Pombal</b><b>850 XP</b></div><div class="rank"><span>2. 🥈 Maria Luís</span><span>720 XP</span></div><div class="rank"><span>3. 🥉 João Kiala</span><span>680 XP</span></div><div class="rank"><span>4. Ana Domingos</span><span>540 XP</span></div><div class="rank"><span>5. Pedro Neto</span><span>490 XP</span></div></div>
-</div>
-
-<div id="perfil" class="hide">
-<div class="top"><h2>👤 Perfil</h2><p id="perfilNome">André Pombal</p></div>
-<div class="card"><p>⭐ Estrelas: <b id="perfilEstrelas">320</b></p><p>🔥 Streak: <b>7 dias</b></p><p>🏆 XP: <b id="perfilXP">850</b></p><p>✅ Jogos feitos: <b id="jogosFeitos">0</b></p><button class="btn btn-gray" onclick="limparDados()">Limpar Progresso</button></div>
-</div>
-
-<div id="quiz" class="hide">
-<div class="card" style="background:#1e1b4b;color:#fff">
-<div style="display:flex;justify-content:space-between;align-items:center"><button class="topbtn" onclick="sairQuiz()">⬅ Voltar / Sair</button><span id="qnum">Question 1/25</span><span>💡 Tip</span></div>
-<div id="timer">25</div><h2 id="pergunta" style="text-align:center"></h2></div>
-<div class="card" id="opts"></div>
-<div class="card"><p id="feedback" style="text-align:center;font-weight:bold"></p><button class="btn btn-orange hide" id="nextBtn" onclick="proxima()">Next ➜</button><button class="btn btn-gray" onclick="sairQuiz()">⬅ Sair do Quiz</button></div>
-</div>
-
-<div id="result" class="hide"><div class="card" style="text-align:center"><h1>🎉 Parabéns!</h1><h2 id="score"></h2><p id="msg"></p><p>+50 XP | +1 Estrela ⭐</p><button class="btn btn-blue" onclick="voltar()">Voltar à Home</button><button class="btn btn-orange" onclick="jogarNovamente()">🔁 Jogar Novamente</button></div></div>
-
-<div class="nav" id="nav" style="display:none">
-<div id="nav-home" onclick="mostra('home')">🏠<br>Home</div>
-<div id="nav-praticar" onclick="mostra('praticar')">📝<br>Praticar</div>
-<div id="nav-desafios" onclick="mostra('desafios')">🔥<br>Desafios</div>
-<div id="nav-ranking" onclick="mostra('ranking')">🏆<br>Ranking</div>
-<div id="nav-perfil" onclick="mostra('perfil')">👤<br>Perfil</div>
-</div>
+<div class="nav" id="nav" style="display:none"><div id="nav-home" onclick="mostra('home')">🏠<br>Home</div><div id="nav-praticar" onclick="mostra('praticar')">📝<br>Praticar</div><div id="nav-desafios" onclick="mostra('desafios')">🔥<br>Desafios</div><div id="nav-ranking" onclick="mostra('ranking')">🏆<br>Ranking</div><div id="nav-perfil" onclick="mostra('perfil')">👤<br>Perfil</div></div>
 
 <script>
+const firebaseConfig = { apiKey: "AIzaSyA8zU1BwBfRuxBHxbOydUvh_q4EQR1wNes", authDomain: "bio-quiz-2022.firebaseapp.com", projectId: "bio-quiz-2022", storageBucket: "bio-quiz-2022.firebasestorage.app", messagingSenderId: "194047107483", appId: "1:194047107483:web:6604e6e81ba95a7b74413e", measurementId: "G-W8WF98HRJC" };
+firebase.initializeApp(firebaseConfig); const db = firebase.firestore();
 let todas=[
 {q:"Oxiúros são causados por qual parasita?",o:["Enterobius vermicularis","Ascaris lumbricoides","Giardia lamblia","Plasmodium falciparum"],a:0,cat:"BIOMED"},
 {q:"Qual medicamento mata oxiúros?",o:["Albendazol","Amoxicilina","Paracetamol","Ciprofloxacino"],a:0,cat:"BIOMED"},
@@ -180,38 +149,30 @@ let todas=[
 {q:"Angola faz fronteira com?",o:["Namíbia e Zâmbia","Brasil e Peru","França e Espanha","Quénia e Tanzânia"],a:0,cat:"ANGOLA"},
 {q:"Dia da Independência celebra-se?",o:["11 de Novembro","11 de Outubro","25 de Abril","1 de Janeiro"],a:0,cat:"ANGOLA"}
 ];
-let lista=[],idx=0,score=0,timerInt,tempo=25,catAtual='BIOMED',ultimaCat='BIOMED';
+let lista=[],idx=0,score=0,timerInt,tempo=25,catAtual='BIOMED',ultimaCat='BIOMED',meuNome='Pombal',meuXP=850;
 function esconderTudo(){['home','praticar','desafios','ranking','perfil','quiz','result'].forEach(id=>document.getElementById(id).classList.add('hide'));}
-function mostra(pag){esconderTudo();document.getElementById(pag).classList.remove('hide');document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('ativo'));let n=document.getElementById('nav-'+pag);if(n)n.classList.add('ativo');atualizarContinuar();}
-function entrar(){let n=document.getElementById('nome').value||'Pombal';localStorage.setItem('nome',n);document.getElementById('ola').innerText='Olá, '+n+'! 👋';document.getElementById('perfilNome').innerText=n;document.getElementById('login').classList.add('hide');document.getElementById('nav').style.display='flex';mostra('home');}
+function mostra(pag){esconderTudo();document.getElementById(pag).classList.remove('hide');document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('ativo'));let n=document.getElementById('nav-'+pag);if(n)n.classList.add('ativo');if(pag=='ranking')carregarRanking();atualizarContinuar();}
+function entrar(){meuNome=document.getElementById('nome').value||'Pombal';localStorage.setItem('nome',meuNome);document.getElementById('ola').innerText='Olá, '+meuNome+'! 👋';document.getElementById('perfilNome').innerText=meuNome;document.getElementById('login').classList.add('hide');document.getElementById('nav').style.display='flex';mostra('home');}
 function embaralhar(arr){for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
 function preparar(cat){let base=cat=='MIX'?todas:todas.filter(x=>x.cat==cat);return embaralhar(base.map(q=>{let ops=q.o.map((t,i)=>({t,certo:i==q.a}));embaralhar(ops);return {q:q.q,o:ops.map(x=>x.t),a:ops.findIndex(x=>x.certo),cat:q.cat}}));}
 function salvar(){localStorage.setItem('save',JSON.stringify({lista,idx,score,cat:catAtual}));atualizarContinuar();}
-function atualizarContinuar(){let s=JSON.parse(localStorage.getItem('save')||'null');let el=document.getElementById('continuarTxt');if(el){if(s && s.idx < s.lista.length){el.innerText=s.cat+' - Estavas na pergunta '+(s.idx+1)+' / '+s.lista.length+' - '+s.score+' certas';}else el.innerText='Nenhum jogo em andamento';}}
-function comecar(cat){
-let s=JSON.parse(localStorage.getItem('save')||'null');
-if(s && s.cat==cat && s.idx < s.lista.length){
-  if(confirm('Tens um jogo por terminar em '+cat+' - Pergunta '+(s.idx+1)+' / '+s.lista.length+'\n\nOK = CONTINUAR onde paraste\nCancelar = RECOMEÇAR do zero')){
-    lista=s.lista;idx=s.idx;score=s.score;catAtual=cat;ultimaCat=cat;esconderTudo();document.getElementById('quiz').classList.remove('hide');mostrar();return;
-  }
-}
-lista=preparar(cat);idx=0;score=0;catAtual=cat;ultimaCat=cat;esconderTudo();document.getElementById('quiz').classList.remove('hide');mostrar();salvar();
-}
-function continuarJogo(){let s=JSON.parse(localStorage.getItem('save')||'null');if(!s){alert('Nenhum jogo guardado. Escolhe uma área.');mostra('praticar');return;}comecar(s.cat);}
+function atualizarContinuar(){let s=JSON.parse(localStorage.getItem('save')||'null');let el=document.getElementById('continuarTxt');if(el){if(s && s.idx < s.lista.length){el.innerText=s.cat+' - Estavas na pergunta '+(s.idx+1)+' / '+s.lista.length;}else el.innerText='Nenhum jogo em andamento';}}
+function comecar(cat){let s=JSON.parse(localStorage.getItem('save')||'null');if(s && s.cat==cat && s.idx < s.lista.length){if(confirm('Tens jogo por terminar em '+cat+' - Pergunta '+(s.idx+1)+' / '+s.lista.length+'\n\nOK = CONTINUAR\nCancelar = RECOMEÇAR')){lista=s.lista;idx=s.idx;score=s.score;catAtual=cat;ultimaCat=cat;esconderTudo();document.getElementById('quiz').classList.remove('hide');mostrar();return;}}lista=preparar(cat);idx=0;score=0;catAtual=cat;ultimaCat=cat;esconderTudo();document.getElementById('quiz').classList.remove('hide');mostrar();salvar();}
+function continuarJogo(){let s=JSON.parse(localStorage.getItem('save')||'null');if(!s){alert('Nenhum jogo guardado');mostra('praticar');return;}comecar(s.cat);}
 function desafioDiario(){lista=preparar('MIX').slice(0,5);idx=0;score=0;catAtual='DESAFIO';esconderTudo();document.getElementById('quiz').classList.remove('hide');mostrar();}
-function blitz(){tempo=60;lista=preparar('MIX');idx=0;score=0;catAtual='BLITZ';esconderTudo();document.getElementById('quiz').classList.remove('hide');mostrarBlitz();}
-function mostrar(){clearInterval(timerInt);tempo=25;document.getElementById('timer').innerText=tempo;timerInt=setInterval(()=>{tempo--;document.getElementById('timer').innerText=tempo;if(tempo<=0){clearInterval(timerInt);proxima();}},1000);
-let p=lista[idx];document.getElementById('qnum').innerText='Question '+(idx+1)+'/'+lista.length;document.getElementById('pergunta').innerText=p.q;document.getElementById('feedback').innerText='';document.getElementById('nextBtn').classList.add('hide');
-let h='';p.o.forEach((op,i)=>{h+='<button class="opt" onclick="resp(this,'+i+')"> '+['A','B','C','D'][i]+' - '+op+'</button>'});document.getElementById('opts').innerHTML=h;}
+function blitz(){lista=preparar('MIX');idx=0;score=0;catAtual='BLITZ';esconderTudo();document.getElementById('quiz').classList.remove('hide');mostrarBlitz();}
+function mostrar(){clearInterval(timerInt);tempo=25;document.getElementById('timer').innerText=tempo;timerInt=setInterval(()=>{tempo--;document.getElementById('timer').innerText=tempo;if(tempo<=0){clearInterval(timerInt);proxima();}},1000);let p=lista[idx];document.getElementById('qnum').innerText='Question '+(idx+1)+'/'+lista.length;document.getElementById('pergunta').innerText=p.q;document.getElementById('feedback').innerText='';document.getElementById('nextBtn').classList.add('hide');let h='';p.o.forEach((op,i)=>{h+='<button class="opt" onclick="resp(this,'+i+')"> '+['A','B','C','D'][i]+' - '+op+'</button>'});document.getElementById('opts').innerHTML=h;}
 function mostrarBlitz(){clearInterval(timerInt);tempo=60;document.getElementById('timer').innerText='⚡ '+tempo+'s';timerInt=setInterval(()=>{tempo--;document.getElementById('timer').innerText='⚡ '+tempo+'s';if(tempo<=0){clearInterval(timerInt);terminar();}},1000);let p=lista[idx];document.getElementById('qnum').innerText='Blitz '+(idx+1);document.getElementById('pergunta').innerText=p.q;document.getElementById('feedback').innerText='';document.getElementById('nextBtn').classList.add('hide');let h='';p.o.forEach((op,i)=>{h+='<button class="opt" onclick="respBlitz(this,'+i+')"> '+['A','B','C','D'][i]+' - '+op+'</button>'});document.getElementById('opts').innerHTML=h;}
-function resp(el,i){clearInterval(timerInt);let p=lista[idx];let btns=document.querySelectorAll('.opt');btns.forEach(b=>b.disabled=true);if(i==p.a){el.classList.add('certo');document.getElementById('feedback').innerText='Correct! +50 XP ⭐';score++;}else{el.classList.add('errado');btns[p.a].classList.add('certo');document.getElementById('feedback').innerText='Errado! Resposta certa: '+p.o[p.a];}document.getElementById('nextBtn').classList.remove('hide');salvar();}
+function resp(el,i){clearInterval(timerInt);let p=lista[idx];let btns=document.querySelectorAll('.opt');btns.forEach(b=>b.disabled=true);if(i==p.a){el.classList.add('certo');document.getElementById('feedback').innerText='Correct! +50 XP ⭐';score++;}else{el.classList.add('errado');btns[p.a].classList.add('certo');document.getElementById('feedback').innerText='Errado! Certa: '+p.o[p.a];}document.getElementById('nextBtn').classList.remove('hide');salvar();}
 function respBlitz(el,i){let p=lista[idx];if(i==p.a){score++;document.getElementById('feedback').innerText='Certo! 🎉';}else{document.getElementById('feedback').innerText='Errado!';}idx++;if(idx>=lista.length)idx=0;mostrarBlitz();}
 function proxima(){idx++;if(idx>=lista.length){terminar();}else{mostrar();salvar();}}
-function terminar(){clearInterval(timerInt);localStorage.removeItem('save');esconderTudo();document.getElementById('result').classList.remove('hide');document.getElementById('score').innerText=score+' / '+lista.length+' acertadas';document.getElementById('msg').innerText=score>=lista.length*0.7?'És um Genius! 🧠':'Continua, vais conseguir! 💪';let jogos=parseInt(localStorage.getItem('jogos')||'0')+1;localStorage.setItem('jogos',jogos);document.getElementById('jogosFeitos').innerText=jogos;}
-function sairQuiz(){if(confirm('Queres sair? O teu progresso fica guardado e podes CONTINUAR depois.')){salvar();mostra('home');}}
+function terminar(){clearInterval(timerInt);localStorage.removeItem('save');esconderTudo();document.getElementById('result').classList.remove('hide');document.getElementById('score').innerText=score+' / '+lista.length+' acertadas';document.getElementById('msg').innerText=score>=lista.length*0.7?'És um Genius! 🧠':'Continua, vais conseguir! 💪';meuXP+=score*50;document.getElementById('xpTxt').innerText=meuXP;document.getElementById('perfilXP').innerText=meuXP;enviarRanking();let jogos=parseInt(localStorage.getItem('jogos')||'0')+1;localStorage.setItem('jogos',jogos);document.getElementById('jogosFeitos').innerText=jogos;}
+function enviarRanking(){try{db.collection('ranking').doc(meuNome).set({nome:meuNome,xp:meuXP,ultimoJogo:new Date(),area:catAtual},{merge:true});}catch(e){console.log(e);}}
+function carregarRanking(){let el=document.getElementById('rankingLista');el.innerHTML='A carregar...';db.collection('ranking').orderBy('xp','desc').limit(20).get().then(snap=>{if(snap.empty){el.innerHTML='<p>Ainda não há jogadores. Sê o primeiro! 🏆</p>';return;}let h='';let pos=1;snap.forEach(doc=>{let d=doc.data();let medal=pos==1?'🥇':pos==2?'🥈':pos==3?'🥉':pos+'.';h+='<div class="rank"><b>'+medal+' '+d.nome+'</b><b>'+d.xp+' XP</b></div>';pos++;});el.innerHTML=h;}).catch(e=>{el.innerHTML='<p>Sem internet / Cria o Firestore Database em modo de teste no Firebase.</p>';});}
+function sairQuiz(){if(confirm('Queres sair? Progresso fica guardado.')){salvar();mostra('home');}}
 function voltar(){mostra('home');}
 function jogarNovamente(){comecar(ultimaCat);}
 function limparDados(){if(confirm('Apagar tudo?')){localStorage.clear();location.reload();}}
-let nomeSalvo=localStorage.getItem('nome');if(nomeSalvo){document.getElementById('nome').value=nomeSalvo;}
+let nS=localStorage.getItem('nome');if(nS){document.getElementById('nome').value=nS;}
 atualizarContinuar();
 </script></body></html>
