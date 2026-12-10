@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bio Quiz Angola - MED & MESCTI</title>
+<title>Brain Angola - MED & MESCTI</title>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#f0f4f8;color:#111}
 header{background:#16a34a;color:#fff;padding:18px;text-align:center}
@@ -16,40 +16,47 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;font-size:13px;opacit
 .card .icone{font-size:38px} .card h3{margin:8px 0 4px;font-size:17px} .card p{font-size:12px;color:#666;margin:0}
 button{cursor:pointer} .btn-voltar{background:#fff;border:1px solid #ddd;padding:8px 14px;border-radius:10px}
 .btn-jogar{background:#22c55e;color:#fff;border:none;padding:15px;width:100%;border-radius:12px;font-size:18px;font-weight:bold;margin-top:15px}
+.btn-adm{background:#111;color:#fff;border:none;padding:8px 16px;border-radius:20px;margin-top:10px}
 .pergunta{background:#fff;padding:16px;border-radius:14px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .opcao{display:block;width:100%;text-align:left;background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:10px;margin-top:8px;font-size:15px}
 .opcao.certa{background:#dcfce7;border-color:#22c55e}
 .opcao.errada{background:#fee2e2;border-color:#ef4444}
 #pontos{font-weight:bold;text-align:center;margin-top:10px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border-radius:10px;border:1px solid #ddd;font-size:15px}
+label{font-weight:bold;font-size:14px}
 </style>
 </head>
 <body>
-<header><h1>🧬 Bio Quiz Angola</h1><p>MED • MESCTI • Currículo Oficial de Angola</p></header>
+<header>
+<h1>🧬 Bio Quiz Angola</h1>
+<p>MED • MESCTI • Currículo Oficial de Angola</p>
+<button class="btn-adm" onclick="mostrarTela('tela-admin-login')">🔐 ADM</button>
+</header>
 
-<!-- TELA 1 -->
+<!-- TELA 1 MINISTERIO -->
 <div id="tela-ministerio" class="tela active">
 <h2>🏛️ Escolhe o Ministério</h2>
 <div class="grid">
-<div class="card" onclick="escolherMinisterio('MED')"><div class="icone">📚</div><h3>MED</h3><p>Ministério da Educação<br>Primário, I Ciclo, II Ciclo Geral e Técnico</p></div>
+<div class="card" onclick="escolherMinisterio('MED')"><div class="icone">📚</div><h3>MED</h3><p>Ministério da Educação<br>Primário, I Ciclo, II Ciclo Geral e Técnico Profissional</p></div>
 <div class="card" onclick="escolherMinisterio('MESCTI')"><div class="icone">🎓</div><h3>MESCTI</h3><p>Ensino Superior<br>Ciências e Tecnologias</p></div>
 </div>
 </div>
 
-<!-- TELA 2 -->
+<!-- TELA 2 CURSO -->
 <div id="tela-curso" class="tela">
 <button class="btn-voltar" onclick="mostrarTela('tela-ministerio')">⬅ Voltar</button>
 <h2 id="titulo-curso">Escolhe o Curso</h2>
 <div id="lista-cursos" class="grid"></div>
 </div>
 
-<!-- TELA 3 -->
+<!-- TELA 3 CLASSE -->
 <div id="tela-classe" class="tela">
 <button class="btn-voltar" onclick="mostrarTela('tela-curso')">⬅ Voltar</button>
 <h2 id="titulo-classe">Escolhe a Classe / Ano</h2>
 <div id="lista-classes" class="grid"></div>
 </div>
 
-<!-- TELA 4 -->
+<!-- TELA 4 DISCIPLINA -->
 <div id="tela-disciplina" class="tela">
 <button class="btn-voltar" onclick="mostrarTela('tela-classe')">⬅ Voltar</button>
 <h2 id="titulo-disciplina">Escolhe a Disciplina</h2>
@@ -66,6 +73,43 @@ button{cursor:pointer} .btn-voltar{background:#fff;border:1px solid #ddd;padding
 <div id="area-perguntas"></div>
 </div>
 
+<!-- ADM LOGIN -->
+<div id="tela-admin-login" class="tela">
+<button class="btn-voltar" onclick="mostrarTela('tela-ministerio')">⬅ Voltar</button>
+<h2>🔐 Área ADM</h2>
+<p>Só para o administrador</p>
+<input id="senha-adm" type="password" placeholder="Senha ADM">
+<button class="btn-jogar" onclick="entrarADM()">Entrar</button>
+<p style="font-size:12px;color:#999;text-align:center">Senha inicial: admin123</p>
+</div>
+
+<!-- ADM PAINEL -->
+<div id="tela-admin" class="tela">
+<button class="btn-voltar" onclick="mostrarTela('tela-ministerio')">⬅ Sair do ADM</button>
+<h2>🛠️ Painel ADM - Adicionar Pergunta</h2>
+<label>Ministério</label>
+<select id="adm-ministerio" onchange="admAtualizarCursos()"><option value="MED">MED</option><option value="MESCTI">MESCTI</option></select>
+<label>Curso</label>
+<select id="adm-curso" onchange="admAtualizarClasses()"></select>
+<label>Classe / Ano</label>
+<select id="adm-classe" onchange="admAtualizarDisciplinas()"></select>
+<label>Disciplina</label>
+<select id="adm-disciplina"></select>
+<label>Pergunta</label>
+<textarea id="adm-pergunta" placeholder="Ex: Qual é a função dos glóbulos vermelhos?"></textarea>
+<label>Opção A</label><input id="adm-op1" placeholder="Opção A">
+<label>Opção B</label><input id="adm-op2" placeholder="Opção B">
+<label>Opção C</label><input id="adm-op3" placeholder="Opção C">
+<label>Opção D</label><input id="adm-op4" placeholder="Opção D">
+<label>Qual é a correta?</label>
+<select id="adm-correta"><option value="0">Opção A</option><option value="1">Opção B</option><option value="2">Opção C</option><option value="3">Opção D</option></select>
+<button class="btn-jogar" onclick="salvarPergunta()">💾 SALVAR PERGUNTA NO FIREBASE</button>
+<p id="adm-msg" style="text-align:center;font-weight:bold"></p>
+<h3>📋 Perguntas já guardadas</h3>
+<button class="btn-voltar" onclick="listarPerguntasADM()">🔄 Ver perguntas desta disciplina</button>
+<div id="lista-adm"></div>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -80,95 +124,138 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
-// GRELHA COMPLETA - TUDO JUNTO
 const CURRICULO = {
   "MED": {
     "Primário (1ª-6ª)": {
-      "1ª Classe": ["Estudo do Meio","Língua Portuguesa","Matemática"],
-      "2ª Classe": ["Estudo do Meio","Língua Portuguesa","Matemática"],
-      "3ª Classe": ["Estudo do Meio","Língua Portuguesa","Matemática"],
-      "4ª Classe": ["Estudo do Meio","Língua Portuguesa","Matemática"],
-      "5ª Classe": ["Ciências da Natureza","Língua Portuguesa","Matemática"],
-      "6ª Classe": ["Ciências da Natureza","Língua Portuguesa","Matemática"]
+      "1ª Classe": ["Estudo do Meio","Língua Portuguesa","Matemática","Educação Manual e Plástica","Educação Física"],
+      "2ª Classe": ["Estudo do Meio","Língua Portuguesa","Matemática","Educação Manual e Plástica","Educação Física"],
+      "3ª Classe": ["Estudo do Meio","Língua Portuguesa","Matemática","Educação Manual e Plástica","Educação Física"],
+      "4ª Classe": ["Estudo do Meio","Língua Portuguesa","Matemática","Educação Manual e Plástica","Educação Física"],
+      "5ª Classe": ["Ciências da Natureza","Língua Portuguesa","Matemática","Educação Manual e Plástica","Educação Física"],
+      "6ª Classe": ["Ciências da Natureza","Língua Portuguesa","Matemática","Educação Manual e Plástica","Educação Física"]
     },
     "I Ciclo (7ª-9ª)": {
-      "7ª Classe": ["Biologia","Física","Química","Matemática","Língua Portuguesa","Geografia","História","Inglês"],
-      "8ª Classe": ["Biologia","Física","Química","Matemática","Língua Portuguesa","Geografia","História","Inglês"],
-      "9ª Classe": ["Biologia","Física","Química","Matemática","Língua Portuguesa","Geografia","História","Inglês"]
+      "7ª Classe": ["Biologia","Física","Química","Matemática","Língua Portuguesa","Geografia","História","Inglês","Educação Física"],
+      "8ª Classe": ["Biologia","Física","Química","Matemática","Língua Portuguesa","Geografia","História","Inglês","Educação Física"],
+      "9ª Classe": ["Biologia","Física","Química","Matemática","Língua Portuguesa","Geografia","História","Inglês","Educação Física"]
     },
     "II Ciclo Geral - Ciências Físicas e Biológicas": {
-      "10ª Classe": ["Biologia","Física","Química","Matemática","Língua Portuguesa"],
-      "11ª Classe": ["Biologia","Física","Química","Matemática","Filosofia"],
-      "12ª Classe": ["Biologia","Física","Química","Matemática","Filosofia"]
+      "10ª Classe": ["Biologia","Física","Química","Matemática","Língua Portuguesa","Geografia","História"],
+      "11ª Classe": ["Biologia","Física","Química","Matemática","Filosofia","Geografia"],
+      "12ª Classe": ["Biologia","Física","Química","Matemática","Filosofia","Geografia"]
     },
     "II Ciclo Geral - Económico-Jurídicas": {
-      "10ª Classe": ["Introdução à Economia","Introdução ao Direito","História","Geografia Económica"],
-      "11ª Classe": ["Economia","Direito","História","Filosofia"],
-      "12ª Classe": ["Economia","Direito","História","Filosofia"]
+      "10ª Classe": ["Introdução à Economia","Introdução ao Direito","História","Geografia Económica","Língua Portuguesa","Matemática"],
+      "11ª Classe": ["Economia","Direito","História","Filosofia","Sociologia"],
+      "12ª Classe": ["Economia","Direito","História","Filosofia","Desenvolvimento Económico e Social"]
     },
     "II Ciclo Geral - Ciências Humanas": {
-      "10ª Classe": ["História","Geografia","Língua Portuguesa","Filosofia"],
-      "11ª Classe": ["História","Geografia","Literatura Angolana","Filosofia"],
-      "12ª Classe": ["História","Geografia","Literatura Universal","Filosofia"]
+      "10ª Classe": ["História","Geografia","Língua Portuguesa","Filosofia","Inglês"],
+      "11ª Classe": ["História","Geografia","Literatura Angolana","Filosofia","Sociologia"],
+      "12ª Classe": ["História","Geografia","Literatura Universal","Filosofia","Antropologia"]
+    },
+    "II Ciclo Geral - Artes Visuais": {
+      "10ª Classe": ["História das Artes","Desenho","Teoria do Design","Língua Portuguesa"],
+      "11ª Classe": ["Pintura","Escultura","História das Artes","Geometria Descritiva"],
+      "12ª Classe": ["Pintura","Escultura","História das Artes","Geometria Descritiva"]
     },
     "Técnico - Análises Clínicas": {
-      "10ª Classe": ["Hematologia","Bioquímica Clínica","Microbiologia"],
-      "11ª Classe": ["Parasitologia","Imunologia","Farmacologia"],
-      "12ª Classe": ["Urinálise","Coprologia","Imunohematologia"],
-      "13ª Classe": ["Estágio","Projecto Tecnológico"]
+      "10ª Classe": ["Hematologia","Bioquímica Clínica","Microbiologia","Anatomia e Fisiologia","Língua Portuguesa","Matemática"],
+      "11ª Classe": ["Parasitologia","Imunologia","Farmacologia","Hematologia II","Epidemiologia"],
+      "12ª Classe": ["Urinálise","Coprologia","Imunohematologia","Química Clínica","Microbiologia II"],
+      "13ª Classe": ["Estágio","Projecto Tecnológico","Empreendedorismo"]
     },
     "Técnico - Enfermagem": {
-      "10ª Classe": ["Anatomia","Fisiologia","Farmacologia"],
-      "11ª Classe": ["Enfermagem Geral","Saúde da Mulher","Saúde da Criança"],
-      "12ª Classe": ["Saúde do Adulto","Saúde Mental","Enfermagem Comunitária"]
-    },
-    "Técnico - Informática": {
-      "10ª Classe": ["Técnicas de Programação","Arquitectura de Computadores","Matemática"],
-      "11ª Classe": ["Redes de Computadores","Base de Dados","Programação"],
-      "12ª Classe": ["Sistemas de Informação","Programação Web","Estágio"]
-    },
-    "Técnico - Contabilidade e Gestão": {
-      "10ª Classe": ["Contabilidade Geral","Introdução à Economia","Matemática"],
-      "11ª Classe": ["Contabilidade Financeira","Fiscalidade","Direito Comercial"],
-      "12ª Classe": ["Auditoria","Gestão Financeira","Empreendedorismo"]
+      "10ª Classe": ["Anatomia","Fisiologia","Farmacologia","Psicologia Geral"],
+      "11ª Classe": ["Enfermagem Geral","Saúde da Mulher","Saúde da Criança","Nutrição"],
+      "12ª Classe": ["Saúde do Adulto","Saúde Mental","Enfermagem Comunitária","Ética e Deontologia"],
+      "13ª Classe": ["Estágio","Projecto Tecnológico"]
     },
     "Técnico - Farmácia": {
-      "10ª Classe": ["Farmacologia","Química Farmacêutica","Botânica"],
-      "11ª Classe": ["Farmacologia Clínica","Tecnologia Farmacêutica"],
-      "12ª Classe": ["Estágio","Legislação Farmacêutica"]
+      "10ª Classe": ["Farmacologia","Química Farmacêutica","Botânica","Anatomia"],
+      "11ª Classe": ["Farmacologia Clínica","Tecnologia Farmacêutica","Microbiologia"],
+      "12ª Classe": ["Estágio","Legislação Farmacêutica","Empreendedorismo"]
+    },
+    "Técnico - Informática": {
+      "10ª Classe": ["Técnicas de Programação","Arquitectura de Computadores","Matemática","Física"],
+      "11ª Classe": ["Redes de Computadores","Base de Dados","Programação","Informática de Gestão"],
+      "12ª Classe": ["Sistemas de Informação","Programação Web","Estágio"],
+      "13ª Classe": ["Estágio","Projecto Tecnológico"]
+    },
+    "Técnico - Contabilidade e Gestão": {
+      "10ª Classe": ["Contabilidade Geral","Introdução à Economia","Matemática","Informática de Gestão"],
+      "11ª Classe": ["Contabilidade Financeira","Fiscalidade","Direito Comercial","Noções de Direito"],
+      "12ª Classe": ["Auditoria","Gestão Financeira","Empreendedorismo","Contabilidade Analítica"]
+    },
+    "Técnico - Electricidade / Electrónica": {
+      "10ª Classe": ["Electrotecnia","Matemática","Física","Desenho Técnico"],
+      "11ª Classe": ["Electrónica Analógica","Electrónica Digital","Automação"],
+      "12ª Classe": ["Instrumentação","Telecomunicações","Práticas Oficinais"]
+    },
+    "Técnico - Construção Civil": {
+      "10ª Classe": ["Desenho Técnico","Materiais de Construção","Matemática","Física"],
+      "11ª Classe": ["Topografia","Mecânica dos Solos","Construção"],
+      "12ª Classe": ["Orçamentação","Projecto de Construção","Estágio"]
+    },
+    "Técnico - Agronomia": {
+      "10ª Classe": ["Biologia","Química Agrícola","Solos","Produção Vegetal"],
+      "11ª Classe": ["Produção Animal","Irrigação","Protecção Vegetal"],
+      "12ª Classe": ["Gestão Agrícola","Estágio","Empreendedorismo"]
     },
     "Magistério - Formação de Professores": {
-      "10ª Classe": ["Psicologia","Pedagogia","Didáctica","Língua Portuguesa"],
-      "11ª Classe": ["Didáctica da Matemática","Didáctica das Ciências","Psicologia"],
-      "12ª Classe": ["Prática Pedagógica","Didáctica Integrada"]
+      "10ª Classe": ["Psicologia","Pedagogia","Didáctica","Língua Portuguesa","Matemática"],
+      "11ª Classe": ["Didáctica da Matemática","Didáctica das Ciências","Psicologia","Expressão Musical"],
+      "12ª Classe": ["Prática Pedagógica","Didáctica Integrada","Expressão Plástica"],
+      "13ª Classe": ["Estágio Pedagógico","Projecto"]
     }
   },
   "MESCTI": {
     "Medicina": {
-      "1º Ano": ["Anatomia I","Bioquímica I","Fisiologia I","Biologia Celular"],
-      "2º Ano": ["Farmacologia I","Patologia","Microbiologia","Parasitologia"],
-      "3º Ano": ["Semiologia","Farmacologia II","Imunologia"]
+      "1º Ano": ["Anatomia I","Bioquímica I","Fisiologia I","Biologia Celular","Histologia"],
+      "2º Ano": ["Farmacologia I","Patologia","Microbiologia","Parasitologia","Imunologia"],
+      "3º Ano": ["Semiologia","Farmacologia II","Imunologia","Epidemiologia"],
+      "4º Ano": ["Clínica Médica","Cirurgia","Pediatria","Ginecologia"]
     },
     "Enfermagem Superior": {
-      "1º Ano": ["Anatomia I","Bioestatística","Biologia Celular","Epidemiologia"],
-      "2º Ano": ["Bioquímica","Fisiologia","Farmacologia","Imunologia"],
-      "3º Ano": ["Enfermagem Saúde da Criança","Enfermagem Saúde da Mulher","Enfermagem Saúde do Adulto"]
+      "1º Ano": ["Anatomia I","Bioestatística","Biologia Celular","Epidemiologia","Psicologia"],
+      "2º Ano": ["Bioquímica","Fisiologia","Farmacologia","Imunologia","Parasitologia"],
+      "3º Ano": ["Enfermagem Saúde da Criança","Enfermagem Saúde da Mulher","Enfermagem Saúde do Adulto","Enfermagem Saúde Mental"],
+      "4º Ano": ["Enfermagem Centro Cirúrgico","Enfermagem UTI","Estágio Supervisionado"]
     },
     "Análises Clínicas Superior": {
-      "1º Ano": ["Hematologia","Bioquímica","Microbiologia"],
-      "2º Ano": ["Parasitologia","Imunologia","Química Clínica"]
+      "1º Ano": ["Hematologia","Bioquímica","Microbiologia","Anatomia"],
+      "2º Ano": ["Parasitologia","Imunologia","Química Clínica","Imunohematologia"],
+      "3º Ano": ["Urinálise","Coprologia","Hematologia Avançada","Estágio"]
+    },
+    "Farmácia Superior": {
+      "1º Ano": ["Química Geral","Biologia Celular","Anatomia","Bioquímica"],
+      "2º Ano": ["Farmacologia","Química Farmacêutica","Microbiologia"],
+      "3º Ano": ["Tecnologia Farmacêutica","Farmacologia Clínica","Estágio"]
     },
     "Direito": {
-      "1º Ano": ["Direito Civil","Direito Constitucional","História do Direito"],
-      "2º Ano": ["Direito Penal","Direito Comercial","Direito Administrativo"]
+      "1º Ano": ["Direito Civil","Direito Constitucional","História do Direito","Introdução ao Direito"],
+      "2º Ano": ["Direito Penal","Direito Comercial","Direito Administrativo","Direito do Trabalho"],
+      "3º Ano": ["Direito Fiscal","Direito Internacional","Direito da Família"]
+    },
+    "Economia / Gestão": {
+      "1º Ano": ["Economia","Contabilidade","Gestão","Matemática"],
+      "2º Ano": ["Marketing","Finanças","Gestão de Recursos Humanos","Estatística"],
+      "3º Ano": ["Auditoria","Gestão Estratégica","Empreendedorismo"]
     },
     "Engenharia Informática": {
-      "1º Ano": ["Matemática","Física","Programação I"],
-      "2º Ano": ["Base de Dados","Redes de Computadores","Programação II"]
+      "1º Ano": ["Matemática","Física","Programação I","Arquitectura de Computadores"],
+      "2º Ano": ["Base de Dados","Redes de Computadores","Programação II","Sistemas Operativos"],
+      "3º Ano": ["Inteligência Artificial","Engenharia de Software","Segurança Informática"]
     },
-    "Gestão de Empresas": {
-      "1º Ano": ["Economia","Contabilidade","Gestão"],
-      "2º Ano": ["Marketing","Finanças","Gestão de Recursos Humanos"]
+    "Engenharia Civil": {
+      "1º Ano": ["Matemática","Física","Desenho Técnico","Geologia"],
+      "2º Ano": ["Resistência de Materiais","Mecânica dos Solos","Topografia"],
+      "3º Ano": ["Estruturas","Hidráulica","Gestão de Obras"]
+    },
+    "Biologia": {
+      "1º Ano": ["Biologia Celular","Botânica","Zoologia","Química"],
+      "2º Ano": ["Genética","Ecologia","Microbiologia","Bioquímica"],
+      "3º Ano": ["Biologia Molecular","Fisiologia Vegetal","Evolução"]
     }
   }
 };
@@ -217,7 +304,6 @@ async function comecarJogo(){
     const snap = await db.collection("perguntas").where("disciplina","==",sel.disciplina).where("classe","==",sel.classe).limit(10).get();
     perguntasAtuais=[]; snap.forEach(doc=>perguntasAtuais.push(doc.data()));
     if(perguntasAtuais.length===0){
-      // Perguntas de exemplo se ainda não há no Firebase
       perguntasAtuais=[{pergunta:`Pergunta de exemplo de ${sel.disciplina} - ${sel.classe}`,opcoes:["Opção A","Opção B","Opção C","Opção D"],correta:0}];
     }
     pontos=0; indice=0; mostrarPergunta();
@@ -238,6 +324,79 @@ function responder(i,btn){
     if(indice<perguntasAtuais.length) mostrarPergunta();
     else document.getElementById('area-perguntas').innerHTML=`<div class="pergunta"><h2>🎉 Fim! Pontos: ${pontos}</h2><p>${sel.ministerio} > ${sel.curso} > ${sel.classe} > ${sel.disciplina}</p><button class="btn-jogar" onclick="comecarJogo()">🔁 Jogar Novamente</button></div>`;
   },800);
+}
+
+// ===== ADM =====
+const SENHA_ADM = "admin123";
+function entrarADM(){
+  const s = document.getElementById('senha-adm').value;
+  if(s === SENHA_ADM){ admAtualizarCursos(); mostrarTela('tela-admin'); }
+  else alert("Senha errada!");
+}
+function admAtualizarCursos(){
+  const min = document.getElementById('adm-ministerio').value;
+  const selC = document.getElementById('adm-curso'); selC.innerHTML="";
+  Object.keys(CURRICULO[min]).forEach(c=>{ selC.innerHTML+=`<option value="${c}">${c}</option>`; });
+  admAtualizarClasses();
+}
+function admAtualizarClasses(){
+  const min = document.getElementById('adm-ministerio').value;
+  const cur = document.getElementById('adm-curso').value;
+  const selCl = document.getElementById('adm-classe'); selCl.innerHTML="";
+  if(!CURRICULO[min] || !CURRICULO[min][cur]) return;
+  Object.keys(CURRICULO[min][cur]).forEach(cl=>{ selCl.innerHTML+=`<option value="${cl}">${cl}</option>`; });
+  admAtualizarDisciplinas();
+}
+function admAtualizarDisciplinas(){
+  const min = document.getElementById('adm-ministerio').value;
+  const cur = document.getElementById('adm-curso').value;
+  const cl = document.getElementById('adm-classe').value;
+  const selD = document.getElementById('adm-disciplina'); selD.innerHTML="";
+  if(!CURRICULO[min] || !CURRICULO[min][cur] || !CURRICULO[min][cur][cl]) return;
+  CURRICULO[min][cur][cl].forEach(d=>{ selD.innerHTML+=`<option value="${d}">${d}</option>`; });
+}
+async function salvarPergunta(){
+  const dados = {
+    ministerio: document.getElementById('adm-ministerio').value,
+    curso: document.getElementById('adm-curso').value,
+    classe: document.getElementById('adm-classe').value,
+    disciplina: document.getElementById('adm-disciplina').value,
+    pergunta: document.getElementById('adm-pergunta').value.trim(),
+    opcoes: [
+      document.getElementById('adm-op1').value.trim(),
+      document.getElementById('adm-op2').value.trim(),
+      document.getElementById('adm-op3').value.trim(),
+      document.getElementById('adm-op4').value.trim()
+    ],
+    correta: parseInt(document.getElementById('adm-correta').value),
+    criadoEm: new Date()
+  };
+  if(!dados.pergunta || !dados.opcoes[0] || !dados.opcoes[1]){ alert("Preenche a pergunta e pelo menos 2 opções!"); return; }
+  try{
+    await db.collection("perguntas").add(dados);
+    document.getElementById('adm-msg').innerText = "✅ Pergunta salva! " + dados.disciplina + " - " + dados.classe;
+    document.getElementById('adm-pergunta').value="";
+    document.getElementById('adm-op1').value=""; document.getElementById('adm-op2').value="";
+    document.getElementById('adm-op3').value=""; document.getElementById('adm-op4').value="";
+    listarPerguntasADM();
+  }catch(e){ alert("Erro ao salvar: "+e.message); }
+}
+async function listarPerguntasADM(){
+  const cl = document.getElementById('adm-classe').value;
+  const disc = document.getElementById('adm-disciplina').value;
+  const div = document.getElementById('lista-adm'); div.innerHTML="A carregar...";
+  const snap = await db.collection("perguntas").where("disciplina","==",disc).where("classe","==",cl).get();
+  div.innerHTML = "";
+  if(snap.empty){ div.innerHTML="<p>Nenhuma pergunta ainda nesta disciplina.</p>"; return; }
+  snap.forEach(doc=>{
+    const p = doc.data();
+    div.innerHTML += `<div class="pergunta"><b>${p.pergunta}</b><br><small>${p.disciplina} - ${p.classe}</small><br><button class="btn-voltar" onclick="apagarPergunta('${doc.id}')">🗑️ Apagar</button></div>`;
+  });
+}
+async function apagarPergunta(id){
+  if(!confirm("Apagar esta pergunta?")) return;
+  await db.collection("perguntas").doc(id).delete();
+  listarPerguntasADM();
 }
 </script>
 </body>
