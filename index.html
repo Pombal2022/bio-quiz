@@ -3,53 +3,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bio Quiz Angola - MED & MESCTI</title>
+<title>Brain Angola</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#111;padding-bottom:30px}
-header{background:linear-gradient(135deg,#16a34a,#059669,#0d9488);color:#fff;padding:22px 18px 28px;text-align:center;border-radius:0 0 24px 24px;box-shadow:0 8px 20px rgba(0,0,0,.15)}
-header h1{margin:0;font-size:26px;font-weight:800}
-header p{margin:6px 0 0;font-size:13px;opacity:.9}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#111;padding-bottom:90px}
+.top{background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff;padding:20px 18px 24px;border-radius:0 0 28px 28px}
+.top h1{margin:0;font-size:22px;font-weight:800}
+.top p{margin:4px 0 0;font-size:13px;opacity:.9}
+.stats{display:flex;gap:10px;margin-top:14px}
+.stat{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);padding:8px 10px;border-radius:14px;font-size:13px;font-weight:700;flex:1;text-align:center}
+.xpbar{height:8px;background:rgba(255,255,255,.25);border-radius:20px;margin-top:10px;overflow:hidden}
+.xpbar div{height:100%;width:65%;background:#f97316;border-radius:20px}
 .tela{display:none;padding:18px;max-width:700px;margin:0 auto}
-.tela.active{display:block;animation:entrar .3s ease}
-@keyframes entrar{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.tela h2{font-size:22px;font-weight:800}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.card{background:#fff;border-radius:20px;padding:20px 14px;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.08);cursor:pointer;border:1px solid #f1f5f9;transition:.2s}
-.card:active{transform:scale(.97)}
-.card:hover{box-shadow:0 10px 22px rgba(0,0,0,.12)}
-.card .icone{font-size:44px}
-.card h3{margin:10px 0 4px;font-size:18px;font-weight:800}
-.card p{font-size:12.5px;color:#64748b;margin:0;line-height:1.4}
-button{cursor:pointer}
+.tela.active{display:block}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 16px rgba(0,0,0,.07);margin-top:14px;cursor:pointer;border:1px solid #f1f5f9}
+.card h3{margin:0 0 4px;font-size:17px;font-weight:800}
+.card p{margin:0;font-size:13px;color:#64748b;line-height:1.4}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.mini{background:#fff;border-radius:18px;padding:16px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.06);cursor:pointer}
+.mini .ic{font-size:34px}
+.mini h3{margin:8px 0 2px;font-size:16px;font-weight:800}
+.mini p{margin:0;font-size:12px;color:#64748b}
 .btn-voltar{background:#fff;border:1px solid #e2e8f0;padding:9px 15px;border-radius:20px;font-weight:600}
-.btn-jogar{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;padding:16px;width:100%;border-radius:14px;font-size:18px;font-weight:800;margin-top:15px;box-shadow:0 6px 14px rgba(34,197,94,.35)}
-.btn-adm{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);padding:8px 18px;border-radius:20px;margin-top:12px;font-weight:700}
-.pergunta{background:#fff;padding:18px;border-radius:18px;margin-top:12px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.pergunta h3{font-size:17px;line-height:1.4}
-.opcao{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #e2e8f0;padding:13px 14px;border-radius:12px;margin-top:9px;font-size:15px;font-weight:600}
+.btn-primary{background:#f97316;color:#fff;border:none;padding:15px;width:100%;border-radius:14px;font-size:17px;font-weight:800;margin-top:12px}
+.btn-blue{background:#2563eb;color:#fff;border:none;padding:14px;width:100%;border-radius:14px;font-size:16px;font-weight:800;margin-top:12px}
+.btn-adm{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);padding:7px 14px;border-radius:20px;margin-top:12px;font-weight:700;font-size:12px}
+.pergunta{background:#fff;padding:18px;border-radius:18px;margin-top:12px;box-shadow:0 4px 14px rgba(0,0,0,.07)}
+.opcao{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #e2e8f0;padding:13px;border-radius:12px;margin-top:9px;font-size:15px;font-weight:600}
 .opcao.certa{background:#dcfce7;border-color:#22c55e}
 .opcao.errada{background:#fee2e2;border-color:#ef4444}
 #pontos{font-weight:800;text-align:center;margin-top:12px;background:#fff;padding:10px;border-radius:12px}
 input,select,textarea{width:100%;padding:13px;margin:6px 0 12px;border-radius:12px;border:2px solid #e2e8f0;font-size:15px;background:#fff}
 label{font-weight:700;font-size:14px}
-.badge{display:inline-block;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-top:6px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;padding:10px 0 14px}
+.bottom div{flex:1;text-align:center;font-size:11px;color:#64748b;cursor:pointer}
+.bottom div.ativo{color:#2563eb;font-weight:800}
+.bottom .ic2{font-size:22px;display:block}
+.modulo-quiz{background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff;border-radius:20px;padding:18px;margin-top:14px;cursor:pointer}
+.modulo-quiz h3{margin:0;font-size:20px}
+.modulo-quiz p{margin:4px 0 0;font-size:13px;opacity:.9}
 </style>
 </head>
 <body>
-<header>
-<h1>🧬 Bio Quiz Angola</h1>
-<p>MED • MESCTI • Currículo Oficial de Angola</p>
-<div><span class="badge">🏆 Jogar • Aprender • Vencer</span></div>
+<div class="top">
+<h1>👋 Olá, André Pombal! 👋</h1>
+<p>Take care of your brain • Brain Angola</p>
+<div class="stats"><div class="stat">🔥 5 dias</div><div class="stat">⭐ 120</div><div class="stat">🏆 Nível 3</div></div>
+<div class="xpbar"><div></div></div>
+<p style="font-size:12px;margin-top:6px">650 / 1000 XP para o próximo nível</p>
 <button class="btn-adm" onclick="mostrarTela('tela-admin-login')">🔐 ADM</button>
-</header>
+</div>
 
-<div id="tela-ministerio" class="tela active">
-<h2>🏛️ Escolhe o Ministério</h2>
-<p style="color:#64748b">Ministério > Ciclo > Curso > Classe > Disciplina</p>
+<div id="tela-home" class="tela active">
+<div class="card"><h3>⚡ Continuar de onde parou</h3><p>Biologia - 12ª Classe - Sistema Nervoso</p><button class="btn-primary" onclick="entrarQuiz()">Continuar Quiz →</button></div>
+<h3 style="margin:18px 0 0">📱 Módulos do Brain Angola</h3>
+<div class="modulo-quiz" onclick="entrarQuiz()"><h3>🧬 Quiz</h3><p>MED • MESCTI • Currículo Oficial de Angola<br>Ministério &gt; Ciclo &gt; Curso &gt; Classe &gt; Disciplina</p><p style="margin-top:10px;font-weight:800">▶️ Entrar no Quiz</p></div>
 <div class="grid">
-<div class="card" onclick="escolherMinisterio('MED')"><div class="icone">📚</div><h3>MED</h3><p>Ministério da Educação<br>Primário, I Ciclo, II Ciclo Geral e Técnico Profissional</p></div>
-<div class="card" onclick="escolherMinisterio('MESCTI')"><div class="icone">🎓</div><h3>MESCTI</h3><p>Ensino Superior<br>Ciências e Tecnologias</p></div>
+<div class="mini"><div class="ic">🧮</div><h3>Matemática</h3><p>Em breve</p></div>
+<div class="mini"><div class="ic">📖</div><h3>Língua Portuguesa</h3><p>Em breve</p></div>
+</div>
+</div>
+
+<div id="tela-ministerio" class="tela">
+<button class="btn-voltar" onclick="mostrarTela('tela-home')">⬅ Brain Angola</button>
+<h2>🧬 Quiz - Escolhe o Ministério</h2>
+<p style="color:#64748b">Ministério &gt; Ciclo &gt; Curso &gt; Classe &gt; Disciplina</p>
+<div class="grid">
+<div class="mini" onclick="escolherMinisterio('MED')"><div class="ic">📚</div><h3>MED</h3><p>Ministério da Educação<br>Primário, I Ciclo, II Ciclo Geral e Técnico</p></div>
+<div class="mini" onclick="escolherMinisterio('MESCTI')"><div class="ic">🎓</div><h3>MESCTI</h3><p>Ensino Superior<br>Ciências e Tecnologias</p></div>
 </div>
 </div>
 
@@ -76,22 +97,21 @@ label{font-weight:700;font-size:14px}
 <h2 id="titulo-jogar">Vamos Jogar!</h2>
 <p id="resumo-escolha" style="color:#64748b"></p>
 <div id="pontos">Pontos: 0 | Pergunta 1</div>
-<button class="btn-jogar" onclick="comecarJogo()">▶️ COMEÇAR QUIZ</button>
+<button class="btn-primary" onclick="comecarJogo()">▶️ COMEÇAR QUIZ</button>
 <div id="area-perguntas"></div>
 </div>
 
 <div id="tela-admin-login" class="tela">
-<button class="btn-voltar" onclick="mostrarTela('tela-ministerio')">⬅ Voltar</button>
-<h2>🔐 Área ADM</h2>
-<p style="color:#64748b">Só para o administrador</p>
+<button class="btn-voltar" onclick="mostrarTela('tela-home')">⬅ Voltar</button>
+<h2>🔐 Área ADM - Brain Angola</h2>
 <input id="senha-adm" type="password" placeholder="Senha ADM">
-<button class="btn-jogar" onclick="entrarADM()">Entrar</button>
+<button class="btn-blue" onclick="entrarADM()">Entrar</button>
 <p style="font-size:12px;color:#999;text-align:center">Senha inicial: admin123</p>
 </div>
 
 <div id="tela-admin" class="tela">
-<button class="btn-voltar" onclick="mostrarTela('tela-ministerio')">⬅ Sair do ADM</button>
-<h2>🛠️ Painel ADM - Adicionar Pergunta</h2>
+<button class="btn-voltar" onclick="mostrarTela('tela-home')">⬅ Sair do ADM</button>
+<h2>🛠️ Painel ADM - Brain Angola</h2>
 <label>Ministério</label>
 <select id="adm-ministerio" onchange="admAtualizarCursos()"><option value="MED">MED</option><option value="MESCTI">MESCTI</option></select>
 <label>Ciclo / Curso</label><select id="adm-curso" onchange="admAtualizarClasses()"></select>
@@ -104,11 +124,19 @@ label{font-weight:700;font-size:14px}
 <label>Opção D</label><input id="adm-op4" placeholder="Opção D">
 <label>Qual é a correta?</label>
 <select id="adm-correta"><option value="0">Opção A</option><option value="1">Opção B</option><option value="2">Opção C</option><option value="3">Opção D</option></select>
-<button class="btn-jogar" onclick="salvarPergunta()">💾 SALVAR PERGUNTA NO FIREBASE</button>
+<button class="btn-primary" onclick="salvarPergunta()">💾 SALVAR PERGUNTA</button>
 <p id="adm-msg" style="text-align:center;font-weight:bold"></p>
-<h3>📋 Perguntas já guardadas</h3>
+<h3>📋 Perguntas guardadas</h3>
 <button class="btn-voltar" onclick="listarPerguntasADM()">🔄 Ver perguntas desta disciplina</button>
 <div id="lista-adm"></div>
+</div>
+
+<div class="bottom">
+<div class="ativo" onclick="mostrarTela('tela-home')"><span class="ic2">🏠</span>Home</div>
+<div onclick="entrarQuiz()"><span class="ic2">🎯</span>Praticar</div>
+<div><span class="ic2">⚡</span>Desafios</div>
+<div><span class="ic2">🏆</span>Ranking</div>
+<div><span class="ic2">👤</span>Perfil</div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -124,16 +152,15 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-
 const CURRICULO = {
   "MED": {
     "Primário - 1ª à 6ª Classe": {
-      "1ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica"],
-      "2ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica"],
-      "3ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica"],
-      "4ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica"],
-      "5ª Classe": ["Língua Portuguesa","Matemática","Ciências da Natureza","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica"],
-      "6ª Classe": ["Língua Portuguesa","Matemática","Ciências da Natureza","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica"]
+      "1ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica","Língua de Angola"],
+      "2ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica","Língua de Angola"],
+      "3ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica","Língua de Angola"],
+      "4ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica","Língua de Angola"],
+      "5ª Classe": ["Língua Portuguesa","Matemática","Ciências da Natureza","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica","Língua de Angola"],
+      "6ª Classe": ["Língua Portuguesa","Matemática","Ciências da Natureza","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica","Língua de Angola"]
     },
     "I Ciclo - 7ª, 8ª, 9ª Classe": {
       "7ª Classe": ["Língua Portuguesa","Língua Inglesa","Língua Francesa","Matemática","Biologia","Física","Química","Geografia","História","Educação Visual e Plástica","Educação Laboral","Educação Física","Educação Moral e Cívica"],
@@ -177,11 +204,6 @@ const CURRICULO = {
       "11ª Classe": ["Farmacologia II","Química Farmacêutica","Tecnologia Farmacêutica","Microbiologia","Legislação Farmacêutica"],
       "12ª Classe": ["Farmacologia Clínica","Gestão Farmacêutica","Toxicologia","Projecto","Informática"],
       "13ª Classe": ["Estágio Profissional","Projecto Tecnológico"]
-    },
-    "Técnico - Fisioterapia": {
-      "10ª Classe": ["Anatomia","Fisiologia","Biologia","Psicologia","Língua Portuguesa","Matemática"],
-      "11ª Classe": ["Cinesiologia","Massoterapia","Fisioterapia Respiratória","Fisioterapia Neurológica"],
-      "12ª Classe": ["Fisioterapia Ortopédica","Fisioterapia Desportiva","Estágio","Projecto"]
     },
     "Técnico - Informática": {
       "10ª Classe": ["Língua Portuguesa","Matemática","Física","Técnicas e Linguagens de Programação","Arquitectura de Computadores","FAI","Educação Física"],
@@ -283,143 +305,25 @@ const CURRICULO = {
     }
   }
 };
-
 let sel = {ministerio:"",curso:"",classe:"",disciplina:""};
 let pontos = 0; let perguntasAtuais = []; let indice = 0;
-
-function mostrarTela(id){ document.querySelectorAll('.tela').forEach(t=>t.classList.remove('active')); document.getElementById(id).classList.add('active'); }
-function escolherMinisterio(min){
-  sel.ministerio=min;
-  document.getElementById('titulo-curso').innerText = min+" - Escolhe o Ciclo / Curso";
-  const div=document.getElementById('lista-cursos'); div.innerHTML="";
-  Object.keys(CURRICULO[min]).forEach(c=>{
-    div.innerHTML+=`<div class="card" onclick="escolherCurso('${c}')"><h3>${c}</h3><p>Clica para ver classes</p></div>`;
-  });
-  mostrarTela('tela-curso');
-}
-function escolherCurso(c){
-  sel.curso=c;
-  document.getElementById('titulo-classe').innerText = c+" - Escolhe a Classe";
-  const div=document.getElementById('lista-classes'); div.innerHTML="";
-  Object.keys(CURRICULO[sel.ministerio][c]).forEach(cl=>{
-    div.innerHTML+=`<div class="card" onclick="escolherClasse('${cl}')"><h3>${cl}</h3><p>Ver disciplinas</p></div>`;
-  });
-  mostrarTela('tela-classe');
-}
-function escolherClasse(cl){
-  sel.classe=cl;
-  document.getElementById('titulo-disciplina').innerText = sel.curso+" - "+cl;
-  const div=document.getElementById('lista-disciplinas'); div.innerHTML="";
-  CURRICULO[sel.ministerio][sel.curso][cl].forEach(d=>{
-    div.innerHTML+=`<div class="card" onclick="escolherDisciplina('${d}')"><h3>${d}</h3><p>${cl}</p></div>`;
-  });
-  mostrarTela('tela-disciplina');
-}
-function escolherDisciplina(d){
-  sel.disciplina=d;
-  document.getElementById('resumo-escolha').innerText = `${sel.ministerio} > ${sel.curso} > ${sel.classe} > ${d}`;
-  document.getElementById('titulo-jogar').innerText = d+" - "+sel.classe;
-  document.getElementById('area-perguntas').innerHTML="";
-  mostrarTela('tela-jogar');
-}
-async function comecarJogo(){
-  document.getElementById('area-perguntas').innerHTML="<p>A carregar perguntas...</p>";
-  try{
-    const snap = await db.collection("perguntas").where("disciplina","==",sel.disciplina).where("classe","==",sel.classe).limit(10).get();
-    perguntasAtuais=[]; snap.forEach(doc=>perguntasAtuais.push(doc.data()));
-    if(perguntasAtuais.length===0){
-      perguntasAtuais=[{pergunta:`Pergunta de exemplo de ${sel.disciplina} - ${sel.classe}`,opcoes:["Opção A","Opção B","Opção C","Opção D"],correta:0}];
-    }
-    pontos=0; indice=0; mostrarPergunta();
-  }catch(e){ document.getElementById('area-perguntas').innerHTML="<p>Erro a carregar. Verifica o Firebase.</p>"; }
-}
-function mostrarPergunta(){
-  const p=perguntasAtuais[indice];
-  document.getElementById('pontos').innerText=`Pontos: ${pontos} | Pergunta ${indice+1} de ${perguntasAtuais.length}`;
-  let html=`<div class="pergunta"><h3>${p.pergunta}</h3>`;
-  p.opcoes.forEach((op,i)=>{ html+=`<button class="opcao" onclick="responder(${i},this)">${op}</button>`; });
-  html+=`</div>`; document.getElementById('area-perguntas').innerHTML=html;
-}
-function responder(i,btn){
-  const p=perguntasAtuais[indice];
-  if(i===p.correta){ pontos+=10; btn.classList.add('certa'); } else { btn.classList.add('errada'); }
-  setTimeout(()=>{
-    indice++;
-    if(indice<perguntasAtuais.length) mostrarPergunta();
-    else document.getElementById('area-perguntas').innerHTML=`<div class="pergunta"><h2>🎉 Fim! Pontos: ${pontos}</h2><p>${sel.ministerio} > ${sel.curso} > ${sel.classe} > ${sel.disciplina}</p><button class="btn-jogar" onclick="comecarJogo()">🔁 Jogar Novamente</button></div>`;
-  },800);
-}
-const SENHA_ADM = "admin123";
-function entrarADM(){
-  const s = document.getElementById('senha-adm').value;
-  if(s === SENHA_ADM){ admAtualizarCursos(); mostrarTela('tela-admin'); }
-  else alert("Senha errada!");
-}
-function admAtualizarCursos(){
-  const min = document.getElementById('adm-ministerio').value;
-  const selC = document.getElementById('adm-curso'); selC.innerHTML="";
-  Object.keys(CURRICULO[min]).forEach(c=>{ selC.innerHTML+=`<option value="${c}">${c}</option>`; });
-  admAtualizarClasses();
-}
-function admAtualizarClasses(){
-  const min = document.getElementById('adm-ministerio').value;
-  const cur = document.getElementById('adm-curso').value;
-  const selCl = document.getElementById('adm-classe'); selCl.innerHTML="";
-  if(!CURRICULO[min] || !CURRICULO[min][cur]) return;
-  Object.keys(CURRICULO[min][cur]).forEach(cl=>{ selCl.innerHTML+=`<option value="${cl}">${cl}</option>`; });
-  admAtualizarDisciplinas();
-}
-function admAtualizarDisciplinas(){
-  const min = document.getElementById('adm-ministerio').value;
-  const cur = document.getElementById('adm-curso').value;
-  const cl = document.getElementById('adm-classe').value;
-  const selD = document.getElementById('adm-disciplina'); selD.innerHTML="";
-  if(!CURRICULO[min] || !CURRICULO[min][cur] || !CURRICULO[min][cur][cl]) return;
-  CURRICULO[min][cur][cl].forEach(d=>{ selD.innerHTML+=`<option value="${d}">${d}</option>`; });
-}
-async function salvarPergunta(){
-  const dados = {
-    ministerio: document.getElementById('adm-ministerio').value,
-    curso: document.getElementById('adm-curso').value,
-    classe: document.getElementById('adm-classe').value,
-    disciplina: document.getElementById('adm-disciplina').value,
-    pergunta: document.getElementById('adm-pergunta').value.trim(),
-    opcoes: [
-      document.getElementById('adm-op1').value.trim(),
-      document.getElementById('adm-op2').value.trim(),
-      document.getElementById('adm-op3').value.trim(),
-      document.getElementById('adm-op4').value.trim()
-    ],
-    correta: parseInt(document.getElementById('adm-correta').value),
-    criadoEm: new Date()
-  };
-  if(!dados.pergunta || !dados.opcoes[0] || !dados.opcoes[1]){ alert("Preenche a pergunta e pelo menos 2 opções!"); return; }
-  try{
-    await db.collection("perguntas").add(dados);
-    document.getElementById('adm-msg').innerText = "✅ Pergunta salva! " + dados.disciplina + " - " + dados.classe;
-    document.getElementById('adm-pergunta').value="";
-    document.getElementById('adm-op1').value=""; document.getElementById('adm-op2').value="";
-    document.getElementById('adm-op3').value=""; document.getElementById('adm-op4').value="";
-    listarPerguntasADM();
-  }catch(e){ alert("Erro ao salvar: "+e.message); }
-}
-async function listarPerguntasADM(){
-  const cl = document.getElementById('adm-classe').value;
-  const disc = document.getElementById('adm-disciplina').value;
-  const div = document.getElementById('lista-adm'); div.innerHTML="A carregar...";
-  const snap = await db.collection("perguntas").where("disciplina","==",disc).where("classe","==",cl).get();
-  div.innerHTML = "";
-  if(snap.empty){ div.innerHTML="<p>Nenhuma pergunta ainda nesta disciplina.</p>"; return; }
-  snap.forEach(doc=>{
-    const p = doc.data();
-    div.innerHTML += `<div class="pergunta"><b>${p.pergunta}</b><br><small>${p.disciplina} - ${p.classe}</small><br><button class="btn-voltar" onclick="apagarPergunta('${doc.id}')">🗑️ Apagar</button></div>`;
-  });
-}
-async function apagarPergunta(id){
-  if(!confirm("Apagar esta pergunta?")) return;
-  await db.collection("perguntas").doc(id).delete();
-  listarPerguntasADM();
-}
+function mostrarTela(id){ document.querySelectorAll('.tela').forEach(function(t){ t.classList.remove('active'); }); document.getElementById(id).classList.add('active'); }
+function entrarQuiz(){ mostrarTela('tela-ministerio'); }
+function escolherMinisterio(min){ sel.ministerio=min; document.getElementById('titulo-curso').innerText=min+" - Escolhe o Ciclo / Curso"; var div=document.getElementById('lista-cursos'); div.innerHTML=""; Object.keys(CURRICULO[min]).forEach(function(c){ div.innerHTML+='<div class="mini" onclick="escolherCurso(\''+c+'\')"><h3>'+c+'</h3><p>Clica para ver classes</p></div>'; }); mostrarTela('tela-curso'); }
+function escolherCurso(c){ sel.curso=c; document.getElementById('titulo-classe').innerText=c+" - Escolhe a Classe"; var div=document.getElementById('lista-classes'); div.innerHTML=""; Object.keys(CURRICULO[sel.ministerio][c]).forEach(function(cl){ div.innerHTML+='<div class="mini" onclick="escolherClasse(\''+cl+'\')"><h3>'+cl+'</h3><p>Ver disciplinas</p></div>'; }); mostrarTela('tela-classe'); }
+function escolherClasse(cl){ sel.classe=cl; document.getElementById('titulo-disciplina').innerText=sel.curso+" - "+cl; var div=document.getElementById('lista-disciplinas'); div.innerHTML=""; CURRICULO[sel.ministerio][sel.curso][cl].forEach(function(d){ div.innerHTML+='<div class="mini" onclick="escolherDisciplina(\''+d+'\')"><h3>'+d+'</h3><p>'+cl+'</p></div>'; }); mostrarTela('tela-disciplina'); }
+function escolherDisciplina(d){ sel.disciplina=d; document.getElementById('resumo-escolha').innerText=sel.ministerio+" > "+sel.curso+" > "+sel.classe+" > "+d; document.getElementById('titulo-jogar').innerText=d+" - "+sel.classe; document.getElementById('area-perguntas').innerHTML=""; mostrarTela('tela-jogar'); }
+async function comecarJogo(){ document.getElementById('area-perguntas').innerHTML="<p>A carregar perguntas...</p>"; try{ var snap=await db.collection("perguntas").where("disciplina","==",sel.disciplina).where("classe","==",sel.classe).limit(10).get(); perguntasAtuais=[]; snap.forEach(function(doc){ perguntasAtuais.push(doc.data()); }); if(perguntasAtuais.length===0){ perguntasAtuais=[{pergunta:"Pergunta de exemplo de "+sel.disciplina+" - "+sel.classe,opcoes:["Opção A","Opção B","Opção C","Opção D"],correta:0}]; } pontos=0; indice=0; mostrarPergunta(); }catch(e){ document.getElementById('area-perguntas').innerHTML="<p>Erro a carregar. Verifica o Firebase.</p>"; } }
+function mostrarPergunta(){ var p=perguntasAtuais[indice]; document.getElementById('pontos').innerText="Pontos: "+pontos+" | Pergunta "+(indice+1)+" de "+perguntasAtuais.length; var html='<div class="pergunta"><h3>'+p.pergunta+'</h3>'; p.opcoes.forEach(function(op,i){ html+='<button class="opcao" onclick="responder('+i+',this)">'+op+'</button>'; }); html+='</div>'; document.getElementById('area-perguntas').innerHTML=html; }
+function responder(i,btn){ var p=perguntasAtuais[indice]; if(i===p.correta){ pontos+=10; btn.classList.add('certa'); } else { btn.classList.add('errada'); } setTimeout(function(){ indice++; if(indice<perguntasAtuais.length){ mostrarPergunta(); } else { document.getElementById('area-perguntas').innerHTML='<div class="pergunta"><h2>🎉 Fim! Pontos: '+pontos+'</h2><p>'+sel.ministerio+' > '+sel.curso+' > '+sel.classe+' > '+sel.disciplina+'</p><button class="btn-primary" onclick="comecarJogo()">🔁 Jogar Novamente</button></div>'; } },800); }
+var SENHA_ADM="admin123";
+function entrarADM(){ var s=document.getElementById('senha-adm').value; if(s===SENHA_ADM){ admAtualizarCursos(); mostrarTela('tela-admin'); } else { alert("Senha errada!"); } }
+function admAtualizarCursos(){ var min=document.getElementById('adm-ministerio').value; var selC=document.getElementById('adm-curso'); selC.innerHTML=""; Object.keys(CURRICULO[min]).forEach(function(c){ selC.innerHTML+='<option value="'+c+'">'+c+'</option>'; }); admAtualizarClasses(); }
+function admAtualizarClasses(){ var min=document.getElementById('adm-ministerio').value; var cur=document.getElementById('adm-curso').value; var selCl=document.getElementById('adm-classe'); selCl.innerHTML=""; if(!CURRICULO[min]||!CURRICULO[min][cur]) return; Object.keys(CURRICULO[min][cur]).forEach(function(cl){ selCl.innerHTML+='<option value="'+cl+'">'+cl+'</option>'; }); admAtualizarDisciplinas(); }
+function admAtualizarDisciplinas(){ var min=document.getElementById('adm-ministerio').value; var cur=document.getElementById('adm-curso').value; var cl=document.getElementById('adm-classe').value; var selD=document.getElementById('adm-disciplina'); selD.innerHTML=""; if(!CURRICULO[min]||!CURRICULO[min][cur]||!CURRICULO[min][cur][cl]) return; CURRICULO[min][cur][cl].forEach(function(d){ selD.innerHTML+='<option value="'+d+'">'+d+'</option>'; }); }
+async function salvarPergunta(){ var dados={ministerio:document.getElementById('adm-ministerio').value,curso:document.getElementById('adm-curso').value,classe:document.getElementById('adm-classe').value,disciplina:document.getElementById('adm-disciplina').value,pergunta:document.getElementById('adm-pergunta').value.trim(),opcoes:[document.getElementById('adm-op1').value.trim(),document.getElementById('adm-op2').value.trim(),document.getElementById('adm-op3').value.trim(),document.getElementById('adm-op4').value.trim()],correta:parseInt(document.getElementById('adm-correta').value),criadoEm:new Date()}; if(!dados.pergunta||!dados.opcoes[0]||!dados.opcoes[1]){ alert("Preenche a pergunta e pelo menos 2 opções!"); return; } try{ await db.collection("perguntas").add(dados); document.getElementById('adm-msg').innerText="✅ Pergunta salva! "+dados.disciplina+" - "+dados.classe; document.getElementById('adm-pergunta').value=""; document.getElementById('adm-op1').value=""; document.getElementById('adm-op2').value=""; document.getElementById('adm-op3').value=""; document.getElementById('adm-op4').value=""; listarPerguntasADM(); }catch(e){ alert("Erro ao salvar: "+e.message); } }
+async function listarPerguntasADM(){ var cl=document.getElementById('adm-classe').value; var disc=document.getElementById('adm-disciplina').value; var div=document.getElementById('lista-adm'); div.innerHTML="A carregar..."; var snap=await db.collection("perguntas").where("disciplina","==",disc).where("classe","==",cl).get(); div.innerHTML=""; if(snap.empty){ div.innerHTML="<p>Nenhuma pergunta ainda nesta disciplina.</p>"; return; } snap.forEach(function(doc){ var p=doc.data(); div.innerHTML+='<div class="pergunta"><b>'+p.pergunta+'</b><br><small>'+p.disciplina+' - '+p.classe+'</small><br><button class="btn-voltar" onclick="apagarPergunta(\''+doc.id+'\')">🗑️ Apagar</button></div>'; }); }
+async function apagarPergunta(id){ if(!confirm("Apagar esta pergunta?")) return; await db.collection("perguntas").doc(id).delete(); listarPerguntasADM(); }
 </script>
 </body>
 </html>
