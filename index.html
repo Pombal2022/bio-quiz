@@ -43,12 +43,12 @@ button.sec{background:#0f172a}button.blue{background:#2563eb}button.orange{backg
 <div id="telaHome">
 <div class="card"><h3>Continuar de onde parou</h3><p id="contTitulo">Ainda não jogaste nenhuma disciplina.</p><p><small id="contSub">Escolhe uma disciplina em Praticar para começar.</small></p><button class="blue" onclick="irPara('praticar')">Começar a Praticar →</button><button class="sec" onclick="sincronizarAgora()">🔄 Sincronizar Agora</button></div>
 <div class="card"><h3>Praticar Hoje</h3><button class="blue" onclick="quizRapido('BIOMED / MINSA')">🧬 BIOMED / MINSA - 25 perguntas</button><button onclick="quizRapido('Matemática')">🔢 Matemática - 25 perguntas</button><button class="purple" onclick="quizRapido('Língua Portuguesa')">📖 Língua Portuguesa - 25 perguntas</button></div>
-<div class="card"><h3>🎟️ Tens um Código?</h3><input id="inputCodigoResgate" placeholder="Ex: BRAIN-7K2P" style="text-transform:uppercase"><button class="purple" onclick="resgatarCodigo()">🎟️ RESGATAR CÓDIGO</button><p id="msgCodigo" style="font-size:13px"></p></div>
+<div class="card"><h3>🎟️ Tens um Código?</h3><p style="font-size:13px">O professor deu-te um código? Escreve aqui e ganha XP extra.</p><input id="inputCodigoResgate" placeholder="Ex: BRAIN-7K2P" style="text-transform:uppercase"><button class="purple" onclick="resgatarCodigo()">🎟️ RESGATAR CÓDIGO</button><p id="msgCodigo" style="font-size:13px"></p></div>
 <div class="card"><h3>🏆 Conquistas</h3><div id="conquistas">Ainda sem conquistas. Joga para ganhar!</div></div>
-<div class="card"><h3>📴 Modo Offline</h3><button class="orange" onclick="guardarParaOffline()">💾 Guardar Disciplina Para Offline</button><button class="blue" onclick="descarregarTudoOffline()">⬇️ Descarregar TUDO Para Offline</button><p id="infoOffline" style="font-size:12px;color:#64748b"></p></div>
+<div class="card"><h3>📴 Modo Offline</h3><p style="font-size:13px">Liga a net 1 vez, joga 1 quiz. Depois podes jogar sem net.</p><button class="orange" onclick="guardarParaOffline()">💾 Guardar Disciplina Para Offline</button><button class="blue" onclick="descarregarTudoOffline()">⬇️ Descarregar TUDO Para Offline</button><p id="infoOffline" style="font-size:12px;color:#64748b"></p></div>
 </div>
 <div id="telaPraticar" class="hide">
-<div class="card"><h3>📚 Bio Quiz - Currículo Oficial de Angola</h3>
+<div class="card"><h3>📚 Bio Quiz - Currículo Oficial Completo de Angola</h3>
 <label>1. Ministério</label><select id="selMinisterio" onchange="atualizarNivel()"><option value="MED">MED - Ministério da Educação</option><option value="MESCTI">MESCTI - Ensino Superior</option></select>
 <label>2. Nível / Ensino</label><select id="selNivel" onchange="atualizarCurso()"></select>
 <label>3. Curso / Área</label><select id="selCurso" onchange="atualizarClasse()"></select>
@@ -65,7 +65,6 @@ button.sec{background:#0f172a}button.blue{background:#2563eb}button.orange{backg
 <div id="telaDesafios" class="hide"><div class="card"><h3>⚡ Desafios</h3><button onclick="quizRapido('BIOMED / MINSA')">🧬 Desafio Diário - BIOMED</button><button class="orange" onclick="quizRapido('Matemática')">🔢 Desafio Semanal - Matemática</button><button class="purple" onclick="quizRapido('Língua Portuguesa')">📖 Desafio - Língua Portuguesa</button></div></div>
 <div id="telaRanking" class="hide"><div class="card"><h3>🏆 Ranking Real</h3><div id="listaRanking">A carregar...</div><button class="sec" onclick="carregarRanking()">Atualizar Ranking</button></div></div>
 <div id="telaPerfil" class="hide"><div class="card"><h3>👤 Perfil</h3><p><b id="perfilNome">Visitante</b></p><p>Estrelas: <span id="perfilEstrelas">0</span></p><p>XP: <span id="perfilXP">0</span></p><p>Acertadas: <span id="perfilAcertos">0</span></p><input id="inputNome" placeholder="Escreve o teu nome para o Ranking"><button onclick="salvarNome()">Guardar Nome</button><button class="sec" onclick="sincronizarAgora()">🔄 Sincronizar Progresso</button></div></div>
-<!-- MODAL CRIAR SENHA PRÓPRIA -->
 <div id="modalSetupADM" class="modal hide"><div class="modalBox">
 <h3>🔐 Criar o Teu Acesso ADM</h3>
 <p style="font-size:13px;color:#64748b">Cria a tua senha e a tua Chave Mestre. Guarda bem, só tu vais saber.</p>
@@ -81,8 +80,6 @@ button.sec{background:#0f172a}button.blue{background:#2563eb}button.orange{backg
 <button class="purple" onclick="criarPrimeiroAcesso()">✅ CRIAR O MEU ACESSO</button>
 <button class="sec" onclick="fecharSetupADM()">Fechar</button>
 </div></div>
-
-<!-- MODAL LOGIN ADM -->
 <div id="modalADMLogin" class="modal hide"><div class="modalBox">
 <h3>🔒 Área Restrita</h3>
 <p style="font-size:13px;color:#64748b">3 toques no topo azul.</p>
@@ -95,8 +92,6 @@ button.sec{background:#0f172a}button.blue{background:#2563eb}button.orange{backg
 <p id="loginMsg" style="color:#dc2626;font-size:13px"></p>
 <button class="sec" onclick="fecharModalADM()">Fechar</button>
 </div></div>
-
-<!-- ADM -->
 <div id="telaADM" class="card hide">
 <div class="top"><h3>🔐 ADM - Painel Oculto</h3><button class="small red" onclick="sairADM()">Sair do ADM</button></div>
 <div class="card" style="margin:0 0 12px 0"><h3>📊 Dashboard</h3><p>Total Perguntas: <b id="dashTotal">...</b></p><p>MED: <b id="dashMED">...</b> | MESCTI: <b id="dashMESCTI">...</b></p><p>Total Utilizadores: <b id="dashUsers">...</b></p><p>Offline: <b id="dashOffline">0</b> | Fila: <b id="dashFila">0</b></p><button class="small blue" onclick="carregarDashboard()">Atualizar Dashboard</button><button class="small orange" onclick="sincronizarAgora()">🔄 Sincronizar Agora</button></div>
@@ -109,15 +104,12 @@ button.sec{background:#0f172a}button.blue{background:#2563eb}button.orange{backg
 <div id="tabCod" class="hide"><h4>🎟️ Gerador de Códigos</h4><p style="font-size:13px;color:#64748b">Gera códigos para dar aos alunos.</p><label>Tipo de Código</label><select id="tipoCodigo"><option value="BONUS50">Bónus 50 XP + 5 ⭐</option><option value="BONUS100">Bónus 100 XP + 10 ⭐</option><option value="DESAFIO">Desafio Especial - 200 XP</option><option value="TURMA">Código da Turma - 20 XP</option></select><label>Quantas vezes pode ser usado?</label><input id="qtdCodigo" type="number" value="30" min="1" max="500"><button class="purple" onclick="gerarCodigo()">🎟️ GERAR CÓDIGO</button><p id="codigoGerado" style="font-size:16px;font-weight:bold;text-align:center;background:#fef3c7;padding:12px;border-radius:10px"></p><button class="blue" onclick="listarCodigos()">📋 Ver Códigos Criados</button><div id="listaCodigos"></div></div>
 <button class="sec" onclick="voltarHome()">Voltar para Home</button>
 </div>
-
 <div class="nav"><div id="navHome" class="ativo" onclick="irPara('home')">🏠<br>Home</div><div id="navPraticar" onclick="irPara('praticar')">📚<br>Praticar</div><div id="navDesafios" onclick="irPara('desafios')">⚡<br>Desafios</div><div id="navRanking" onclick="irPara('ranking')">🏆<br>Ranking</div><div id="navPerfil" onclick="irPara('perfil')">👤<br>Perfil</div></div>
 
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script src="curriculo.js?v=8"></script>
-if(typeof CURRICULO==="undefined"){ var CURRICULO={"MED":{"Ensino Primário":{"Ensino Primário - Geral":{"1ª Classe":["Língua Portuguesa","Matemática","Estudo do Meio"],"2ª Classe":["Língua Portuguesa","Matemática","Estudo do Meio"],"3ª Classe":["Língua Portuguesa","Matemática","Estudo do Meio"],"4ª Classe":["Língua Portuguesa","Matemática","Estudo do Meio"],"5ª Classe":["Língua Portuguesa","Matemática","Ciências da Natureza"],"6ª Classe":["Língua Portuguesa","Matemática","Ciências da Natureza"]}},"I Ciclo do Ensino Secundário":{"I Ciclo - Ensino Geral":{"7ª Classe":["Língua Portuguesa","Matemática","Biologia"],"8ª Classe":["Língua Portuguesa","Matemática","Biologia"],"9ª Classe":["Língua Portuguesa","Matemática","Biologia"]}},"II Ciclo - Ensino Geral":{"Ciências Físicas e Biológicas":{"10ª Classe":["Língua Portuguesa","Matemática","Biologia"],"11ª Classe":["Língua Portuguesa","Matemática","Biologia"],"12ª Classe":["Língua Portuguesa","Matemática","Biologia"]}},"Ensino Técnico Médio Profissional":{"Técnico de Análises Clínicas":{"10ª Classe":["Anatomia","Hematologia I"],"11ª Classe":["Hematologia II","Parasitologia"],"12ª Classe":["Urinálise","Coprologia"],"13ª Classe":["Estágio Profissional"]}}},"MESCTI":{"Ciências da Saúde":{"Medicina":{"1º Ano":["Anatomia I","Bioquímica I"],"2º Ano":["Anatomia II","Farmacologia I"],"3º Ano":["Semiologia","Clínica Médica"],"4º Ano":["Clínica Cirúrgica","Estágio Hospitalar"]}}}}; }
-</script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyA8zU1BwBfRuxBHxbOydUvh_q4EQR1wNes",authDomain:"bio-quiz-2022.firebaseapp.com",projectId:"bio-quiz-2022",storageBucket:"bio-quiz-2022.firebasestorage.app",messagingSenderId:"194047107483",appId:"1:194047107483:web:6604e6e81ba95a7b74413e",measurementId:"G-W8WF98HRJC"};
 firebase.initializeApp(firebaseConfig); const db=firebase.firestore(); const auth=firebase.auth();
@@ -154,7 +146,7 @@ async function salvarNome(){const n=document.getElementById("inputNome").value;i
 async function guardarProgresso(){atualizarHeader();try{await db.collection("usuarios").doc(userId).set({xp:XP,estrelas,acertos:totalAcertos},{merge:true});}catch(e){}}
 async function carregarRanking(){const d=document.getElementById("listaRanking");d.innerHTML="A carregar...";if(!navigator.onLine){d.innerHTML="📴 Offline. Ranking precisa de net.";return;}try{const s=await db.collection("usuarios").orderBy("estrelas","desc").limit(10).get();if(s.empty){d.innerHTML="Ainda não há jogadores. Sê o primeiro!";return;}let h="",p=1;s.forEach(x=>{const u=x.data();h+=`<p>${p}. ${u.nome||"Visitante"} - ${u.estrelas||0} ⭐ - XP ${u.xp||0}</p>`;p++;});d.innerHTML=h;}catch(e){d.innerHTML="Erro: "+e.message;}}
 function preencher(s,l){s.innerHTML="";l.forEach(v=>{let o=document.createElement("option");o.value=v;o.textContent=v;s.appendChild(o);});}
-function atualizarNivel(){const m=document.getElementById("selMinisterio").value;if(typeof CURRICULO==="undefined"){document.getElementById("caminhoEscolhido").innerText="Erro: curriculo.js não carregou.";return;}preencher(document.getElementById("selNivel"),Object.keys(CURRICULO[m]));atualizarCurso();}
+function atualizarNivel(){const m=document.getElementById("selMinisterio").value;if(typeof CURRICULO==="undefined"){document.getElementById("caminhoEscolhido").innerText="Erro: curriculo.js não carregou. Verifica se colaste o curriculo.js completo (4 partes).";return;}preencher(document.getElementById("selNivel"),Object.keys(CURRICULO[m]));atualizarCurso();}
 function atualizarCurso(){const m=document.getElementById("selMinisterio").value,n=document.getElementById("selNivel").value;if(!CURRICULO[m][n])return;preencher(document.getElementById("selCurso"),Object.keys(CURRICULO[m][n]));atualizarClasse();}
 function atualizarClasse(){const m=document.getElementById("selMinisterio").value,n=document.getElementById("selNivel").value,c=document.getElementById("selCurso").value;if(!CURRICULO[m][n][c])return;preencher(document.getElementById("selClasse"),Object.keys(CURRICULO[m][n][c]));atualizarDisciplina();}
 function atualizarDisciplina(){const m=document.getElementById("selMinisterio").value,n=document.getElementById("selNivel").value,c=document.getElementById("selCurso").value,cl=document.getElementById("selClasse").value;if(!CURRICULO[m][n][c][cl])return;preencher(document.getElementById("selDisciplina"),CURRICULO[m][n][c][cl]);atualizarCaminho();}
@@ -185,4 +177,3 @@ async function resgatarCodigo(){const inp=document.getElementById("inputCodigoRe
 </script>
 </body>
 </html>
-  
