@@ -8,7 +8,7 @@
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#f1f5f9;color:#0f172a;padding:0 0 80px 0}
 .header{background:linear-gradient(135deg,#0f172a,#1e40af);color:#fff;padding:20px 16px 16px;border-radius:0 0 24px 24px}
-.header h2{margin:0;font-size:22px}
+.header h2{margin:0;font-size:22px;cursor:pointer;user-select:none}
 .header p{margin:4px 0 0;color:#cbd5e1;font-size:13px}
 .stats{display:flex;gap:8px;margin-top:14px}
 .stat{flex:1;background:rgba(255,255,255,.15);border-radius:12px;padding:10px;text-align:center;font-size:13px}
@@ -16,12 +16,16 @@ body{margin:0;background:#f1f5f9;color:#0f172a;padding:0 0 80px 0}
 .xpbar{height:10px;background:rgba(255,255,255,.25);border-radius:10px;margin-top:12px;overflow:hidden}
 .xpbar div{height:100%;background:#22c55e;width:0%}
 .card{background:#fff;border-radius:16px;padding:16px;margin:14px 16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-select,input{width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;margin:6px 0;font-size:16px;background:#fff}
+.card h3{margin:0 0 10px}
+label{font-size:13px;font-weight:bold;color:#334155}
+select,input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;margin:6px 0 10px;font-size:15px;background:#fff}
 button{width:100%;padding:14px;border:0;border-radius:12px;background:#22c55e;color:#fff;font-weight:bold;font-size:16px;cursor:pointer;margin-top:8px}
 button.sec{background:#0f172a}
 button.blue{background:#2563eb}
 button.orange{background:#f59e0b;color:#000}
 button.purple{background:#7c3aed}
+button.red{background:#ef4444}
+button.small{padding:8px;font-size:13px;width:auto;margin:4px}
 .opt{background:#f1f5f9;padding:12px;border-radius:10px;margin:8px 0;cursor:pointer;border:1px solid #e2e8f0}
 .opt.certo{background:#22c55e;color:#fff}
 .opt.errado{background:#ef4444;color:#fff}
@@ -33,13 +37,20 @@ button.purple{background:#7c3aed}
 .nav div{flex:1;text-align:center;font-size:12px;cursor:pointer;color:#64748b}
 .nav div.ativo{color:#2563eb;font-weight:bold}
 .top{display:flex;justify-content:space-between}
+.caminho{background:#eff6ff;border:1px solid #bfdbfe;padding:10px;border-radius:10px;font-size:13px;margin:8px 0}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:999;padding:16px}
+.modalBox{background:#fff;width:100%;max-width:480px;border-radius:16px;padding:18px;max-height:90vh;overflow:auto;color:#0f172a}
+.itemPerg{border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin:8px 0;font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{flex:1;padding:10px;font-size:13px}
+.tabs button.on{background:#0f172a}
 </style>
 </head>
 <body>
 
 <div class="header">
-<h2>Olá, <span id="nomeUser">Visitante</span>! 👋</h2>
-<p>Pronto para mais um desafio hoje?</p>
+<h2 id="tituloSecreto">Olá, <span id="nomeUser">Visitante</span>! 👋</h2>
+<p>Pronto para mais um desafio hoje? <span style="font-size:11px;color:#93c5fd" id="hintSecreto"></span></p>
 <div class="stats">
 <div class="stat">🔥<b id="streak">0 dias</b>Streak</div>
 <div class="stat">⭐<b id="estrelas">0</b>Estrelas</div>
@@ -51,43 +62,24 @@ button.purple{background:#7c3aed}
 </div>
 
 <div id="telaHome">
-<div class="card">
-<h3>Continuar de onde parou</h3>
-<p id="contTitulo">Ainda não jogaste nenhuma disciplina.</p>
-<p><small id="contSub">Escolhe uma disciplina em Praticar para começar.</small></p>
-<button class="blue" onclick="irPara('praticar')">Começar a Praticar →</button>
-</div>
-<div class="card">
-<h3>Praticar Hoje</h3>
-<button class="blue" onclick="quizRapido('BIOMED / MINSA')">🧬 BIOMED / MINSA - 25 perguntas</button>
-<button onclick="quizRapido('Matemática')">🔢 Matemática - 25 perguntas</button>
-<button class="purple" onclick="quizRapido('Língua Portuguesa')">📖 Língua Portuguesa - 25 perguntas</button>
-</div>
+<div class="card"><h3>Continuar de onde parou</h3><p id="contTitulo">Ainda não jogaste nenhuma disciplina.</p><p><small id="contSub">Escolhe uma disciplina em Praticar para começar.</small></p><button class="blue" onclick="irPara('praticar')">Começar a Praticar →</button></div>
+<div class="card"><h3>Praticar Hoje</h3><button class="blue" onclick="quizRapido('BIOMED / MINSA')">🧬 BIOMED / MINSA - 25 perguntas</button><button onclick="quizRapido('Matemática')">🔢 Matemática - 25 perguntas</button><button class="purple" onclick="quizRapido('Língua Portuguesa')">📖 Língua Portuguesa - 25 perguntas</button></div>
 <div class="card"><h3>🏆 Conquistas</h3><div id="conquistas">Ainda sem conquistas. Joga para ganhar!</div></div>
 </div>
 
 <div id="telaPraticar" class="hide">
 <div class="card">
-<h3>📚 Bio Quiz - Escolhe a Área</h3>
-<label>Ministério</label>
-<select id="ministerio" onchange="atualizarCursos()">
-<option value="MED">MED - Ensino Geral</option>
-<option value="MESCTI">MESCTI - Ensino Superior</option>
-</select>
-<label>Curso / Ciclo</label><select id="curso"></select>
-<label>Classe / Ano</label><select id="classe"></select>
-<label>Disciplina</label><select id="disciplina"></select>
+<h3>📚 Bio Quiz - Currículo Oficial de Angola</h3>
+<label>1. Ministério</label><select id="ministerio" onchange="atualizarNivel()"><option value="MED">MED - Ministério da Educação</option><option value="MESCTI">MESCTI - Ministério do Ensino Superior, Ciência, Tecnologia e Inovação</option></select>
+<label>2. Nível / Ensino</label><select id="nivel" onchange="atualizarCurso()"></select>
+<label>3. Curso / Área</label><select id="curso" onchange="atualizarClasse()"></select>
+<label>4. Classe / Ano</label><select id="classe" onchange="atualizarDisciplina()"></select>
+<label>5. Disciplina</label><select id="disciplina"></select>
+<div class="caminho" id="caminhoEscolhido">Escolhe acima</div>
 <button onclick="comecarQuiz()">▶ COMEÇAR QUIZ - 25 PERGUNTAS</button>
-<button class="sec" onclick="mostrarADM()">🔐 ADM - Adicionar Pergunta</button>
 <p id="status" style="color:#d97706;font-size:13px"></p>
 </div>
-<div class="card">
-<h3>Acesso Rápido</h3>
-<button class="blue" onclick="quizRapido('BIOMED / MINSA')">🧬 BIOMED / MINSA</button>
-<button onclick="quizRapido('Matemática')">🔢 Matemática</button>
-<button class="purple" onclick="quizRapido('Língua Portuguesa')">📖 Língua Portuguesa</button>
-<button class="orange" onclick="quizRapido('Estudo do Meio')">🌍 Estudo do Meio</button>
-</div>
+<div class="card"><h3>Acesso Rápido</h3><button class="blue" onclick="quizRapido('BIOMED / MINSA')">🧬 BIOMED / MINSA</button><button onclick="quizRapido('Matemática')">🔢 Matemática</button><button class="purple" onclick="quizRapido('Língua Portuguesa')">📖 Língua Portuguesa</button><button class="orange" onclick="quizRapido('Estudo do Meio')">🌍 Estudo do Meio</button></div>
 </div>
 
 <div id="telaQuiz" class="card hide">
@@ -95,37 +87,101 @@ button.purple{background:#7c3aed}
 <div class="progress"><div id="barra" class="bar"></div></div>
 <h3 id="txtPergunta" style="margin-top:16px"></h3>
 <div id="opcoes"></div>
+<p id="explicacao" style="font-size:13px;color:#334155;background:#fef9c3;padding:10px;border-radius:10px" class="hide"></p>
 <button class="sec" onclick="voltarHome()">⬅ Sair</button>
 </div>
 
-<div id="telaFim" class="card hide">
-<h2>🎉 Parabéns!</h2>
-<h1 id="resultado"></h1>
-<p id="mensagem"></p>
-<div id="badges"></div>
-<button onclick="voltarHome()">Jogar Outra Vez</button>
+<div id="telaFim" class="card hide"><h2>🎉 Parabéns!</h2><h1 id="resultado"></h1><p id="mensagem"></p><div id="badges"></div><button onclick="voltarHome()">Jogar Outra Vez</button></div>
+<div id="telaDesafios" class="hide"><div class="card"><h3>⚡ Desafios</h3><button onclick="quizRapido('BIOMED / MINSA')">Jogar Desafio Diário</button><button class="orange" onclick="quizRapido('Matemática')">Jogar Desafio Semanal</button></div></div>
+<div id="telaRanking" class="hide"><div class="card"><h3>🏆 Ranking Real</h3><div id="listaRanking">A carregar...</div><button class="sec" onclick="carregarRanking()">Atualizar Ranking</button></div></div>
+<div id="telaPerfil" class="hide"><div class="card"><h3>👤 Perfil</h3><p><b id="perfilNome">Visitante</b></p><p>Estrelas: <span id="perfilEstrelas">0</span></p><p>XP: <span id="perfilXP">0</span></p><p>Acertadas: <span id="perfilAcertos">0</span></p><input id="inputNome" placeholder="Escreve o teu nome para o Ranking"><button onclick="salvarNome()">Guardar Nome</button></div></div>
+
+<!-- ============ MODAL LOGIN ADM OCULTO ============ -->
+<div id="modalADMLogin" class="modal hide">
+<div class="modalBox">
+<h3>🔒 Área Restrita</h3>
+<p style="font-size:13px;color:#64748b">Acesso restrito ao administrador. Se não és o administrador, fecha.</p>
+<label>Email ADM</label><input id="admEmail" type="email" placeholder="teu email">
+<label>Senha ADM</label><input id="admSenha" type="password" placeholder="Senha ADM">
+<button onclick="loginADM()">Entrar</button>
+<p style="font-size:13px;text-align:center;color:#2563eb;cursor:pointer" onclick="mostrarChaveMestre()">Esqueci a senha - Usar Chave Mestre</p>
+<div id="boxMestre" class="hide"><label>Chave Mestre</label><input id="chaveMestreInput" type="password" placeholder="Chave Mestre"><button class="red" onclick="loginComMestre()">🔑 Entrar com Chave Mestre</button></div>
+<p id="loginMsg" style="color:#dc2626;font-size:13px"></p>
+<button class="sec" onclick="fecharModalADM()">Fechar</button>
+</div>
 </div>
 
-<div id="telaDesafios" class="hide">
-<div class="card"><h3>⚡ Desafios</h3><button onclick="quizRapido('BIOMED / MINSA')">Jogar Desafio Diário</button><button class="orange" onclick="quizRapido('Matemática')">Jogar Desafio Semanal</button></div>
-</div>
-
-<div id="telaRanking" class="hide">
-<div class="card"><h3>🏆 Ranking Real</h3><div id="listaRanking">A carregar ranking...</div><button class="sec" onclick="carregarRanking()">Atualizar Ranking</button></div>
-</div>
-
-<div id="telaPerfil" class="hide">
-<div class="card"><h3>👤 Perfil</h3><p><b id="perfilNome">Visitante</b></p><p>Estrelas: <span id="perfilEstrelas">0</span></p><p>XP: <span id="perfilXP">0</span></p><p>Acertadas: <span id="perfilAcertos">0</span></p><input id="inputNome" placeholder="Escreve o teu nome para o Ranking"><button onclick="salvarNome()">Guardar Nome</button><button class="sec" onclick="mostrarADM()">🔐 ADM</button></div>
-</div>
-
+<!-- ============ ADM V2 OCULTO ============ -->
 <div id="telaADM" class="card hide">
-<h3>🔐 ADM - Nova Pergunta</h3>
+<div class="top"><h3>🔐 ADM - Painel Oculto</h3><button class="small red" onclick="sairADM()">Sair do ADM</button></div>
+<p style="font-size:12px;color:#64748b">Sessão ADM ativa. Ninguém vê esta tela sem a senha + 5 cliques no título.</p>
+<div class="card" style="margin:0 0 12px 0">
+<h3>📊 Dashboard</h3>
+<p>Total Perguntas: <b id="dashTotal">...</b></p>
+<p>MED: <b id="dashMED">...</b> | MESCTI: <b id="dashMESCTI">...</b></p>
+<p>Total Utilizadores: <b id="dashUsers">...</b></p>
+<button class="small blue" onclick="carregarDashboard()">Atualizar Dashboard</button>
+</div>
+
+<div class="tabs">
+<button id="tabBtnAdd" class="on" onclick="mostrarTabADM('add')">➕ Adicionar</button>
+<button id="tabBtnLista" onclick="mostrarTabADM('lista')">📋 Lista / Editar</button>
+<button id="tabBtnImport" onclick="mostrarTabADM('import')">📥 Importar</button>
+<button id="tabBtnUsers" onclick="mostrarTabADM('users')">👥 Utilizadores</button>
+<button id="tabBtnSeg" onclick="mostrarTabADM('seg')">🔑 Segurança</button>
+</div>
+
+<!-- ABA ADD -->
+<div id="tabAdd">
+<h4>Nova Pergunta - Vai usar o filtro que escolheste em Praticar</h4>
 <input id="admPergunta" placeholder="Pergunta">
-<input id="admA" placeholder="Opção A"><input id="admB" placeholder="Opção B">
-<input id="admC" placeholder="Opção C"><input id="admD" placeholder="Opção D">
+<input id="admA" placeholder="Opção A"><input id="admB" placeholder="Opção B"><input id="admC" placeholder="Opção C"><input id="admD" placeholder="Opção D">
 <label>Correta</label><select id="admCorreta"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+<label>Dificuldade</label><select id="admDificuldade"><option value="Fácil">Fácil</option><option value="Médio">Médio</option><option value="Difícil">Difícil</option></select>
+<label>Explicação (aparece quando o aluno erra)</label><textarea id="admExplicacao" placeholder="Ex: É Plasmodium porque..."></textarea>
+<input type="hidden" id="editId" value="">
 <button onclick="salvarPergunta()">💾 SALVAR NO FIREBASE</button>
-<button class="sec" onclick="voltarHome()">Voltar</button><p id="admMsg"></p>
+<button class="sec" id="btnCancelarEdicao" onclick="cancelarEdicao()" style="display:none">Cancelar Edição</button>
+<p id="admMsg"></p>
+</div>
+
+<!-- ABA LISTA -->
+<div id="tabLista" class="hide">
+<input id="pesquisaPergunta" placeholder="🔍 Pesquisar pergunta... Ex: Plasmodium" oninput="listarPerguntas()">
+<select id="filtroListaDisciplina" onchange="listarPerguntas()"><option value="">Todas as disciplinas</option><option value="Parasitologia">Parasitologia</option><option value="Hematologia I">Hematologia I</option><option value="Hematologia II">Hematologia II</option><option value="Matemática">Matemática</option><option value="Língua Portuguesa">Língua Portuguesa</option><option value="Biologia">Biologia</option></select>
+<button class="blue" onclick="listarPerguntas()">🔍 Listar Perguntas Desta Disciplina</button>
+<div id="listaPerguntas"></div>
+</div>
+
+<!-- ABA IMPORT -->
+<div id="tabImport" class="hide">
+<h4>Importar perguntas.json</h4>
+<p style="font-size:13px">Cola aqui um array JSON: [{"ministerio":"MED",...}]</p>
+<textarea id="jsonImport" rows="6" placeholder='[{"ministerio":"MED","nivel":"...","curso":"...","classe":"...","disciplina":"...","pergunta":"...","opcoes":["..."],"correta":0}]'></textarea>
+<button onclick="importarJSON()">📥 IMPORTAR JSON</button>
+<p id="importMsg"></p>
+</div>
+
+<!-- ABA USERS -->
+<div id="tabUsers" class="hide">
+<h4>Utilizadores - Ranking</h4>
+<button class="blue" onclick="listarUtilizadores()">Atualizar Lista</button>
+<div id="listaUsers"></div>
+</div>
+
+<!-- ABA SEGURANÇA -->
+<div id="tabSeg" class="hide">
+<h4>🔑 Segurança</h4>
+<p style="font-size:13px">A Chave Mestre abre o app em caso extremo. <b>Não partilhes. Não coloques no GitHub.</b> Ela fica guardada só no Firebase, na coleção <b>config / adm</b>.</p>
+<label>Nova Chave Mestre (mínimo 12 caracteres)</label><input id="novaChaveMestre" type="password" placeholder="Cria a tua Chave Mestre">
+<button class="red" onclick="salvarChaveMestre()">🔑 Guardar Nova Chave Mestre</button>
+<label>Nova Senha ADM</label><input id="novaSenhaADM" type="password" placeholder="Nova senha ADM">
+<button onclick="salvarSenhaADM()">💾 Guardar Nova Senha ADM</button>
+<p id="segMsg"></p>
+<p style="font-size:12px;color:#64748b">Primeira vez: se ainda não tens senha, a senha inicial é <b>admin123</b>. Muda logo depois de entrares. Depois disso, a senha fica só no Firebase, não no código.</p>
+</div>
+
+<button class="sec" onclick="voltarHome()">Voltar para Home</button>
 </div>
 
 <div class="nav">
@@ -138,8 +194,8 @@ button.purple{background:#7c3aed}
 
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script>
-// === A TUA CONFIG - COLADA AQUI DENTRO DO INDEX ===
 const firebaseConfig = {
   apiKey: "AIzaSyA8zU1BwBfRuxBHxbOydUvh_q4EQR1wNes",
   authDomain: "bio-quiz-2022.firebaseapp.com",
@@ -151,64 +207,112 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
+const auth = firebase.auth();
 
+// CURRICULO - igual ao anterior (MED / MESCTI completo)
 const CURRICULO = {
   "MED": {
-    "Primário - 1ª à 6ª Classe": {
-      "1ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio"],
-      "2ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio"],
-      "3ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio"],
-      "4ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio"],
-      "5ª Classe": ["Língua Portuguesa","Matemática","Ciências da Natureza"],
-      "6ª Classe": ["Língua Portuguesa","Matemática","Ciências da Natureza"]
-    },
-    "I Ciclo - 7ª, 8ª, 9ª Classe": {
-      "7ª Classe": ["Língua Portuguesa","Matemática","Biologia","Física","Química","História","Geografia"],
-      "8ª Classe": ["Língua Portuguesa","Matemática","Biologia","Física","Química","História","Geografia"],
-      "9ª Classe": ["Língua Portuguesa","Matemática","Biologia","Física","Química","História","Geografia"]
-    },
-    "Técnico - Análises Clínicas": {
-      "10ª Classe": ["Hematologia I","Bioquímica Clínica I","Microbiologia I","Anatomia"],
-      "11ª Classe": ["Hematologia II","Parasitologia","Imunologia","Microbiologia II"],
-      "12ª Classe": ["Urinálise","Coprologia","Imunohematologia","Química Clínica"],
-      "13ª Classe": ["Estágio Profissional","Projecto Tecnológico"]
-    },
-    "Técnico - Enfermagem": {
-      "10ª Classe": ["Anatomia","Fisiologia","Farmacologia"],
-      "11ª Classe": ["Enfermagem Geral","Saúde da Mulher","Saúde da Criança"],
-      "12ª Classe": ["Saúde do Adulto","Enfermagem Comunitária"]
-    }
+    "Ensino Primário": {"Ensino Primário - Geral": {"1ª Classe":["Língua Portuguesa","Matemática","Estudo do Meio"],"2ª Classe":["Língua Portuguesa","Matemática","Estudo do Meio"],"3ª Classe":["Língua Portuguesa","Matemática","Estudo do Meio"],"4ª Classe":["Língua Portuguesa","Matemática","Estudo do Meio"],"5ª Classe":["Língua Portuguesa","Matemática","Ciências da Natureza"],"6ª Classe":["Língua Portuguesa","Matemática","Ciências da Natureza"]}},
+    "I Ciclo do Ensino Secundário": {"I Ciclo - Ensino Geral": {"7ª Classe":["Língua Portuguesa","Matemática","Biologia","Física","Química","História","Geografia"],"8ª Classe":["Língua Portuguesa","Matemática","Biologia","Física","Química","História","Geografia"],"9ª Classe":["Língua Portuguesa","Matemática","Biologia","Física","Química","História","Geografia"]}},
+    "II Ciclo - Ensino Geral": {"Ciências Físicas e Biológicas": {"10ª Classe":["Língua Portuguesa","Matemática","Biologia","Física","Química"],"11ª Classe":["Língua Portuguesa","Matemática","Biologia","Física","Química"],"12ª Classe":["Língua Portuguesa","Matemática","Biologia","Física","Química"]},"Ciências Económicas e Jurídicas": {"10ª Classe":["Língua Portuguesa","Matemática","História","Economia","Direito"],"11ª Classe":["Língua Portuguesa","Matemática","História","Economia","Direito"],"12ª Classe":["Língua Portuguesa","Matemática","História","Economia","Direito"]},"Ciências Humanas": {"10ª Classe":["Língua Portuguesa","História","Geografia","Filosofia"],"11ª Classe":["Língua Portuguesa","História","Geografia","Filosofia"],"12ª Classe":["Língua Portuguesa","História","Geografia","Filosofia"]}},
+    "Ensino Técnico Médio Profissional": {"Técnico de Análises Clínicas": {"10ª Classe":["Anatomia","Hematologia I","Bioquímica Clínica I","Microbiologia I"],"11ª Classe":["Hematologia II","Parasitologia","Imunologia","Microbiologia II"],"12ª Classe":["Urinálise","Coprologia","Imunohematologia","Química Clínica"],"13ª Classe":["Estágio Profissional","Projecto Tecnológico"]},"Técnico de Enfermagem": {"10ª Classe":["Anatomia","Fisiologia","Farmacologia"],"11ª Classe":["Enfermagem Geral","Saúde da Mulher","Saúde da Criança"],"12ª Classe":["Saúde do Adulto","Enfermagem Comunitária"],"13ª Classe":["Estágio Profissional"]},"Técnico de Farmácia": {"10ª Classe":["Química Geral","Biologia","Farmacologia I"],"11ª Classe":["Farmacologia II","Farmacognosia"],"12ª Classe":["Tecnologia Farmacêutica","Farmácia Hospitalar"],"13ª Classe":["Estágio Profissional"]},"Técnico de Informática": {"10ª Classe":["Informática Básica","Arquitectura de Computadores"],"11ª Classe":["Programação","Redes de Computadores"],"12ª Classe":["Programação Web","Segurança Informática"],"13ª Classe":["Estágio Profissional"]}}
   },
   "MESCTI": {
-    "Análises Clínicas Superior": {
-      "1º Ano": ["Anatomia I","Hematologia I","Bioquímica I","Microbiologia I"],
-      "2º Ano": ["Hematologia II","Parasitologia","Imunologia","Imunohematologia"],
-      "3º Ano": ["Urinálise","Coprologia","Bacteriologia Clínica","Virologia"],
-      "4º Ano": ["Estágio Supervisionado","Monografia","Gestão Laboratorial"]
-    },
-    "Enfermagem Superior": {
-      "1º Ano": ["Anatomia I","Bioestatística","Psicologia"],
-      "2º Ano": ["Microbiologia","Farmacologia I","Bioética"],
-      "3º Ano": ["Semiologia","Nutrição","Farmacologia II"]
-    },
-    "Medicina": {
-      "1º Ano": ["Anatomia I","Bioquímica I","Fisiologia I"],
-      "2º Ano": ["Farmacologia I","Microbiologia","Patologia"],
-      "3º Ano": ["Semiologia","Epidemiologia","Saúde Pública"]
-    }
+    "Ciências da Saúde": {"Medicina": {"1º Ano":["Anatomia I","Bioquímica I","Fisiologia I"],"2º Ano":["Farmacologia I","Microbiologia","Patologia"],"3º Ano":["Semiologia","Epidemiologia"],"4º Ano":["Cirurgia","Estágio Hospitalar"]},"Análises Clínicas e Saúde Pública": {"1º Ano":["Anatomia I","Hematologia I","Bioquímica I","Microbiologia I"],"2º Ano":["Hematologia II","Parasitologia","Imunologia","Imunohematologia"],"3º Ano":["Urinálise","Coprologia","Bacteriologia Clínica","Virologia"],"4º Ano":["Estágio Supervisionado","Monografia"]},"Enfermagem": {"1º Ano":["Anatomia I","Bioestatística","Psicologia"],"2º Ano":["Microbiologia","Farmacologia I","Bioética"],"3º Ano":["Semiologia","Nutrição"],"4º Ano":["Estágio Supervisionado","Monografia"]},"Farmácia": {"1º Ano":["Química Geral","Biologia Celular"],"2º Ano":["Farmacologia I","Química Orgânica"],"3º Ano":["Farmacologia II","Tecnologia Farmacêutica"],"4º Ano":["Farmácia Clínica","Estágio"]}},
+    "Ciências Exatas e Engenharias": {"Engenharia Informática": {"1º Ano":["Matemática I","Programação I"],"2º Ano":["Programação II","Base de Dados"],"3º Ano":["Engenharia de Software","Inteligência Artificial"],"4º Ano":["Projecto Final","Estágio"]},"Engenharia Civil": {"1º Ano":["Matemática I","Física I"],"2º Ano":["Resistência dos Materiais","Topografia"],"3º Ano":["Estruturas","Construção Civil"],"4º Ano":["Projecto Final","Estágio"]},"Matemática": {"1º Ano":["Álgebra","Análise Matemática I"],"2º Ano":["Análise Matemática II","Probabilidades"],"3º Ano":["Análise Numérica","Equações Diferenciais"],"4º Ano":["Monografia","Estágio Pedagógico"]}},
+    "Ciências Sociais e Humanas": {"Direito": {"1º Ano":["Introdução ao Direito","História do Direito"],"2º Ano":["Direito Civil","Direito Constitucional"],"3º Ano":["Direito Comercial","Direito Administrativo"],"4º Ano":["Direito Internacional","Monografia"]},"Economia": {"1º Ano":["Introdução à Economia","Contabilidade Geral"],"2º Ano":["Microeconomia","Macroeconomia"],"3º Ano":["Econometria","Economia de Angola"],"4º Ano":["Projecto Final","Estágio"]},"Gestão de Empresas": {"1º Ano":["Gestão Geral","Contabilidade"],"2º Ano":["Gestão Financeira","Marketing"],"3º Ano":["Gestão Estratégica","Empreendedorismo"],"4º Ano":["Projecto Final","Estágio"]},"Psicologia": {"1º Ano":["Psicologia Geral","Sociologia"],"2º Ano":["Psicologia do Desenvolvimento","Psicopatologia"],"3º Ano":["Psicologia Clínica","Psicoterapia"],"4º Ano":["Estágio","Monografia"]}},
+    "Ciências da Educação": {"Pedagogia": {"1º Ano":["Pedagogia Geral","Psicologia da Educação"],"2º Ano":["Didáctica do Ensino Primário","Gestão Escolar"],"3º Ano":["Educação Especial","Tecnologias Educativas"],"4º Ano":["Estágio","Monografia"]}},
+    "Ciências Agrárias": {"Agronomia": {"1º Ano":["Biologia","Botânica"],"2º Ano":["Solos","Fitotecnia"],"3º Ano":["Irrigação","Agro-Economia"],"4º Ano":["Estágio","Projecto Final"]},"Medicina Veterinária": {"1º Ano":["Anatomia Animal","Bioquímica"],"2º Ano":["Farmacologia Veterinária","Parasitologia Veterinária"],"3º Ano":["Clínica de Animais","Cirurgia Veterinária"],"4º Ano":["Estágio","Monografia"]}}
   }
 };
 
 let XP=0, estrelas=0, totalAcertos=0;
-let perguntas=[], indice=0, acertos=0, disciplinaAtual="", classeAtual="", ministerioAtual="";
+let perguntas=[], indice=0, acertos=0, disciplinaAtual="", classeAtual="", ministerioAtual="", nivelAtual="", cursoAtual="";
 let userId = localStorage.getItem("brain_user_id") || "user_" + Math.random().toString(36).substr(2,9);
 localStorage.setItem("brain_user_id", userId);
+let admLogado = false;
 
+// === ADM OCULTO - 5 CLIQUES NO TÍTULO ===
+let cliquesTitulo=0, timerTitulo=null;
+document.getElementById("tituloSecreto").addEventListener("click", ()=>{
+  cliquesTitulo++;
+  if(timerTitulo) clearTimeout(timerTitulo);
+  timerTitulo=setTimeout(()=>{cliquesTitulo=0}, 3000);
+  if(cliquesTitulo>=5){
+    cliquesTitulo=0;
+    if(admLogado){ abrirADM(); }
+    else { document.getElementById("modalADMLogin").classList.remove("hide"); }
+  }
+});
+function fecharModalADM(){ document.getElementById("modalADMLogin").classList.add("hide"); }
+function mostrarChaveMestre(){ document.getElementById("boxMestre").classList.remove("hide"); }
+function abrirADM(){
+  ["telaHome","telaPraticar","telaDesafios","telaRanking","telaPerfil","telaQuiz","telaFim"].forEach(id=>document.getElementById(id).classList.add("hide"));
+  document.getElementById("telaADM").classList.remove("hide");
+  carregarDashboard();
+}
+function sairADM(){ admLogado=false; auth.signOut(); document.getElementById("telaADM").classList.add("hide"); irPara('home'); alert("Saíste do ADM. O ADM ficou oculto de novo."); }
+
+// Login ADM - verifica senha guardada no Firebase, NÃO no código
+async function loginADM(){
+  const email=document.getElementById("admEmail").value;
+  const senha=document.getElementById("admSenha").value;
+  if(!email || !senha){ document.getElementById("loginMsg").innerText="Escreve email e senha."; return; }
+  try{
+    // Tenta login com Firebase Auth (se já criaste o utilizador)
+    await auth.signInWithEmailAndPassword(email, senha);
+    admLogado=true; fecharModalADM(); abrirADM();
+  }catch(e){
+    // Fallback: verifica senha guardada em config/adm (para a primeira vez)
+    try{
+      const doc=await db.collection("config").doc("adm").get();
+      const config=doc.exists?doc.data():{senha:"admin123"};
+      // Simples comparação - na versão final usa Auth, isto é só para a primeira entrada
+      if(senha===config.senha){
+        admLogado=true; fecharModalADM(); abrirADM();
+        document.getElementById("loginMsg").innerText="";
+      } else {
+        document.getElementById("loginMsg").innerText="Senha errada. Se esqueceste, usa a Chave Mestre.";
+      }
+    }catch(err){ document.getElementById("loginMsg").innerText="Erro: "+err.message; }
+  }
+}
+async function loginComMestre(){
+  const chave=document.getElementById("chaveMestreInput").value;
+  if(!chave){ document.getElementById("loginMsg").innerText="Escreve a Chave Mestre."; return; }
+  try{
+    const doc=await db.collection("config").doc("adm").get();
+    const config=doc.exists?doc.data():{};
+    if(chave===config.chaveMestre){
+      admLogado=true; fecharModalADM(); abrirADM();
+      alert("⚠️ Entraste com a Chave Mestre. Muda a senha ADM agora na aba Segurança.");
+    } else {
+      document.getElementById("loginMsg").innerText="Chave Mestre errada.";
+    }
+  }catch(e){ document.getElementById("loginMsg").innerText="Erro: "+e.message; }
+}
+async function salvarChaveMestre(){
+  const nova=document.getElementById("novaChaveMestre").value;
+  if(nova.length<12){ document.getElementById("segMsg").innerText="Chave Mestre tem de ter no mínimo 12 caracteres."; return; }
+  await db.collection("config").doc("adm").set({chaveMestre:nova},{merge:true});
+  document.getElementById("segMsg").innerText="✅ Chave Mestre guardada no Firebase (não no código). Guarda-a num papel em casa.";
+  document.getElementById("novaChaveMestre").value="";
+}
+async function salvarSenhaADM(){
+  const nova=document.getElementById("novaSenhaADM").value;
+  if(nova.length<8){ document.getElementById("segMsg").innerText="Senha tem de ter no mínimo 8 caracteres."; return; }
+  await db.collection("config").doc("adm").set({senha:nova},{merge:true});
+  document.getElementById("segMsg").innerText="✅ Nova senha ADM guardada. A antiga já não funciona.";
+  document.getElementById("novaSenhaADM").value="";
+}
+
+// === RESTO DO APP - igual ===
 function irPara(tela){
   ["Home","Praticar","Desafios","Ranking","Perfil"].forEach(t=>{
     document.getElementById("tela"+t).classList.add("hide");
-    document.getElementById("nav"+t).classList.remove("ativo");
+    const nav=document.getElementById("nav"+t); if(nav) nav.classList.remove("ativo");
   });
+  document.getElementById("telaADM").classList.add("hide");
   let nome = tela.charAt(0).toUpperCase()+tela.slice(1);
   document.getElementById("tela"+nome).classList.remove("hide");
   document.getElementById("nav"+nome).classList.add("ativo");
@@ -235,26 +339,18 @@ async function carregarPerfil(){
       document.getElementById("nomeUser").innerText = u.nome || "Visitante";
       document.getElementById("perfilNome").innerText = u.nome || "Visitante";
       document.getElementById("statusFirebase").innerText = "✅ Ligado ao Firebase: " + (u.nome || "Visitante");
-    } else {
-      document.getElementById("statusFirebase").innerText = "✅ Ligado ao Firebase - Novo jogador";
-    }
+    } else { document.getElementById("statusFirebase").innerText = "✅ Ligado ao Firebase - Novo jogador"; }
     atualizarHeader();
   }catch(e){ document.getElementById("statusFirebase").innerText = "❌ Erro Firebase: " + e.message; }
 }
 async function salvarNome(){
-  const nome = document.getElementById("inputNome").value;
-  if(!nome) return;
+  const nome = document.getElementById("inputNome").value; if(!nome) return;
   await db.collection("usuarios").doc(userId).set({nome, xp:XP, estrelas, acertos:totalAcertos}, {merge:true});
-  document.getElementById("nomeUser").innerText=nome;
-  document.getElementById("perfilNome").innerText=nome;
-  alert("Nome guardado!");
+  document.getElementById("nomeUser").innerText=nome; document.getElementById("perfilNome").innerText=nome; alert("Nome guardado!");
 }
-async function guardarProgresso(){
-  await db.collection("usuarios").doc(userId).set({xp:XP, estrelas, acertos:totalAcertos}, {merge:true});
-}
+async function guardarProgresso(){ await db.collection("usuarios").doc(userId).set({xp:XP, estrelas, acertos:totalAcertos}, {merge:true}); }
 async function carregarRanking(){
-  const div = document.getElementById("listaRanking");
-  div.innerHTML="A carregar...";
+  const div = document.getElementById("listaRanking"); div.innerHTML="A carregar...";
   try{
     const snap = await db.collection("usuarios").orderBy("estrelas","desc").limit(10).get();
     if(snap.empty){ div.innerHTML="Ainda não há jogadores. Sê o primeiro!"; return; }
@@ -263,49 +359,34 @@ async function carregarRanking(){
     div.innerHTML=html;
   }catch(e){ div.innerHTML="Erro: "+e.message; }
 }
-function atualizarCursos(){
-  const min=document.getElementById("ministerio").value;
-  const sel=document.getElementById("curso"); sel.innerHTML="";
-  Object.keys(CURRICULO[min]).forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;sel.appendChild(o)});
-  atualizarClasses(); sel.onchange=atualizarClasses;
-}
-function atualizarClasses(){
-  const min=document.getElementById("ministerio").value, cur=document.getElementById("curso").value;
-  const sel=document.getElementById("classe"); sel.innerHTML="";
-  Object.keys(CURRICULO[min][cur]).forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;sel.appendChild(o)});
-  atualizarDisciplinas(); sel.onchange=atualizarDisciplinas;
-}
-function atualizarDisciplinas(){
-  const min=document.getElementById("ministerio").value, cur=document.getElementById("curso").value, cla=document.getElementById("classe").value;
-  const sel=document.getElementById("disciplina"); sel.innerHTML="";
-  CURRICULO[min][cur][cla].forEach(d=>{let o=document.createElement("option");o.value=d;o.textContent=d;sel.appendChild(o)});
-}
-atualizarCursos(); carregarPerfil(); atualizarHeader();
+function preencher(select, lista){ select.innerHTML=""; lista.forEach(v=>{ let o=document.createElement("option"); o.value=v; o.textContent=v; select.appendChild(o); }); }
+function atualizarNivel(){ const min=document.getElementById("ministerio").value; preencher(document.getElementById("nivel"), Object.keys(CURRICULO[min])); atualizarCurso(); }
+function atualizarCurso(){ const min=document.getElementById("ministerio").value, niv=document.getElementById("nivel").value; if(!CURRICULO[min][niv]) return; preencher(document.getElementById("curso"), Object.keys(CURRICULO[min][niv])); atualizarClasse(); }
+function atualizarClasse(){ const min=document.getElementById("ministerio").value, niv=document.getElementById("nivel").value, cur=document.getElementById("curso").value; if(!CURRICULO[min][niv][cur]) return; preencher(document.getElementById("classe"), Object.keys(CURRICULO[min][niv][cur])); atualizarDisciplina(); }
+function atualizarDisciplina(){ const min=document.getElementById("ministerio").value, niv=document.getElementById("nivel").value, cur=document.getElementById("curso").value, cla=document.getElementById("classe").value; if(!CURRICULO[min][niv][cur][cla]) return; preencher(document.getElementById("disciplina"), CURRICULO[min][niv][cur][cla]); atualizarCaminho(); }
+function atualizarCaminho(){ const min=document.getElementById("ministerio").value, niv=document.getElementById("nivel").value, cur=document.getElementById("curso").value, cla=document.getElementById("classe").value, dis=document.getElementById("disciplina").value; document.getElementById("caminhoEscolhido").innerText = `${min} > ${niv} > ${cur} > ${cla} > ${dis}`; }
+document.getElementById("disciplina").onchange = atualizarCaminho;
+atualizarNivel(); carregarPerfil(); atualizarHeader();
+
 async function comecarQuiz(){
-  ministerioAtual=document.getElementById("ministerio").value;
-  classeAtual=document.getElementById("classe").value;
-  disciplinaAtual=document.getElementById("disciplina").value;
-  await carregarDoFirebase({ministerio:ministerioAtual, classe:classeAtual, disciplina:disciplinaAtual});
+  ministerioAtual=document.getElementById("ministerio").value; nivelAtual=document.getElementById("nivel").value; cursoAtual=document.getElementById("curso").value; classeAtual=document.getElementById("classe").value; disciplinaAtual=document.getElementById("disciplina").value;
+  await carregarDoFirebase({ministerio:ministerioAtual, nivel:nivelAtual, curso:cursoAtual, classe:classeAtual, disciplina:disciplinaAtual});
 }
-async function quizRapido(disciplina){
-  disciplinaAtual=disciplina; classeAtual=""; ministerioAtual="";
-  document.getElementById("contTitulo").innerText=disciplina;
-  await carregarDoFirebase({disciplina:disciplina});
-}
+async function quizRapido(disciplina){ disciplinaAtual=disciplina; classeAtual=""; ministerioAtual=""; nivelAtual=""; cursoAtual=""; document.getElementById("contTitulo").innerText=disciplina; await carregarDoFirebase({disciplina:disciplina}); }
 async function carregarDoFirebase(filtro){
   document.getElementById("status").innerText="A carregar...";
   try{
     let q=db.collection("perguntas");
     if(filtro.ministerio) q=q.where("ministerio","==",filtro.ministerio);
+    if(filtro.nivel) q=q.where("nivel","==",filtro.nivel);
+    if(filtro.curso) q=q.where("curso","==",filtro.curso);
     if(filtro.classe) q=q.where("classe","==",filtro.classe);
     q=q.where("disciplina","==",filtro.disciplina).limit(25);
-    const snap=await q.get(); perguntas=[]; snap.forEach(d=>perguntas.push(d.data()));
-    if(perguntas.length===0){ document.getElementById("status").innerText="⚠️ Ainda não há perguntas para "+filtro.disciplina+". Adiciona no ADM."; return; }
+    const snap=await q.get(); perguntas=[]; snap.forEach(d=>perguntas.push({id:d.id, ...d.data()}));
+    if(perguntas.length===0){ document.getElementById("status").innerText="⚠️ Ainda não há perguntas para "+filtro.disciplina+". Adiciona no ADM oculto."; return; }
     indice=0; acertos=0;
     ["telaHome","telaPraticar","telaDesafios","telaRanking","telaPerfil"].forEach(id=>document.getElementById(id).classList.add("hide"));
-    document.getElementById("telaQuiz").classList.remove("hide");
-    document.getElementById("status").innerText="";
-    mostrarPergunta();
+    document.getElementById("telaQuiz").classList.remove("hide"); document.getElementById("status").innerText=""; mostrarPergunta();
   }catch(e){ document.getElementById("status").innerText="Erro Firebase: "+e.message; }
 }
 function mostrarPergunta(){
@@ -314,6 +395,7 @@ function mostrarPergunta(){
   document.getElementById("pontosQuiz").innerText=acertos;
   document.getElementById("barra").style.width=(indice/perguntas.length*100)+"%";
   document.getElementById("txtPergunta").innerText=p.pergunta;
+  document.getElementById("explicacao").classList.add("hide");
   const div=document.getElementById("opcoes"); div.innerHTML="";
   p.opcoes.forEach((op,i)=>{let d=document.createElement("div");d.className="opt";d.innerText=op;d.onclick=()=>responder(i,d);div.appendChild(d)});
 }
@@ -321,33 +403,120 @@ function responder(escolha, el){
   const p=perguntas[indice];
   document.querySelectorAll(".opt").forEach(o=>o.style.pointerEvents="none");
   if(escolha===p.correta){ el.classList.add("certo"); acertos++; XP+=10; estrelas+=1; totalAcertos++; atualizarHeader(); guardarProgresso(); }
-  else{ el.classList.add("errado"); document.querySelectorAll(".opt")[p.correta].classList.add("certo"); }
-  document.getElementById("contTitulo").innerText=disciplinaAtual;
-  document.getElementById("contSub").innerText=p.pergunta;
-  setTimeout(()=>{ indice++; if(indice<perguntas.length) mostrarPergunta(); else terminar(); },800);
+  else{ el.classList.add("errado"); document.querySelectorAll(".opt")[p.correta].classList.add("certo"); if(p.explicacao){ const ex=document.getElementById("explicacao"); ex.innerText="💡 "+p.explicacao; ex.classList.remove("hide"); } }
+  document.getElementById("contTitulo").innerText=disciplinaAtual; document.getElementById("contSub").innerText=p.pergunta;
+  setTimeout(()=>{ indice++; if(indice<perguntas.length) mostrarPergunta(); else terminar(); },1200);
 }
 function terminar(){
-  document.getElementById("telaQuiz").classList.add("hide");
-  document.getElementById("telaFim").classList.remove("hide");
+  document.getElementById("telaQuiz").classList.add("hide"); document.getElementById("telaFim").classList.remove("hide");
   document.getElementById("resultado").innerText=`${acertos}/${perguntas.length}`;
   document.getElementById("mensagem").innerText=acertos>=perguntas.length*0.8?"És um Genius! 🧠":acertos>=perguntas.length*0.5?"Muito bem, continua!":"Estuda mais um pouco, vais conseguir!";
   let b=""; if(acertos>=20) b+=`<span class="badge">🏆 Mestre</span>`; if(acertos>=15) b+=`<span class="badge">⭐ Estrela</span>`; if(acertos>=10) b+=`<span class="badge">🔥 Em Chamas</span>`;
   document.getElementById("badges").innerHTML=b;
 }
-function mostrarADM(){
-  const s=prompt("Senha ADM:"); if(s!=="admin123"){ alert("Senha errada"); return; }
-  ["telaHome","telaPraticar","telaQuiz","telaFim"].forEach(id=>document.getElementById(id).classList.add("hide"));
-  document.getElementById("telaADM").classList.remove("hide");
+
+// === ADM V2 FUNÇÕES ===
+function mostrarTabADM(tab){
+  ["Add","Lista","Import","Users","Seg"].forEach(t=>{
+    document.getElementById("tab"+t).classList.add("hide");
+    document.getElementById("tabBtn"+t).classList.remove("on");
+  });
+  document.getElementById("tab"+tab).classList.remove("hide");
+  document.getElementById("tabBtn"+tab).classList.add("on");
+}
+async function carregarDashboard(){
+  try{
+    const snap=await db.collection("perguntas").get();
+    let med=0, mescti=0;
+    snap.forEach(d=>{ if(d.data().ministerio==="MED") med++; else if(d.data().ministerio==="MESCTI") mescti++; });
+    document.getElementById("dashTotal").innerText=snap.size;
+    document.getElementById("dashMED").innerText=med;
+    document.getElementById("dashMESCTI").innerText=mescti;
+    const uSnap=await db.collection("usuarios").get();
+    document.getElementById("dashUsers").innerText=uSnap.size;
+  }catch(e){ document.getElementById("dashTotal").innerText="Erro: "+e.message; }
 }
 async function salvarPergunta(){
-  const ministerio=document.getElementById("ministerio").value, curso=document.getElementById("curso").value, classe=document.getElementById("classe").value, disciplina=document.getElementById("disciplina").value;
+  const ministerio=document.getElementById("ministerio").value, nivel=document.getElementById("nivel").value, curso=document.getElementById("curso").value, classe=document.getElementById("classe").value, disciplina=document.getElementById("disciplina").value;
   const pergunta=document.getElementById("admPergunta").value;
   const opcoes=[document.getElementById("admA").value,document.getElementById("admB").value,document.getElementById("admC").value,document.getElementById("admD").value];
   const correta=parseInt(document.getElementById("admCorreta").value);
+  const dificuldade=document.getElementById("admDificuldade").value;
+  const explicacao=document.getElementById("admExplicacao").value;
+  const editId=document.getElementById("editId").value;
   if(!pergunta||opcoes.some(o=>!o)){ document.getElementById("admMsg").innerText="Preenche tudo!"; return; }
-  await db.collection("perguntas").add({ministerio,curso,classe,disciplina,pergunta,opcoes,correta});
-  document.getElementById("admMsg").innerText="✅ Salva no Firebase!";
-  document.getElementById("admPergunta").value="";
+  const dados={ministerio,nivel,curso,classe,disciplina,pergunta,opcoes,correta,dificuldade,explicacao};
+  if(editId){ await db.collection("perguntas").doc(editId).update(dados); document.getElementById("admMsg").innerText="✅ Pergunta atualizada!"; }
+  else { await db.collection("perguntas").add(dados); document.getElementById("admMsg").innerText="✅ Salva: "+ministerio+" > "+nivel+" > "+curso+" > "+classe+" > "+disciplina; }
+  document.getElementById("admPergunta").value=""; document.getElementById("editId").value=""; document.getElementById("btnCancelarEdicao").style.display="none";
+  carregarDashboard();
+}
+function cancelarEdicao(){ document.getElementById("editId").value=""; document.getElementById("admPergunta").value=""; document.getElementById("btnCancelarEdicao").style.display="none"; }
+async function listarPerguntas(){
+  const div=document.getElementById("listaPerguntas");
+  const pesquisa=document.getElementById("pesquisaPergunta").value.toLowerCase();
+  const filtroDisc=document.getElementById("filtroListaDisciplina").value;
+  div.innerHTML="A carregar...";
+  let q=db.collection("perguntas");
+  if(filtroDisc) q=q.where("disciplina","==",filtroDisc);
+  const snap=await q.limit(50).get();
+  if(snap.empty){ div.innerHTML="Nenhuma pergunta encontrada."; return; }
+  let html="";
+  snap.forEach(d=>{
+    const p=d.data();
+    if(pesquisa && !p.pergunta.toLowerCase().includes(pesquisa)) return;
+    html+=`<div class="itemPerg"><b>${p.pergunta}</b><br><small>${p.ministerio} > ${p.classe} > ${p.disciplina} | ${p.dificuldade||"Médio"}</small><br><button class="small blue" onclick="editarPergunta('${d.id}')">✏️ Editar</button> <button class="small red" onclick="apagarPergunta('${d.id}')">🗑️ Apagar</button></div>`;
+  });
+  div.innerHTML=html||"Nenhuma pergunta com essa pesquisa.";
+}
+async function editarPergunta(id){
+  const doc=await db.collection("perguntas").doc(id).get();
+  const p=doc.data();
+  document.getElementById("admPergunta").value=p.pergunta;
+  document.getElementById("admA").value=p.opcoes[0]; document.getElementById("admB").value=p.opcoes[1]; document.getElementById("admC").value=p.opcoes[2]; document.getElementById("admD").value=p.opcoes[3];
+  document.getElementById("admCorreta").value=p.correta;
+  document.getElementById("admDificuldade").value=p.dificuldade||"Médio";
+  document.getElementById("admExplicacao").value=p.explicacao||"";
+  document.getElementById("editId").value=id;
+  document.getElementById("btnCancelarEdicao").style.display="block";
+  mostrarTabADM('Add');
+  document.getElementById("admMsg").innerText="A editar: "+p.pergunta;
+}
+async function apagarPergunta(id){
+  if(!confirm("Apagar esta pergunta? Não dá para desfazer.")) return;
+  await db.collection("perguntas").doc(id).delete();
+  alert("Apagada!"); listarPerguntas(); carregarDashboard();
+}
+async function importarJSON(){
+  try{
+    const arr=JSON.parse(document.getElementById("jsonImport").value);
+    if(!Array.isArray(arr)){ document.getElementById("importMsg").innerText="Tem de ser um array [...]"; return; }
+    let count=0;
+    for(let i=0;i<arr.length;i+=400){
+      let batch=db.batch();
+      arr.slice(i,i+400).forEach(p=>{ batch.set(db.collection("perguntas").doc(), p); });
+      await batch.commit(); count+=Math.min(400, arr.length-count);
+      document.getElementById("importMsg").innerText=`A importar... ${count}/${arr.length}`;
+    }
+    document.getElementById("importMsg").innerText=`✅ ${arr.length} perguntas importadas!`;
+    carregarDashboard();
+  }catch(e){ document.getElementById("importMsg").innerText="Erro JSON: "+e.message; }
+}
+async function listarUtilizadores(){
+  const div=document.getElementById("listaUsers"); div.innerHTML="A carregar...";
+  const snap=await db.collection("usuarios").orderBy("estrelas","desc").limit(30).get();
+  if(snap.empty){ div.innerHTML="Nenhum utilizador."; return; }
+  let html="";
+  snap.forEach(d=>{
+    const u=d.data();
+    html+=`<div class="itemPerg"><b>${u.nome||"Visitante"}</b> - ${u.estrelas||0} ⭐ - XP ${u.xp||0} <button class="small red" onclick="removerUtilizador('${d.id}')">Remover / Bloquear</button></div>`;
+  });
+  div.innerHTML=html;
+}
+async function removerUtilizador(id){
+  if(!confirm("Remover este utilizador do Ranking? Ele perde todo o progresso.")) return;
+  await db.collection("usuarios").doc(id).delete();
+  alert("Utilizador removido."); listarUtilizadores(); carregarDashboard();
 }
 </script>
 </body>
