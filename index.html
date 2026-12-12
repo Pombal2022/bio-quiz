@@ -3,327 +3,352 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brain Angola</title>
+<title>Brain Angola - Bio Quiz</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#111;padding-bottom:90px}
-.top{background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff;padding:20px 18px 24px;border-radius:0 0 28px 28px}
-.top h1{margin:0;font-size:22px;font-weight:800}
-.top p{margin:4px 0 0;font-size:13px;opacity:.9}
-.stats{display:flex;gap:10px;margin-top:14px}
-.stat{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);padding:8px 10px;border-radius:14px;font-size:13px;font-weight:700;flex:1;text-align:center}
-.xpbar{height:8px;background:rgba(255,255,255,.25);border-radius:20px;margin-top:10px;overflow:hidden}
-.xpbar div{height:100%;width:65%;background:#f97316;border-radius:20px}
-.tela{display:none;padding:18px;max-width:700px;margin:0 auto}
-.tela.active{display:block}
-.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 16px rgba(0,0,0,.07);margin-top:14px;cursor:pointer;border:1px solid #f1f5f9}
-.card h3{margin:0 0 4px;font-size:17px;font-weight:800}
-.card p{margin:0;font-size:13px;color:#64748b;line-height:1.4}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.mini{background:#fff;border-radius:18px;padding:16px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.06);cursor:pointer}
-.mini .ic{font-size:34px}
-.mini h3{margin:8px 0 2px;font-size:16px;font-weight:800}
-.mini p{margin:0;font-size:12px;color:#64748b}
-.btn-voltar{background:#fff;border:1px solid #e2e8f0;padding:9px 15px;border-radius:20px;font-weight:600}
-.btn-primary{background:#f97316;color:#fff;border:none;padding:15px;width:100%;border-radius:14px;font-size:17px;font-weight:800;margin-top:12px}
-.btn-blue{background:#2563eb;color:#fff;border:none;padding:14px;width:100%;border-radius:14px;font-size:16px;font-weight:800;margin-top:12px}
-.btn-adm{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);padding:7px 14px;border-radius:20px;margin-top:12px;font-weight:700;font-size:12px}
-.pergunta{background:#fff;padding:18px;border-radius:18px;margin-top:12px;box-shadow:0 4px 14px rgba(0,0,0,.07)}
-.opcao{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #e2e8f0;padding:13px;border-radius:12px;margin-top:9px;font-size:15px;font-weight:600}
-.opcao.certa{background:#dcfce7;border-color:#22c55e}
-.opcao.errada{background:#fee2e2;border-color:#ef4444}
-#pontos{font-weight:800;text-align:center;margin-top:12px;background:#fff;padding:10px;border-radius:12px}
-input,select,textarea{width:100%;padding:13px;margin:6px 0 12px;border-radius:12px;border:2px solid #e2e8f0;font-size:15px;background:#fff}
-label{font-weight:700;font-size:14px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;padding:10px 0 14px}
-.bottom div{flex:1;text-align:center;font-size:11px;color:#64748b;cursor:pointer}
-.bottom div.ativo{color:#2563eb;font-weight:800}
-.bottom .ic2{font-size:22px;display:block}
-.modulo-quiz{background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff;border-radius:20px;padding:18px;margin-top:14px;cursor:pointer}
-.modulo-quiz h3{margin:0;font-size:20px}
-.modulo-quiz p{margin:4px 0 0;font-size:13px;opacity:.9}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f1f5f9;color:#0f172a;padding:0 0 80px 0}
+.header{background:linear-gradient(135deg,#0f172a,#1e40af);color:#fff;padding:20px 16px 16px;border-radius:0 0 24px 24px}
+.header h2{margin:0;font-size:22px}
+.header p{margin:4px 0 0;color:#cbd5e1;font-size:13px}
+.stats{display:flex;gap:8px;margin-top:14px}
+.stat{flex:1;background:rgba(255,255,255,.15);border-radius:12px;padding:10px;text-align:center;font-size:13px}
+.stat b{display:block;font-size:16px}
+.xpbar{height:10px;background:rgba(255,255,255,.25);border-radius:10px;margin-top:12px;overflow:hidden}
+.xpbar div{height:100%;background:#22c55e;width:0%}
+.card{background:#fff;border-radius:16px;padding:16px;margin:14px 16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+select,input{width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;margin:6px 0;font-size:16px;background:#fff}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#22c55e;color:#fff;font-weight:bold;font-size:16px;cursor:pointer;margin-top:8px}
+button.sec{background:#0f172a}
+button.blue{background:#2563eb}
+button.orange{background:#f59e0b;color:#000}
+button.purple{background:#7c3aed}
+.opt{background:#f1f5f9;padding:12px;border-radius:10px;margin:8px 0;cursor:pointer;border:1px solid #e2e8f0}
+.opt.certo{background:#22c55e;color:#fff}
+.opt.errado{background:#ef4444;color:#fff}
+.badge{display:inline-block;background:#fef3c7;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;margin:4px}
+.hide{display:none}
+.progress{height:10px;background:#e2e8f0;border-radius:10px;overflow:hidden}
+.bar{height:100%;background:#22c55e;width:0%}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #e2e8f0;padding:8px 0}
+.nav div{flex:1;text-align:center;font-size:12px;cursor:pointer;color:#64748b}
+.nav div.ativo{color:#2563eb;font-weight:bold}
+.top{display:flex;justify-content:space-between}
 </style>
 </head>
 <body>
-<div class="top">
-<h1>👋 Olá, André Pombal! 👋</h1>
-<p>Take care of your brain • Brain Angola</p>
-<div class="stats"><div class="stat">🔥 5 dias</div><div class="stat">⭐ 120</div><div class="stat">🏆 Nível 3</div></div>
-<div class="xpbar"><div></div></div>
-<p style="font-size:12px;margin-top:6px">650 / 1000 XP para o próximo nível</p>
-<button class="btn-adm" onclick="mostrarTela('tela-admin-login')">🔐 ADM</button>
+
+<div class="header">
+<h2>Olá, <span id="nomeUser">Visitante</span>! 👋</h2>
+<p>Pronto para mais um desafio hoje?</p>
+<div class="stats">
+<div class="stat">🔥<b id="streak">0 dias</b>Streak</div>
+<div class="stat">⭐<b id="estrelas">0</b>Estrelas</div>
+<div class="stat">🏆<b id="nivel">L1</b><span id="nivelNome">Iniciante</span></div>
+</div>
+<div class="xpbar"><div id="xpBar"></div></div>
+<p style="font-size:12px;margin-top:6px">XP <span id="xpTxt">0 / 1200</span> para o próximo nível</p>
+<p id="statusFirebase" style="font-size:12px;color:#fbbf24">A ligar ao Firebase...</p>
 </div>
 
-<div id="tela-home" class="tela active">
-<div class="card"><h3>⚡ Continuar de onde parou</h3><p>Biologia - 12ª Classe - Sistema Nervoso</p><button class="btn-primary" onclick="entrarQuiz()">Continuar Quiz →</button></div>
-<h3 style="margin:18px 0 0">📱 Módulos do Brain Angola</h3>
-<div class="modulo-quiz" onclick="entrarQuiz()"><h3>🧬 Quiz</h3><p>MED • MESCTI • Currículo Oficial de Angola<br>Ministério &gt; Ciclo &gt; Curso &gt; Classe &gt; Disciplina</p><p style="margin-top:10px;font-weight:800">▶️ Entrar no Quiz</p></div>
-<div class="grid">
-<div class="mini"><div class="ic">🧮</div><h3>Matemática</h3><p>Em breve</p></div>
-<div class="mini"><div class="ic">📖</div><h3>Língua Portuguesa</h3><p>Em breve</p></div>
+<div id="telaHome">
+<div class="card">
+<h3>Continuar de onde parou</h3>
+<p id="contTitulo">Ainda não jogaste nenhuma disciplina.</p>
+<p><small id="contSub">Escolhe uma disciplina em Praticar para começar.</small></p>
+<button class="blue" onclick="irPara('praticar')">Começar a Praticar →</button>
 </div>
+<div class="card">
+<h3>Praticar Hoje</h3>
+<button class="blue" onclick="quizRapido('BIOMED / MINSA')">🧬 BIOMED / MINSA - 25 perguntas</button>
+<button onclick="quizRapido('Matemática')">🔢 Matemática - 25 perguntas</button>
+<button class="purple" onclick="quizRapido('Língua Portuguesa')">📖 Língua Portuguesa - 25 perguntas</button>
 </div>
-
-<div id="tela-ministerio" class="tela">
-<button class="btn-voltar" onclick="mostrarTela('tela-home')">⬅ Brain Angola</button>
-<h2>🧬 Quiz - Escolhe o Ministério</h2>
-<p style="color:#64748b">Ministério &gt; Ciclo &gt; Curso &gt; Classe &gt; Disciplina</p>
-<div class="grid">
-<div class="mini" onclick="escolherMinisterio('MED')"><div class="ic">📚</div><h3>MED</h3><p>Ministério da Educação<br>Primário, I Ciclo, II Ciclo Geral e Técnico</p></div>
-<div class="mini" onclick="escolherMinisterio('MESCTI')"><div class="ic">🎓</div><h3>MESCTI</h3><p>Ensino Superior<br>Ciências e Tecnologias</p></div>
-</div>
+<div class="card"><h3>🏆 Conquistas</h3><div id="conquistas">Ainda sem conquistas. Joga para ganhar!</div></div>
 </div>
 
-<div id="tela-curso" class="tela">
-<button class="btn-voltar" onclick="mostrarTela('tela-ministerio')">⬅ Voltar</button>
-<h2 id="titulo-curso">Escolhe o Ciclo / Curso</h2>
-<div id="lista-cursos" class="grid"></div>
-</div>
-
-<div id="tela-classe" class="tela">
-<button class="btn-voltar" onclick="mostrarTela('tela-curso')">⬅ Voltar</button>
-<h2 id="titulo-classe">Escolhe a Classe / Ano</h2>
-<div id="lista-classes" class="grid"></div>
-</div>
-
-<div id="tela-disciplina" class="tela">
-<button class="btn-voltar" onclick="mostrarTela('tela-classe')">⬅ Voltar</button>
-<h2 id="titulo-disciplina">Escolhe a Disciplina</h2>
-<div id="lista-disciplinas" class="grid"></div>
-</div>
-
-<div id="tela-jogar" class="tela">
-<button class="btn-voltar" onclick="mostrarTela('tela-disciplina')">⬅ Voltar</button>
-<h2 id="titulo-jogar">Vamos Jogar!</h2>
-<p id="resumo-escolha" style="color:#64748b"></p>
-<div id="pontos">Pontos: 0 | Pergunta 1</div>
-<button class="btn-primary" onclick="comecarJogo()">▶️ COMEÇAR QUIZ</button>
-<div id="area-perguntas"></div>
-</div>
-
-<div id="tela-admin-login" class="tela">
-<button class="btn-voltar" onclick="mostrarTela('tela-home')">⬅ Voltar</button>
-<h2>🔐 Área ADM - Brain Angola</h2>
-<input id="senha-adm" type="password" placeholder="Senha ADM">
-<button class="btn-blue" onclick="entrarADM()">Entrar</button>
-<p style="font-size:12px;color:#999;text-align:center">Senha inicial: admin123</p>
-</div>
-
-<div id="tela-admin" class="tela">
-<button class="btn-voltar" onclick="mostrarTela('tela-home')">⬅ Sair do ADM</button>
-<h2>🛠️ Painel ADM - Brain Angola</h2>
+<div id="telaPraticar" class="hide">
+<div class="card">
+<h3>📚 Bio Quiz - Escolhe a Área</h3>
 <label>Ministério</label>
-<select id="adm-ministerio" onchange="admAtualizarCursos()"><option value="MED">MED</option><option value="MESCTI">MESCTI</option></select>
-<label>Ciclo / Curso</label><select id="adm-curso" onchange="admAtualizarClasses()"></select>
-<label>Classe / Ano</label><select id="adm-classe" onchange="admAtualizarDisciplinas()"></select>
-<label>Disciplina</label><select id="adm-disciplina"></select>
-<label>Pergunta</label><textarea id="adm-pergunta" placeholder="Ex: Qual é a função dos glóbulos vermelhos?"></textarea>
-<label>Opção A</label><input id="adm-op1" placeholder="Opção A">
-<label>Opção B</label><input id="adm-op2" placeholder="Opção B">
-<label>Opção C</label><input id="adm-op3" placeholder="Opção C">
-<label>Opção D</label><input id="adm-op4" placeholder="Opção D">
-<label>Qual é a correta?</label>
-<select id="adm-correta"><option value="0">Opção A</option><option value="1">Opção B</option><option value="2">Opção C</option><option value="3">Opção D</option></select>
-<button class="btn-primary" onclick="salvarPergunta()">💾 SALVAR PERGUNTA</button>
-<p id="adm-msg" style="text-align:center;font-weight:bold"></p>
-<h3>📋 Perguntas guardadas</h3>
-<button class="btn-voltar" onclick="listarPerguntasADM()">🔄 Ver perguntas desta disciplina</button>
-<div id="lista-adm"></div>
+<select id="ministerio" onchange="atualizarCursos()">
+<option value="MED">MED - Ensino Geral</option>
+<option value="MESCTI">MESCTI - Ensino Superior</option>
+</select>
+<label>Curso / Ciclo</label><select id="curso"></select>
+<label>Classe / Ano</label><select id="classe"></select>
+<label>Disciplina</label><select id="disciplina"></select>
+<button onclick="comecarQuiz()">▶ COMEÇAR QUIZ - 25 PERGUNTAS</button>
+<button class="sec" onclick="mostrarADM()">🔐 ADM - Adicionar Pergunta</button>
+<p id="status" style="color:#d97706;font-size:13px"></p>
+</div>
+<div class="card">
+<h3>Acesso Rápido</h3>
+<button class="blue" onclick="quizRapido('BIOMED / MINSA')">🧬 BIOMED / MINSA</button>
+<button onclick="quizRapido('Matemática')">🔢 Matemática</button>
+<button class="purple" onclick="quizRapido('Língua Portuguesa')">📖 Língua Portuguesa</button>
+<button class="orange" onclick="quizRapido('Estudo do Meio')">🌍 Estudo do Meio</button>
+</div>
 </div>
 
-<div class="bottom">
-<div class="ativo" onclick="mostrarTela('tela-home')"><span class="ic2">🏠</span>Home</div>
-<div onclick="entrarQuiz()"><span class="ic2">🎯</span>Praticar</div>
-<div><span class="ic2">⚡</span>Desafios</div>
-<div><span class="ic2">🏆</span>Ranking</div>
-<div><span class="ic2">👤</span>Perfil</div>
+<div id="telaQuiz" class="card hide">
+<div class="top"><span id="contador">Pergunta 1 de 25</span><span>⭐ <span id="pontosQuiz">0</span></span></div>
+<div class="progress"><div id="barra" class="bar"></div></div>
+<h3 id="txtPergunta" style="margin-top:16px"></h3>
+<div id="opcoes"></div>
+<button class="sec" onclick="voltarHome()">⬅ Sair</button>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<div id="telaFim" class="card hide">
+<h2>🎉 Parabéns!</h2>
+<h1 id="resultado"></h1>
+<p id="mensagem"></p>
+<div id="badges"></div>
+<button onclick="voltarHome()">Jogar Outra Vez</button>
+</div>
+
+<div id="telaDesafios" class="hide">
+<div class="card"><h3>⚡ Desafios</h3><button onclick="quizRapido('BIOMED / MINSA')">Jogar Desafio Diário</button><button class="orange" onclick="quizRapido('Matemática')">Jogar Desafio Semanal</button></div>
+</div>
+
+<div id="telaRanking" class="hide">
+<div class="card"><h3>🏆 Ranking Real</h3><div id="listaRanking">A carregar ranking...</div><button class="sec" onclick="carregarRanking()">Atualizar Ranking</button></div>
+</div>
+
+<div id="telaPerfil" class="hide">
+<div class="card"><h3>👤 Perfil</h3><p><b id="perfilNome">Visitante</b></p><p>Estrelas: <span id="perfilEstrelas">0</span></p><p>XP: <span id="perfilXP">0</span></p><p>Acertadas: <span id="perfilAcertos">0</span></p><input id="inputNome" placeholder="Escreve o teu nome para o Ranking"><button onclick="salvarNome()">Guardar Nome</button><button class="sec" onclick="mostrarADM()">🔐 ADM</button></div>
+</div>
+
+<div id="telaADM" class="card hide">
+<h3>🔐 ADM - Nova Pergunta</h3>
+<input id="admPergunta" placeholder="Pergunta">
+<input id="admA" placeholder="Opção A"><input id="admB" placeholder="Opção B">
+<input id="admC" placeholder="Opção C"><input id="admD" placeholder="Opção D">
+<label>Correta</label><select id="admCorreta"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+<button onclick="salvarPergunta()">💾 SALVAR NO FIREBASE</button>
+<button class="sec" onclick="voltarHome()">Voltar</button><p id="admMsg"></p>
+</div>
+
+<div class="nav">
+<div id="navHome" class="ativo" onclick="irPara('home')">🏠<br>Home</div>
+<div id="navPraticar" onclick="irPara('praticar')">📚<br>Praticar</div>
+<div id="navDesafios" onclick="irPara('desafios')">⚡<br>Desafios</div>
+<div id="navRanking" onclick="irPara('ranking')">🏆<br>Ranking</div>
+<div id="navPerfil" onclick="irPara('perfil')">👤<br>Perfil</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script>
+// === A TUA CONFIG - COLADA AQUI DENTRO DO INDEX ===
 const firebaseConfig = {
   apiKey: "AIzaSyA8zU1BwBfRuxBHxbOydUvh_q4EQR1wNes",
   authDomain: "bio-quiz-2022.firebaseapp.com",
   projectId: "bio-quiz-2022",
   storageBucket: "bio-quiz-2022.firebasestorage.app",
   messagingSenderId: "194047107483",
-  appId: "1:194047107483:web:6604e6e81ba95a7b74413e"
+  appId: "1:194047107483:web:6604e6e81ba95a7b74413e",
+  measurementId: "G-W8WF98HRJC"
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
+
 const CURRICULO = {
   "MED": {
     "Primário - 1ª à 6ª Classe": {
-      "1ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica","Língua de Angola"],
-      "2ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica","Língua de Angola"],
-      "3ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica","Língua de Angola"],
-      "4ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica","Língua de Angola"],
-      "5ª Classe": ["Língua Portuguesa","Matemática","Ciências da Natureza","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica","Língua de Angola"],
-      "6ª Classe": ["Língua Portuguesa","Matemática","Ciências da Natureza","Educação Manual e Plástica","Educação Musical","Educação Física","Educação Moral e Cívica","Língua de Angola"]
+      "1ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio"],
+      "2ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio"],
+      "3ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio"],
+      "4ª Classe": ["Língua Portuguesa","Matemática","Estudo do Meio"],
+      "5ª Classe": ["Língua Portuguesa","Matemática","Ciências da Natureza"],
+      "6ª Classe": ["Língua Portuguesa","Matemática","Ciências da Natureza"]
     },
     "I Ciclo - 7ª, 8ª, 9ª Classe": {
-      "7ª Classe": ["Língua Portuguesa","Língua Inglesa","Língua Francesa","Matemática","Biologia","Física","Química","Geografia","História","Educação Visual e Plástica","Educação Laboral","Educação Física","Educação Moral e Cívica"],
-      "8ª Classe": ["Língua Portuguesa","Língua Inglesa","Língua Francesa","Matemática","Biologia","Física","Química","Geografia","História","Educação Visual e Plástica","Educação Laboral","Educação Física","Educação Moral e Cívica"],
-      "9ª Classe": ["Língua Portuguesa","Língua Inglesa","Língua Francesa","Matemática","Biologia","Física","Química","Geografia","História","Educação Visual e Plástica","Educação Laboral","Educação Física","Educação Moral e Cívica"]
-    },
-    "II Ciclo Geral - Ciências Físicas e Biológicas": {
-      "10ª Classe": ["Língua Portuguesa","Língua Inglesa","Língua Francesa","Matemática","Física","Química","Biologia","Geografia","História","Informática","Educação Física"],
-      "11ª Classe": ["Língua Portuguesa","Língua Inglesa","Matemática","Física","Química","Biologia","Geografia","História","Filosofia","Geometria Descritiva","Sociologia","Psicologia","Educação Física"],
-      "12ª Classe": ["Língua Portuguesa","Língua Inglesa","Matemática","Física","Química","Biologia","Geografia","História","Filosofia","Geometria Descritiva","Sociologia","Psicologia","Educação Física"]
-    },
-    "II Ciclo Geral - Económico-Jurídicas": {
-      "10ª Classe": ["Língua Portuguesa","Língua Inglesa","Língua Francesa","Matemática","Introdução à Economia","Introdução ao Direito","História","Geografia Económica","Informática","Educação Física"],
-      "11ª Classe": ["Língua Portuguesa","Língua Inglesa","Matemática","Economia","Direito","História","Geografia","Filosofia","Sociologia","Psicologia","Educação Física"],
-      "12ª Classe": ["Língua Portuguesa","Língua Inglesa","Matemática","Economia","Direito","História","Geografia","Filosofia","Desenvolvimento Económico e Social","Sociologia","Psicologia","Antropologia"]
-    },
-    "II Ciclo Geral - Ciências Humanas": {
-      "10ª Classe": ["Língua Portuguesa","Língua Inglesa","Língua Francesa","Matemática","História","Geografia","Filosofia","Informática","Educação Física"],
-      "11ª Classe": ["Língua Portuguesa","Literatura Angolana","História","Geografia","Filosofia","Sociologia","Psicologia","Antropologia","Educação Física"],
-      "12ª Classe": ["Língua Portuguesa","Literatura Universal","História","Geografia","Filosofia","Sociologia","Psicologia","Antropologia","Educação Física"]
-    },
-    "II Ciclo Geral - Artes Visuais": {
-      "10ª Classe": ["Língua Portuguesa","História das Artes","Teoria do Design","Desenho","Geometria Descritiva","Educação Física"],
-      "11ª Classe": ["Língua Portuguesa","História das Artes","Pintura","Escultura","Desenho","Geometria Descritiva","Técnicas de Expressão Artística"],
-      "12ª Classe": ["Língua Portuguesa","História das Artes","Pintura","Escultura","Desenho","Geometria Descritiva","Técnicas de Expressão Artística"]
+      "7ª Classe": ["Língua Portuguesa","Matemática","Biologia","Física","Química","História","Geografia"],
+      "8ª Classe": ["Língua Portuguesa","Matemática","Biologia","Física","Química","História","Geografia"],
+      "9ª Classe": ["Língua Portuguesa","Matemática","Biologia","Física","Química","História","Geografia"]
     },
     "Técnico - Análises Clínicas": {
-      "10ª Classe": ["Língua Portuguesa","Língua Inglesa","Matemática","Física","Química","Biologia","Anatomia e Fisiologia Humana","Hematologia I","Bioquímica Clínica I","Microbiologia I","FAI","Educação Física","Empreendedorismo"],
-      "11ª Classe": ["Hematologia II","Bioquímica Clínica II","Microbiologia II","Parasitologia","Imunologia","Farmacologia","Epidemiologia e Estatística","Psicologia Geral","Ética e Deontologia","Informática"],
-      "12ª Classe": ["Hematologia III","Urinálise","Coprologia","Imunohematologia","Química Clínica","Microbiologia Clínica","Citologia","IEC","Projecto Tecnológico"],
-      "13ª Classe": ["Estágio Profissional","Projecto Tecnológico","Empreendedorismo","Legislação Laboratorial"]
-    },
-    "Técnico - Enfermagem": {
-      "10ª Classe": ["Língua Portuguesa","Matemática","Biologia","Anatomia","Fisiologia","Farmacologia","Psicologia Geral","FAI","Educação Física"],
-      "11ª Classe": ["Enfermagem Geral","Saúde da Mulher","Saúde da Criança","Nutrição","Saúde Mental","Ética e Deontologia","Microbiologia"],
-      "12ª Classe": ["Saúde do Adulto","Saúde do Idoso","Enfermagem Comunitária","Enfermagem Cirúrgica","Administração em Enfermagem","Projecto"],
-      "13ª Classe": ["Estágio Profissional","Projecto Tecnológico","Empreendedorismo"]
-    },
-    "Técnico - Farmácia": {
-      "10ª Classe": ["Língua Portuguesa","Matemática","Química","Biologia","Anatomia","Farmacologia I","Botânica","FAI"],
-      "11ª Classe": ["Farmacologia II","Química Farmacêutica","Tecnologia Farmacêutica","Microbiologia","Legislação Farmacêutica"],
-      "12ª Classe": ["Farmacologia Clínica","Gestão Farmacêutica","Toxicologia","Projecto","Informática"],
+      "10ª Classe": ["Hematologia I","Bioquímica Clínica I","Microbiologia I","Anatomia"],
+      "11ª Classe": ["Hematologia II","Parasitologia","Imunologia","Microbiologia II"],
+      "12ª Classe": ["Urinálise","Coprologia","Imunohematologia","Química Clínica"],
       "13ª Classe": ["Estágio Profissional","Projecto Tecnológico"]
     },
-    "Técnico - Informática": {
-      "10ª Classe": ["Língua Portuguesa","Matemática","Física","Técnicas e Linguagens de Programação","Arquitectura de Computadores","FAI","Educação Física"],
-      "11ª Classe": ["Redes de Computadores","Base de Dados","Programação","Sistemas de Exploração","Informática de Gestão"],
-      "12ª Classe": ["Sistemas de Informação","Programação Web","Manutenção de Computadores","Projecto"],
-      "13ª Classe": ["Estágio","Projecto Tecnológico","Empreendedorismo"]
-    },
-    "Técnico - Contabilidade e Gestão": {
-      "10ª Classe": ["Língua Portuguesa","Matemática","Introdução à Economia","Contabilidade Geral","Informática de Gestão","FAI"],
-      "11ª Classe": ["Contabilidade Financeira","Fiscalidade","Direito Comercial","Noções de Direito","Gestão"],
-      "12ª Classe": ["Auditoria","Gestão Financeira","Contabilidade Analítica","Empreendedorismo","Projecto"],
-      "13ª Classe": ["Estágio","Projecto Tecnológico"]
-    },
-    "Técnico - Electricidade / Electrónica": {
-      "10ª Classe": ["Língua Portuguesa","Matemática","Física","Electrotecnia","Desenho Técnico","FAI"],
-      "11ª Classe": ["Electrónica Analógica","Electrónica Digital","Automação","Química","Informática"],
-      "12ª Classe": ["Instrumentação","Telecomunicações","Instalações Eléctricas","Práticas Oficinais","Projecto"],
-      "13ª Classe": ["Estágio","Projecto Tecnológico"]
-    },
-    "Técnico - Construção Civil": {
-      "10ª Classe": ["Língua Portuguesa","Matemática","Física","Desenho Técnico","Materiais de Construção","FAI"],
-      "11ª Classe": ["Topografia","Mecânica dos Solos","Construção","Resistência de Materiais"],
-      "12ª Classe": ["Orçamentação","Projecto de Construção","Hidráulica","Projecto"],
-      "13ª Classe": ["Estágio","Projecto Tecnológico"]
-    },
-    "Técnico - Agronomia": {
-      "10ª Classe": ["Língua Portuguesa","Matemática","Biologia","Química Agrícola","Solos","Produção Vegetal"],
-      "11ª Classe": ["Produção Animal","Irrigação","Protecção Vegetal","Mecanização Agrícola"],
-      "12ª Classe": ["Gestão Agrícola","Extensão Rural","Projecto","Empreendedorismo"],
-      "13ª Classe": ["Estágio","Projecto Tecnológico"]
-    },
-    "Magistério - Formação de Professores": {
-      "10ª Classe": ["Língua Portuguesa","Matemática","Psicologia","Pedagogia","Didáctica","Ciências da Natureza","Expressão Musical","Expressão Plástica"],
-      "11ª Classe": ["Didáctica da Língua Portuguesa","Didáctica da Matemática","Didáctica das Ciências","Psicologia da Aprendizagem","Expressão Motora"],
-      "12ª Classe": ["Prática Pedagógica","Didáctica Integrada","Avaliação das Aprendizagens","Expressão Dramática"],
-      "13ª Classe": ["Estágio Pedagógico","Projecto","Seminário"]
+    "Técnico - Enfermagem": {
+      "10ª Classe": ["Anatomia","Fisiologia","Farmacologia"],
+      "11ª Classe": ["Enfermagem Geral","Saúde da Mulher","Saúde da Criança"],
+      "12ª Classe": ["Saúde do Adulto","Enfermagem Comunitária"]
     }
   },
   "MESCTI": {
-    "Medicina": {
-      "1º Ano": ["Anatomia I","Bioquímica I","Fisiologia I","Biologia Celular e Molecular","Histologia e Embriologia","Bioestatística","Metodologia da Investigação","Língua Portuguesa","Inglês","Sociologia"],
-      "2º Ano": ["Anatomia II","Bioquímica II","Fisiologia II","Farmacologia I","Microbiologia","Parasitologia","Imunologia","Patologia","Genética Humana"],
-      "3º Ano": ["Semiologia","Farmacologia II","Epidemiologia","Saúde Pública","Nutrição","Psicologia Médica"],
-      "4º Ano": ["Clínica Médica","Cirurgia","Pediatria","Ginecologia e Obstetrícia","Ortopedia"],
-      "5º Ano": ["Medicina Interna","Cirurgia Avançada","Pediatria Avançada","Saúde Comunitária","Estágio Clínico"],
-      "6º Ano": ["Internato","Estágio Supervisionado","Monografia"]
+    "Análises Clínicas Superior": {
+      "1º Ano": ["Anatomia I","Hematologia I","Bioquímica I","Microbiologia I"],
+      "2º Ano": ["Hematologia II","Parasitologia","Imunologia","Imunohematologia"],
+      "3º Ano": ["Urinálise","Coprologia","Bacteriologia Clínica","Virologia"],
+      "4º Ano": ["Estágio Supervisionado","Monografia","Gestão Laboratorial"]
     },
     "Enfermagem Superior": {
-      "1º Ano": ["Anatomia I","Biologia Celular e Molecular I","Bioestatística e Informática I","Epidemiologia I","Metodologia da Investigação","Língua Portuguesa","Sociologia Geral","Demografia","Psicologia"],
-      "2º Ano": ["Anatomia II","Biologia Celular II","Bioestatística II","Epidemiologia II","Inglês","Bioética","Microbiologia","História e Legislação"],
-      "3º Ano": ["Bioquímica I","Fisiologia I","Histologia e Embriologia I","Farmacologia I","Imunologia","Neuroanatomia","Genética Humana","Semiologia","Semiotécnica I"],
-      "4º Ano": ["Bioquímica II","Fisiologia II","Histologia II","Farmacologia II","Parasitologia","Processos Patológicos","Nutrição","Semiotécnica II"],
-      "5º Ano": ["Enfermagem Saúde da Criança","Enfermagem Saúde da Mulher","Enfermagem Saúde do Adulto","Enfermagem Saúde Mental","Didáctica Aplicada","Saúde Ambiental","Enfermagem Doenças Transmissíveis"],
-      "6º Ano": ["Enfermagem Centro Cirúrgico","Enfermagem Saúde do Idoso","Meios de Diagnóstico","Enfermagem Psiquiátrica","Enfermagem UTI","Exercício da Enfermagem"],
-      "7º Ano": ["Estágio Supervisionado","Monografia"],
-      "8º Ano": ["Estágio Supervisionado","Monografia"]
+      "1º Ano": ["Anatomia I","Bioestatística","Psicologia"],
+      "2º Ano": ["Microbiologia","Farmacologia I","Bioética"],
+      "3º Ano": ["Semiologia","Nutrição","Farmacologia II"]
     },
-    "Análises Clínicas Superior": {
-      "1º Ano": ["Anatomia I","Fisiologia I","Bioquímica I","Biologia Celular e Molecular","Hematologia I","Microbiologia I","Bioestatística","Metodologia da Investigação","Língua Portuguesa","Inglês"],
-      "2º Ano": ["Hematologia II","Bioquímica II","Química Clínica","Microbiologia II","Parasitologia","Imunologia","Imunohematologia","Fisiologia II","Genética Humana","Epidemiologia","Farmacologia"],
-      "3º Ano": ["Urinálise","Coprologia","Hematologia Avançada","Citologia","Bacteriologia Clínica","Virologia","Micologia","Controlo de Qualidade","Estágio I","Gestão Laboratorial"],
-      "4º Ano": ["Estágio Supervisionado","Monografia","Biossegurança","Gestão da Qualidade"]
-    },
-    "Farmácia Superior": {
-      "1º Ano": ["Química Geral","Biologia Celular","Anatomia","Bioquímica","Matemática","Física"],
-      "2º Ano": ["Farmacologia I","Química Farmacêutica","Microbiologia","Fisiologia","Botânica Farmacêutica"],
-      "3º Ano": ["Tecnologia Farmacêutica","Farmacologia Clínica","Toxicologia","Farmacognosia","Estágio"],
-      "4º Ano": ["Estágio Supervisionado","Monografia","Gestão Farmacêutica"]
-    },
-    "Direito": {
-      "1º Ano": ["Introdução ao Direito","Direito Civil I","Direito Constitucional I","História do Direito","Língua Portuguesa","Filosofia do Direito"],
-      "2º Ano": ["Direito Penal I","Direito Comercial","Direito Administrativo","Direito do Trabalho","Direito Civil II"],
-      "3º Ano": ["Direito Fiscal","Direito Internacional","Direito da Família","Direito Penal II","Direito Processual"],
-      "4º Ano": ["Direito Constitucional II","Prática Jurídica","Estágio","Monografia"]
-    },
-    "Economia / Gestão": {
-      "1º Ano": ["Economia I","Contabilidade I","Gestão I","Matemática I","Língua Portuguesa","Informática"],
-      "2º Ano": ["Marketing","Finanças","Gestão de Recursos Humanos","Estatística","Contabilidade II","Direito Comercial"],
-      "3º Ano": ["Auditoria","Gestão Estratégica","Empreendedorismo","Economia II","Projecto"],
-      "4º Ano": ["Estágio","Monografia","Gestão Financeira Avançada"]
-    },
-    "Engenharia Informática": {
-      "1º Ano": ["Matemática I","Física I","Programação I","Arquitectura de Computadores","Lógica","Inglês"],
-      "2º Ano": ["Base de Dados","Redes de Computadores","Programação II","Sistemas Operativos","Matemática II"],
-      "3º Ano": ["Inteligência Artificial","Engenharia de Software","Segurança Informática","Sistemas Distribuídos"],
-      "4º Ano": ["Projecto Final","Estágio","Empreendedorismo"]
-    },
-    "Engenharia Civil": {
-      "1º Ano": ["Matemática I","Física I","Desenho Técnico","Geologia","Química"],
-      "2º Ano": ["Resistência de Materiais","Mecânica dos Solos","Topografia","Hidráulica"],
-      "3º Ano": ["Estruturas","Gestão de Obras","Betão Armado","Vias de Comunicação"],
-      "4º Ano": ["Projecto Final","Estágio","Gestão de Projectos"]
-    },
-    "Biologia": {
-      "1º Ano": ["Biologia Celular","Botânica","Zoologia","Química","Matemática","Física"],
-      "2º Ano": ["Genética","Ecologia","Microbiologia","Bioquímica","Fisiologia"],
-      "3º Ano": ["Biologia Molecular","Fisiologia Vegetal","Evolução","Biotecnologia"],
-      "4º Ano": ["Estágio","Monografia","Biologia da Conservação"]
+    "Medicina": {
+      "1º Ano": ["Anatomia I","Bioquímica I","Fisiologia I"],
+      "2º Ano": ["Farmacologia I","Microbiologia","Patologia"],
+      "3º Ano": ["Semiologia","Epidemiologia","Saúde Pública"]
     }
   }
 };
-let sel = {ministerio:"",curso:"",classe:"",disciplina:""};
-let pontos = 0; let perguntasAtuais = []; let indice = 0;
-function mostrarTela(id){ document.querySelectorAll('.tela').forEach(function(t){ t.classList.remove('active'); }); document.getElementById(id).classList.add('active'); }
-function entrarQuiz(){ mostrarTela('tela-ministerio'); }
-function escolherMinisterio(min){ sel.ministerio=min; document.getElementById('titulo-curso').innerText=min+" - Escolhe o Ciclo / Curso"; var div=document.getElementById('lista-cursos'); div.innerHTML=""; Object.keys(CURRICULO[min]).forEach(function(c){ div.innerHTML+='<div class="mini" onclick="escolherCurso(\''+c+'\')"><h3>'+c+'</h3><p>Clica para ver classes</p></div>'; }); mostrarTela('tela-curso'); }
-function escolherCurso(c){ sel.curso=c; document.getElementById('titulo-classe').innerText=c+" - Escolhe a Classe"; var div=document.getElementById('lista-classes'); div.innerHTML=""; Object.keys(CURRICULO[sel.ministerio][c]).forEach(function(cl){ div.innerHTML+='<div class="mini" onclick="escolherClasse(\''+cl+'\')"><h3>'+cl+'</h3><p>Ver disciplinas</p></div>'; }); mostrarTela('tela-classe'); }
-function escolherClasse(cl){ sel.classe=cl; document.getElementById('titulo-disciplina').innerText=sel.curso+" - "+cl; var div=document.getElementById('lista-disciplinas'); div.innerHTML=""; CURRICULO[sel.ministerio][sel.curso][cl].forEach(function(d){ div.innerHTML+='<div class="mini" onclick="escolherDisciplina(\''+d+'\')"><h3>'+d+'</h3><p>'+cl+'</p></div>'; }); mostrarTela('tela-disciplina'); }
-function escolherDisciplina(d){ sel.disciplina=d; document.getElementById('resumo-escolha').innerText=sel.ministerio+" > "+sel.curso+" > "+sel.classe+" > "+d; document.getElementById('titulo-jogar').innerText=d+" - "+sel.classe; document.getElementById('area-perguntas').innerHTML=""; mostrarTela('tela-jogar'); }
-async function comecarJogo(){ document.getElementById('area-perguntas').innerHTML="<p>A carregar perguntas...</p>"; try{ var snap=await db.collection("perguntas").where("disciplina","==",sel.disciplina).where("classe","==",sel.classe).limit(10).get(); perguntasAtuais=[]; snap.forEach(function(doc){ perguntasAtuais.push(doc.data()); }); if(perguntasAtuais.length===0){ perguntasAtuais=[{pergunta:"Pergunta de exemplo de "+sel.disciplina+" - "+sel.classe,opcoes:["Opção A","Opção B","Opção C","Opção D"],correta:0}]; } pontos=0; indice=0; mostrarPergunta(); }catch(e){ document.getElementById('area-perguntas').innerHTML="<p>Erro a carregar. Verifica o Firebase.</p>"; } }
-function mostrarPergunta(){ var p=perguntasAtuais[indice]; document.getElementById('pontos').innerText="Pontos: "+pontos+" | Pergunta "+(indice+1)+" de "+perguntasAtuais.length; var html='<div class="pergunta"><h3>'+p.pergunta+'</h3>'; p.opcoes.forEach(function(op,i){ html+='<button class="opcao" onclick="responder('+i+',this)">'+op+'</button>'; }); html+='</div>'; document.getElementById('area-perguntas').innerHTML=html; }
-function responder(i,btn){ var p=perguntasAtuais[indice]; if(i===p.correta){ pontos+=10; btn.classList.add('certa'); } else { btn.classList.add('errada'); } setTimeout(function(){ indice++; if(indice<perguntasAtuais.length){ mostrarPergunta(); } else { document.getElementById('area-perguntas').innerHTML='<div class="pergunta"><h2>🎉 Fim! Pontos: '+pontos+'</h2><p>'+sel.ministerio+' > '+sel.curso+' > '+sel.classe+' > '+sel.disciplina+'</p><button class="btn-primary" onclick="comecarJogo()">🔁 Jogar Novamente</button></div>'; } },800); }
-var SENHA_ADM="admin123";
-function entrarADM(){ var s=document.getElementById('senha-adm').value; if(s===SENHA_ADM){ admAtualizarCursos(); mostrarTela('tela-admin'); } else { alert("Senha errada!"); } }
-function admAtualizarCursos(){ var min=document.getElementById('adm-ministerio').value; var selC=document.getElementById('adm-curso'); selC.innerHTML=""; Object.keys(CURRICULO[min]).forEach(function(c){ selC.innerHTML+='<option value="'+c+'">'+c+'</option>'; }); admAtualizarClasses(); }
-function admAtualizarClasses(){ var min=document.getElementById('adm-ministerio').value; var cur=document.getElementById('adm-curso').value; var selCl=document.getElementById('adm-classe'); selCl.innerHTML=""; if(!CURRICULO[min]||!CURRICULO[min][cur]) return; Object.keys(CURRICULO[min][cur]).forEach(function(cl){ selCl.innerHTML+='<option value="'+cl+'">'+cl+'</option>'; }); admAtualizarDisciplinas(); }
-function admAtualizarDisciplinas(){ var min=document.getElementById('adm-ministerio').value; var cur=document.getElementById('adm-curso').value; var cl=document.getElementById('adm-classe').value; var selD=document.getElementById('adm-disciplina'); selD.innerHTML=""; if(!CURRICULO[min]||!CURRICULO[min][cur]||!CURRICULO[min][cur][cl]) return; CURRICULO[min][cur][cl].forEach(function(d){ selD.innerHTML+='<option value="'+d+'">'+d+'</option>'; }); }
-async function salvarPergunta(){ var dados={ministerio:document.getElementById('adm-ministerio').value,curso:document.getElementById('adm-curso').value,classe:document.getElementById('adm-classe').value,disciplina:document.getElementById('adm-disciplina').value,pergunta:document.getElementById('adm-pergunta').value.trim(),opcoes:[document.getElementById('adm-op1').value.trim(),document.getElementById('adm-op2').value.trim(),document.getElementById('adm-op3').value.trim(),document.getElementById('adm-op4').value.trim()],correta:parseInt(document.getElementById('adm-correta').value),criadoEm:new Date()}; if(!dados.pergunta||!dados.opcoes[0]||!dados.opcoes[1]){ alert("Preenche a pergunta e pelo menos 2 opções!"); return; } try{ await db.collection("perguntas").add(dados); document.getElementById('adm-msg').innerText="✅ Pergunta salva! "+dados.disciplina+" - "+dados.classe; document.getElementById('adm-pergunta').value=""; document.getElementById('adm-op1').value=""; document.getElementById('adm-op2').value=""; document.getElementById('adm-op3').value=""; document.getElementById('adm-op4').value=""; listarPerguntasADM(); }catch(e){ alert("Erro ao salvar: "+e.message); } }
-async function listarPerguntasADM(){ var cl=document.getElementById('adm-classe').value; var disc=document.getElementById('adm-disciplina').value; var div=document.getElementById('lista-adm'); div.innerHTML="A carregar..."; var snap=await db.collection("perguntas").where("disciplina","==",disc).where("classe","==",cl).get(); div.innerHTML=""; if(snap.empty){ div.innerHTML="<p>Nenhuma pergunta ainda nesta disciplina.</p>"; return; } snap.forEach(function(doc){ var p=doc.data(); div.innerHTML+='<div class="pergunta"><b>'+p.pergunta+'</b><br><small>'+p.disciplina+' - '+p.classe+'</small><br><button class="btn-voltar" onclick="apagarPergunta(\''+doc.id+'\')">🗑️ Apagar</button></div>'; }); }
-async function apagarPergunta(id){ if(!confirm("Apagar esta pergunta?")) return; await db.collection("perguntas").doc(id).delete(); listarPerguntasADM(); }
+
+let XP=0, estrelas=0, totalAcertos=0;
+let perguntas=[], indice=0, acertos=0, disciplinaAtual="", classeAtual="", ministerioAtual="";
+let userId = localStorage.getItem("brain_user_id") || "user_" + Math.random().toString(36).substr(2,9);
+localStorage.setItem("brain_user_id", userId);
+
+function irPara(tela){
+  ["Home","Praticar","Desafios","Ranking","Perfil"].forEach(t=>{
+    document.getElementById("tela"+t).classList.add("hide");
+    document.getElementById("nav"+t).classList.remove("ativo");
+  });
+  let nome = tela.charAt(0).toUpperCase()+tela.slice(1);
+  document.getElementById("tela"+nome).classList.remove("hide");
+  document.getElementById("nav"+nome).classList.add("ativo");
+  if(tela==="ranking") carregarRanking();
+}
+function voltarHome(){ ["telaQuiz","telaFim","telaADM"].forEach(id=>document.getElementById(id).classList.add("hide")); irPara('home'); }
+function atualizarHeader(){
+  document.getElementById("estrelas").innerText=estrelas;
+  document.getElementById("xpTxt").innerText=XP+" / 1200";
+  document.getElementById("xpBar").style.width=Math.min(XP/1200*100,100)+"%";
+  document.getElementById("perfilEstrelas").innerText=estrelas;
+  document.getElementById("perfilXP").innerText=XP;
+  document.getElementById("perfilAcertos").innerText=totalAcertos;
+  document.getElementById("conquistas").innerHTML = totalAcertos>0 ? `🔥 ${totalAcertos} acertadas • ⭐ ${estrelas} estrelas` : "Ainda sem conquistas. Joga para ganhar!";
+  if(XP>=1200){ document.getElementById("nivel").innerText="L3"; document.getElementById("nivelNome").innerText="Brain Master"; }
+  else if(XP>=300){ document.getElementById("nivel").innerText="L2"; document.getElementById("nivelNome").innerText="Math Explorer"; }
+}
+async function carregarPerfil(){
+  try{
+    const doc = await db.collection("usuarios").doc(userId).get();
+    if(doc.exists){
+      const u = doc.data();
+      XP = u.xp || 0; estrelas = u.estrelas || 0; totalAcertos = u.acertos || 0;
+      document.getElementById("nomeUser").innerText = u.nome || "Visitante";
+      document.getElementById("perfilNome").innerText = u.nome || "Visitante";
+      document.getElementById("statusFirebase").innerText = "✅ Ligado ao Firebase: " + (u.nome || "Visitante");
+    } else {
+      document.getElementById("statusFirebase").innerText = "✅ Ligado ao Firebase - Novo jogador";
+    }
+    atualizarHeader();
+  }catch(e){ document.getElementById("statusFirebase").innerText = "❌ Erro Firebase: " + e.message; }
+}
+async function salvarNome(){
+  const nome = document.getElementById("inputNome").value;
+  if(!nome) return;
+  await db.collection("usuarios").doc(userId).set({nome, xp:XP, estrelas, acertos:totalAcertos}, {merge:true});
+  document.getElementById("nomeUser").innerText=nome;
+  document.getElementById("perfilNome").innerText=nome;
+  alert("Nome guardado!");
+}
+async function guardarProgresso(){
+  await db.collection("usuarios").doc(userId).set({xp:XP, estrelas, acertos:totalAcertos}, {merge:true});
+}
+async function carregarRanking(){
+  const div = document.getElementById("listaRanking");
+  div.innerHTML="A carregar...";
+  try{
+    const snap = await db.collection("usuarios").orderBy("estrelas","desc").limit(10).get();
+    if(snap.empty){ div.innerHTML="Ainda não há jogadores. Sê o primeiro!"; return; }
+    let html=""; let pos=1;
+    snap.forEach(d=>{ const u=d.data(); html+=`<p>${pos}. ${u.nome||"Visitante"} - ${u.estrelas||0} ⭐ - XP ${u.xp||0}</p>`; pos++; });
+    div.innerHTML=html;
+  }catch(e){ div.innerHTML="Erro: "+e.message; }
+}
+function atualizarCursos(){
+  const min=document.getElementById("ministerio").value;
+  const sel=document.getElementById("curso"); sel.innerHTML="";
+  Object.keys(CURRICULO[min]).forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;sel.appendChild(o)});
+  atualizarClasses(); sel.onchange=atualizarClasses;
+}
+function atualizarClasses(){
+  const min=document.getElementById("ministerio").value, cur=document.getElementById("curso").value;
+  const sel=document.getElementById("classe"); sel.innerHTML="";
+  Object.keys(CURRICULO[min][cur]).forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;sel.appendChild(o)});
+  atualizarDisciplinas(); sel.onchange=atualizarDisciplinas;
+}
+function atualizarDisciplinas(){
+  const min=document.getElementById("ministerio").value, cur=document.getElementById("curso").value, cla=document.getElementById("classe").value;
+  const sel=document.getElementById("disciplina"); sel.innerHTML="";
+  CURRICULO[min][cur][cla].forEach(d=>{let o=document.createElement("option");o.value=d;o.textContent=d;sel.appendChild(o)});
+}
+atualizarCursos(); carregarPerfil(); atualizarHeader();
+async function comecarQuiz(){
+  ministerioAtual=document.getElementById("ministerio").value;
+  classeAtual=document.getElementById("classe").value;
+  disciplinaAtual=document.getElementById("disciplina").value;
+  await carregarDoFirebase({ministerio:ministerioAtual, classe:classeAtual, disciplina:disciplinaAtual});
+}
+async function quizRapido(disciplina){
+  disciplinaAtual=disciplina; classeAtual=""; ministerioAtual="";
+  document.getElementById("contTitulo").innerText=disciplina;
+  await carregarDoFirebase({disciplina:disciplina});
+}
+async function carregarDoFirebase(filtro){
+  document.getElementById("status").innerText="A carregar...";
+  try{
+    let q=db.collection("perguntas");
+    if(filtro.ministerio) q=q.where("ministerio","==",filtro.ministerio);
+    if(filtro.classe) q=q.where("classe","==",filtro.classe);
+    q=q.where("disciplina","==",filtro.disciplina).limit(25);
+    const snap=await q.get(); perguntas=[]; snap.forEach(d=>perguntas.push(d.data()));
+    if(perguntas.length===0){ document.getElementById("status").innerText="⚠️ Ainda não há perguntas para "+filtro.disciplina+". Adiciona no ADM."; return; }
+    indice=0; acertos=0;
+    ["telaHome","telaPraticar","telaDesafios","telaRanking","telaPerfil"].forEach(id=>document.getElementById(id).classList.add("hide"));
+    document.getElementById("telaQuiz").classList.remove("hide");
+    document.getElementById("status").innerText="";
+    mostrarPergunta();
+  }catch(e){ document.getElementById("status").innerText="Erro Firebase: "+e.message; }
+}
+function mostrarPergunta(){
+  const p=perguntas[indice];
+  document.getElementById("contador").innerText=`Pergunta ${indice+1} de ${perguntas.length}`;
+  document.getElementById("pontosQuiz").innerText=acertos;
+  document.getElementById("barra").style.width=(indice/perguntas.length*100)+"%";
+  document.getElementById("txtPergunta").innerText=p.pergunta;
+  const div=document.getElementById("opcoes"); div.innerHTML="";
+  p.opcoes.forEach((op,i)=>{let d=document.createElement("div");d.className="opt";d.innerText=op;d.onclick=()=>responder(i,d);div.appendChild(d)});
+}
+function responder(escolha, el){
+  const p=perguntas[indice];
+  document.querySelectorAll(".opt").forEach(o=>o.style.pointerEvents="none");
+  if(escolha===p.correta){ el.classList.add("certo"); acertos++; XP+=10; estrelas+=1; totalAcertos++; atualizarHeader(); guardarProgresso(); }
+  else{ el.classList.add("errado"); document.querySelectorAll(".opt")[p.correta].classList.add("certo"); }
+  document.getElementById("contTitulo").innerText=disciplinaAtual;
+  document.getElementById("contSub").innerText=p.pergunta;
+  setTimeout(()=>{ indice++; if(indice<perguntas.length) mostrarPergunta(); else terminar(); },800);
+}
+function terminar(){
+  document.getElementById("telaQuiz").classList.add("hide");
+  document.getElementById("telaFim").classList.remove("hide");
+  document.getElementById("resultado").innerText=`${acertos}/${perguntas.length}`;
+  document.getElementById("mensagem").innerText=acertos>=perguntas.length*0.8?"És um Genius! 🧠":acertos>=perguntas.length*0.5?"Muito bem, continua!":"Estuda mais um pouco, vais conseguir!";
+  let b=""; if(acertos>=20) b+=`<span class="badge">🏆 Mestre</span>`; if(acertos>=15) b+=`<span class="badge">⭐ Estrela</span>`; if(acertos>=10) b+=`<span class="badge">🔥 Em Chamas</span>`;
+  document.getElementById("badges").innerHTML=b;
+}
+function mostrarADM(){
+  const s=prompt("Senha ADM:"); if(s!=="admin123"){ alert("Senha errada"); return; }
+  ["telaHome","telaPraticar","telaQuiz","telaFim"].forEach(id=>document.getElementById(id).classList.add("hide"));
+  document.getElementById("telaADM").classList.remove("hide");
+}
+async function salvarPergunta(){
+  const ministerio=document.getElementById("ministerio").value, curso=document.getElementById("curso").value, classe=document.getElementById("classe").value, disciplina=document.getElementById("disciplina").value;
+  const pergunta=document.getElementById("admPergunta").value;
+  const opcoes=[document.getElementById("admA").value,document.getElementById("admB").value,document.getElementById("admC").value,document.getElementById("admD").value];
+  const correta=parseInt(document.getElementById("admCorreta").value);
+  if(!pergunta||opcoes.some(o=>!o)){ document.getElementById("admMsg").innerText="Preenche tudo!"; return; }
+  await db.collection("perguntas").add({ministerio,curso,classe,disciplina,pergunta,opcoes,correta});
+  document.getElementById("admMsg").innerText="✅ Salva no Firebase!";
+  document.getElementById("admPergunta").value="";
+}
 </script>
 </body>
 </html>
