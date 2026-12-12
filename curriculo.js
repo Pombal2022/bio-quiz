@@ -193,3 +193,98 @@ const CURRICULO = {
 }
 };
   
+"MESCTI": {
+"Ciências da Saúde": {
+"Medicina": {
+"1º Ano": ["Anatomia I","Bioquímica I","Histologia","Fisiologia","Biologia Celular","Embriologia","Genética","Inglês","Informática","Ética Médica","Saúde Pública","Psicologia Médica","Educação Física"],
+"2º Ano": ["Anatomia II","Farmacologia I","Patologia","Microbiologia","Parasitologia","Imunologia","Semiologia","Psicologia Médica","Bioquímica II","Fisiopatologia","Epidemiologia","Ética Médica"],
+"3º Ano": ["Semiologia","Clínica Médica","Pediatria","Cirurgia Geral","Ginecologia e Obstetrícia","Farmacologia II","Medicina Interna","Saúde Comunitária","Ortopedia","Dermatologia","Oftalmologia","Otorrinolaringologia"],
+"4º Ano": ["Clínica Cirúrgica","Ginecologia e Obstetrícia","Pediatria Avançada","Ortopedia","Oftalmologia","Otorrinolaringologia","Estágio Hospitalar","Saúde Pública","Medicina Legal","Anestesiologia","Radiologia","Urologia"],
+"5º Ano": ["Estágio Hospitalar","Internato Médico","Clínica Médica Avançada","Cirurgia Avançada","Medicina de Urgência","Oncologia","Cardiologia","Neurologia","Psiquiatria","Trabalho de Fim de Curso"],
+"6º Ano": ["Internato Rotativo","Medicina Interna","Cirurgia","Pediatria","Ginecologia e Obstetrícia","Medicina Familiar","Defesa do Trabalho de Fim de Curso"]
+},
+"Enfermagem": {
+"1º Ano": ["Anatomia","Fisiologia","Fundamentos de Enfermagem","Bioquímica","Microbiologia","Inglês","Informática","Ética e Deontologia","Saúde Pública","Psicologia","Histologia"],
+"2º Ano": ["Enfermagem Médico-Cirúrgica","Farmacologia","Patologia","Nutrição","Psicologia","Saúde Materno-Infantil","Anatomia","Epidemiologia"],
+"3º Ano": ["Saúde Materno-Infantil","Saúde Comunitária","Pediatria","Saúde Mental","Enfermagem de Urgência","Gestão em Enfermagem","Obstetrícia","Geriatria"],
+"4º Ano": ["Estágio Profissional","Enfermagem Comunitária","Investigação em Enfermagem","Gestão em Saúde","Trabalho de Fim de Curso","Defesa do Trabalho de Fim de Curso"]
+},
+"Análises Clínicas e Saúde Pública": {
+"1º Ano": ["Anatomia","Bioquímica","Hematologia I","Biologia Celular","Química","Inglês","Informática","Ética Profissional","Fisiologia","Histologia"],
+"2º Ano": ["Microbiologia","Parasitologia","Imunologia","Bioquímica Clínica","Hematologia II","Patologia","Bacteriologia","Virologia"],
+"3º Ano": ["Bioquímica Clínica","Hematologia II","Bacteriologia","Virologia","Citologia","Hemoterapia","Saúde Pública","Controlo de Qualidade","Urinálise","Coprologia"],
+"4º Ano": ["Estágio Profissional","Controlo de Qualidade","Gestão de Laboratório","Biossegurança","Trabalho de Fim de Curso","Defesa do Trabalho de Fim de Curso"]
+},
+"Farmácia": {
+"1º Ano": ["Anatomia","Química Geral","Biologia","Bioquímica","Botânica Farmacêutica","Inglês","Informática","Fisiologia","Ética Farmacêutica"],
+"2º Ano": ["Farmacologia I","Química Farmacêutica","Farmacognosia","Microbiologia","Fisiologia","Bioquímica","Patologia"],
+"3º Ano": ["Farmacologia II","Tecnologia Farmacêutica","Farmácia Clínica","Toxicologia","Saúde Pública","Farmacoterapia","Gestão Farmacêutica"],
+"4º Ano": ["Estágio Profissional","Gestão Farmacêutica","Atenção Farmacêutica","Trabalho de Fim de Curso","Defesa do Trabalho de Fim de Curso"]
+},
+"Fisioterapia": {
+"1º Ano": ["Anatomia","Fisiologia","Biomecânica","Biologia","Inglês","Informática","Ética Profissional","Histologia","Psicologia"],
+"2º Ano": ["Cinesioterapia","Massoterapia","Electroterapia","Patologia","Avaliação Funcional","Termoterapia","Hidroterapia"],
+"3º Ano": ["Fisioterapia Respiratória","Fisioterapia Neurológica","Fisioterapia Ortopédica","Fisioterapia Pediátrica","Fisioterapia Geriátrica","Reabilitação"],
+"4º Ano": ["Estágio Profissional","Reabilitação","Fisioterapia Desportiva","Investigação","Trabalho de Fim de Curso","Defesa do Trabalho de Fim de Curso"]
+},
+"Nutrição e Dietética": {
+"1º Ano": ["Anatomia","Bioquímica","Química dos Alimentos","Nutrição Básica","Biologia","Inglês","Informática","Fisiologia"],
+"2º Ano": ["Dietética I","Bromatologia","Microbiologia dos Alimentos","Fisiologia","Bioquímica","Nutrição Clínica"],
+"3º Ano": ["Dietética II","Nutrição Clínica","Nutrição Comunitária","Higiene Alimentar","Avaliação Nutricional","Tecnologia dos Alimentos"],
+"4º Ano": ["Estágio Profissional","Educação Alimentar","Trabalho de Fim de Curso","Defesa do Trabalho de Fim de Curso"]
+}
+},
+"Ciências Exatas e Engenharias": {
+"Engenharia Informática": {
+"1º Ano": ["Matemática I","Programação I","Arquitetura de Computadores","Física","Inglês","Lógica","Ética","Álgebra Linear"],
+"2º Ano": ["Base de Dados","Redes de Computadores","Programação II","Sistemas Operativos","Estrutura de Dados","Matemática II","Engenharia de Software"],
+"3º Ano": ["Engenharia de Software","Inteligência Artificial","Segurança Informática","Desenvolvimento Web","Gestão de Projetos","Programação Mobile","Computação em Nuvem"],
+"4º Ano": ["Projeto Final","Estágio Profissional","Empreendedorismo","Trabalho de Fim de Curso","Defesa do Trabalho de Fim de Curso"]
+},
+"Engenharia Civil": {
+"1º Ano": ["Matemática I","Física I","Química","Desenho Técnico","Geologia","Inglês","Informática","Álgebra Linear"],
+"2º Ano": ["Resistência dos Materiais","Topografia","Hidráulica","Materiais de Construção","Mecânica dos Solos","Estruturas"],
+"3º Ano": ["Estruturas","Geotecnia","Hidrologia","Gestão de Obras","Betão Armado","Vias de Comunicação"],
+"4º Ano": ["Projeto Final","Estágio Profissional","Gestão de Obras","Trabalho de Fim de Curso","Defesa do Trabalho de Fim de Curso"]
+},
+"Engenharia Electrotécnica": {
+"1º Ano": ["Matemática I","Física I","Electrotecnia","Desenho Técnico","Inglês","Informática","Química"],
+"2º Ano": ["Máquinas Elétricas","Eletrónica","Instalações Elétricas","Automação","Circuitos Elétricos","Sinais e Sistemas"],
+"3º Ano": ["Energias Renováveis","Sistemas de Potência","Controlo","Telecomunicações","Eletrónica de Potência","Redes Elétricas"],
+"4º Ano": ["Projeto Final","Estágio Profissional","Gestão de Energia","Trabalho de Fim de Curso","Defesa do Trabalho de Fim de Curso"]
+},
+"Engenharia Mecânica": {
+"1º Ano": ["Matemática I","Física I","Desenho Técnico","Química","Inglês","Informática","Materiais"],
+"2º Ano": ["Mecânica Geral","Termodinâmica","Resistência dos Materiais","Máquinas Térmicas","Desenho Mecânico"],
+"3º Ano": ["Manutenção Mecânica","Hidráulica e Pneumática","Automação","Mecânica dos Fluidos","Projeto Mecânico"],
+"4º Ano": ["Projeto Final","Estágio Profissional","Trabalho de Fim de Curso","Defesa do Trabalho de Fim de Curso"]
+}
+},
+"Ciências Sociais e Humanas": {
+"Direito": {
+"1º Ano": ["Introdução ao Direito","História do Direito","Filosofia do Direito","Língua Portuguesa","Inglês","Sociologia","Ciência Política"],
+"2º Ano": ["Direito Civil","Direito Penal","Direito Constitucional","Direito Administrativo","Direito Processual","Economia"],
+"3º Ano": ["Direito Comercial","Direito do Trabalho","Direito Processual","Direito Fiscal","Direito Internacional","Direito da Família"],
+"4º Ano": ["Estágio Profissional","Prática Jurídica","Direito Ambiental","Trabalho de Fim de Curso","Defesa do Trabalho de Fim de Curso"]
+},
+"Gestão de Empresas": {
+"1º Ano": ["Matemática","Economia","Contabilidade Geral","Inglês","Informática","Gestão","Direito Comercial","Psicologia Organizacional"],
+"2º Ano": ["Contabilidade Financeira","Marketing","Gestão de Recursos Humanos","Direito Comercial","Estatística","Finanças"],
+"3º Ano": ["Gestão Financeira","Auditoria","Empreendedorismo","Gestão Estratégica","Gestão de Projetos","Comportamento Organizacional"],
+"4º Ano": ["Estágio Profissional","Projeto Empresarial","Gestão Internacional","Trabalho de Fim de Curso","Defesa do Trabalho de Fim de Curso"]
+},
+"Psicologia": {
+"1º Ano": ["Introdução à Psicologia","Biologia","Sociologia","Filosofia","Inglês","Estatística","Antropologia"],
+"2º Ano": ["Psicologia do Desenvolvimento","Psicologia Social","Psicopatologia","Métodos de Investigação","Psicologia Cognitiva","Neuropsicologia"],
+"3º Ano": ["Psicologia Clínica","Psicologia Educacional","Psicologia Organizacional","Avaliação Psicológica","Psicoterapia","Psicologia da Saúde"],
+"4º Ano": ["Estágio Profissional","Investigação","Trabalho de Fim de Curso","Defesa do Trabalho de Fim de Curso"]
+},
+"Contabilidade e Finanças": {
+"1º Ano": ["Matemática","Economia","Contabilidade Geral","Inglês","Informática","Direito","Gestão"],
+"2º Ano": ["Contabilidade Financeira","Fiscalidade","Auditoria","Estatística","Finanças"],
+"3º Ano": ["Contabilidade Analítica","Gestão Financeira","Auditoria Avançada","Fiscalidade Avançada","Gestão de Riscos"],
+"4º Ano": ["Estágio Profissional","Projeto Final","Trabalho de Fim de Curso","Defesa do Trabalho de Fim de Curso"]
+}
+}
+}
+};
