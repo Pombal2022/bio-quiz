@@ -1,7 +1,7 @@
-/* melhorias.js - carregar DEPOIS do script principal do index.html. Não altera design nem Firebase. */
+/* melhorias.js - carregar DEPOIS do script principal do index.html. N\u00e3o altera design nem Firebase. */
 (function () {
   if (window.__melhoriasOk) return;
-  /* Espera até 5 s pelo CURRICULO (evita o alerta quando o melhorias.js corre antes do curriculo.js) */
+  /* Espera at\u00e9 5 s pelo CURRICULO (evita o alerta quando o melhorias.js corre antes do curriculo.js) */
   function iniciar(n) {
     if (typeof CURRICULO === "undefined") {
       if (n < 20) {
@@ -11,7 +11,7 @@
         return;
       }
       alert(
-        "Não foi possível carregar o curriculo.js. Confirma que está na mesma pasta do index.html e actualiza a página (limpa a cache)."
+        "N\u00e3o foi poss\u00edvel carregar o curriculo.js. Confirma que est\u00e1 na mesma pasta do index.html e actualiza a p\u00e1gina (limpa a cache)."
       );
       return;
     }
@@ -20,47 +20,47 @@
     corpo();
   }
   function corpo() {
-    /* 1. Corrigir estrutura: Técnico Profissional e II Ciclo Geral estavam um nível abaixo do esperado */
+    /* 1. Corrigir estrutura: T\u00e9cnico Profissional e II Ciclo Geral estavam um n\u00edvel abaixo do esperado */
     const M = CURRICULO.MED,
-      II = M["II Ciclo do Ensino Secundário"];
-    if (II && II["Ensino Técnico Médio Profissional"]) {
-      M["Ensino Técnico Médio Profissional"] =
-        II["Ensino Técnico Médio Profissional"];
-      M["II Ciclo do Ensino Secundário"] = II["II Ciclo - Ensino Geral"];
+      II = M["II Ciclo do Ensino Secund\u00e1rio"];
+    if (II && II["Ensino T\u00e9cnico M\u00e9dio Profissional"]) {
+      M["Ensino T\u00e9cnico M\u00e9dio Profissional"] =
+        II["Ensino T\u00e9cnico M\u00e9dio Profissional"];
+      M["II Ciclo do Ensino Secund\u00e1rio"] = II["II Ciclo - Ensino Geral"];
     }
 
-    /* 2. Novos cursos técnicos (MED) */
+    /* 2. Novos cursos t\u00e9cnicos (MED) */
     const B = {
-      "10ª Classe": [
-        "Língua Portuguesa",
-        "Matemática",
-        "Inglês",
-        "Educação Física",
-        "Informática",
+      "10\u00aa Classe": [
+        "L\u00edngua Portuguesa",
+        "Matem\u00e1tica",
+        "Ingl\u00eas",
+        "Educa\u00e7\u00e3o F\u00edsica",
+        "Inform\u00e1tica",
         "Empreendedorismo",
       ],
-      "11ª Classe": [
-        "Língua Portuguesa",
-        "Matemática",
-        "Inglês",
-        "Educação Física",
+      "11\u00aa Classe": [
+        "L\u00edngua Portuguesa",
+        "Matem\u00e1tica",
+        "Ingl\u00eas",
+        "Educa\u00e7\u00e3o F\u00edsica",
         "Filosofia",
         "Empreendedorismo",
       ],
-      "12ª Classe": [
-        "Língua Portuguesa",
-        "Inglês",
-        "Educação Física",
+      "12\u00aa Classe": [
+        "L\u00edngua Portuguesa",
+        "Ingl\u00eas",
+        "Educa\u00e7\u00e3o F\u00edsica",
         "Filosofia",
         "Empreendedorismo",
       ],
-      "13ª Classe": [
-        "Estágio Profissional",
-        "Ética Profissional",
+      "13\u00aa Classe": [
+        "Est\u00e1gio Profissional",
+        "\u00c9tica Profissional",
         "Empreendedorismo",
       ],
     };
-    const T = M["Ensino Técnico Médio Profissional"];
+    const T = M["Ensino T\u00e9cnico M\u00e9dio Profissional"];
     const tec = (n, a, b, c, d) => {
       const o = {},
         k = Object.keys(B);
@@ -68,279 +68,351 @@
       T[n] = o;
     };
     tec(
-      "Técnico de Agropecuária",
-      ["Botânica", "Química", "Biologia", "Desenho Técnico"],
+      "T\u00e9cnico de Agropecu\u00e1ria",
+      ["Bot\u00e2nica", "Qu\u00edmica", "Biologia", "Desenho T\u00e9cnico"],
       ["Agricultura Geral", "Solos", "Zootecnia", "Topografia"],
       [
         "Fruticultura",
         "Horticultura",
         "Sanidade Animal",
-        "Mecanização Agrícola",
+        "Mecaniza\u00e7\u00e3o Agr\u00edcola",
       ],
-      ["Projecto Agropecuário", "Gestão de Explorações"]
+      ["Projecto Agropecu\u00e1rio", "Gest\u00e3o de Explora\u00e7\u00f5es"]
     );
     tec(
-      "Técnico de Construção Civil",
-      ["Física", "Desenho Técnico", "Materiais de Construção", "Topografia"],
+      "T\u00e9cnico de Constru\u00e7\u00e3o Civil",
       [
-        "Resistência dos Materiais",
-        "Construção I",
-        "Estabilidade",
-        "Desenho de Construção Civil",
+        "F\u00edsica",
+        "Desenho T\u00e9cnico",
+        "Materiais de Constru\u00e7\u00e3o",
+        "Topografia",
       ],
-      ["Construção II", "Betão Armado", "Instalações Prediais", "Orçamentos"],
-      ["Projecto de Construção", "Fiscalização de Obras"]
+      [
+        "Resist\u00eancia dos Materiais",
+        "Constru\u00e7\u00e3o I",
+        "Estabilidade",
+        "Desenho de Constru\u00e7\u00e3o Civil",
+      ],
+      [
+        "Constru\u00e7\u00e3o II",
+        "Bet\u00e3o Armado",
+        "Instala\u00e7\u00f5es Prediais",
+        "Or\u00e7amentos",
+      ],
+      ["Projecto de Constru\u00e7\u00e3o", "Fiscaliza\u00e7\u00e3o de Obras"]
     );
     tec(
-      "Técnico de Hotelaria e Turismo",
+      "T\u00e9cnico de Hotelaria e Turismo",
       [
         "Geografia",
-        "Francês",
-        "Técnicas de Restauração",
-        "Introdução ao Turismo",
+        "Franc\u00eas",
+        "T\u00e9cnicas de Restaura\u00e7\u00e3o",
+        "Introdu\u00e7\u00e3o ao Turismo",
       ],
-      ["Gestão Hoteleira", "Cozinha", "Alojamento", "Geografia Turística"],
       [
-        "Serviço de Mesa e Bar",
-        "Marketing Turístico",
-        "Agências de Viagens",
-        "Animação Turística",
+        "Gest\u00e3o Hoteleira",
+        "Cozinha",
+        "Alojamento",
+        "Geografia Tur\u00edstica",
       ],
-      ["Projecto Turístico", "Gestão de Alojamentos"]
+      [
+        "Servi\u00e7o de Mesa e Bar",
+        "Marketing Tur\u00edstico",
+        "Ag\u00eancias de Viagens",
+        "Anima\u00e7\u00e3o Tur\u00edstica",
+      ],
+      ["Projecto Tur\u00edstico", "Gest\u00e3o de Alojamentos"]
     );
     tec(
-      "Técnico de Formação de Professores",
-      ["Psicologia", "Pedagogia", "História", "Geografia"],
+      "T\u00e9cnico de Forma\u00e7\u00e3o de Professores",
+      ["Psicologia", "Pedagogia", "Hist\u00f3ria", "Geografia"],
       [
-        "Didáctica Geral",
-        "Psicologia da Educação",
-        "Metodologia de Língua Portuguesa",
-        "Metodologia de Matemática",
+        "Did\u00e1ctica Geral",
+        "Psicologia da Educa\u00e7\u00e3o",
+        "Metodologia de L\u00edngua Portuguesa",
+        "Metodologia de Matem\u00e1tica",
       ],
       [
-        "Metodologia das Ciências",
-        "Organização Escolar",
-        "Avaliação da Aprendizagem",
-        "Prática Pedagógica I",
+        "Metodologia das Ci\u00eancias",
+        "Organiza\u00e7\u00e3o Escolar",
+        "Avalia\u00e7\u00e3o da Aprendizagem",
+        "Pr\u00e1tica Pedag\u00f3gica I",
       ],
-      ["Prática Pedagógica II", "Educação Inclusiva"]
+      ["Pr\u00e1tica Pedag\u00f3gica II", "Educa\u00e7\u00e3o Inclusiva"]
     );
     tec(
-      "Técnico de Electrónica e Telecomunicações",
-      ["Física", "Electrotecnia", "Desenho Técnico", "Electrónica Básica"],
+      "T\u00e9cnico de Electr\u00f3nica e Telecomunica\u00e7\u00f5es",
       [
-        "Electrónica Analógica",
-        "Electrónica Digital",
-        "Medidas Eléctricas",
-        "Telecomunicações I",
+        "F\u00edsica",
+        "Electrotecnia",
+        "Desenho T\u00e9cnico",
+        "Electr\u00f3nica B\u00e1sica",
       ],
-      ["Microprocessadores", "Telecomunicações II", "Redes", "Antenas"],
-      ["Projecto Electrónico", "Manutenção de Equipamentos"]
+      [
+        "Electr\u00f3nica Anal\u00f3gica",
+        "Electr\u00f3nica Digital",
+        "Medidas El\u00e9ctricas",
+        "Telecomunica\u00e7\u00f5es I",
+      ],
+      [
+        "Microprocessadores",
+        "Telecomunica\u00e7\u00f5es II",
+        "Redes",
+        "Antenas",
+      ],
+      ["Projecto Electr\u00f3nico", "Manuten\u00e7\u00e3o de Equipamentos"]
     );
     tec(
-      "Técnico de Geologia e Minas",
-      ["Física", "Química", "Geologia Geral", "Desenho Técnico"],
+      "T\u00e9cnico de Geologia e Minas",
+      ["F\u00edsica", "Qu\u00edmica", "Geologia Geral", "Desenho T\u00e9cnico"],
       ["Mineralogia", "Petrografia", "Topografia", "Geologia Estrutural"],
       [
-        "Prospecção Geológica",
+        "Prospec\u00e7\u00e3o Geol\u00f3gica",
         "Lavra de Minas",
         "Hidrogeologia",
         "Cartografia",
       ],
-      ["Projecto Geológico", "Segurança Mineira"]
+      ["Projecto Geol\u00f3gico", "Seguran\u00e7a Mineira"]
     );
     tec(
-      "Técnico de Secretariado e Administração",
-      ["Economia", "Direito", "Dactilografia", "Francês"],
+      "T\u00e9cnico de Secretariado e Administra\u00e7\u00e3o",
+      ["Economia", "Direito", "Dactilografia", "Franc\u00eas"],
       [
-        "Técnicas de Secretariado",
+        "T\u00e9cnicas de Secretariado",
         "Contabilidade",
-        "Comunicação Empresarial",
+        "Comunica\u00e7\u00e3o Empresarial",
         "Arquivo",
       ],
       [
-        "Gestão Administrativa",
+        "Gest\u00e3o Administrativa",
         "Direito Laboral",
-        "Relações Públicas",
-        "Informática de Gestão",
+        "Rela\u00e7\u00f5es P\u00fablicas",
+        "Inform\u00e1tica de Gest\u00e3o",
       ],
-      ["Projecto Administrativo", "Gestão de Escritório"]
+      ["Projecto Administrativo", "Gest\u00e3o de Escrit\u00f3rio"]
     );
 
     /* 3. Novos cursos do Ensino Superior (MESCTI) */
-    const F = ["Estágio Profissional", "Trabalho de Fim de Curso"];
+    const F = ["Est\u00e1gio Profissional", "Trabalho de Fim de Curso"];
     const sup = (area, n, a, b, c, d) => {
       (CURRICULO.MESCTI[area] = CURRICULO.MESCTI[area] || {})[n] = {
-        "1º Ano": a,
-        "2º Ano": b,
-        "3º Ano": c,
-        "4º Ano": d.concat(F),
+        "1\u00ba Ano": a,
+        "2\u00ba Ano": b,
+        "3\u00ba Ano": c,
+        "4\u00ba Ano": d.concat(F),
       };
     };
-    const EX = "Ciências Exatas e Engenharias",
-      AG = "Ciências Agrárias e Naturais";
+    const EX = "Ci\u00eancias Exatas e Engenharias",
+      AG = "Ci\u00eancias Agr\u00e1rias e Naturais";
     sup(
       EX,
-      "Matemática",
+      "Matem\u00e1tica",
       [
-        "Cálculo I",
-        "Álgebra Linear",
-        "Geometria Analítica",
-        "Lógica",
-        "Inglês",
+        "C\u00e1lculo I",
+        "\u00c1lgebra Linear",
+        "Geometria Anal\u00edtica",
+        "L\u00f3gica",
+        "Ingl\u00eas",
       ],
       [
-        "Cálculo II",
-        "Análise Matemática I",
-        "Álgebra",
+        "C\u00e1lculo II",
+        "An\u00e1lise Matem\u00e1tica I",
+        "\u00c1lgebra",
         "Probabilidades",
-        "Física Geral",
+        "F\u00edsica Geral",
       ],
       [
-        "Análise Matemática II",
-        "Equações Diferenciais",
-        "Estatística",
-        "Análise Numérica",
+        "An\u00e1lise Matem\u00e1tica II",
+        "Equa\u00e7\u00f5es Diferenciais",
+        "Estat\u00edstica",
+        "An\u00e1lise Num\u00e9rica",
         "Topologia",
       ],
-      ["Didáctica da Matemática", "Investigação Operacional"]
+      [
+        "Did\u00e1ctica da Matem\u00e1tica",
+        "Investiga\u00e7\u00e3o Operacional",
+      ]
     );
     sup(
       EX,
-      "Física",
-      ["Cálculo I", "Mecânica", "Álgebra Linear", "Química Geral", "Inglês"],
+      "F\u00edsica",
+      [
+        "C\u00e1lculo I",
+        "Mec\u00e2nica",
+        "\u00c1lgebra Linear",
+        "Qu\u00edmica Geral",
+        "Ingl\u00eas",
+      ],
       [
         "Electromagnetismo",
-        "Termodinâmica",
-        "Cálculo II",
-        "Óptica",
-        "Física Moderna",
+        "Termodin\u00e2mica",
+        "C\u00e1lculo II",
+        "\u00d3ptica",
+        "F\u00edsica Moderna",
       ],
       [
-        "Mecânica Quântica",
-        "Física Estatística",
-        "Física Nuclear",
-        "Métodos Matemáticos",
+        "Mec\u00e2nica Qu\u00e2ntica",
+        "F\u00edsica Estat\u00edstica",
+        "F\u00edsica Nuclear",
+        "M\u00e9todos Matem\u00e1ticos",
       ],
-      ["Física do Estado Sólido", "Astrofísica"]
+      ["F\u00edsica do Estado S\u00f3lido", "Astrof\u00edsica"]
     );
     sup(
       EX,
-      "Química",
-      ["Química Geral", "Química Inorgânica", "Cálculo I", "Física", "Inglês"],
+      "Qu\u00edmica",
       [
-        "Química Orgânica I",
-        "Química Analítica",
-        "Físico-Química I",
-        "Bioquímica",
+        "Qu\u00edmica Geral",
+        "Qu\u00edmica Inorg\u00e2nica",
+        "C\u00e1lculo I",
+        "F\u00edsica",
+        "Ingl\u00eas",
       ],
       [
-        "Química Orgânica II",
-        "Análise Instrumental",
-        "Físico-Química II",
-        "Química Ambiental",
+        "Qu\u00edmica Org\u00e2nica I",
+        "Qu\u00edmica Anal\u00edtica",
+        "F\u00edsico-Qu\u00edmica I",
+        "Bioqu\u00edmica",
       ],
-      ["Química Industrial", "Controlo de Qualidade"]
+      [
+        "Qu\u00edmica Org\u00e2nica II",
+        "An\u00e1lise Instrumental",
+        "F\u00edsico-Qu\u00edmica II",
+        "Qu\u00edmica Ambiental",
+      ],
+      ["Qu\u00edmica Industrial", "Controlo de Qualidade"]
     );
     sup(
       EX,
-      "Engenharia Química",
-      ["Cálculo I", "Química Geral", "Física I", "Desenho Técnico", "Inglês"],
+      "Engenharia Qu\u00edmica",
       [
-        "Química Orgânica",
-        "Termodinâmica",
-        "Balanços de Massa e Energia",
-        "Química Analítica",
+        "C\u00e1lculo I",
+        "Qu\u00edmica Geral",
+        "F\u00edsica I",
+        "Desenho T\u00e9cnico",
+        "Ingl\u00eas",
       ],
       [
-        "Operações Unitárias",
-        "Reactores Químicos",
-        "Fenómenos de Transporte",
+        "Qu\u00edmica Org\u00e2nica",
+        "Termodin\u00e2mica",
+        "Balan\u00e7os de Massa e Energia",
+        "Qu\u00edmica Anal\u00edtica",
+      ],
+      [
+        "Opera\u00e7\u00f5es Unit\u00e1rias",
+        "Reactores Qu\u00edmicos",
+        "Fen\u00f3menos de Transporte",
         "Processos Industriais",
       ],
-      ["Controlo de Processos", "Projecto de Fábricas"]
+      ["Controlo de Processos", "Projecto de F\u00e1bricas"]
     );
     sup(
       EX,
       "Engenharia de Minas",
-      ["Cálculo I", "Geologia Geral", "Física I", "Desenho Técnico", "Inglês"],
+      [
+        "C\u00e1lculo I",
+        "Geologia Geral",
+        "F\u00edsica I",
+        "Desenho T\u00e9cnico",
+        "Ingl\u00eas",
+      ],
       [
         "Mineralogia",
         "Topografia",
-        "Mecânica dos Solos",
-        "Resistência dos Materiais",
+        "Mec\u00e2nica dos Solos",
+        "Resist\u00eancia dos Materiais",
       ],
-      ["Lavra de Minas", "Tratamento de Minérios", "Geotecnia", "Ventilação"],
-      ["Segurança Mineira", "Projecto Mineiro"]
+      [
+        "Lavra de Minas",
+        "Tratamento de Min\u00e9rios",
+        "Geotecnia",
+        "Ventila\u00e7\u00e3o",
+      ],
+      ["Seguran\u00e7a Mineira", "Projecto Mineiro"]
     );
     sup(
       EX,
-      "Engenharia de Petróleos",
-      ["Cálculo I", "Geologia Geral", "Química Geral", "Física I", "Inglês"],
+      "Engenharia de Petr\u00f3leos",
       [
-        "Termodinâmica",
-        "Mecânica dos Fluidos",
-        "Geologia do Petróleo",
-        "Petrofísica",
+        "C\u00e1lculo I",
+        "Geologia Geral",
+        "Qu\u00edmica Geral",
+        "F\u00edsica I",
+        "Ingl\u00eas",
       ],
       [
-        "Perfuração",
-        "Engenharia de Reservatórios",
-        "Produção de Petróleo",
-        "Refinação",
+        "Termodin\u00e2mica",
+        "Mec\u00e2nica dos Fluidos",
+        "Geologia do Petr\u00f3leo",
+        "Petrof\u00edsica",
       ],
-      ["Economia do Petróleo", "Projecto de Poços"]
+      [
+        "Perfura\u00e7\u00e3o",
+        "Engenharia de Reservat\u00f3rios",
+        "Produ\u00e7\u00e3o de Petr\u00f3leo",
+        "Refina\u00e7\u00e3o",
+      ],
+      ["Economia do Petr\u00f3leo", "Projecto de Po\u00e7os"]
     );
     sup(
       EX,
-      "Engenharia de Telecomunicações",
+      "Engenharia de Telecomunica\u00e7\u00f5es",
       [
-        "Cálculo I",
-        "Física I",
-        "Programação I",
-        "Circuitos Eléctricos",
-        "Inglês",
+        "C\u00e1lculo I",
+        "F\u00edsica I",
+        "Programa\u00e7\u00e3o I",
+        "Circuitos El\u00e9ctricos",
+        "Ingl\u00eas",
       ],
       [
-        "Electrónica",
+        "Electr\u00f3nica",
         "Sinais e Sistemas",
         "Electromagnetismo",
         "Redes de Computadores",
       ],
       [
-        "Comunicações Digitais",
-        "Antenas e Propagação",
-        "Sistemas Móveis",
-        "Fibra Óptica",
+        "Comunica\u00e7\u00f5es Digitais",
+        "Antenas e Propaga\u00e7\u00e3o",
+        "Sistemas M\u00f3veis",
+        "Fibra \u00d3ptica",
       ],
-      ["Redes de Nova Geração", "Projecto de Telecomunicações"]
+      [
+        "Redes de Nova Gera\u00e7\u00e3o",
+        "Projecto de Telecomunica\u00e7\u00f5es",
+      ]
     );
     sup(
       EX,
       "Engenharia do Ambiente",
-      ["Cálculo I", "Química Geral", "Biologia", "Física", "Inglês"],
-      ["Ecologia", "Hidrologia", "Química Ambiental", "Microbiologia"],
       [
-        "Tratamento de Águas",
-        "Gestão de Resíduos",
-        "Avaliação de Impacte Ambiental",
-        "Poluição do Ar",
+        "C\u00e1lculo I",
+        "Qu\u00edmica Geral",
+        "Biologia",
+        "F\u00edsica",
+        "Ingl\u00eas",
       ],
-      ["Legislação Ambiental", "Gestão Ambiental"]
+      ["Ecologia", "Hidrologia", "Qu\u00edmica Ambiental", "Microbiologia"],
+      [
+        "Tratamento de \u00c1guas",
+        "Gest\u00e3o de Res\u00edduos",
+        "Avalia\u00e7\u00e3o de Impacte Ambiental",
+        "Polui\u00e7\u00e3o do Ar",
+      ],
+      ["Legisla\u00e7\u00e3o Ambiental", "Gest\u00e3o Ambiental"]
     );
     sup(
       EX,
       "Arquitectura",
       [
-        "Desenho Arquitectónico",
+        "Desenho Arquitect\u00f3nico",
         "Geometria Descritiva",
-        "História da Arquitectura",
-        "Matemática",
-        "Inglês",
+        "Hist\u00f3ria da Arquitectura",
+        "Matem\u00e1tica",
+        "Ingl\u00eas",
       ],
       [
         "Projecto de Arquitectura I",
-        "Materiais de Construção",
+        "Materiais de Constru\u00e7\u00e3o",
         "Topografia",
         "Estruturas",
       ],
@@ -348,38 +420,43 @@
         "Projecto de Arquitectura II",
         "Urbanismo",
         "Conforto Ambiental",
-        "Instalações",
+        "Instala\u00e7\u00f5es",
       ],
       ["Projecto de Arquitectura III", "Planeamento Urbano"]
     );
     sup(
       EX,
-      "Estatística",
+      "Estat\u00edstica",
       [
-        "Cálculo I",
-        "Álgebra Linear",
-        "Estatística Descritiva",
-        "Informática",
-        "Inglês",
+        "C\u00e1lculo I",
+        "\u00c1lgebra Linear",
+        "Estat\u00edstica Descritiva",
+        "Inform\u00e1tica",
+        "Ingl\u00eas",
       ],
-      ["Probabilidades", "Inferência Estatística", "Cálculo II", "Amostragem"],
+      [
+        "Probabilidades",
+        "Infer\u00eancia Estat\u00edstica",
+        "C\u00e1lculo II",
+        "Amostragem",
+      ],
       [
         "Modelos Lineares",
-        "Séries Temporais",
-        "Estatística Computacional",
-        "Análise Multivariada",
+        "S\u00e9ries Temporais",
+        "Estat\u00edstica Computacional",
+        "An\u00e1lise Multivariada",
       ],
-      ["Demografia", "Bioestatística"]
+      ["Demografia", "Bioestat\u00edstica"]
     );
     sup(
       EX,
-      "Ciências da Computação",
+      "Ci\u00eancias da Computa\u00e7\u00e3o",
       [
-        "Cálculo I",
-        "Programação I",
-        "Lógica",
+        "C\u00e1lculo I",
+        "Programa\u00e7\u00e3o I",
+        "L\u00f3gica",
         "Arquitectura de Computadores",
-        "Inglês",
+        "Ingl\u00eas",
       ],
       [
         "Estruturas de Dados",
@@ -389,69 +466,100 @@
       ],
       [
         "Compiladores",
-        "Inteligência Artificial",
+        "Intelig\u00eancia Artificial",
         "Redes",
         "Engenharia de Software",
       ],
-      ["Computação Gráfica", "Segurança Informática"]
+      ["Computa\u00e7\u00e3o Gr\u00e1fica", "Seguran\u00e7a Inform\u00e1tica"]
     );
     sup(
       AG,
       "Agronomia",
-      ["Botânica", "Química Geral", "Matemática", "Física", "Inglês"],
-      ["Fitotecnia", "Solos", "Genética", "Entomologia"],
-      ["Fitopatologia", "Hidráulica Agrícola", "Zootecnia", "Economia Agrária"],
-      ["Extensão Rural", "Agroindústria"]
+      [
+        "Bot\u00e2nica",
+        "Qu\u00edmica Geral",
+        "Matem\u00e1tica",
+        "F\u00edsica",
+        "Ingl\u00eas",
+      ],
+      ["Fitotecnia", "Solos", "Gen\u00e9tica", "Entomologia"],
+      [
+        "Fitopatologia",
+        "Hidr\u00e1ulica Agr\u00edcola",
+        "Zootecnia",
+        "Economia Agr\u00e1ria",
+      ],
+      ["Extens\u00e3o Rural", "Agroind\u00fastria"]
     );
     sup(
       AG,
-      "Medicina Veterinária",
+      "Medicina Veterin\u00e1ria",
       [
         "Anatomia Animal",
-        "Bioquímica",
+        "Bioqu\u00edmica",
         "Biologia Celular",
         "Histologia",
-        "Inglês",
+        "Ingl\u00eas",
       ],
-      ["Fisiologia Animal", "Genética", "Microbiologia", "Parasitologia"],
+      ["Fisiologia Animal", "Gen\u00e9tica", "Microbiologia", "Parasitologia"],
       [
-        "Patologia Veterinária",
-        "Farmacologia Veterinária",
-        "Clínica Médica",
-        "Cirurgia Veterinária",
+        "Patologia Veterin\u00e1ria",
+        "Farmacologia Veterin\u00e1ria",
+        "Cl\u00ednica M\u00e9dica",
+        "Cirurgia Veterin\u00e1ria",
       ],
-      ["Saúde Pública Veterinária", "Reprodução Animal"]
+      [
+        "Sa\u00fade P\u00fablica Veterin\u00e1ria",
+        "Reprodu\u00e7\u00e3o Animal",
+      ]
     );
     sup(
       AG,
       "Biologia",
-      ["Biologia Celular", "Química Geral", "Matemática", "Física", "Inglês"],
-      ["Botânica", "Zoologia", "Genética", "Bioquímica"],
-      ["Ecologia", "Microbiologia", "Fisiologia Vegetal", "Evolução"],
-      ["Didáctica da Biologia", "Biotecnologia"]
+      [
+        "Biologia Celular",
+        "Qu\u00edmica Geral",
+        "Matem\u00e1tica",
+        "F\u00edsica",
+        "Ingl\u00eas",
+      ],
+      ["Bot\u00e2nica", "Zoologia", "Gen\u00e9tica", "Bioqu\u00edmica"],
+      ["Ecologia", "Microbiologia", "Fisiologia Vegetal", "Evolu\u00e7\u00e3o"],
+      ["Did\u00e1ctica da Biologia", "Biotecnologia"]
     );
     sup(
       AG,
       "Geologia",
-      ["Geologia Geral", "Mineralogia", "Cálculo I", "Química Geral", "Inglês"],
+      [
+        "Geologia Geral",
+        "Mineralogia",
+        "C\u00e1lculo I",
+        "Qu\u00edmica Geral",
+        "Ingl\u00eas",
+      ],
       ["Petrologia", "Paleontologia", "Geologia Estrutural", "Topografia"],
-      ["Geologia de Angola", "Hidrogeologia", "Geofísica", "Geoquímica"],
-      ["Geologia Económica", "Cartografia Geológica"]
+      [
+        "Geologia de Angola",
+        "Hidrogeologia",
+        "Geof\u00edsica",
+        "Geoqu\u00edmica",
+      ],
+      ["Geologia Econ\u00f3mica", "Cartografia Geol\u00f3gica"]
     );
 
-    /* 4. Modo Preparatório: exames gerados a partir do próprio currículo (acompanha qualquer alteração ao curriculo.js) */
+    /* 4. Modo Preparat\u00f3rio: exames gerados a partir do pr\u00f3prio curr\u00edculo (acompanha qualquer altera\u00e7\u00e3o ao curriculo.js) */
     const NAO = [
-      "Educação Física",
-      "Educação Musical",
-      "Educação Manual e Plástica",
-      "Educação Visual e Plástica",
-      "Educação Moral e Cívica",
+      "Educa\u00e7\u00e3o F\u00edsica",
+      "Educa\u00e7\u00e3o Musical",
+      "Educa\u00e7\u00e3o Manual e Pl\u00e1stica",
+      "Educa\u00e7\u00e3o Visual e Pl\u00e1stica",
+      "Educa\u00e7\u00e3o Moral e C\u00edvica",
       "Empreendedorismo",
-      "Informática",
-      "Estágio Profissional",
+      "Inform\u00e1tica",
+      "Est\u00e1gio Profissional",
       "Trabalho de Fim de Curso",
       "Projeto Final",
-      "Ética Profissional",
+      "\u00c9tica Profissional",
     ];
     const P = [];
     const addEx = (nome, niv, cur, cla) => {
@@ -460,42 +568,51 @@
         if (l.length) P.push({ nome, min: "MED", niv, cur, cla, dis: l });
       } catch (e) {}
     };
-    Object.keys(M["Ensino Primário"]).forEach((c) =>
-      addEx("Exame Nacional - 6ª Classe", "Ensino Primário", c, "6ª Classe")
-    );
-    Object.keys(M["I Ciclo do Ensino Secundário"]).forEach((c) =>
+    Object.keys(M["Ensino Prim\u00e1rio"]).forEach((c) =>
       addEx(
-        "Exame Nacional - 9ª Classe",
-        "I Ciclo do Ensino Secundário",
+        "Exame Nacional - 6\u00aa Classe",
+        "Ensino Prim\u00e1rio",
         c,
-        "9ª Classe"
+        "6\u00aa Classe"
       )
     );
-    Object.keys(M["II Ciclo do Ensino Secundário"]).forEach((c) =>
+    Object.keys(M["I Ciclo do Ensino Secund\u00e1rio"]).forEach((c) =>
       addEx(
-        "Exame 12ª / Acesso ao Superior - " + c.replace("Ensino Geral - ", ""),
-        "II Ciclo do Ensino Secundário",
+        "Exame Nacional - 9\u00aa Classe",
+        "I Ciclo do Ensino Secund\u00e1rio",
         c,
-        "12ª Classe"
+        "9\u00aa Classe"
       )
     );
-    Object.keys(M["Ensino Técnico Médio Profissional"]).forEach((c) =>
+    Object.keys(M["II Ciclo do Ensino Secund\u00e1rio"]).forEach((c) =>
+      addEx(
+        "Exame 12\u00aa / Acesso ao Superior - " +
+          c.replace("Ensino Geral - ", ""),
+        "II Ciclo do Ensino Secund\u00e1rio",
+        c,
+        "12\u00aa Classe"
+      )
+    );
+    Object.keys(M["Ensino T\u00e9cnico M\u00e9dio Profissional"]).forEach((c) =>
       addEx(
         "Exame Final - " + c,
-        "Ensino Técnico Médio Profissional",
+        "Ensino T\u00e9cnico M\u00e9dio Profissional",
         c,
-        "12ª Classe"
+        "12\u00aa Classe"
       )
     );
-    P.push({ nome: "Concurso Público MINSA (Saúde)", dis: ["BIOMED / MINSA"] });
+    P.push({
+      nome: "Concurso P\u00fablico MINSA (Sa\u00fade)",
+      dis: ["BIOMED / MINSA"],
+    });
     window.PREPARATORIO = P;
 
-    /* 5. Cartão do Modo Preparatório (usa as classes visuais que já existem) */
+    /* 5. Cart\u00e3o do Modo Preparat\u00f3rio (usa as classes visuais que j\u00e1 existem) */
     const ref = [...document.querySelectorAll("#telaPraticar .card")].pop();
     const c = document.createElement("div");
     c.className = "card";
     c.innerHTML =
-      '<h3>🎯 Modo Preparatório</h3><label>Exame</label><select id="selExame"></select><label>Disciplina</label><select id="selPrepDisc"></select><button class="purple" onclick="comecarPrep()">🎯 COMEÇAR PREPARATÓRIO - 25 PERGUNTAS</button>';
+      '<h3>\ud83c\udfaf Modo Preparat\u00f3rio</h3><label>Exame</label><select id="selExame"></select><label>Disciplina</label><select id="selPrepDisc"></select><button class="purple" onclick="comecarPrep()">\ud83c\udfaf COME\u00c7AR PREPARAT\u00d3RIO - 25 PERGUNTAS</button>';
     ref.after(c);
     const sx = document.getElementById("selExame"),
       sd = document.getElementById("selPrepDisc");
@@ -508,7 +625,7 @@
     function prepDisc() {
       const e = P[sx.value];
       sd.innerHTML =
-        '<option value="*">📝 Simulado - todas as disciplinas</option>';
+        '<option value="*">\ud83d\udcdd Simulado - todas as disciplinas</option>';
       e.dis.forEach((d) => {
         const o = document.createElement("option");
         o.value = d;
@@ -528,7 +645,7 @@
       await carregarDoFirebase(f);
     };
 
-    /* 6. Correcções de erros */
+    /* 6. Correc\u00e7\u00f5es de erros */
     // 6a. Separadores do ADM (chamavam 'add' em vez de 'Add' e davam erro)
     const _tab = mostrarTabADM;
     mostrarTabADM = (t) => _tab(t.charAt(0).toUpperCase() + t.slice(1));
@@ -540,7 +657,7 @@
       );
       _ir(t);
     };
-    // 6c. Carregar perguntas: mensagens visíveis, perguntas aleatórias (não sempre as 25 primeiras), suporta várias disciplinas
+    // 6c. Carregar perguntas: mensagens vis\u00edveis, perguntas aleat\u00f3rias (n\u00e3o sempre as 25 primeiras), suporta v\u00e1rias disciplinas
     carregarDoFirebase = async function (f) {
       const st = document.getElementById("status"),
         ds = f.disciplinas || [f.disciplina];
@@ -590,17 +707,17 @@
       if (!ca.length) {
         say(
           navigator.onLine
-            ? "⚠️ Ainda não há perguntas para " +
+            ? "\u26a0\ufe0f Ainda n\u00e3o h\u00e1 perguntas para " +
                 ds.join(", ") +
                 ". Adiciona no ADM (3 toques no topo)."
-            : "📴 Offline e sem perguntas guardadas. Liga a net 1 vez."
+            : "\ud83d\udcf4 Offline e sem perguntas guardadas. Liga a net 1 vez."
         );
         return;
       }
-      st.innerText = "📴 A jogar offline.";
+      st.innerText = "\ud83d\udcf4 A jogar offline.";
       iniciar(ca);
     };
-    // 6d. Segurança XSS: nomes de utilizadores eram inseridos como HTML
+    // 6d. Seguran\u00e7a XSS: nomes de utilizadores eram inseridos como HTML
     const esc = (s) =>
       String(s == null ? "" : s).replace(
         /[&<>"']/g,
@@ -617,7 +734,7 @@
       const d = document.getElementById("listaRanking");
       d.innerHTML = "A carregar...";
       if (!navigator.onLine) {
-        d.innerHTML = "📴 Offline. Ranking precisa de net.";
+        d.innerHTML = "\ud83d\udcf4 Offline. Ranking precisa de net.";
         return;
       }
       try {
@@ -627,14 +744,14 @@
           .limit(10)
           .get();
         if (s.empty) {
-          d.innerHTML = "Ainda não há jogadores. Sê o primeiro!";
+          d.innerHTML = "Ainda n\u00e3o h\u00e1 jogadores. S\u00ea o primeiro!";
           return;
         }
         let h = "",
           p = 1;
         s.forEach((x) => {
           const u = x.data();
-          h += `<p>${p++}. ${esc(u.nome || "Visitante")} - ${ Number(u.estrelas) || 0 } ⭐ - XP ${Number(u.xp) || 0}</p>`;
+          h += `<p>${p++}. ${esc(u.nome || "Visitante")} - ${ Number(u.estrelas) || 0 } \u2b50 - XP ${Number(u.xp) || 0}</p>`;
         });
         d.innerHTML = h;
       } catch (e) {
@@ -645,7 +762,7 @@
       const d = document.getElementById("listaUsers");
       d.innerHTML = "A carregar...";
       if (!navigator.onLine) {
-        d.innerHTML = "📴 Offline. Precisa de net.";
+        d.innerHTML = "\ud83d\udcf4 Offline. Precisa de net.";
         return;
       }
       try {
@@ -661,7 +778,7 @@
         let h = "";
         s.forEach((x) => {
           const u = x.data();
-          h += `<div class="itemPerg"><b>${esc(u.nome || "Visitante")}</b> - ${ Number(u.estrelas) || 0 } ⭐ - XP ${ Number(u.xp) || 0 } <button class="small red" data-id="${esc( x.id )}" onclick="removerUtilizador(this.dataset.id)">Remover / Bloquear</button></div>`;
+          h += `<div class="itemPerg"><b>${esc(u.nome || "Visitante")}</b> - ${ Number(u.estrelas) || 0 } \u2b50 - XP ${ Number(u.xp) || 0 } <button class="small red" data-id="${esc( x.id )}" onclick="removerUtilizador(this.dataset.id)">Remover / Bloquear</button></div>`;
         });
         d.innerHTML = h;
       } catch (e) {
@@ -677,17 +794,17 @@
         .slice(0, 30);
       return _sn();
     };
-    // 6e. Resgatar código: agora é atómico (antes dava XP antes de gravar o uso e permitia abusar)
+    // 6e. Resgatar c\u00f3digo: agora \u00e9 at\u00f3mico (antes dava XP antes de gravar o uso e permitia abusar)
     resgatarCodigo = async function () {
       const inp = document.getElementById("inputCodigoResgate"),
         cod = inp.value.trim().toUpperCase(),
         msg = document.getElementById("msgCodigo");
       if (!cod) {
-        msg.innerText = "Escreve o código primeiro.";
+        msg.innerText = "Escreve o c\u00f3digo primeiro.";
         return;
       }
       if (!navigator.onLine) {
-        msg.innerText = "📴 Precisas de net para resgatar.";
+        msg.innerText = "\ud83d\udcf4 Precisas de net para resgatar.";
         return;
       }
       msg.innerText = "A verificar...";
@@ -696,13 +813,15 @@
       try {
         const c = await db.runTransaction(async (t) => {
           const d = await t.get(ref);
-          if (!d.exists) throw new Error("❌ Código não existe.");
+          if (!d.exists) throw new Error("\u274c C\u00f3digo n\u00e3o existe.");
           const c = d.data();
-          if (!c.ativo) throw new Error("❌ Código desativado.");
+          if (!c.ativo) throw new Error("\u274c C\u00f3digo desativado.");
           if ((c.usos || 0) >= c.maxUsos)
-            throw new Error("❌ Código já usado demasiadas vezes.");
+            throw new Error(
+              "\u274c C\u00f3digo j\u00e1 usado demasiadas vezes."
+            );
           if ((await t.get(uso)).exists)
-            throw new Error("⚠️ Já usaste este código.");
+            throw new Error("\u26a0\ufe0f J\u00e1 usaste este c\u00f3digo.");
           t.update(ref, { usos: (c.usos || 0) + 1 });
           t.set(uso, {
             nome: document.getElementById("nomeUser").innerText,
@@ -714,13 +833,13 @@
         estrelas += c.estrelasBonus;
         atualizarHeader();
         await guardarProgresso();
-        msg.innerText = `🎉 Ganhaste +${c.xp} XP e +${c.estrelasBonus} ⭐!`;
+        msg.innerText = `\ud83c\udf89 Ganhaste +${c.xp} XP e +${c.estrelasBonus} \u2b50!`;
         inp.value = "";
       } catch (e) {
         msg.innerText = e.message;
       }
     };
-    // 6f. Funções do ADM sem tratamento de erro (falhavam em silêncio)
+    // 6f. Fun\u00e7\u00f5es do ADM sem tratamento de erro (falhavam em sil\u00eancio)
     [
       "salvarPergunta",
       "salvarSenhaADM",
@@ -742,7 +861,7 @@
       };
     });
 
-    /* 7. Actualizar os seletores com o currículo corrigido */
+    /* 7. Actualizar os seletores com o curr\u00edculo corrigido */
     atualizarNivel();
   }
   iniciar(0);
