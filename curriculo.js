@@ -1602,13 +1602,6 @@ const CURRICULO = {
 
 window.CURRICULO = CURRICULO;
 
-/* Porta de acesso (nome + código por WhatsApp): carrega logo, antes das melhorias */
-(function () {
-  var s = document.createElement("script");
-  s.src = "acesso.js?v=1";
-  (document.head || document.documentElement).appendChild(s);
-})();
-
 /* Carrega as melhorias (correcções + Modo Preparatório + cursos extra) sem mexer no index.html */
 (function () {
   function c() {
