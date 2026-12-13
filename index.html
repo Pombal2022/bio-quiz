@@ -64,7 +64,16 @@ button.sec{background:#0f172a}button.blue{background:#2563eb}button.orange{backg
 <div id="telaFim" class="card hide"><h2>🎉 Parabéns!</h2><h1 id="resultado"></h1><p id="mensagem"></p><div id="badges"></div><button onclick="voltarHome()">Jogar Outra Vez</button><button class="blue" onclick="irPara('praticar')">Praticar Outra Disciplina</button></div>
 <div id="telaDesafios" class="hide"><div class="card"><h3>⚡ Desafios</h3><button onclick="quizRapido('BIOMED / MINSA')">🧬 Desafio Diário - BIOMED</button><button class="orange" onclick="quizRapido('Matemática')">🔢 Desafio Semanal - Matemática</button><button class="purple" onclick="quizRapido('Língua Portuguesa')">📖 Desafio - Língua Portuguesa</button></div></div>
 <div id="telaRanking" class="hide"><div class="card"><h3>🏆 Ranking Real</h3><div id="listaRanking">A carregar...</div><button class="sec" onclick="carregarRanking()">Atualizar Ranking</button></div></div>
-<div id="telaPerfil" class="hide"><div class="card"><h3>👤 Perfil</h3><p><b id="perfilNome">Visitante</b></p><p>Estrelas: <span id="perfilEstrelas">0</span></p><p>XP: <span id="perfilXP">0</span></p><p>Acertadas: <span id="perfilAcertos">0</span></p><input id="inputNome" placeholder="Escreve o teu nome para o Ranking"><button onclick="salvarNome()">Guardar Nome</button><button class="sec" onclick="sincronizarAgora()">🔄 Sincronizar Progresso</button></div></div>
+<div id="telaPerfil" class="hide"><div class="card"><h3>👤 Perfil</h3><p><b id="perfilNome">Visitante</b></p><p>Estrelas: <span id="perfilEstrelas">0</span></p><p>XP: <span id="perfilXP">0</span></p><p>Acertadas: <span id="perfilAcertos">0</span></p><p>Código de acesso: <b id="perfilCodigo">-</b></p><p>Acesso válido até: <b id="perfilValidade">-</b></p><p>Dias restantes: <b id="perfilDias">-</b></p><input id="inputNome" placeholder="Escreve o teu nome para o Ranking"><button onclick="salvarNome()">Guardar Nome</button><button class="sec" onclick="sincronizarAgora()">🔄 Sincronizar Progresso</button><button class="red" onclick="sairDaConta()">🚪 Sair da conta</button></div></div>
+<div id="telaAcesso" class="modal" style="z-index:900;background:linear-gradient(160deg,#0b1220,#1e3a8a)"><div class="modalBox">
+<h3 id="acTitulo">🔐 BIOMED MASTER PRO</h3>
+<p style="font-size:14px;color:#475569">Escreve o teu nome e o código de acesso que recebeste no WhatsApp.</p>
+<label>O teu nome</label><input id="acNome" placeholder="O teu nome" autocomplete="name">
+<label>Código de acesso</label><input id="acCodigo" placeholder="Ex: BIO-ANDRE-30D-K7P2" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase">
+<button id="btnEntrar" onclick="entrarComCodigo()">Entrar</button>
+<button class="sec" onclick="pedirCodigoWhatsApp()">💬 Pedir código no WhatsApp</button>
+<p id="acMsg" style="color:#dc2626;font-size:13px;font-weight:bold;min-height:18px"></p>
+</div></div>
 <div id="modalSetupADM" class="modal hide"><div class="modalBox">
 <h3>🔐 Criar o Teu Acesso ADM</h3>
 <p style="font-size:13px;color:#64748b">Cria a tua senha e a tua Chave Mestre. Guarda bem, só tu vais saber.</p>
@@ -101,14 +110,14 @@ button.sec{background:#0f172a}button.blue{background:#2563eb}button.orange{backg
 <div id="tabImport" class="hide"><h4>Importar perguntas.json</h4><textarea id="jsonImport" rows="6" placeholder='[{"ministerio":"MED",...}]'></textarea><button onclick="importarJSON()">📥 IMPORTAR JSON</button><p id="importMsg"></p></div>
 <div id="tabUsers" class="hide"><h4>Utilizadores - Ranking</h4><button class="blue" onclick="listarUtilizadores()">Atualizar Lista</button><div id="listaUsers"></div></div>
 <div id="tabSeg" class="hide"><h4>🔑 Segurança - Mudar a minha senha</h4><label>Nova Senha ADM (mín. 8)</label><div class="flexRow"><input id="novaSenhaADM1" type="password" placeholder="Nova senha ADM"><button class="small sec" onclick="verSenha('novaSenhaADM1')">👁️</button></div><label>Confirma a Nova Senha ADM</label><div class="flexRow"><input id="novaSenhaADM2" type="password" placeholder="Confirma a nova senha"><button class="small sec" onclick="verSenha('novaSenhaADM2')">👁️</button></div><button onclick="salvarSenhaADM()">💾 Guardar Nova Senha ADM</button><label>Nova Chave Mestre (mín. 12)</label><div class="flexRow"><input id="novaChaveMestre1" type="password" placeholder="Nova Chave Mestre"><button class="small sec" onclick="verSenha('novaChaveMestre1')">👁️</button></div><label>Confirma a Nova Chave Mestre</label><div class="flexRow"><input id="novaChaveMestre2" type="password" placeholder="Confirma a Chave Mestre"><button class="small sec" onclick="verSenha('novaChaveMestre2')">👁️</button></div><button class="red" onclick="salvarChaveMestre()">🔑 Guardar Nova Chave Mestre</button><p id="segMsg"></p></div>
-<div id="tabCod" class="hide"><h4>🎟️ Gerador de Códigos</h4><p style="font-size:13px;color:#64748b">Gera códigos para dar aos alunos.</p><label>Tipo de Código</label><select id="tipoCodigo"><option value="BONUS50">Bónus 50 XP + 5 ⭐</option><option value="BONUS100">Bónus 100 XP + 10 ⭐</option><option value="DESAFIO">Desafio Especial - 200 XP</option><option value="TURMA">Código da Turma - 20 XP</option></select><label>Quantas vezes pode ser usado?</label><input id="qtdCodigo" type="number" value="30" min="1" max="500"><button class="purple" onclick="gerarCodigo()">🎟️ GERAR CÓDIGO</button><p id="codigoGerado" style="font-size:16px;font-weight:bold;text-align:center;background:#fef3c7;padding:12px;border-radius:10px"></p><button class="blue" onclick="listarCodigos()">📋 Ver Códigos Criados</button><div id="listaCodigos"></div></div>
+<div id="tabCod" class="hide"><h4>🎟️ Gerador de Códigos</h4><p style="font-size:13px;color:#64748b">Gera códigos para dar aos alunos.</p><label>Tipo de Código</label><select id="tipoCodigo"><option value="BONUS50">Bónus 50 XP + 5 ⭐</option><option value="BONUS100">Bónus 100 XP + 10 ⭐</option><option value="DESAFIO">Desafio Especial - 200 XP</option><option value="TURMA">Código da Turma - 20 XP</option></select><label>Quantas vezes pode ser usado?</label><input id="qtdCodigo" type="number" value="30" min="1" max="500"><button class="purple" onclick="gerarCodigo()">🎟️ GERAR CÓDIGO</button><p id="codigoGerado" style="font-size:16px;font-weight:bold;text-align:center;background:#fef3c7;padding:12px;border-radius:10px"></p><button class="blue" onclick="listarCodigos()">📋 Ver Códigos Criados</button><div id="listaCodigos"></div><hr style="margin:18px 0"><h4>🔐 Código de Acesso do Cliente</h4><p style="font-size:13px;color:#64748b">Gera o código que o cliente recebe por WhatsApp para entrar no app.</p><label>Nome do cliente</label><input id="acNomeCli" placeholder="Ex: Maria João"><label>Dias de acesso</label><input id="acDiasCli" type="number" value="30" min="1" max="365"><button class="purple" onclick="gerarAcesso()">🔐 GERAR CÓDIGO DE ACESSO</button><div id="acGerado"></div><button class="blue" onclick="listarAcessos()">📋 Ver Clientes e Acessos</button><div id="listaAcessos"></div></div>
 <button class="sec" onclick="voltarHome()">Voltar para Home</button>
 </div>
 <div class="nav"><div id="navHome" class="ativo" onclick="irPara('home')">🏠<br>Home</div><div id="navPraticar" onclick="irPara('praticar')">📚<br>Praticar</div><div id="navDesafios" onclick="irPara('desafios')">⚡<br>Desafios</div><div id="navRanking" onclick="irPara('ranking')">🏆<br>Ranking</div><div id="navPerfil" onclick="irPara('perfil')">👤<br>Perfil</div></div>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-<script src="curriculo.js?v=8"></script>
+<script src="curriculo.js?v=9"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyA8zU1BwBfRuxBHxbOydUvh_q4EQR1wNes",authDomain:"bio-quiz-2022.firebaseapp.com",projectId:"bio-quiz-2022",storageBucket:"bio-quiz-2022.firebasestorage.app",messagingSenderId:"194047107483",appId:"1:194047107483:web:6604e6e81ba95a7b74413e",measurementId:"G-W8WF98HRJC"};
 firebase.initializeApp(firebaseConfig); const db=firebase.firestore(); const auth=firebase.auth();
@@ -173,6 +182,127 @@ async function listarCodigos(){const div=document.getElementById("listaCodigos")
 function copiarCodigo(c){navigator.clipboard.writeText(c).then(()=>alert("Copiado: "+c));}
 async function desativarCodigo(c){if(!confirm("Desativar "+c+"?"))return;await db.collection("codigos").doc(c).update({ativo:false});listarCodigos();}
 async function resgatarCodigo(){const inp=document.getElementById("inputCodigoResgate");const cod=inp.value.trim().toUpperCase();const msg=document.getElementById("msgCodigo");if(!cod){msg.innerText="Escreve o código primeiro.";return;}if(!navigator.onLine){msg.innerText="📴 Precisas de net para resgatar.";return;}msg.innerText="A verificar...";try{const doc=await db.collection("codigos").doc(cod).get();if(!doc.exists){msg.innerText="❌ Código não existe.";return;}const c=doc.data();if(!c.ativo){msg.innerText="❌ Código desativado.";return;}if((c.usos||0)>=c.maxUsos){msg.innerText="❌ Código já usado demasiadas vezes.";return;}const ja=await db.collection("codigos").doc(cod).collection("usados").doc(userId).get();if(ja.exists){msg.innerText="⚠️ Já usaste este código.";return;}XP+=c.xp;estrelas+=c.estrelasBonus;atualizarHeader();await guardarProgresso();await db.collection("codigos").doc(cod).update({usos:(c.usos||0)+1});await db.collection("codigos").doc(cod).collection("usados").doc(userId).set({nome:document.getElementById("nomeUser").innerText,data:new Date().toISOString()});msg.innerText=`🎉 Ganhaste +${c.xp} XP e +${c.estrelasBonus} ⭐!`;inp.value="";}catch(e){msg.innerText="Erro: "+e.message;}}
+
+/* ===== ACESSO POR CÓDIGO: nome + código recebido por WhatsApp ===== */
+const WA_VENDAS="244950379385",LS_ACESSO="brain_acesso_v1",LS_DEV="brain_dev_v1",DIA_MS=86400000;
+function devId(){let d=null;try{d=localStorage.getItem(LS_DEV);if(!d){d="D"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem(LS_DEV,d);}}catch(e){d=d||"D-sem-storage";}return d;}
+function lerAcesso(){try{return JSON.parse(localStorage.getItem(LS_ACESSO)||"null");}catch(e){return null;}}
+function gravarAcesso(a){try{localStorage.setItem(LS_ACESSO,JSON.stringify(a));}catch(e){}}
+function acessoValido(a){if(!a||a.dev!==devId())return false;const ag=Date.now();if(a.visto&&ag<a.visto-DIA_MS)return false;if(!a.expira||a.expira<=ag)return false;a.visto=Math.max(a.visto||0,ag);gravarAcesso(a);return true;}
+function acMsg(t,ok){const m=document.getElementById("acMsg");m.innerText=t;m.style.color=ok?"#15803d":"#dc2626";}
+function mostrarPortao(msg){document.getElementById("telaAcesso").classList.remove("hide");document.body.style.overflow="hidden";const a=lerAcesso(),n=document.getElementById("acNome");if(a&&a.nome&&!n.value)n.value=a.nome;acMsg(msg||"");}
+function esconderPortao(){document.getElementById("telaAcesso").classList.add("hide");document.body.style.overflow="";}
+function pedirCodigoWhatsApp(){const n=document.getElementById("acNome").value.trim();window.open("https://wa.me/"+WA_VENDAS+"?text="+encodeURIComponent("Olá! Quero o código de acesso ao BIOMED MASTER PRO."+(n?" O meu nome é "+n+".":"")),"_blank");}
+async function entrarComCodigo(){
+ const nome=document.getElementById("acNome").value.replace(/[<>&"']/g,"").trim().slice(0,30);
+ const cod=document.getElementById("acCodigo").value.toUpperCase().replace(/\s+/g,"");
+ if(nome.length<2){acMsg("Escreve o teu nome.");return;}
+ if(!cod){acMsg("Escreve o código de acesso.");return;}
+ if(!navigator.onLine){acMsg("📴 Precisas de net para activar o código (só da primeira vez).");return;}
+ const btn=document.getElementById("btnEntrar");btn.disabled=true;acMsg("A verificar...",true);
+ const d=devId(),ref=db.collection("acessos").doc(cod);
+ try{
+  const exp=await db.runTransaction(async t=>{
+   const s=await t.get(ref);
+   if(!s.exists)throw new Error("❌ Código inválido.");
+   const c=s.data(),ag=Date.now();
+   if(c.ativo===false)throw new Error("❌ Código desactivado. Fala connosco no WhatsApp.");
+   if(c.dispositivo&&c.dispositivo!==d)throw new Error("⚠️ Este código já está a ser usado noutro telemóvel. Se mudaste de telemóvel, fala connosco no WhatsApp.");
+   let e=c.expiraEm;
+   if(!c.dispositivo){if(!e)e=ag+(Number(c.dias)||30)*DIA_MS;t.update(ref,{dispositivo:d,ativadoEm:c.ativadoEm||ag,expiraEm:e,nomeUsado:nome});}
+   if(!e||e<=ag)throw new Error("⏰ Código expirado. Pede um novo no WhatsApp.");
+   return e;
+  });
+  const novoId="acc_"+cod.replace(/[^A-Z0-9-]/g,"");
+  if(userId!==novoId){userId=novoId;localStorage.setItem("brain_user_id",userId);localStorage.removeItem("brain_local_progress");XP=0;estrelas=0;totalAcertos=0;}
+  acessoAtual={cod:cod,nome:nome,dev:d,expira:exp,visto:Date.now()};gravarAcesso(acessoAtual);
+  document.getElementById("nomeUser").innerText=nome;document.getElementById("perfilNome").innerText=nome;document.getElementById("inputNome").value=nome;
+  try{await db.collection("usuarios").doc(userId).set({nome:nome},{merge:true});}catch(e){}
+  esconderPortao();btn.disabled=false;
+  await carregarPerfil();atualizarPerfilAcesso();avisoExpira(acessoAtual);
+ }catch(e){btn.disabled=false;acMsg(e&&e.code==="permission-denied"?"Sem permissão no servidor. Avisa o administrador.":(e&&e.message?e.message:"Erro de ligação. Tenta outra vez."));}
+}
+let acessoAtual=null;
+function atualizarPerfilAcesso(){const a=lerAcesso(),set=(i,t)=>{const e=document.getElementById(i);if(e)e.innerText=t;};
+ if(!a||!a.expira){set("perfilCodigo",admLogado?"Administrador":"-");set("perfilValidade","-");set("perfilDias","-");return;}
+ const dias=Math.max(0,Math.ceil((a.expira-Date.now())/DIA_MS));
+ set("perfilCodigo",a.cod);set("perfilValidade",new Date(a.expira).toLocaleDateString("pt-PT"));set("perfilDias",dias+(dias===1?" dia":" dias"));}
+function sairDaConta(){if(!confirm("Queres sair da conta? Para voltar a entrar vais precisar do teu código de acesso."))return;
+ try{localStorage.removeItem(LS_ACESSO);localStorage.removeItem("brain_local_progress");localStorage.removeItem("brain_user_id");}catch(e){}
+ location.reload();}
+function avisoExpira(a){const dias=Math.ceil((a.expira-Date.now())/DIA_MS);if(dias>3)return;
+ const b=document.createElement("div");b.style.cssText="position:fixed;left:12px;right:12px;bottom:84px;z-index:60;background:#f59e0b;color:#111827;border-radius:14px;padding:12px 14px;font-weight:bold;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer";
+ b.innerText="⏰ O teu acesso termina em "+dias+" dia(s). Toca para renovar no WhatsApp.";
+ b.onclick=function(){window.open("https://wa.me/"+WA_VENDAS+"?text="+encodeURIComponent("Olá! Quero renovar o meu acesso ao BIOMED MASTER PRO. Nome: "+(a.nome||"")),"_blank");b.remove();};
+ document.body.appendChild(b);setTimeout(()=>{if(b.parentNode)b.remove();},12000);}
+function revalidarAcesso(a){if(!navigator.onLine)return;
+ db.collection("acessos").doc(a.cod).get().then(s=>{const c=s.exists&&s.data();
+  if(!c||c.ativo===false||(c.dispositivo&&c.dispositivo!==a.dev)){try{localStorage.removeItem(LS_ACESSO);}catch(e){}if(!admLogado)mostrarPortao("O teu acesso terminou. Pede um novo código no WhatsApp.");}
+  else if(c.expiraEm){a.expira=c.expiraEm;gravarAcesso(a);atualizarPerfilAcesso();}
+ }).catch(()=>{});}
+function verificarAcesso(){
+ if(admLogado){esconderPortao();return;}
+ const a=lerAcesso();
+ if(acessoValido(a)){acessoAtual=a;esconderPortao();atualizarPerfilAcesso();avisoExpira(a);revalidarAcesso(a);return;}
+ mostrarPortao(a&&a.expira&&a.expira<=Date.now()?"⏰ O teu acesso expirou. Pede um novo código no WhatsApp.":"");
+}
+/* ADM: gerar e gerir códigos de acesso dos clientes */
+function msgAcesso(nome,cod,dias){return "Olá "+nome+"! 👋\nO teu código de acesso ao BIOMED MASTER PRO é:\n\n"+cod+"\n\nAbre "+location.origin+location.pathname+" , escreve o teu nome e este código. Válido por "+dias+" dias, num só telemóvel.";}
+function enviarAcessoWA(nome,cod,dias){window.open("https://wa.me/?text="+encodeURIComponent(msgAcesso(nome,cod,dias)),"_blank");}
+async function gerarAcesso(){
+ const out=document.getElementById("acGerado");
+ const nome=document.getElementById("acNomeCli").value.replace(/[<>&"']/g,"").trim().slice(0,30),dias=parseInt(document.getElementById("acDiasCli").value,10)||30;
+ if(nome.length<2){out.innerText="Escreve o nome do cliente.";return;}
+ if(!navigator.onLine){out.innerText="📴 Precisas de net.";return;}
+ const L="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",b=new Uint8Array(4);
+ if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(b);else for(let i=0;i<4;i++)b[i]=Math.floor(Math.random()*256);
+ let r="";for(let i=0;i<4;i++)r+=L.charAt(b[i]%L.length);
+ const p=nome.split(/\s+/)[0].normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z]/g,"").slice(0,8)||"ALUNO";
+ const cod="BIO-"+p+"-"+dias+"D-"+r;
+ out.innerText="A criar...";
+ try{
+  const ref=db.collection("acessos").doc(cod);
+  if((await ref.get()).exists){out.innerText="Código repetido. Carrega outra vez em Gerar.";return;}
+  await ref.set({codigo:cod,nome:nome,dias:dias,ativo:true,criadoEm:Date.now(),dispositivo:null});
+  out.innerHTML="";
+  const t=document.createElement("p");t.style.cssText="font-size:18px;font-weight:bold;text-align:center;background:#fef3c7;padding:12px;border-radius:10px;word-break:break-all";t.innerText="🎉 "+cod;out.appendChild(t);
+  const bw=document.createElement("button");bw.className="blue";bw.innerText="💬 Enviar por WhatsApp";bw.onclick=()=>enviarAcessoWA(nome,cod,dias);out.appendChild(bw);
+  const bc=document.createElement("button");bc.className="sec";bc.innerText="📋 Copiar mensagem";bc.onclick=()=>{try{navigator.clipboard.writeText(msgAcesso(nome,cod,dias));bc.innerText="✅ Copiado";}catch(e){bc.innerText="Copia o código: "+cod;}};out.appendChild(bc);
+  listarAcessos();
+ }catch(e){out.innerText=e.code==="permission-denied"?"Sem permissão no Firebase (regras da colecção 'acessos').":"Erro: "+e.message;}
+}
+async function listarAcessos(){
+ const div=document.getElementById("listaAcessos");div.innerText="A carregar...";
+ if(!navigator.onLine){div.innerText="📴 Offline.";return;}
+ try{
+  const s=await db.collection("acessos").orderBy("criadoEm","desc").limit(50).get();
+  if(s.empty){div.innerText="Nenhum cliente ainda.";return;}
+  div.innerHTML="";const ag=Date.now();
+  s.forEach(x=>{
+   const c=x.data(),cod=x.id;let est;
+   if(c.ativo===false)est="❌ Desactivado";else if(!c.dispositivo)est="🕓 Ainda não activado";else if(c.expiraEm<=ag)est="⏰ Expirado";else est="✅ Activo até "+new Date(c.expiraEm).toLocaleDateString("pt-PT")+" ("+Math.ceil((c.expiraEm-ag)/DIA_MS)+" dias)";
+   const it=document.createElement("div");it.className="itemPerg";
+   const b=document.createElement("b");b.innerText=(c.nome||"")+" - "+cod;it.appendChild(b);it.appendChild(document.createElement("br"));
+   const sm=document.createElement("small");sm.innerText=est+(c.dispositivo?" - 📱 ligado a 1 telemóvel":"");it.appendChild(sm);it.appendChild(document.createElement("br"));
+   const mk=(txt,cls,fn)=>{const k=document.createElement("button");k.className="small "+cls;k.innerText=txt;k.onclick=fn;it.appendChild(k);};
+   mk("💬 WhatsApp","blue",()=>enviarAcessoWA(c.nome||"",cod,c.dias||30));
+   if(c.dispositivo)mk("📱 Libertar telemóvel","orange",()=>libertarAcesso(cod));
+   if(c.dispositivo)mk("🔄 +"+(c.dias||30)+" dias","purple",()=>renovarAcesso(cod));
+   mk(c.ativo===false?"✅ Reactivar":"⛔ Desactivar",c.ativo===false?"sec":"red",()=>alterarAtivoAcesso(cod,c.ativo===false));
+   div.appendChild(it);
+  });
+ }catch(e){div.innerText="Erro: "+e.message;}
+}
+async function libertarAcesso(cod){if(!confirm("Libertar este código para ser usado noutro telemóvel? O tempo que falta mantém-se."))return;try{await db.collection("acessos").doc(cod).update({dispositivo:null});alert("Libertado. O cliente já pode entrar no telemóvel novo.");listarAcessos();}catch(e){alert("Erro: "+e.message);}}
+async function renovarAcesso(cod){try{const r=db.collection("acessos").doc(cod),s=await r.get();if(!s.exists)return;const c=s.data(),base=Math.max(c.expiraEm||Date.now(),Date.now());if(!confirm("Renovar +"+(c.dias||30)+" dias a "+(c.nome||cod)+"?"))return;await r.update({expiraEm:base+(Number(c.dias)||30)*DIA_MS});alert("Renovado!");listarAcessos();}catch(e){alert("Erro: "+e.message);}}
+async function alterarAtivoAcesso(cod,ativar){if(!confirm((ativar?"Reactivar ":"Desactivar ")+cod+"?"))return;try{await db.collection("acessos").doc(cod).update({ativo:ativar});listarAcessos();}catch(e){alert("Erro: "+e.message);}}
+/* Ligações com o resto do app */
+const _abrirADM=abrirADM;abrirADM=function(){esconderPortao();_abrirADM();};
+const _sairADM=sairADM;sairADM=function(){_sairADM();verificarAcesso();};
+const _irAcesso=irPara;irPara=function(t){_irAcesso(t);if(t==="perfil")atualizarPerfilAcesso();};
+(function(){let n=0,u=0;document.getElementById("acTitulo").addEventListener("click",()=>{const a=Date.now();if(a-u>1500)n=0;u=a;n++;if(n>=3){n=0;document.getElementById("modalADMLogin").classList.remove("hide");}});})();
+document.getElementById("acCodigo").addEventListener("keydown",e=>{if(e.key==="Enter")entrarComCodigo();});
+verificarAcesso();
 </script>
 </body>
 </html>
