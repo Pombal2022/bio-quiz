@@ -547,6 +547,200 @@
       ["Geologia Econ\u00f3mica", "Cartografia Geol\u00f3gica"]
     );
 
+    /* 3b. Mais seis cursos do Ensino Superior (MESCTI) */
+    const SA = "Ci\u00eancias da Sa\u00fade",
+      SO = "Ci\u00eancias Sociais e Humanas";
+    sup(
+      SA,
+      "Radiologia e Imagiologia",
+      [
+        "Anatomia Humana",
+        "Fisiologia",
+        "F\u00edsica das Radia\u00e7\u00f5es",
+        "Biologia Celular",
+        "Ingl\u00eas",
+      ],
+      [
+        "T\u00e9cnicas Radiol\u00f3gicas I",
+        "Anatomia Radiol\u00f3gica",
+        "Patologia Geral",
+        "Protec\u00e7\u00e3o Radiol\u00f3gica",
+        "Inform\u00e1tica M\u00e9dica",
+      ],
+      [
+        "T\u00e9cnicas Radiol\u00f3gicas II",
+        "Tomografia Computorizada",
+        "Ecografia",
+        "Resson\u00e2ncia Magn\u00e9tica",
+        "Radioterapia",
+      ],
+      [
+        "Medicina Nuclear",
+        "Gest\u00e3o de Servi\u00e7os de Imagiologia",
+        "\u00c9tica e Deontologia Profissional",
+      ]
+    );
+    (CURRICULO.MESCTI[SA] = CURRICULO.MESCTI[SA] || {})[
+      "Medicina Dent\u00e1ria"
+    ] = {
+      "1\u00ba Ano": [
+        "Anatomia Dent\u00e1ria",
+        "Biologia Celular",
+        "Bioqu\u00edmica",
+        "Histologia e Embriologia",
+        "Ingl\u00eas",
+      ],
+      "2\u00ba Ano": [
+        "Fisiologia Oral",
+        "Microbiologia",
+        "Anatomia da Cabe\u00e7a e Pesco\u00e7o",
+        "Materiais Dent\u00e1rios",
+        "Patologia Geral",
+      ],
+      "3\u00ba Ano": [
+        "Dentisteria Operat\u00f3ria",
+        "Periodontologia",
+        "Radiologia Dent\u00e1ria",
+        "Farmacologia",
+        "Anestesiologia Dent\u00e1ria",
+      ],
+      "4\u00ba Ano": [
+        "Endodontia",
+        "Pr\u00f3tese Dent\u00e1ria",
+        "Cirurgia Oral",
+        "Odontopediatria",
+        "Ortodontia",
+      ],
+      "5\u00ba Ano": [
+        "Cl\u00ednica Integrada",
+        "Sa\u00fade Oral Comunit\u00e1ria",
+        "Implantologia",
+        "Deontologia e \u00c9tica",
+        "Est\u00e1gio Profissional",
+        "Trabalho de Fim de Curso",
+      ],
+    };
+    sup(
+      SA,
+      "Optometria",
+      [
+        "Anatomia do Olho",
+        "F\u00edsica \u00d3ptica",
+        "Fisiologia Visual",
+        "Biologia Celular",
+        "Ingl\u00eas",
+      ],
+      [
+        "\u00d3ptica Geom\u00e9trica",
+        "Patologia Ocular",
+        "Refrac\u00e7\u00e3o",
+        "Instrumentos Optom\u00e9tricos",
+        "Farmacologia Ocular",
+      ],
+      [
+        "Contactologia",
+        "Vis\u00e3o Binocular",
+        "Baixa Vis\u00e3o",
+        "Optometria Cl\u00ednica I",
+        "Sa\u00fade P\u00fablica Ocular",
+      ],
+      [
+        "Optometria Pedi\u00e1trica",
+        "Optometria Cl\u00ednica II",
+        "Gest\u00e3o de Gabinete de Optometria",
+      ]
+    );
+    sup(
+      SO,
+      "Economia",
+      [
+        "Introdu\u00e7\u00e3o \u00e0 Economia",
+        "Microeconomia I",
+        "Matem\u00e1tica I",
+        "Contabilidade Geral",
+        "Ingl\u00eas",
+      ],
+      [
+        "Microeconomia II",
+        "Macroeconomia I",
+        "Estat\u00edstica",
+        "Matem\u00e1tica II",
+        "Economia de Angola",
+      ],
+      [
+        "Macroeconomia II",
+        "Econometria",
+        "Economia Internacional",
+        "Finan\u00e7as P\u00fablicas",
+        "Economia Monet\u00e1ria",
+      ],
+      [
+        "Desenvolvimento Econ\u00f3mico",
+        "An\u00e1lise de Projectos",
+        "Economia do Petr\u00f3leo",
+      ]
+    );
+    sup(
+      SO,
+      "Ci\u00eancias da Educa\u00e7\u00e3o",
+      [
+        "Introdu\u00e7\u00e3o \u00e0s Ci\u00eancias da Educa\u00e7\u00e3o",
+        "Psicologia da Educa\u00e7\u00e3o",
+        "Sociologia da Educa\u00e7\u00e3o",
+        "Filosofia da Educa\u00e7\u00e3o",
+        "Ingl\u00eas",
+      ],
+      [
+        "Did\u00e1ctica Geral",
+        "Pedagogia",
+        "Metodologia de Investiga\u00e7\u00e3o",
+        "Estat\u00edstica Aplicada \u00e0 Educa\u00e7\u00e3o",
+        "Desenvolvimento Curricular",
+      ],
+      [
+        "Avalia\u00e7\u00e3o Educacional",
+        "Administra\u00e7\u00e3o Escolar",
+        "Tecnologias Educativas",
+        "Orienta\u00e7\u00e3o Educativa",
+        "Educa\u00e7\u00e3o Especial",
+      ],
+      [
+        "Supervis\u00e3o Pedag\u00f3gica",
+        "Planifica\u00e7\u00e3o Educativa",
+        "Legisla\u00e7\u00e3o Educativa",
+      ]
+    );
+    sup(
+      SO,
+      "Comunica\u00e7\u00e3o Social",
+      [
+        "Teoria da Comunica\u00e7\u00e3o",
+        "Introdu\u00e7\u00e3o ao Jornalismo",
+        "L\u00edngua Portuguesa",
+        "Sociologia",
+        "Ingl\u00eas",
+      ],
+      [
+        "Redac\u00e7\u00e3o Jornal\u00edstica",
+        "Fotojornalismo",
+        "T\u00e9cnicas de Entrevista",
+        "Comunica\u00e7\u00e3o Institucional",
+        "\u00c9tica e Deontologia",
+      ],
+      [
+        "Jornalismo Radiof\u00f3nico",
+        "Jornalismo Televisivo",
+        "Jornalismo Online",
+        "Rela\u00e7\u00f5es P\u00fablicas",
+        "Publicidade e Marketing",
+      ],
+      [
+        "Produ\u00e7\u00e3o Multim\u00e9dia",
+        "Direito da Comunica\u00e7\u00e3o",
+        "Assessoria de Imprensa",
+      ]
+    );
+
     /* 4. Modo Preparat\u00f3rio: exames gerados a partir do pr\u00f3prio curr\u00edculo (acompanha qualquer altera\u00e7\u00e3o ao curriculo.js) */
     const NAO = [
       "Educa\u00e7\u00e3o F\u00edsica",
