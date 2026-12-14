@@ -667,7 +667,10 @@
           irPara("praticar");
       };
       const iniciar = (l) => {
-        perguntas = l.sort(() => Math.random() - 0.5).slice(0, 25);
+        perguntas = l
+          .slice()
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 25);
         indice = 0;
         acertos = 0;
         [
@@ -680,42 +683,89 @@
         document.getElementById("telaQuiz").classList.remove("hide");
         mostrarPergunta();
       };
+      /* As perguntas ficam guardadas no telem\u00f3vel do aluno. S\u00f3 se vai ao Firebase na 1.\u00aa vez, 1x por semana, ou quando o ADM avisa que h\u00e1 perguntas novas. */
+      const SEMANA = 7 * 86400000,
+        key = [f.ministerio, f.nivel, f.curso, f.classe, ds.join("+")]
+          .map((x) => x || "")
+          .join("|");
+      const sync = () => {
+        try {
+          return JSON.parse(localStorage.getItem("brain_sync_v1") || "{}");
+        } catch (e) {
+          return {};
+        }
+      };
+      const marcar = (n) => {
+        const s = sync();
+        s[key] = { t: Date.now(), n: n };
+        try {
+          localStorage.setItem("brain_sync_v1", JSON.stringify(s));
+        } catch (e) {}
+      };
+      const doCaminho = (p) =>
+        ds.includes(p.disciplina) &&
+        ["ministerio", "nivel", "curso", "classe"].every(
+          (k) => !f[k] || !p[k] || p[k] === f[k]
+        );
+      const buscar = async () => {
+        let q = db.collection("perguntas");
+        ["ministerio", "nivel", "curso", "classe"].forEach((k) => {
+          if (f[k]) q = q.where(k, "==", f[k]);
+        });
+        q = q.where("disciplina", "in", ds.slice(0, 10));
+        const s = await q.limit(100).get();
+        const l = [];
+        s.forEach((d) => l.push({ id: d.id, ...d.data() }));
+        return l;
+      };
+      const local = getCachePerguntas().filter(doCaminho);
+      const e = sync()[key],
+        fresco = !!(e && e.t > Date.now() - SEMANA);
+      const vazio = () =>
+        say(
+          "\u26a0\ufe0f Ainda n\u00e3o h\u00e1 perguntas para " +
+            ds.join(", ") +
+            ". Adiciona no ADM (3 toques no topo)."
+        );
+      if (fresco && e.n === 0 && !local.length) {
+        vazio();
+        return;
+      }
+      const preciso = fresco ? Math.min(25, e.n || 0) : 25;
+      if (local.length && local.length >= preciso) {
+        iniciar(local);
+        if (!fresco && navigator.onLine)
+          buscar()
+            .then((l) => {
+              setCachePerguntas(l);
+              marcar(l.length);
+            })
+            .catch(() => {});
+        return;
+      }
       st.innerText = "A carregar...";
       if (navigator.onLine) {
         try {
-          let q = db.collection("perguntas");
-          ["ministerio", "nivel", "curso", "classe"].forEach((k) => {
-            if (f[k]) q = q.where(k, "==", f[k]);
-          });
-          q = q.where("disciplina", "in", ds.slice(0, 10));
-          const s = await q.limit(150).get();
-          const l = [];
-          s.forEach((d) => l.push({ id: d.id, ...d.data() }));
+          const l = await buscar();
+          marcar(l.length);
           if (l.length) {
             setCachePerguntas(l);
             st.innerText = "";
             iniciar(l);
             return;
           }
-        } catch (e) {}
+        } catch (err) {}
       }
-      const ca = getCachePerguntas().filter(
-        (p) =>
-          ds.includes(p.disciplina) &&
-          (!f.classe || !p.classe || p.classe === f.classe)
-      );
-      if (!ca.length) {
-        say(
-          navigator.onLine
-            ? "\u26a0\ufe0f Ainda n\u00e3o h\u00e1 perguntas para " +
-                ds.join(", ") +
-                ". Adiciona no ADM (3 toques no topo)."
-            : "\ud83d\udcf4 Offline e sem perguntas guardadas. Liga a net 1 vez."
-        );
+      if (!local.length) {
+        if (navigator.onLine) vazio();
+        else
+          say(
+            "\ud83d\udcf4 Offline e sem perguntas guardadas. Liga a net 1 vez."
+          );
         return;
       }
       st.innerText = "\ud83d\udcf4 A jogar offline.";
-      iniciar(ca);
+      iniciar(local);
     };
     // 6d. Seguran\u00e7a XSS: nomes de utilizadores eram inseridos como HTML
     const esc = (s) =>
@@ -833,6 +883,7 @@
         estrelas += c.estrelasBonus;
         atualizarHeader();
         await guardarProgresso();
+        await enviarProgresso();
         msg.innerText = `\ud83c\udf89 Ganhaste +${c.xp} XP e +${c.estrelasBonus} \u2b50!`;
         inp.value = "";
       } catch (e) {
