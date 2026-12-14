@@ -1608,7 +1608,7 @@ window.CURRICULO = CURRICULO;
     if (window.__melhLoaded) return;
     window.__melhLoaded = true;
     var s = document.createElement("script");
-    s.src = "melhorias.js?v=3";
+    s.src = "melhorias.js?v=4";
     document.body.appendChild(s);
   }
   if (document.readyState === "complete") c();
