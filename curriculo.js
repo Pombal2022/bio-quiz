@@ -79,6 +79,7 @@ const CURRICULO = {
           "Educa\u00e7\u00e3o Moral e C\u00edvica",
           "Educa\u00e7\u00e3o Musical",
           "Educa\u00e7\u00e3o Visual e Pl\u00e1stica",
+          "Educa\u00e7\u00e3o Laboral",
           "Inform\u00e1tica",
         ],
         "8\u00aa Classe": [
@@ -94,6 +95,7 @@ const CURRICULO = {
           "Educa\u00e7\u00e3o Moral e C\u00edvica",
           "Educa\u00e7\u00e3o Musical",
           "Educa\u00e7\u00e3o Visual e Pl\u00e1stica",
+          "Educa\u00e7\u00e3o Laboral",
           "Inform\u00e1tica",
         ],
         "9\u00aa Classe": [
@@ -109,6 +111,7 @@ const CURRICULO = {
           "Educa\u00e7\u00e3o Moral e C\u00edvica",
           "Educa\u00e7\u00e3o Musical",
           "Educa\u00e7\u00e3o Visual e Pl\u00e1stica",
+          "Educa\u00e7\u00e3o Laboral",
           "Inform\u00e1tica",
         ],
       },
