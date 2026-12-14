@@ -795,6 +795,31 @@
         "12\u00aa Classe"
       )
     );
+    /* Preparat\u00f3rio do Ensino Superior (MESCTI): um por curso, com todas as disciplinas dos anos do curso */
+    Object.keys(CURRICULO.MESCTI).forEach((niv) =>
+      Object.keys(CURRICULO.MESCTI[niv]).forEach((cur) => {
+        const todas = [];
+        Object.values(CURRICULO.MESCTI[niv][cur]).forEach((ano) =>
+          ano.forEach((d) => {
+            if (
+              !NAO.includes(d) &&
+              !todas.includes(d) &&
+              d.indexOf("Defesa do") !== 0
+            )
+              todas.push(d);
+          })
+        );
+        if (todas.length)
+          P.push({
+            nome: "Preparat\u00f3rio Superior - " + cur,
+            min: "MESCTI",
+            niv: niv,
+            cur: cur,
+            cla: "",
+            dis: todas,
+          });
+      })
+    );
     P.push({
       nome: "Concurso P\u00fablico MINSA (Sa\u00fade)",
       dis: ["BIOMED / MINSA"],
@@ -810,11 +835,23 @@
     ref.after(c);
     const sx = document.getElementById("selExame"),
       sd = document.getElementById("selPrepDisc");
+    const grupos = {};
     P.forEach((e, i) => {
+      const g =
+        e.min === "MESCTI"
+          ? "MESCTI - Ensino Superior"
+          : e.min === "MED"
+          ? "MED - Ensino Geral e T\u00e9cnico"
+          : "MINSA - Concurso P\u00fablico";
+      if (!grupos[g]) {
+        grupos[g] = document.createElement("optgroup");
+        grupos[g].label = g;
+        sx.appendChild(grupos[g]);
+      }
       const o = document.createElement("option");
       o.value = i;
       o.textContent = e.nome;
-      sx.appendChild(o);
+      grupos[g].appendChild(o);
     });
     function prepDisc() {
       const e = P[sx.value];
@@ -834,8 +871,14 @@
         d = sd.value,
         f = { ministerio: e.min, nivel: e.niv, curso: e.cur, classe: e.cla };
       disciplinaAtual = d === "*" ? e.nome : d;
-      if (d === "*") f.disciplinas = e.dis;
-      else f.disciplina = d;
+      if (d === "*") {
+        let l = e.dis.slice();
+        if (l.length > 10) {
+          const r = Math.floor(Date.now() / 86400000) % l.length;
+          l = l.slice(r).concat(l.slice(0, r));
+        }
+        f.disciplinas = l.slice(0, 10);
+      } else f.disciplina = d;
       await carregarDoFirebase(f);
     };
 
@@ -1105,6 +1148,117 @@
         }
       };
     });
+
+    /* 6d. Sons: acerto, erro e aplausos ao concluir (gerados no telemovel, sem ficheiros, funcionam offline) */
+    try {
+      let ac = null;
+      const ctx = () => {
+        try {
+          if (!ac) {
+            const A = window.AudioContext || window.webkitAudioContext;
+            if (A) ac = new A();
+          }
+          if (ac && ac.state === "suspended") ac.resume();
+        } catch (e) {}
+        return ac;
+      };
+      ["touchstart", "click"].forEach((ev) =>
+        document.addEventListener(ev, ctx, { passive: true })
+      );
+      const nota = (f, ini, dur, tipo, vol) => {
+        const a = ctx();
+        if (!a) return;
+        const t = a.currentTime + ini,
+          o = a.createOscillator(),
+          g = a.createGain();
+        o.type = tipo;
+        o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g);
+        g.connect(a.destination);
+        o.start(t);
+        o.stop(t + dur + 0.05);
+      };
+      const somCerto = () => {
+        nota(659, 0, 0.18, "sine", 0.35);
+        nota(880, 0.12, 0.3, "sine", 0.35);
+      };
+      const somErrado = () => {
+        const a = ctx();
+        if (!a) return;
+        const t = a.currentTime,
+          o = a.createOscillator(),
+          g = a.createGain();
+        o.type = "sawtooth";
+        o.frequency.setValueAtTime(220, t);
+        o.frequency.exponentialRampToValueAtTime(110, t + 0.35);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+        o.connect(g);
+        g.connect(a.destination);
+        o.start(t);
+        o.stop(t + 0.45);
+      };
+      const somAplausos = () => {
+        const a = ctx();
+        if (!a) return;
+        nota(523, 0, 0.16, "triangle", 0.25);
+        nota(659, 0.12, 0.16, "triangle", 0.25);
+        nota(784, 0.24, 0.16, "triangle", 0.25);
+        nota(1047, 0.36, 0.5, "triangle", 0.25);
+        const dur = 2.8,
+          n = Math.floor(a.sampleRate * 0.5),
+          buf = a.createBuffer(1, n, a.sampleRate),
+          d = buf.getChannelData(0),
+          t0 = a.currentTime + 0.3;
+        for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+        for (let i = 0; i < 110; i++) {
+          const x = ((Math.random() + Math.random()) / 2) * dur,
+            tt = t0 + x,
+            env = Math.sin((Math.PI * x) / dur),
+            pico = 0.35 * (0.4 + 0.6 * env) * (0.5 + Math.random() * 0.5),
+            s = a.createBufferSource(),
+            fl = a.createBiquadFilter(),
+            g = a.createGain();
+          s.buffer = buf;
+          fl.type = "bandpass";
+          fl.frequency.value = 1000 + Math.random() * 2500;
+          fl.Q.value = 0.7;
+          g.gain.setValueAtTime(0.0001, tt);
+          g.gain.linearRampToValueAtTime(pico, tt + 0.004);
+          g.gain.exponentialRampToValueAtTime(
+            0.0001,
+            tt + 0.07 + Math.random() * 0.05
+          );
+          s.connect(fl);
+          fl.connect(g);
+          g.connect(a.destination);
+          s.start(tt, Math.random() * 0.3, 0.15);
+        }
+      };
+      const _resp = responder;
+      responder = function (escolha) {
+        try {
+          const p = perguntas[indice];
+          if (p) {
+            ctx();
+            (escolha === p.correta ? somCerto : somErrado)();
+          }
+        } catch (e) {}
+        return _resp.apply(this, arguments);
+      };
+      const _ter = terminar;
+      terminar = function () {
+        const r = _ter.apply(this, arguments);
+        try {
+          somAplausos();
+        } catch (e) {}
+        return r;
+      };
+    } catch (e) {}
 
     /* 7. Actualizar os seletores com o curr\u00edculo corrigido */
     atualizarNivel();
