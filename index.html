@@ -78,15 +78,26 @@ button.sec{background:#0f172a}button.blue{background:#2563eb}button.orange{backg
 <div id="modalADMLogin" class="modal hide"><div class="modalBox">
 <h3>🔒 Área Restrita - ADM</h3>
 <p style="font-size:13px;color:#64748b">Só o administrador. Login verificado no servidor do Google.</p>
-<label>Email ADM</label><input id="admEmail" type="email" placeholder="admin@brainangola.com" autocomplete="email">
+<label>Email ADM</label><input id="admEmail" type="email" placeholder="andrepombal08@gmail.com" autocomplete="email">
 <label>Senha ADM</label><div class="flexRow"><input id="admSenha" type="password" placeholder="A tua senha ADM"><button class="small sec" onclick="verSenha('admSenha')">👁️</button></div>
-<button onclick="loginADM()">Entrar como ADM</button>
+<button id="admEntrarBtn" onclick="loginADM()">Entrar como ADM</button>
+<p style="text-align:center;color:#94a3b8;font-size:12px;margin:8px 0 4px">— ou entra sem senha, só com confirmação por email —</p>
+<button id="admEmailBtn" class="sec" onclick="pedirConfirmacaoEmailADM()">📧 Receber código de confirmação por email</button>
+<input id="admCodEmail" placeholder="Colar aqui o link/código recebido no email" autocomplete="off">
+<button id="admCodBtn" class="sec" onclick="confirmarCodigoEmailADM()">✅ Confirmar email e entrar</button>
+<p style="text-align:center;color:#94a3b8;font-size:12px;margin:8px 0 4px">— criar a tua palavra-passe (1ª vez) —</p>
+<label>Nova palavra-passe</label><div class="flexRow"><input id="admNovaSenha" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password"><button class="small sec" onclick="verSenha('admNovaSenha')">👁️</button></div>
+<label>Confirmar palavra-passe</label><div class="flexRow"><input id="admConfSenha" type="password" placeholder="Escreve outra vez a mesma senha" autocomplete="new-password"><button class="small sec" onclick="verSenha('admConfSenha')">👁️</button></div>
+<button id="admCriarBtn" class="sec" onclick="criarSenhaADM()">🔑 Criar senha</button>
+<p style="font-size:11px;color:#94a3b8;margin:4px 0 0">As duas palavras-passe têm de ser iguais. Isto cria a conta/senha do email ADM directamente no Firebase. Se a conta já existir com outra senha, entra primeiro por “Receber código por email”.</p>
 <p style="font-size:12px;text-align:center;color:#2563eb;cursor:pointer" onclick="recuperarSenhaADM()">Esqueci a senha - Recuperar por email</p>
+<p style="font-size:11px;color:#94a3b8;margin:4px 0 0">Sem senha: escreve o email acima, toca em “Receber código”, abre o email mais recente e toca no link — entras directo. Se abrires o email noutro aparelho, copia o link completo, cola no campo “Colar aqui…” e toca em “Confirmar email e entrar”.</p>
 <p id="loginMsg" style="color:#dc2626;font-size:13px"></p>
 <button class="sec" onclick="fecharModalADM()">Fechar</button>
 </div></div>
 <div id="telaADM" class="card hide">
 <div class="top"><h3>🔐 ADM - Painel</h3><button class="small red" onclick="sairADM()">Sair do ADM</button></div>
+<div class="card" style="margin:0 0 12px 0"><h3>🔑 Palavra-passe do ADM</h3><p style="font-size:12px;color:#64748b">Criar ou trocar a tua palavra-passe (fica guardada só no Firebase). Depois podes entrar directo com email + senha, sem recuperar.</p><label>Nova palavra-passe</label><div class="flexRow"><input id="admNovaSenhaPainel" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password"><button class="small sec" onclick="verSenha('admNovaSenhaPainel')">👁️</button></div><label>Confirmar palavra-passe</label><div class="flexRow"><input id="admConfSenhaPainel" type="password" placeholder="Escreve outra vez a mesma senha" autocomplete="new-password"><button class="small sec" onclick="verSenha('admConfSenhaPainel')">👁️</button></div><button id="admDefinirBtn" onclick="definirSenhaADM()">🔑 Guardar palavra-passe</button><p id="admNovaSenhaMsg" style="font-size:13px;font-weight:bold;min-height:18px"></p></div>
 <div class="card" style="margin:0 0 12px 0"><h3>📊 Dashboard</h3><p>Total Perguntas: <b id="dashTotal">...</b></p><p>MED: <b id="dashMED">...</b> | MESCTI: <b id="dashMESCTI">...</b></p><p>Total Utilizadores: <b id="dashUsers">...</b></p><p>Offline: <b id="dashOffline">0</b> | Fila: <b id="dashFila">0</b></p><button class="small blue" onclick="carregarDashboard()">Atualizar Dashboard</button><button class="small orange" onclick="sincronizarAgora()">🔄 Sincronizar Agora</button>
 <hr><h4>📚 Disciplinas com Perguntas</h4><p style="font-size:12px;color:#64748b">Verde = já tem perguntas. Cinzento = ainda vazia. Toca numa para ver a lista.</p><div id="listaDisciplinasADM">A carregar...</div><button class="small blue" onclick="carregarDisciplinasComPerguntas()">🔄 Atualizar disciplinas</button>
 </div>
@@ -104,20 +115,180 @@ button.sec{background:#0f172a}button.blue{background:#2563eb}button.orange{backg
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script src="curriculo.js?v=15"></script>
 <script>
-const ADMIN_UID="COLA_AQUI_O_TEU_UID_ADMIN";
+/* ===== ADM: CONFIGURAÇÃO (só 1 destes) =====
+   O erro "senha errada mesmo depois de recuperar" acontecia porque
+   ADMIN_UID ficou no placeholder "COLA_AQUI_O_TEU_UID_ADMIN": o Firebase
+   aceitava a senha, mas o código comparava o UID real com esse texto,
+   nunca coincidia, e fazia signOut() como se a senha estivesse errada.
+   Correção: preenche ADMIN_UID com o UID real (Firebase Console >
+   Authentication > Users > copia o UID da conta admin) OU preenche
+   ADMIN_EMAIL com o email admin em minúsculas. Enquanto nenhum dos dois
+   estiver preenchido, o login NÃO é bloqueado (modo provisório, com
+   aviso a mostrar o teu UID) — assim a senha recuperada já funciona. */
+const ADMIN_UID="COLA_AQUI_O_TEU_UID_ADMIN"; /* <-- cola aqui o UID real, ex: "aBcD1234..." */
+const ADMIN_EMAIL="andrepombal08@gmail.com"; /* email admin — confirmado pelo dono em 2026-12-26. Só esta conta (senha no Firebase ou link no email) entra no ADM. */
+const ADMIN_UID_PLACEHOLDER="COLA_AQUI_O_TEU_UID_ADMIN";
+function adminConfigurado(){return (ADMIN_UID&&ADMIN_UID!==ADMIN_UID_PLACEHOLDER)||!!ADMIN_EMAIL;}
+function ehAdminUser(u){if(!u)return false;if(ADMIN_UID&&ADMIN_UID!==ADMIN_UID_PLACEHOLDER)return u.uid===ADMIN_UID;if(ADMIN_EMAIL)return (u.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase();return true;}
 const firebaseConfig={apiKey:"AIzaSyA8zU1BwBfRuxBHxbOydUvh_q4EQR1wNes",authDomain:"bio-quiz-2022.firebaseapp.com",projectId:"bio-quiz-2022",storageBucket:"bio-quiz-2022.firebasestorage.app",messagingSenderId:"194047107483",appId:"1:194047107483:web:6604e6e81ba95a7b74413e",measurementId:"G-W8WF98HRJC"};
 firebase.initializeApp(firebaseConfig);const db=firebase.firestore();const auth=firebase.auth();
 try{db.enablePersistence({synchronizeTabs:true}).catch(()=>{});}catch(e){}
 try{localStorage.removeItem("brain_adm_senha_local");localStorage.removeItem("brain_adm_chave");}catch(e){}
 let XP=0,estrelas=0,totalAcertos=0,perguntas=[],indice=0,acertos=0,disciplinaAtual="",classeAtual="",ministerioAtual="",nivelAtual="",cursoAtual="";
 let userId=localStorage.getItem("brain_user_id")||"user_"+Math.random().toString(36).substr(2,9);localStorage.setItem("brain_user_id",userId);let admLogado=false;
-function isAdmin(){return admLogado&&auth.currentUser&&auth.currentUser.uid===ADMIN_UID;}
+function isAdmin(){return admLogado&&auth.currentUser&&ehAdminUser(auth.currentUser);}
 function exigirAdmin(){if(!isAdmin()){alert("Só o ADM pode fazer isto. Faz login como ADM.");return false;}return true;}
 function verSenha(id){const el=document.getElementById(id);el.type=el.type==="password"?"text":"password";}
 function fecharModalADM(){document.getElementById("modalADMLogin").classList.add("hide");}
-async function loginADM(){const email=document.getElementById("admEmail").value.trim();const senha=document.getElementById("admSenha").value;const msg=document.getElementById("loginMsg");if(!email||!senha){msg.innerText="Escreve email e senha.";return;}msg.innerText="A verificar...";try{const cred=await auth.signInWithEmailAndPassword(email,senha);if(cred.user.uid===ADMIN_UID){admLogado=true;msg.innerText="";fecharModalADM();abrirADM();}else{await auth.signOut();msg.innerText="Esta conta não é ADM.";}}catch(e){msg.innerText="Email ou senha errada.";}}
-async function recuperarSenhaADM(){const email=document.getElementById("admEmail").value.trim();if(!email){document.getElementById("loginMsg").innerText="Escreve primeiro o teu email ADM.";return;}try{await auth.sendPasswordResetEmail(email);document.getElementById("loginMsg").style.color="#16a34a";document.getElementById("loginMsg").innerText="Email de recuperação enviado.";}catch(e){document.getElementById("loginMsg").innerText="Erro: "+e.message;}}
-auth.onAuthStateChanged((u)=>{if(u&&u.uid===ADMIN_UID)admLogado=true;else if(!u)admLogado=false;});
+function mostrarLoginMsg(t,ok){const m=document.getElementById("loginMsg");m.style.color=ok?"#16a34a":"#dc2626";m.innerText=t||"";}
+function erroLoginADM(e){const c=(e&&e.code)||"";if(c==="auth/invalid-credential"||c==="auth/wrong-password"||c==="auth/user-not-found"||c==="auth/invalid-login-credentials")return "Email ou senha errada. Se recuperaste a senha: abre o email MAIS RECENTE, clica no link, define a nova senha até ao fim, e volta aqui com o MESMO email + nova senha (usa o 👁️ para conferir).";if(c==="auth/too-many-requests")return "Muitas tentativas. O Google bloqueou temporariamente — espera alguns minutos e tenta outra vez.";if(c==="auth/invalid-email")return "Email inválido. Escreve o email completo da conta admin.";if(c==="auth/user-disabled")return "Esta conta foi desactivada no Firebase (Authentication > Users).";if(c==="auth/operation-not-allowed")return "Login por email/senha desligado no Firebase. Em Firebase Console > Authentication > Sign-in method, activa 'Email/Password'.";if(c==="auth/network-request-failed")return "Sem ligação à net. Liga os dados/Wi-Fi e tenta outra vez.";return "Não consegui entrar ("+(c||"erro")+(e&&e.message?": "+e.message:"")+"). Tenta outra vez.";}
+async function loginADM(){const email=document.getElementById("admEmail").value.trim().toLowerCase();const senha=document.getElementById("admSenha").value;const btn=document.getElementById("admEntrarBtn");if(!email||!senha){mostrarLoginMsg("Escreve email e senha.");return;}if(btn)btn.disabled=true;mostrarLoginMsg("A verificar...",true);try{const cred=await auth.signInWithEmailAndPassword(email,senha);if(ehAdminUser(cred.user)){admLogado=true;mostrarLoginMsg("");fecharModalADM();if(!adminConfigurado()){console.warn("[ADM] UID ainda não configurado. UID="+cred.user.uid+" EMAIL="+cred.user.email);alert("Entraste como ADM, mas falta configurar o ADMIN_UID.\n\nO teu UID é:\n"+cred.user.uid+"\n\nCola esse UID na linha ADMIN_UID no index.html (ou preenche ADMIN_EMAIL com "+(cred.user.email||"o teu email admin")+"), publica, e este aviso desaparece. Até lá o login funciona em modo provisório.");}abrirADM();}else{await auth.signOut();admLogado=false;mostrarLoginMsg("Senha certa, mas esta conta ("+email+") não é a conta ADM configurada. Entra com o email admin.");}}catch(e){mostrarLoginMsg(erroLoginADM(e));}finally{if(btn)btn.disabled=false;}}
+async function recuperarSenhaADM(){const email=document.getElementById("admEmail").value.trim().toLowerCase();const msg=document.getElementById("loginMsg");msg.style.color="#dc2626";if(!email){mostrarLoginMsg("Escreve primeiro o teu email ADM (o email da conta, não o da nova senha).");return;}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){mostrarLoginMsg("Email inválido: "+email);return;}mostrarLoginMsg("A enviar email de recuperação para "+email+"...",true);try{await auth.sendPasswordResetEmail(email);mostrarLoginMsg("✅ Email enviado para "+email+". Abre o email MAIS RECENTE (verifica também Spam/Promoções), clica no link, define a nova senha e volta aqui com esse email + nova senha. O link dura ±1 hora e só o último pedido funciona.",true);document.getElementById("admSenha").value="";}catch(e){const c=(e&&e.code)||"";if(c==="auth/user-not-found"||c==="auth/invalid-credential")mostrarLoginMsg("Não existe conta com o email "+email+" no Firebase. Confirma em Firebase Console > Authentication > Users qual é o email admin exacto.");else if(c==="auth/invalid-email")mostrarLoginMsg("Email inválido: "+email);else if(c==="auth/too-many-requests")mostrarLoginMsg("Muitos pedidos. Espera alguns minutos antes de pedir outro link.");else mostrarLoginMsg("Erro ao recuperar: "+(c?c+" — ":"")+(e.message||e));}}
+/* ===== ADM: confirmação de login por EMAIL (sem senha) =====
+   O Firebase não envia um número de 6 dígitos a partir de um site
+   estático; ele envia um link de confirmação (com o código dentro)
+   para o email. Por isso este fluxo aceita as 2 formas de usar esse
+   código: (1) tocar no link no mesmo telemóvel = entra directo
+   (tratarRetornoLinkEmail); (2) copiar o link — ou só o valor do
+   código (oobCode) — do email e colar aqui (confirmarCodigoEmailADM),
+   que funciona mesmo abrindo o email noutro aparelho.
+   Segurança: se ADMIN_EMAIL/ADMIN_UID estiver preenchido, só essa
+   conta entra. Enquanto estiver vazio é modo provisório (com aviso)
+   — preencher antes de publicar no link real. NENHUMA senha deve ser
+   guardada neste ficheiro: o site publicado é público. */
+function guardarEmailPendente(e){try{localStorage.setItem("bio_email_pendente",e);}catch(_){}}
+function lerEmailPendente(){try{return localStorage.getItem("bio_email_pendente")||"";}catch(_){return "";}}
+function erroEmailLinkADM(e){const c=(e&&e.code)||"";if(c==="auth/expired-action-code")return "Este código/link do email já expirou. Pede um código novo com “Receber código de confirmação” e usa o email mais recente.";if(c==="auth/invalid-action-code")return "Este código/link já foi usado ou não é válido. Pede um código novo e cola o link completo do email mais recente.";if(c==="auth/invalid-email")return "Email inválido. Escreve o email completo da conta ADM.";if(c==="auth/unauthorized-continue-uri"||c==="auth/invalid-continue-uri")return "Este domínio não está autorizado no Firebase. Em Firebase Console > Authentication > Settings > Authorized domains, adiciona o domínio deste site e tenta outra vez.";if(c==="auth/too-many-requests")return "Muitos pedidos. Espera alguns minutos e pede um código novo.";if(c==="auth/user-disabled")return "Esta conta foi desactivada no Firebase (Authentication > Users).";if(c==="auth/network-request-failed")return "Sem ligação à net. Liga os dados/Wi-Fi e tenta outra vez.";if(c==="auth/operation-not-allowed")return "Login por email desligado no Firebase. Em Firebase Console > Authentication > Sign-in method, activa 'Email/Password' (inclui o link por email).";return "Não consegui confirmar ("+(c||"erro")+(e&&e.message?": "+e.message:"")+"). Pede um código novo.";}
+function montarLinkConfirmacao(valor){
+  const v=(valor||"").trim();
+  if(!v)return null;
+  if(/^https?:\/\//i.test(v)&&/oobCode=/.test(v))return v; /* link completo colado */
+  const m=v.match(/oobCode=([^&\s"']+)/);
+  const cod=m?decodeURIComponent(m[1]):(/^[A-Za-z0-9_-]{12,}$/.test(v)?v:null); /* só o código colado */
+  if(!cod)return null;
+  return "https://"+firebaseConfig.authDomain+"/__/auth/action?mode=signIn&oobCode="+encodeURIComponent(cod)+"&apiKey="+firebaseConfig.apiKey+"&lang=pt";
+}
+async function concluirLoginEmailLink(email,link){
+  const cred=await auth.signInWithEmailLink(email,link);
+  if(adminConfigurado()&&!ehAdminUser(cred.user)){await auth.signOut();admLogado=false;mostrarLoginMsg("Email confirmado, mas "+email+" não é o email/UID do ADM configurado. Usa a conta admin.");return false;}
+  admLogado=true;
+  try{localStorage.removeItem("bio_email_pendente");}catch(_){}
+  try{history.replaceState(null,"",location.origin+location.pathname);}catch(_){}
+  mostrarLoginMsg("");fecharModalADM();
+  if(!adminConfigurado()){console.warn("[ADM-email] Modo provisório: UID="+cred.user.uid+" EMAIL="+cred.user.email);alert("Entraste como ADM confirmando o email "+cred.user.email+", mas o ADMIN_EMAIL ainda não está configurado.\n\nPreenche no index.html:\nADMIN_EMAIL=\""+cred.user.email+"\"\n(ou cola o UID "+cred.user.uid+" em ADMIN_UID) e publica.\n\nAté lá, qualquer email confirmado entra neste painel — não partilhes o link do ADM.");}
+  abrirADM();return true;
+}
+async function pedirConfirmacaoEmailADM(){
+  const email=document.getElementById("admEmail").value.trim().toLowerCase();
+  if(!email){mostrarLoginMsg("Escreve primeiro o teu email ADM no campo Email.");return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){mostrarLoginMsg("Email inválido: "+email);return;}
+  const btn=document.getElementById("admEmailBtn");if(btn)btn.disabled=true;
+  mostrarLoginMsg("A enviar código de confirmação para "+email+"...",true);
+  try{
+    const url=(location.origin&&location.origin!=="null")?location.origin+location.pathname:location.href.split("#")[0].split("?")[0];
+    await auth.sendSignInLinkToEmail(email,{url:url,handleCodeInApp:true});
+    guardarEmailPendente(email);
+    mostrarLoginMsg("📧 Código enviado para "+email+". Abre o email MAIS RECENTE (vê também Spam) e toca no link para entrar. Se abrires noutro aparelho, copia o link completo do email, cola no campo abaixo e toca em “Confirmar email e entrar”.",true);
+  }catch(e){mostrarLoginMsg(erroEmailLinkADM(e));}
+  finally{if(btn)btn.disabled=false;}
+}
+async function confirmarCodigoEmailADM(){
+  const campo=document.getElementById("admCodEmail");
+  const link=montarLinkConfirmacao(campo?campo.value:"");
+  if(!link){mostrarLoginMsg("Cola primeiro o link completo recebido no email (ou o código que está dentro do link).");return;}
+  let email=(document.getElementById("admEmail").value.trim().toLowerCase())||lerEmailPendente();
+  if(!email){email=(prompt("Escreve o MESMO email que usaste para pedir o código:")||"").trim().toLowerCase();}
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){mostrarLoginMsg("Preciso do email usado no código para confirmar. Escreve-o no campo Email ADM.");return;}
+  mostrarLoginMsg("A confirmar o email...",true);
+  try{await concluirLoginEmailLink(email,link);}
+  catch(e){mostrarLoginMsg(erroEmailLinkADM(e));}
+}
+async function tratarRetornoLinkEmail(){
+  try{
+    if(!auth.isSignInWithEmailLink(window.location.href))return;
+    let email=lerEmailPendente();
+    if(!email){email=(prompt("Confirmaste o login por email. Escreve o MESMO email que recebeste o código:")||"").trim().toLowerCase();}
+    if(!email)return;
+    document.getElementById("modalADMLogin").classList.remove("hide");
+    mostrarLoginMsg("A confirmar o teu email...",true);
+    await concluirLoginEmailLink(email,window.location.href);
+  }catch(e){try{document.getElementById("modalADMLogin").classList.remove("hide");mostrarLoginMsg(erroEmailLinkADM(e));}catch(_){}}
+}
+/* ===== ADM: criar/definir palavra-passe (nova + confirmar) =====
+   A senha nunca fica neste ficheiro nem no browser: é criada/
+   actualizada directamente no Firebase Authentication.
+   - Sem sessão + conta nova  -> createUserWithEmailAndPassword
+   - Já entrado (ex.: pelo código do email) -> updatePassword
+   - Conta já existe com outra senha -> não dá para sobrescrever
+     sem a actual; entrar por email e definir no painel ADM. */
+function validarNovaSenha(s1,s2){
+  if(!s1||!s2)return "Escreve a nova palavra-passe nos dois campos.";
+  if(s1.length<6)return "Palavra-passe demasiado curta: o mínimo é 6 caracteres.";
+  if(s1!==s2)return "As palavras-passe não coincidem. Escreve a mesma nos dois campos (usa o 👁️ para conferir).";
+  return "";
+}
+function erroCriarSenhaADM(e){
+  const c=(e&&e.code)||"";
+  if(c==="auth/email-already-in-use")return "Esta conta já existe com outra palavra-passe. Se conheces a actual, usa “Entrar como ADM”. Se esqueceste, entra sem senha com “Receber código por email” e depois, no painel ADM, em “Palavra-passe do ADM” defines uma nova.";
+  if(c==="auth/weak-password")return "Palavra-passe fraca: usa no mínimo 6 caracteres (melhor: 10+, com letras, números e símbolo).";
+  if(c==="auth/invalid-email")return "Email inválido. Escreve o email completo da conta ADM.";
+  if(c==="auth/requires-recent-login")return "Por segurança o Google pede um login recente para trocar a senha. Sai do ADM, entra outra vez com “Receber código por email” e volta a tentar já a seguir.";
+  if(c==="auth/operation-not-allowed")return "Criar senha por email/senha está desligado no Firebase. Em Firebase Console > Authentication > Sign-in method, activa 'Email/Password'.";
+  if(c==="auth/too-many-requests")return "Muitas tentativas. Espera alguns minutos e tenta outra vez.";
+  if(c==="auth/network-request-failed")return "Sem ligação à net. Liga os dados/Wi-Fi e tenta outra vez.";
+  return erroLoginADM(e);
+}
+async function criarSenhaADM(){
+  const email=document.getElementById("admEmail").value.trim().toLowerCase();
+  const s1=document.getElementById("admNovaSenha").value;
+  const s2=document.getElementById("admConfSenha").value;
+  const btn=document.getElementById("admCriarBtn");
+  if(!email){mostrarLoginMsg("Escreve primeiro o teu email ADM no campo Email.");return;}
+  if(ADMIN_EMAIL&&email!==ADMIN_EMAIL.toLowerCase()){mostrarLoginMsg("Esta opção é só para a conta admin configurada ("+ADMIN_EMAIL+").");return;}
+  const erro=validarNovaSenha(s1,s2);
+  if(erro){mostrarLoginMsg(erro);return;}
+  if(btn)btn.disabled=true;
+  mostrarLoginMsg("A criar a tua palavra-passe...",true);
+  try{
+    let user;
+    if(auth.currentUser){
+      user=auth.currentUser;
+      if((user.email||"").toLowerCase()!==email){mostrarLoginMsg("Já entraste com o email confirmado "+(user.email||"")+". Usa esse email no campo Email ou sai do ADM e tenta outra vez.");return;}
+      await user.updatePassword(s1);
+    }else{
+      const cred=await auth.createUserWithEmailAndPassword(email,s1);
+      user=cred.user;
+      try{await user.sendEmailVerification();}catch(_){} /* aviso opcional à caixa de entrada */
+    }
+    if(adminConfigurado()&&!ehAdminUser(user)){await auth.signOut();admLogado=false;mostrarLoginMsg("Conta criada, mas este não é o email admin configurado. Não devia acontecer — fala com o suporte.");return;}
+    admLogado=true;
+    document.getElementById("admNovaSenha").value="";document.getElementById("admConfSenha").value="";document.getElementById("admSenha").value="";
+    mostrarLoginMsg("");fecharModalADM();
+    alert("✅ Palavra-passe criada para "+email+".\n\nDa próxima vez podes entrar directo: email + esta palavra-passe + “Entrar como ADM” — sem precisar de recuperar a senha.");
+    abrirADM();
+  }catch(e){mostrarLoginMsg(erroCriarSenhaADM(e));}
+  finally{if(btn)btn.disabled=false;}
+}
+async function definirSenhaADM(){
+  const msg=document.getElementById("admNovaSenhaMsg");
+  const dizer=(t,ok)=>{msg.style.color=ok?"#16a34a":"#dc2626";msg.innerText=t||"";};
+  if(!isAdmin()){dizer("Só o ADM entrado pode definir a senha.");return;}
+  const s1=document.getElementById("admNovaSenhaPainel").value;
+  const s2=document.getElementById("admConfSenhaPainel").value;
+  const erro=validarNovaSenha(s1,s2);
+  if(erro){dizer(erro);return;}
+  const btn=document.getElementById("admDefinirBtn");if(btn)btn.disabled=true;
+  dizer("A guardar a nova palavra-passe...",true);
+  try{
+    await auth.currentUser.updatePassword(s1);
+    document.getElementById("admNovaSenhaPainel").value="";document.getElementById("admConfSenhaPainel").value="";
+    dizer("✅ Palavra-passe guardada. Já podes entrar directo com email + esta senha, sem recuperar.");
+  }catch(e){dizer(erroCriarSenhaADM(e));}
+  finally{if(btn)btn.disabled=false;}
+}
+auth.onAuthStateChanged((u)=>{if(u&&ehAdminUser(u))admLogado=true;else admLogado=false;});
+tratarRetornoLinkEmail();
+["admEmail","admSenha"].forEach(function(i){const el=document.getElementById(i);if(el)el.addEventListener("keydown",function(e){if(e.key==="Enter")loginADM();});});
 function getCachePerguntas(){try{return JSON.parse(localStorage.getItem("brain_cache_perguntas")||"[]");}catch(e){return[];}}
 function setCachePerguntas(l){let a=getCachePerguntas(),m={};a.concat(l).forEach(p=>{if(!p||!p.pergunta)return;delete m[p.pergunta];m[p.pergunta]=p;});let v=Object.values(m),max=3000;while(max>=100){try{localStorage.setItem("brain_cache_perguntas",JSON.stringify(v.slice(-max)));break;}catch(e){max=Math.floor(max/2);}}atualizarQtdOffline();}
 function atualizarQtdOffline(){let q=getCachePerguntas().length;document.getElementById("qtdOffline").innerText=q;let d=document.getElementById("dashOffline");if(d)d.innerText=q;let f=JSON.parse(localStorage.getItem("brain_fila")||"[]");let df=document.getElementById("dashFila");if(df)df.innerText=f.length;}
