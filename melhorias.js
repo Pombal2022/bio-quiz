@@ -22,11 +22,11 @@
   function corpo() {
     /* 1. Corrigir estrutura: T\u00e9cnico Profissional e II Ciclo Geral estavam um n\u00edvel abaixo do esperado */
     const M = CURRICULO.MED,
-      II = M["II Ciclo do Ensino Secund\u00e1rio"];
-    if (II && II["Ensino T\u00e9cnico M\u00e9dio Profissional"]) {
-      M["Ensino T\u00e9cnico M\u00e9dio Profissional"] =
-        II["Ensino T\u00e9cnico M\u00e9dio Profissional"];
-      M["II Ciclo do Ensino Secund\u00e1rio"] = II["II Ciclo - Ensino Geral"];
+      II = M["II Ciclo do Ensino Secund\u00e1rio Geral Geral"];
+    if (II && II["Forma\u00e7\u00e3o M\u00e9dia-T\u00e9cnica"]) {
+      M["Forma\u00e7\u00e3o M\u00e9dia-T\u00e9cnica"] =
+        II["Forma\u00e7\u00e3o M\u00e9dia-T\u00e9cnica"];
+      M["II Ciclo do Ensino Secund\u00e1rio Geral Geral"] = II["II Ciclo - Ensino Geral"];
     }
 
     /* 2. Novos cursos t\u00e9cnicos (MED) */
@@ -60,7 +60,7 @@
         "Empreendedorismo",
       ],
     };
-    const T = M["Ensino T\u00e9cnico M\u00e9dio Profissional"];
+    const T = M["Forma\u00e7\u00e3o M\u00e9dia-T\u00e9cnica"];
     const tec = (n, a, b, c, d) => {
       const o = {},
         k = Object.keys(B);
@@ -202,11 +202,9 @@
         "4\u00ba Ano": d.concat(F),
       };
     };
-    const EX = "Ci\u00eancias Exatas e Engenharias",
-      AG = "Ci\u00eancias Agr\u00e1rias e Naturais";
-    sup(
-      EX,
-      "Matem\u00e1tica",
+    const EX = "Engenharias e Tecnologias",
+      AG = "Ci\u00eancias Agr\u00e1rias", NAT = "Ci\u00eancias Naturais";
+    sup(NAT,"Matem\u00e1tica",
       [
         "C\u00e1lculo I",
         "\u00c1lgebra Linear",
@@ -233,9 +231,7 @@
         "Investiga\u00e7\u00e3o Operacional",
       ]
     );
-    sup(
-      EX,
-      "F\u00edsica",
+    sup(NAT,"F\u00edsica",
       [
         "C\u00e1lculo I",
         "Mec\u00e2nica",
@@ -258,9 +254,7 @@
       ],
       ["F\u00edsica do Estado S\u00f3lido", "Astrof\u00edsica"]
     );
-    sup(
-      EX,
-      "Qu\u00edmica",
+    sup(NAT,"Qu\u00edmica",
       [
         "Qu\u00edmica Geral",
         "Qu\u00edmica Inorg\u00e2nica",
@@ -424,9 +418,7 @@
       ],
       ["Projecto de Arquitectura III", "Planeamento Urbano"]
     );
-    sup(
-      EX,
-      "Estat\u00edstica",
+    sup(NAT,"Estat\u00edstica",
       [
         "C\u00e1lculo I",
         "\u00c1lgebra Linear",
@@ -513,9 +505,7 @@
         "Reprodu\u00e7\u00e3o Animal",
       ]
     );
-    sup(
-      AG,
-      "Biologia",
+    sup(NAT,"Biologia",
       [
         "Biologia Celular",
         "Qu\u00edmica Geral",
@@ -527,9 +517,7 @@
       ["Ecologia", "Microbiologia", "Fisiologia Vegetal", "Evolu\u00e7\u00e3o"],
       ["Did\u00e1ctica da Biologia", "Biotecnologia"]
     );
-    sup(
-      AG,
-      "Geologia",
+    sup(NAT,"Geologia",
       [
         "Geologia Geral",
         "Mineralogia",
@@ -548,8 +536,8 @@
     );
 
     /* 3b. Mais seis cursos do Ensino Superior (MESCTI) */
-    const SA = "Ci\u00eancias da Sa\u00fade",
-      SO = "Ci\u00eancias Sociais e Humanas";
+    const SA = "Ci\u00eancias M\u00e9dicas e da Sa\u00fade",
+      SO = "Ci\u00eancias Sociais";
     sup(
       SA,
       "Radiologia e Imagiologia",
@@ -741,9 +729,9 @@
       ]
     );
 
-    /* 3c. Curr\u00edculo oficial (PDF): t\u00e9cnicos em falta, Ci\u00eancias Agr\u00e1rias e Naturais e Ci\u00eancias da Educa\u00e7\u00e3o */
+    /* 3c. Curr\u00edculo oficial (PDF): t\u00e9cnicos em falta, Ci\u00eancias Agr\u00e1rias e Ci\u00eancias da Educa\u00e7\u00e3o */
     (function () {
-      const TEC = CURRICULO.MED["Ensino T\u00e9cnico M\u00e9dio Profissional"];
+      const TEC = CURRICULO.MED["Forma\u00e7\u00e3o M\u00e9dia-T\u00e9cnica"];
       const T = {
         "T\u00e9cnico de Agropecu\u00e1ria": {
           "10\u00aa Classe": [
@@ -1147,7 +1135,7 @@
       Object.keys(T).forEach((k) => {
         TEC[k] = T[k];
       });
-      const AGR = "Ci\u00eancias Agr\u00e1rias e Naturais",
+      const AGR = "Ci\u00eancias Agr\u00e1rias",
         EDU = "Ci\u00eancias da Educa\u00e7\u00e3o";
       const AGC = {
         "Engenharia Agron\u00f3mica": {
@@ -1842,29 +1830,29 @@
         "6\u00aa Classe"
       )
     );
-    Object.keys(M["I Ciclo do Ensino Secund\u00e1rio"]).forEach((c) =>
+    Object.keys(M["I Ciclo do Ensino Secund\u00e1rio Geral"]).forEach((c) =>
       addEx(
         "Exame Nacional - 9\u00aa Classe",
-        "I Ciclo do Ensino Secund\u00e1rio",
+        "I Ciclo do Ensino Secund\u00e1rio Geral",
         c,
         "9\u00aa Classe"
       )
     );
-    Object.keys(M["II Ciclo do Ensino Secund\u00e1rio"]).forEach((c) =>
+    Object.keys(M["II Ciclo do Ensino Secund\u00e1rio Geral Geral"]).forEach((c) =>
       addEx(
         "Exame 12\u00aa / Acesso ao Superior - " +
           c.replace("Ensino Geral - ", ""),
-        "II Ciclo do Ensino Secund\u00e1rio",
+        "II Ciclo do Ensino Secund\u00e1rio Geral Geral",
         c,
         "12\u00aa Classe"
       )
     );
-    Object.keys(M["Ensino T\u00e9cnico M\u00e9dio Profissional"]).forEach((c) =>
+    Object.keys(M["Forma\u00e7\u00e3o M\u00e9dia-T\u00e9cnica"]).forEach((c) =>
       addEx(
         "Exame Final - " + c,
-        "Ensino T\u00e9cnico M\u00e9dio Profissional",
+        "Forma\u00e7\u00e3o M\u00e9dia-T\u00e9cnica",
         c,
-        "12\u00aa Classe"
+        "13\u00aa Classe"
       )
     );
     /* Preparat\u00f3rio do Ensino Superior (MESCTI): um por curso, com todas as disciplinas dos anos do curso */
