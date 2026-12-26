@@ -1,0 +1,84 @@
+rules_version = '2';
+
+// Regras do Firestore para o Bio Quiz.
+// Modelo: os alunos entram só com códigos gerados pelo ADM.
+// Cada código fica preso a um telemóvel (campo "dispositivo") e não pode ser transferido
+// (o cliente só pode ativar um código que ainda não tem dispositivo).
+// Requer: Authentication > Sign-in method > Anonymous ATIVADO na consola do Firebase.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // UID do administrador (conta de email/senha)
+    function isAdmin() {
+      return isSignedIn() && request.auth.uid == "6uhb0VhUAtfJVdECCUBjo8swpDq1";
+    }
+
+    // Perguntas: alunos leem; só o ADM escreve
+    match /perguntas/{perguntaId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Avisos de atualização de perguntas
+    match /config/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // Códigos de acesso (activação e expiração)
+    match /acessos/{codigo} {
+      allow read, delete: if isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin();
+
+      // Ativação pelo aluno: só se o código ainda não tem telemóvel e
+      // só pode alterar os campos de ativação.
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && resource.data.dispositivo == null
+        && request.resource.data.dispositivo is string
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['dispositivo', 'ativadoEm', 'expiraEm', 'nomeUsado'])
+      );
+      // Leitura pelo aluno: só do próprio código (precisa de o conhecer)
+      allow get: if isSignedIn();
+    }
+
+    // Códigos de bónus (XP)
+    match /codigos/{codigo} {
+      allow read: if isSignedIn();
+      allow create, delete: if isAdmin();
+      // O aluno só pode incrementar "usos" em 1
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usos'])
+        && request.resource.data.usos == resource.data.usos + 1
+      );
+
+      // Registo de quem já usou o código (1 uso por utilizador).
+      // A app usa o userId local (não o UID anónimo), por isso não se pode
+      // comparar com request.auth.uid. Limitação conhecida.
+      match /usados/{uid} {
+        allow read, create: if isSignedIn();
+        allow update, delete: if isAdmin();
+      }
+    }
+
+    // Utilizadores / ranking
+    match /usuarios/{uid} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn();
+      allow delete: if isAdmin();
+    }
+
+    // Tudo o resto: negado
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
