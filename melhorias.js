@@ -1978,10 +1978,12 @@
           irPara("praticar");
       };
       const iniciar = (l) => {
-        perguntas = l
-          .slice()
-          .sort(() => Math.random() - 0.5)
-          .slice(0, 25);
+        const emb = l.slice();
+        for (let i = emb.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [emb[i], emb[j]] = [emb[j], emb[i]];
+        }
+        perguntas = emb.slice(0, 25);
         indice = 0;
         acertos = 0;
         [
