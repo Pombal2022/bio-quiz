@@ -86,7 +86,7 @@ button.sec{background:#0f172a}button.blue{background:#2563eb}button.orange{backg
 <input id="admCodEmail" placeholder="Colar aqui o link/código recebido no email" autocomplete="off">
 <button id="admCodBtn" class="sec" onclick="confirmarCodigoEmailADM()">✅ Confirmar email e entrar</button>
 <p style="text-align:center;color:#94a3b8;font-size:12px;margin:8px 0 4px">— criar a tua palavra-passe (1ª vez) —</p>
-<label>Nova palavra-passe</label><div class="flexRow"><input id="admNovaSenha" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password"><button class="small sec" onclick="verSenha('admNovaSenha')">👁️</button></div>
+<label>Nova palavra-passe</label><div class="flexRow"><input id="admNovaSenha" type="password" oninput="atualizarForcaSenha(this.value,'forcaSenhaCriar')" placeholder="Mínimo 10 caracteres: maiúscula, minúscula, número e símbolo" autocomplete="new-password"><button class="small sec" onclick="verSenha('admNovaSenha')">👁️</button></div><div id="forcaSenhaCriar" class="small" style="min-height:18px;margin:2px 0 6px"></div>
 <label>Confirmar palavra-passe</label><div class="flexRow"><input id="admConfSenha" type="password" placeholder="Escreve outra vez a mesma senha" autocomplete="new-password"><button class="small sec" onclick="verSenha('admConfSenha')">👁️</button></div>
 <button id="admCriarBtn" class="sec" onclick="criarSenhaADM()">🔑 Criar senha</button>
 <p style="font-size:11px;color:#94a3b8;margin:4px 0 0">As duas palavras-passe têm de ser iguais. Isto cria a conta/senha do email ADM directamente no Firebase. Se a conta já existir com outra senha, entra primeiro por “Receber código por email”.</p>
@@ -97,7 +97,7 @@ button.sec{background:#0f172a}button.blue{background:#2563eb}button.orange{backg
 </div></div>
 <div id="telaADM" class="card hide">
 <div class="top"><h3>🔐 ADM - Painel</h3><button class="small red" onclick="sairADM()">Sair do ADM</button></div>
-<div class="card" style="margin:0 0 12px 0"><h3>🔑 Palavra-passe do ADM</h3><p style="font-size:12px;color:#64748b">Criar ou trocar a tua palavra-passe (fica guardada só no Firebase). Depois podes entrar directo com email + senha, sem recuperar.</p><label>Nova palavra-passe</label><div class="flexRow"><input id="admNovaSenhaPainel" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password"><button class="small sec" onclick="verSenha('admNovaSenhaPainel')">👁️</button></div><label>Confirmar palavra-passe</label><div class="flexRow"><input id="admConfSenhaPainel" type="password" placeholder="Escreve outra vez a mesma senha" autocomplete="new-password"><button class="small sec" onclick="verSenha('admConfSenhaPainel')">👁️</button></div><button id="admDefinirBtn" onclick="definirSenhaADM()">🔑 Guardar palavra-passe</button><p id="admNovaSenhaMsg" style="font-size:13px;font-weight:bold;min-height:18px"></p></div>
+<div class="card" style="margin:0 0 12px 0"><h3>🔑 Palavra-passe do ADM</h3><p style="font-size:12px;color:#64748b">Criar ou trocar a tua palavra-passe (fica guardada só no Firebase). Depois podes entrar directo com email + senha, sem recuperar.</p><label>Nova palavra-passe</label><div class="flexRow"><input id="admNovaSenhaPainel" type="password" oninput="atualizarForcaSenha(this.value,'forcaSenhaPainel')" placeholder="Mínimo 10 caracteres: maiúscula, minúscula, número e símbolo" autocomplete="new-password"><button class="small sec" onclick="verSenha('admNovaSenhaPainel')">👁️</button></div><div id="forcaSenhaPainel" class="small" style="min-height:18px;margin:2px 0 6px"></div><label>Confirmar palavra-passe</label><div class="flexRow"><input id="admConfSenhaPainel" type="password" placeholder="Escreve outra vez a mesma senha" autocomplete="new-password"><button class="small sec" onclick="verSenha('admConfSenhaPainel')">👁️</button></div><button id="admDefinirBtn" onclick="definirSenhaADM()">🔑 Guardar palavra-passe</button><p id="admNovaSenhaMsg" style="font-size:13px;font-weight:bold;min-height:18px"></p></div>
 <div class="card" style="margin:0 0 12px 0"><h3>📊 Dashboard</h3><p>Total Perguntas: <b id="dashTotal">...</b></p><p>MED: <b id="dashMED">...</b> | MESCTI: <b id="dashMESCTI">...</b></p><p>Total Utilizadores: <b id="dashUsers">...</b></p><p>Offline: <b id="dashOffline">0</b> | Fila: <b id="dashFila">0</b></p><button class="small blue" onclick="carregarDashboard()">Atualizar Dashboard</button><button class="small orange" onclick="sincronizarAgora()">🔄 Sincronizar Agora</button>
 <hr><h4>📚 Disciplinas com Perguntas</h4><p style="font-size:12px;color:#64748b">Verde = já tem perguntas. Cinzento = ainda vazia. Toca numa para ver a lista.</p><div id="listaDisciplinasADM">A carregar...</div><button class="small blue" onclick="carregarDisciplinasComPerguntas()">🔄 Atualizar disciplinas</button>
 </div>
@@ -221,16 +221,47 @@ async function tratarRetornoLinkEmail(){
    - Já entrado (ex.: pelo código do email) -> updatePassword
    - Conta já existe com outra senha -> não dá para sobrescrever
      sem a actual; entrar por email e definir no painel ADM. */
+/* Politica de senha forte do ADM (endurecida em 2026-12-26): minimo 10
+   caracteres com maiusculas, minusculas, numero e simbolo; bloqueia
+   senhas comuns/obvias. As senhas ficam guardadas com hash pelo Firebase Auth. */
+const SENHAS_COMUNS=["123456","12345678","123456789","1234567890","password","password123","senha","senha123","admin","admin123","qwerty","qwerty123","111111","000000","abc123","letmein","bio123456","biomed123","qazwsx","iloveyou"];
+function senhaComum(s){const x=(s||"").toLowerCase();if(x.includes("pombal"))return true;return SENHAS_COMUNS.includes(x);}
+function avaliarForcaSenha(s){
+  if(!s)return{rotulo:"",cor:""};
+  let p=0;
+  if(s.length>=10)p++;
+  if(s.length>=14)p++;
+  if(/[a-z]/.test(s)&&/[A-Z]/.test(s))p++;
+  if(/\d/.test(s))p++;
+  if(/[^A-Za-z0-9]/.test(s))p++;
+  if(!senhaComum(s))p++;
+  if(p<=2)return{rotulo:"Fraca",cor:"#dc2626"};
+  if(p<=3)return{rotulo:"M\u00e9dia",cor:"#d97706"};
+  if(p<=4)return{rotulo:"Boa",cor:"#65a30d"};
+  return{rotulo:"Excelente",cor:"#15803d"};
+}
+function atualizarForcaSenha(v,id){
+  const el=document.getElementById(id);if(!el)return;
+  if(!v){el.innerText="";return;}
+  const f=avaliarForcaSenha(v);
+  el.innerText="For\u00e7a da senha: "+f.rotulo+(f.rotulo==="Fraca"?" \u2014 usa 10+ caracteres com mai\u00fasculas, min\u00fasculas, n\u00famero e s\u00edmbolo":"");
+  el.style.color=f.cor;
+}
 function validarNovaSenha(s1,s2){
   if(!s1||!s2)return "Escreve a nova palavra-passe nos dois campos.";
-  if(s1.length<6)return "Palavra-passe demasiado curta: o mínimo é 6 caracteres.";
-  if(s1!==s2)return "As palavras-passe não coincidem. Escreve a mesma nos dois campos (usa o 👁️ para conferir).";
+  if(s1!==s2)return "As palavras-passes n\u00e3o coincidem. Escreve a mesma nos dois campos (usa o bot\u00e3o de olho para conferir).";
+  if(s1.length<10)return "Palavra-passe fraca: usa no m\u00ednimo 10 caracteres.";
+  if(!/[a-z]/.test(s1))return "Falta letra min\u00fascula (ex.: a).";
+  if(!/[A-Z]/.test(s1))return "Falta letra mai\u00fascula (ex.: A).";
+  if(!/\d/.test(s1))return "Falta n\u00famero (ex.: 7).";
+  if(!/[^A-Za-z0-9]/.test(s1))return "Falta s\u00edmbolo (ex.: ! @ # $ %).";
+  if(senhaComum(s1))return "Essa palavra-passe \u00e9 demasiado comum/\u00f3bvia. Escolhe outra mais forte.";
   return "";
 }
 function erroCriarSenhaADM(e){
   const c=(e&&e.code)||"";
   if(c==="auth/email-already-in-use")return "Esta conta já existe com outra palavra-passe. Se conheces a actual, usa “Entrar como ADM”. Se esqueceste, entra sem senha com “Receber código por email” e depois, no painel ADM, em “Palavra-passe do ADM” defines uma nova.";
-  if(c==="auth/weak-password")return "Palavra-passe fraca: usa no mínimo 6 caracteres (melhor: 10+, com letras, números e símbolo).";
+  if(c==="auth/weak-password")return "Palavra-passe fraca: usa no mínimo 10 caracteres, com maiúsculas, minúsculas, número e símbolo.";
   if(c==="auth/invalid-email")return "Email inválido. Escreve o email completo da conta ADM.";
   if(c==="auth/requires-recent-login")return "Por segurança o Google pede um login recente para trocar a senha. Sai do ADM, entra outra vez com “Receber código por email” e volta a tentar já a seguir.";
   if(c==="auth/operation-not-allowed")return "Criar senha por email/senha está desligado no Firebase. Em Firebase Console > Authentication > Sign-in method, activa 'Email/Password'.";
