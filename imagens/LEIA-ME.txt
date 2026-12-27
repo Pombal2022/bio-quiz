@@ -1,0 +1,22 @@
+IMAGENS DAS PERGUNTAS (Pré-Escolar e outras)
+============================================
+
+Aqui ficam os ficheiros de imagem usados pelas perguntas.
+
+COMO CARREGAR (pelo GitHub, sem programas):
+  1. Abre https://github.com/Pombal2022/bio-quiz
+  2. Entra na pasta "imagens" (e, se quiseres, cria subpastas como "pre-escolar")
+  3. Add file -> Upload files -> escolhe as imagens -> Commit changes
+  4. Espera 1 minuto (o site reconstrói sozinho)
+
+O NOME DO FICHEIRO TEM DE SER IGUAL AO QUE ESTÁ NA PERGUNTA.
+Exemplo: se na pergunta está "imagens/pre-escolar/bola.png",
+o ficheiro tem de ser exactamente  imagens/pre-escolar/bola.png
+
+Cuidados:
+  - minúsculas, sem espaços e sem acentos no nome (usa _ ou -)
+  - formatos: png, jpg, jpeg, webp, gif
+  - os caminhos são relativos à raiz do site (onde está o index.html)
+
+Enquanto o ficheiro não existir, o aluno vê:
+  "A imagem não está no site (ficheiro em falta)" + o caminho exacto.
