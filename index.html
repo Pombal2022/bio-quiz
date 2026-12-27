@@ -381,6 +381,6 @@ async function publicarAtualizacao(){if(!exigirAdmin())return;const m=document.g
 async function checarAtualizacao(){if(!navigator.onLine)return;try{const ag=Date.now(),ult=Number(localStorage.getItem("brain_v_check")||0);if(ag-ult<1800000)return;localStorage.setItem("brain_v_check",String(ag));const d=await db.collection("config").doc("perguntas").get();if(!d.exists)return;const v=String(d.data().v||"");if(v&&v!==localStorage.getItem("brain_v_perguntas")){localStorage.setItem("brain_v_perguntas",v);localStorage.setItem("brain_sync_v1","{}");}}catch(e){}}
 checarAtualizacao();
 </script>
-<script src="perguntas-iciclo.js?v=6"></script>
+<script src="perguntas-iciclo.js?v=7"></script>
 </body>
 </html>

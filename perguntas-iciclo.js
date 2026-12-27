@@ -1800,10 +1800,25 @@
       } catch (e) {}
       /* tentativas úteis para imagens guardadas no próprio site */
       var rel = u.replace(/^\.?\//, "");
+      var bases = [rel, rel.toLowerCase()];
       ["imagens/", "fotos/", "img/", "imgs/", "assets/"].forEach(function (pre) {
+        bases.push(pre + rel, pre + rel.toLowerCase());
+      });
+      bases.forEach(function (cada) {
         try {
-          lista.push(new URL(pre + rel, (location.href || "")).href);
+          lista.push(new URL(cada, (location.href || "")).href);
         } catch (e) {}
+        /* o mesmo ficheiro com outra extensão (PNG/JPG/etc.) */
+        var m = cada.match(/^(.*)\.(png|jpe?g|webp|gif|svg|bmp)$/i);
+        if (m) {
+          ["png", "jpg", "jpeg", "webp", "gif"].forEach(function (ext) {
+            if (ext !== m[2].toLowerCase()) {
+              try {
+                lista.push(new URL(m[1] + "." + ext, (location.href || "")).href);
+              } catch (e) {}
+            }
+          });
+        }
       });
     }
     lista.push(u.replace(/ /g, "%20"));
@@ -1838,20 +1853,31 @@
         return;
       }
       el.innerHTML = "";
+      var ehLocal = !/^https?:|^data:/i.test(String(valor).trim());
       var aviso = document.createElement("div");
       aviso.style.cssText =
         "font-size:12px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;" +
         "border-radius:10px;padding:8px;text-align:center";
-      aviso.innerHTML =
-        "⚠️ A imagem desta pergunta não carregou." +
-        (navigator.onLine === false
-          ? "<br>Parece que estás sem internet — volta a ligar e ela aparece."
-          : '<br><a href="' +
-            escaparAttr(valor) +
-            '" target="_blank" rel="noopener" style="color:#2563eb">Abrir o link da imagem</a>') +
-        '<br><span style="font-size:10px;color:#94a3b8;word-break:break-all">' +
-        escaparAttr(String(valor).slice(0, 120)) +
-        "</span>";
+      var msg;
+      if (navigator.onLine === false) {
+        msg = "📴 Sem internet — a imagem aparece quando voltares a ter rede.";
+      } else if (ehLocal) {
+        msg =
+          "⚠️ A imagem <b>não está no site</b> (ficheiro em falta).<br>" +
+          '<span style="font-size:10px;color:#94a3b8;word-break:break-all">' +
+          escaparAttr(String(valor)) +
+          "</span>";
+      } else {
+        msg =
+          "⚠️ A imagem desta pergunta não carregou." +
+          '<br><a href="' +
+          escaparAttr(valor) +
+          '" target="_blank" rel="noopener" style="color:#2563eb">Abrir o link da imagem</a>' +
+          '<br><span style="font-size:10px;color:#94a3b8;word-break:break-all">' +
+          escaparAttr(String(valor).slice(0, 120)) +
+          "</span>";
+      }
+      aviso.innerHTML = msg;
       el.appendChild(aviso);
     };
 
@@ -1957,6 +1983,7 @@
     modal.innerHTML =
       '<div class="modalBox"><h3>🔍 Diagnóstico de imagens</h3>' +
       '<p id="diagResumo" style="font-size:13px">A testar…</p><div id="diagLista"></div>' +
+      '<button class="blue" id="diagCopiar">📋 Copiar links que não abrem</button>' +
       '<button class="sec" onclick="document.getElementById(\'modalDiagnostico\').remove()">Fechar</button></div>';
     document.body.appendChild(modal);
 
@@ -1971,7 +1998,8 @@
 
     var ok = 0,
       mau = 0,
-      feitos = 0;
+      feitos = 0,
+      falhados = [];
     lista.slice(0, 40).forEach(function (item) {
       var linha = document.createElement("div");
       linha.className = "itemPerg";
@@ -1983,19 +2011,37 @@
         "</small>";
       div.appendChild(linha);
       var estado = linha.querySelector(".diagEstado");
+      var marcado = false;
+      var marcar = function (txt, cor) {
+        if (marcado) return;
+        marcado = true;
+        estado.textContent = txt;
+        estado.style.color = cor;
+        fim();
+      };
+      var limite = setTimeout(function () {
+        mau++;
+        falhados.push(item.url);
+        marcar("⏱ sem resposta", "#b45309");
+      }, 8000);
+
       var im = new Image();
       im.referrerPolicy = "no-referrer";
       im.onload = function () {
+        clearTimeout(limite);
         ok++;
-        estado.textContent = "✅ abre";
-        estado.style.color = "#15803d";
-        fim();
+        marcar("✅ abre", "#15803d");
       };
       im.onerror = function () {
+        clearTimeout(limite);
         mau++;
-        estado.textContent = "❌ não abre";
-        estado.style.color = "#b91c1c";
-        fim();
+        falhados.push(item.url);
+        marcar(
+          /^https?:|^data:/i.test(item.url)
+            ? "❌ link não abre"
+            : "❌ ficheiro não está no site",
+          "#b91c1c"
+        );
       };
       im.src = candidatosDeImagem(item.url)[0] || item.url;
     });
@@ -2005,8 +2051,20 @@
       resumo.textContent =
         feitos + " de " + Math.min(lista.length, 40) + " testadas · ✅ " + ok + " · ❌ " + mau;
       if (feitos === Math.min(lista.length, 40))
-        resumo.textContent += " — copia os links que dão ❌ e corrige no ADM.";
+        resumo.textContent += " — usa o botão abaixo para copiar os que falham.";
     }
+
+    var bc = document.getElementById("diagCopiar");
+    if (bc)
+      bc.onclick = function () {
+        var texto = falhados.join("\n") || "Todos os links abriram.";
+        try {
+          navigator.clipboard.writeText(texto);
+          bc.textContent = "✅ Copiado (" + falhados.length + ")";
+        } catch (e) {
+          prompt("Copia esta lista:", texto);
+        }
+      };
   };
 
   /* ================== VERSÃO / ACTUALIZAÇÃO ==========================
@@ -2014,7 +2072,7 @@
      anti-cache, a app verifica versao.txt: se o ficheiro publicado for
      mais recente, aparece um aviso para actualizar com um toque.        */
 
-  var APP_VERSAO = "2026-12-27.6";
+  var APP_VERSAO = "2026-12-27.7";
 
   function mostrarVersao() {
     var el = document.getElementById("versaoApp");
