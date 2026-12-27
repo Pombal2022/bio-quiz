@@ -118,7 +118,7 @@ button.sec{background:#0f172a}button.blue{background:#2563eb}button.orange{backg
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script src="curriculo.js?v=18"></script>
-<script src="perguntas-app.js?v=4"></script>
+<script src="perguntas-app.js?v=5"></script>
 <script src="gerador-perguntas.js?v=1"></script>
 <script>
 /* ===== ADM: CONFIGURAÇÃO (só 1 destes) =====
@@ -383,6 +383,6 @@ async function publicarAtualizacao(){if(!exigirAdmin())return;const m=document.g
 async function checarAtualizacao(){if(!navigator.onLine)return;try{const ag=Date.now(),ult=Number(localStorage.getItem("brain_v_check")||0);if(ag-ult<1800000)return;localStorage.setItem("brain_v_check",String(ag));const d=await db.collection("config").doc("perguntas").get();if(!d.exists)return;const v=String(d.data().v||"");if(v&&v!==localStorage.getItem("brain_v_perguntas")){localStorage.setItem("brain_v_perguntas",v);localStorage.setItem("brain_sync_v1","{}");}}catch(e){}}
 checarAtualizacao();
 </script>
-<script src="perguntas-iciclo.js?v=12"></script>
+<script src="perguntas-iciclo.js?v=13"></script>
 </body>
 </html>
