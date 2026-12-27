@@ -359,6 +359,7 @@ const CURRICULO = {
           "Fisiologia",
           "Histologia",
           "Técnicas de Laboratório",
+          "Fundamentos de Análises Clínicas",
           "Hematologia I",
           "Química Clínica",
           "Biossegurança",
@@ -1943,6 +1944,7 @@ const CURRICULO = {
         "1º Ano": [
           "Anatomia",
           "Bioquímica",
+          "Fundamentos de Análises Clínicas",
           "Hematologia I",
           "Biologia Celular",
           "Química",
