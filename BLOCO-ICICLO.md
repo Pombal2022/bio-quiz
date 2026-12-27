@@ -84,6 +84,13 @@ que sejam directamente links de imagem.
 No ADM há agora o campo **“Link da imagem (opcional)”**, com pré-visualização do link
 enquanto escreves.
 
+### Emojis como imagem (Pré-Escolar)
+
+As perguntas do Pré-Escolar guardam **emojis** no campo `imagem` (ex.: `"🍎"`, `"🐶"`,
+`"🍎🍎🍎"`, `"⭐⭐⭐⭐⭐"`). O quiz desenha-os **em grande** (até 64 px, ajustando o tamanho
+ao número de símbolos) em vez de tentar abri-los como ficheiro. Opções que são só um emoji
+também aparecem maiores. No ADM, o campo de imagem aceita **link ou emoji**, com pré-visualização.
+
 ### Se a imagem não carregar
 
 O carregador tenta vários formatos do mesmo link antes de desistir:
