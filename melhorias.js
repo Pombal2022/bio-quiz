@@ -19,7 +19,45 @@
     window.__melhoriasOk = true;
     corpo();
   }
+  /* Se o banco mudou de versão, as cópias antigas guardadas no telemóvel deixam
+     de tapar as novas (era isto que fazia desaparecer as imagens do Pré-Escolar
+     depois de o aluno ter jogado uma vez). As perguntas criadas no ADM ficam. */
+  function limparCacheAntigo() {
+    try {
+      if (typeof localStorage === "undefined") return;
+      var banco = typeof BANCO_APP !== "undefined" && BANCO_APP ? BANCO_APP : [];
+      if (!banco.length) return;
+      /* a versão do cache muda quando o banco muda de tamanho */
+      var ver =
+        (typeof APP_VERSAO !== "undefined" ? String(APP_VERSAO) : "") +
+        "|" +
+        String(banco.length);
+      if (localStorage.getItem("brain_cache_ver") === ver) return;
+      var idx = {};
+      banco.forEach(function (p) {
+        var k = String((p && p.pergunta) || "").toLowerCase();
+        if (k) idx[k] = 1;
+      });
+      var cache = [];
+      try {
+        cache = JSON.parse(localStorage.getItem("brain_cache_perguntas") || "[]");
+      } catch (e) {
+        cache = [];
+      }
+      var novo = cache.filter(function (p) {
+        return !idx[String((p && p.pergunta) || "").toLowerCase()];
+      });
+      if (novo.length !== cache.length) {
+        try {
+          localStorage.setItem("brain_cache_perguntas", JSON.stringify(novo));
+        } catch (e) {}
+      }
+      localStorage.setItem("brain_cache_ver", ver);
+    } catch (e) {}
+  }
+
   function corpo() {
+    limparCacheAntigo();
     /* 1. Corrigir estrutura: T\u00e9cnico Profissional e II Ciclo Geral estavam um n\u00edvel abaixo do esperado */
     const M = CURRICULO.MED,
       II = M["II Ciclo do Ensino Secund\u00e1rio"];
@@ -2135,6 +2173,26 @@
           }
         }
       } catch (e) {}
+      /* O banco é a versão de referência: se a cópia guardada (cache/ Firebase)
+         não tiver imagem, vai buscá-la ao banco. Sem isto, as imagens do
+         Pré-Escolar desapareciam quando havia uma cópia antiga da pergunta. */
+      try {
+        if (typeof BANCO_APP !== "undefined" && BANCO_APP && BANCO_APP.length) {
+          const idxBanco = {};
+          BANCO_APP.forEach((b) => {
+            const k = String((b && b.pergunta) || "").toLowerCase();
+            if (k && !idxBanco[k]) idxBanco[k] = b;
+          });
+          local.forEach((q) => {
+            const b = idxBanco[String((q && q.pergunta) || "").toLowerCase()];
+            if (!b) return;
+            if (!q.imagem && b.imagem) q.imagem = b.imagem;
+            if (!q.opcoesImagens && b.opcoesImagens) q.opcoesImagens = b.opcoesImagens;
+            if (!q.explicacao && b.explicacao) q.explicacao = b.explicacao;
+            if (!q.dificuldade && b.dificuldade) q.dificuldade = b.dificuldade;
+          });
+        }
+      } catch (e2) {}
       const e = sync()[key],
         fresco = !!(e && e.t > Date.now() - SEMANA);
       const vazio = () =>
