@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function ehAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'andrepombal08@gmail.com';
+    }
+
+    // Perguntas: leitura publica; escrita apenas do ADM
+    match /perguntas/{id} {
+      allow read: if true;
+      allow create, update, delete: if ehAdmin();
+    }
+
+    // Codigos bonus (BRAIN-XXXX) e subcoleccao de usados
+    match /codigos/{id} {
+      allow read: if true;
+      allow create, delete: if ehAdmin();
+      allow update: if ehAdmin()
+        || (request.auth == null
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usos']));
+      match /usados/{uid} {
+        allow read, write: if true;
+      }
+    }
+
+    // Codigos de acesso dos alunos (BIO-...): na activacao, o aluno
+    // (anonimo) so pode preencher dispositivo/ativadoEm/expiraEm/nomeUsado,
+    // e apenas se o codigo ainda nao estiver ligado a um telemovel.
+    match /acessos/{id} {
+      allow read: if true;
+      allow create, delete: if ehAdmin();
+      allow update: if ehAdmin()
+        || (resource.data.get('dispositivo', null) == null
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['dispositivo', 'ativadoEm', 'expiraEm', 'nomeUsado']));
+    }
+
+    // Utilizadores: a app usa ids proprios (acc_...), sem Firebase Auth
+    match /usuarios/{id} {
+      allow read, write: if true;
+    }
+
+    // Coleccao usada por partes da app
+    match /usados/{id} {
+      allow read, write: if true;
+    }
+
+    // Configuracao / versao das perguntas: leitura publica, escrita ADM
+    match /config/{id} {
+      allow read: if true;
+      allow write: if ehAdmin();
+    }
+  }
+}

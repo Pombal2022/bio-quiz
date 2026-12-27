@@ -1,295 +1,378 @@
+/* CURRICULO alinhado com os curriculos oficiais de Angola (actualizado 2026-12-26).
+ Fontes: Lei 17/16 alterada pela Lei 32/20 (6 subsistemas: Pre-Escolar, Ensino Geral,
+ Ensino Secundario Tecnico-Profissional, Formacao de Professores, Educacao de Adultos e
+ Ensino Superior); Decreto Presidencial 162/23 (Primario 1-6; I Ciclo 7-9; II Ciclo 10-12
+ em 4 areas: CFB, CEJ, Humanas, Artes Visuais); Decreto Presidencial 167/23 (Formacao
+ Profissional Basica 7-9 e Formacao Media-Tecnica 10-13); Decreto Presidencial 70/25
+ (Educacao de Adultos); Decreto Presidencial 273/20 (Ensino Secundario Pedagogico);
+ planos INIDE/MED (Primario: 1-4 com 6 disciplinas, 5-6 com 9); Decreto Executivo 337/22
+ (MESCTI: 7 areas do saber). No Ensino Superior os planos de estudo sao das IES
+ (Decreto 310/20); as listas de disciplinas dos cursos sao nucleos tipicos das
+ licenciaturas, a refinar por instituicao. */
 const CURRICULO = {
-  MED: {
-    "Educa\u00e7\u00e3o Pr\u00e9-Escolar": {
-      "Educa\u00e7\u00e3o Pr\u00e9-Escolar": {
-        "Pr\u00e9-Escolar": [
-          "Express\u00e3o Motora",
-          "Manual e Pl\u00e1stica",
-          "Meio F\u00edsico e Social",
-          "Comunica\u00e7\u00e3o Lingu\u00edstica e Literatura Infantil",
-          "Express\u00e3o Musical",
-          "Representa\u00e7\u00e3o Matem\u00e1tica",
+  "MED": {
+    "Educação Pré-Escolar": {
+      "Educação Pré-Escolar": {
+        "Creche": [
+          "Expressão Motora",
+          "Manual e Plástica",
+          "Meio Físico e Social",
+          "Expressão Musical"
         ],
-      },
+        "Jardim-de-Infância": [
+          "Expressão Motora",
+          "Manual e Plástica",
+          "Meio Físico e Social",
+          "Comunicação Linguística e Literatura Infantil",
+          "Expressão Musical",
+          "Representação Matemática"
+        ],
+        "Classe de Iniciação": [
+          "Expressão Motora",
+          "Manual e Plástica",
+          "Meio Físico e Social",
+          "Comunicação Linguística e Literatura Infantil",
+          "Expressão Musical",
+          "Representação Matemática"
+        ]
+      }
     },
-    "Ensino Prim\u00e1rio": {
-      "Ensino Prim\u00e1rio": {
-        "1\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
+    "Ensino Primário": {
+      "Ensino Primário": {
+        "1ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
           "Estudo do Meio",
-          "Educa\u00e7\u00e3o Musical",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Educa\u00e7\u00e3o Manual e Pl\u00e1stica",
-          "Ingl\u00eas",
+          "Educação Manual e Plástica",
+          "Educação Musical",
+          "Educação Física"
         ],
-        "2\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
+        "2ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
           "Estudo do Meio",
-          "Educa\u00e7\u00e3o Musical",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Educa\u00e7\u00e3o Manual e Pl\u00e1stica",
-          "Ingl\u00eas",
+          "Educação Manual e Plástica",
+          "Educação Musical",
+          "Educação Física"
         ],
-        "3\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
+        "3ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
           "Estudo do Meio",
-          "Educa\u00e7\u00e3o Musical",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Educa\u00e7\u00e3o Manual e Pl\u00e1stica",
-          "Ingl\u00eas",
+          "Educação Manual e Plástica",
+          "Educação Musical",
+          "Educação Física"
         ],
-        "4\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
+        "4ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
           "Estudo do Meio",
-          "Educa\u00e7\u00e3o Musical",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Educa\u00e7\u00e3o Manual e Pl\u00e1stica",
-          "Ingl\u00eas",
+          "Educação Manual e Plástica",
+          "Educação Musical",
+          "Educação Física"
         ],
-        "5\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Estudo do Meio",
-          "Educa\u00e7\u00e3o Musical",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Educa\u00e7\u00e3o Manual e Pl\u00e1stica",
-          "Ingl\u00eas",
-          "Ci\u00eancias da Natureza",
+        "5ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Ciências da Natureza",
+          "História",
           "Geografia",
-          "Hist\u00f3ria",
+          "Educação Moral e Cívica",
+          "Educação Manual e Plástica",
+          "Educação Musical",
+          "Educação Física"
         ],
-        "6\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Estudo do Meio",
-          "Educa\u00e7\u00e3o Musical",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Educa\u00e7\u00e3o Manual e Pl\u00e1stica",
-          "Ingl\u00eas",
-          "Ci\u00eancias da Natureza",
+        "6ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Ciências da Natureza",
+          "História",
           "Geografia",
-          "Hist\u00f3ria",
-        ],
-      },
+          "Educação Moral e Cívica",
+          "Educação Manual e Plástica",
+          "Educação Musical",
+          "Educação Física"
+        ]
+      }
     },
-    "I Ciclo do Ensino Secund\u00e1rio": {
-      "I Ciclo - Ensino Geral": {
-        "7\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Hist\u00f3ria",
+    "I Ciclo do Ensino Secundário Geral": {
+      "Ensino Geral": {
+        "7ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "História",
           "Geografia",
           "Biologia",
-          "Qu\u00edmica",
-          "F\u00edsica",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Educa\u00e7\u00e3o Musical",
-          "Educa\u00e7\u00e3o Visual e Pl\u00e1stica",
-          "Educa\u00e7\u00e3o Laboral",
-          "Inform\u00e1tica",
+          "Química",
+          "Física",
+          "Inglês",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Educação Musical",
+          "Educação Visual e Plástica",
+          "Educação Laboral",
+          "Informática"
         ],
-        "8\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Hist\u00f3ria",
+        "8ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "História",
           "Geografia",
           "Biologia",
-          "Qu\u00edmica",
-          "F\u00edsica",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Educa\u00e7\u00e3o Musical",
-          "Educa\u00e7\u00e3o Visual e Pl\u00e1stica",
-          "Educa\u00e7\u00e3o Laboral",
-          "Inform\u00e1tica",
+          "Química",
+          "Física",
+          "Inglês",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Educação Musical",
+          "Educação Visual e Plástica",
+          "Educação Laboral",
+          "Informática"
         ],
-        "9\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Hist\u00f3ria",
+        "9ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "História",
           "Geografia",
           "Biologia",
-          "Qu\u00edmica",
-          "F\u00edsica",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Educa\u00e7\u00e3o Musical",
-          "Educa\u00e7\u00e3o Visual e Pl\u00e1stica",
-          "Educa\u00e7\u00e3o Laboral",
-          "Inform\u00e1tica",
-        ],
-      },
+          "Química",
+          "Física",
+          "Inglês",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Educação Musical",
+          "Educação Visual e Plástica",
+          "Educação Laboral",
+          "Informática"
+        ]
+      }
     },
-    "II Ciclo do Ensino Secund\u00e1rio": {
-      "Ensino Geral - Ci\u00eancias F\u00edsicas e Biol\u00f3gicas": {
-        "10\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Biologia",
-          "Qu\u00edmica",
-          "F\u00edsica",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Filosofia",
-          "Inform\u00e1tica",
-          "Empreendedorismo",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
+    "II Ciclo do Ensino Secundário Geral": {
+      "Ciências Físicas e Biológicas": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Língua Estrangeira",
+          "Matemática",
+          "Informática",
+          "Educação Física",
+          "Física",
+          "Química",
+          "Biologia"
         ],
-        "11\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Biologia",
-          "Qu\u00edmica",
-          "F\u00edsica",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Língua Estrangeira",
+          "Matemática",
+          "Educação Física",
           "Filosofia",
-          "Inform\u00e1tica",
-          "Empreendedorismo",
-        ],
-        "12\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
+          "Física",
+          "Química",
           "Biologia",
-          "Qu\u00edmica",
-          "F\u00edsica",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Filosofia",
-          "Inform\u00e1tica",
-          "Empreendedorismo",
+          "Geologia",
+          "Geometria Descritiva",
+          "Psicologia",
+          "Sociologia"
         ],
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Língua Estrangeira",
+          "Matemática",
+          "Educação Física",
+          "Filosofia",
+          "Física",
+          "Química",
+          "Biologia",
+          "Geologia",
+          "Geometria Descritiva",
+          "Psicologia",
+          "Sociologia"
+        ]
       },
-      "Ensino Geral - Ci\u00eancias Econ\u00f3micas e Jur\u00eddicas": {
-        "10\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Hist\u00f3ria",
-          "Geografia",
-          "Economia",
-          "Direito",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Filosofia",
-          "Inform\u00e1tica",
-          "Empreendedorismo",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
+      "Ciências Económicas e Jurídicas": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Língua Estrangeira",
+          "Matemática",
+          "Informática",
+          "Educação Física",
+          "Introdução à Economia",
+          "Introdução ao Direito",
+          "História",
+          "Geografia"
         ],
-        "11\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Hist\u00f3ria",
-          "Geografia",
-          "Economia",
-          "Direito",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Língua Estrangeira",
+          "Matemática",
+          "Educação Física",
           "Filosofia",
-          "Inform\u00e1tica",
-          "Empreendedorismo",
-        ],
-        "12\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Hist\u00f3ria",
+          "Introdução à Economia",
+          "Introdução ao Direito",
+          "História",
           "Geografia",
-          "Economia",
-          "Direito",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Filosofia",
-          "Inform\u00e1tica",
-          "Empreendedorismo",
-        ],
-      },
-      "Ensino Geral - Ci\u00eancias Humanas": {
-        "10\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Hist\u00f3ria",
-          "Geografia",
-          "Filosofia",
           "Sociologia",
           "Psicologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Inform\u00e1tica",
-          "Empreendedorismo",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
+          "Antropologia"
         ],
-        "11\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Hist\u00f3ria",
-          "Geografia",
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Língua Estrangeira",
+          "Educação Física",
           "Filosofia",
+          "Introdução à Economia",
+          "Introdução ao Direito",
+          "História",
+          "Geografia",
           "Sociologia",
           "Psicologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Inform\u00e1tica",
-          "Empreendedorismo",
-        ],
-        "12\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Hist\u00f3ria",
-          "Geografia",
-          "Filosofia",
-          "Sociologia",
-          "Psicologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Inform\u00e1tica",
-          "Empreendedorismo",
-        ],
+          "Antropologia"
+        ]
       },
+      "Ciências Humanas": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Língua Estrangeira",
+          "Matemática",
+          "Informática",
+          "Educação Física",
+          "História",
+          "Geografia",
+          "Literatura"
+        ],
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Língua Estrangeira",
+          "Matemática",
+          "Educação Física",
+          "Filosofia",
+          "História",
+          "Geografia",
+          "Literatura",
+          "Psicologia",
+          "Sociologia",
+          "Desenvolvimento Económico e Social"
+        ],
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Língua Estrangeira",
+          "Matemática",
+          "Educação Física",
+          "Filosofia",
+          "História",
+          "Geografia",
+          "Literatura",
+          "Psicologia",
+          "Sociologia",
+          "Desenvolvimento Económico e Social"
+        ]
+      },
+      "Artes Visuais": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Língua Estrangeira",
+          "Matemática",
+          "Informática",
+          "Educação Física",
+          "Desenho",
+          "Teoria e Prática do Design",
+          "Geometria Descritiva",
+          "História das Artes",
+          "Técnicas de Expressão Artística"
+        ],
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Língua Estrangeira",
+          "Matemática",
+          "Educação Física",
+          "Filosofia",
+          "Desenho",
+          "Teoria e Prática do Design",
+          "Geometria Descritiva",
+          "História das Artes",
+          "Técnicas de Expressão Artística",
+          "Psicologia",
+          "Sociologia"
+        ],
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Língua Estrangeira",
+          "Matemática",
+          "Educação Física",
+          "Filosofia",
+          "Desenho",
+          "Teoria e Prática do Design",
+          "Geometria Descritiva",
+          "História das Artes",
+          "Técnicas de Expressão Artística",
+          "Psicologia",
+          "Sociologia"
+        ]
+      }
     },
-    "Ensino T\u00e9cnico M\u00e9dio Profissional": {
-      "T\u00e9cnico de An\u00e1lises Cl\u00ednicas": {
-        "10\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Qu\u00edmica",
-          "F\u00edsica",
+    "Formação Profissional Básica": {
+      "Formação Profissional Básica": {
+        "7ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Ciências da Natureza",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Informática",
+          "Desenho Técnico"
+        ],
+        "8ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Física",
+          "Química",
           "Biologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Inform\u00e1tica",
+          "Educação Física",
+          "Informática",
+          "Desenho Técnico"
+        ],
+        "9ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Física",
+          "Química",
+          "Biologia",
+          "Educação Física",
+          "Empreendedorismo",
+          "Desenho Técnico"
+        ]
+      }
+    },
+    "Formação Média-Técnica": {
+      "Técnico de Análises Clínicas": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Química",
+          "Física",
+          "Biologia",
+          "Inglês",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Informática",
           "Empreendedorismo",
           "Anatomia",
           "Fisiologia",
           "Histologia",
-          "T\u00e9cnicas de Laborat\u00f3rio",
+          "Técnicas de Laboratório",
           "Hematologia I",
-          "Qu\u00edmica Cl\u00ednica",
-          "Biosseguran\u00e7a",
-          "\u00c9tica e Deontologia",
+          "Química Clínica",
+          "Biossegurança",
+          "Ética e Deontologia"
         ],
-        "11\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Qu\u00edmica",
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Química",
           "Biologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
-          "Inform\u00e1tica",
+          "Informática",
           "Empreendedorismo",
           "Anatomia",
           "Fisiologia",
@@ -297,201 +380,201 @@ const CURRICULO = {
           "Parasitologia",
           "Microbiologia",
           "Imunologia",
-          "Bioqu\u00edmica",
+          "Bioquímica",
           "Bacteriologia",
           "Micologia",
-          "\u00c9tica e Deontologia",
+          "Ética e Deontologia"
         ],
-        "12\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
           "Empreendedorismo",
-          "Inform\u00e1tica",
-          "Urin\u00e1lise",
+          "Informática",
+          "Urinálise",
           "Coprologia",
-          "Bioqu\u00edmica Cl\u00ednica",
+          "Bioquímica Clínica",
           "Bacteriologia",
           "Micologia",
           "Virologia",
           "Citologia",
           "Hemoterapia",
-          "Gest\u00e3o de Laborat\u00f3rio",
+          "Gestão de Laboratório",
           "Controlo de Qualidade",
-          "\u00c9tica e Deontologia",
-          "Sa\u00fade P\u00fablica",
+          "Ética e Deontologia",
+          "Saúde Pública"
         ],
-        "13\u00aa Classe": [
-          "Est\u00e1gio Profissional",
-          "T\u00e9cnicas de Laborat\u00f3rio Avan\u00e7adas",
+        "13ª Classe": [
+          "Estágio Profissional",
+          "Técnicas de Laboratório Avançadas",
           "Controlo de Qualidade",
-          "Biosseguran\u00e7a",
-          "\u00c9tica e Deontologia Profissional",
+          "Biossegurança",
+          "Ética e Deontologia Profissional",
           "Empreendedorismo",
-          "Gest\u00e3o de Laborat\u00f3rio",
-          "Sa\u00fade P\u00fablica",
-          "Trabalho de Fim de Curso",
-        ],
+          "Gestão de Laboratório",
+          "Saúde Pública",
+          "Trabalho de Fim de Curso"
+        ]
       },
-      "T\u00e9cnico de Enfermagem": {
-        "10\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Qu\u00edmica",
-          "F\u00edsica",
+      "Técnico de Enfermagem": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Química",
+          "Física",
           "Biologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Inform\u00e1tica",
+          "Inglês",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Informática",
           "Empreendedorismo",
           "Anatomia",
           "Fisiologia",
           "Histologia",
           "Fundamentos de Enfermagem",
           "Microbiologia",
-          "\u00c9tica e Deontologia",
-          "Sa\u00fade P\u00fablica",
+          "Ética e Deontologia",
+          "Saúde Pública"
         ],
-        "11\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
           "Biologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
-          "Inform\u00e1tica",
+          "Informática",
           "Empreendedorismo",
-          "Enfermagem M\u00e9dico-Cir\u00fargica I",
-          "Sa\u00fade Materno-Infantil",
+          "Enfermagem Médico-Cirúrgica I",
+          "Saúde Materno-Infantil",
           "Farmacologia",
-          "Nutri\u00e7\u00e3o e Diet\u00e9tica",
+          "Nutrição e Dietética",
           "Patologia",
           "Psicologia",
           "Anatomia",
           "Fisiologia",
-          "\u00c9tica e Deontologia",
+          "Ética e Deontologia"
         ],
-        "12\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
           "Empreendedorismo",
-          "Inform\u00e1tica",
-          "Enfermagem M\u00e9dico-Cir\u00fargica II",
-          "Sa\u00fade Comunit\u00e1ria",
+          "Informática",
+          "Enfermagem Médico-Cirúrgica II",
+          "Saúde Comunitária",
           "Pediatria",
-          "Obstetr\u00edcia",
+          "Obstetrícia",
           "Ginecologia",
-          "Sa\u00fade Mental",
-          "\u00c9tica e Deontologia",
-          "Gest\u00e3o em Enfermagem",
-          "Enfermagem de Urg\u00eancia",
+          "Saúde Mental",
+          "Ética e Deontologia",
+          "Gestão em Enfermagem",
+          "Enfermagem de Urgência",
           "Farmacologia",
-          "Epidemiologia",
+          "Epidemiologia"
         ],
-        "13\u00aa Classe": [
-          "Est\u00e1gio Profissional",
-          "Enfermagem de Urg\u00eancia e Emerg\u00eancia",
-          "Enfermagem Comunit\u00e1ria",
-          "Enfermagem M\u00e9dico-Cir\u00fargica",
-          "\u00c9tica e Deontologia Profissional",
+        "13ª Classe": [
+          "Estágio Profissional",
+          "Enfermagem de Urgência e Emergência",
+          "Enfermagem Comunitária",
+          "Enfermagem Médico-Cirúrgica",
+          "Ética e Deontologia Profissional",
           "Empreendedorismo",
-          "Gest\u00e3o em Enfermagem",
-          "Trabalho de Fim de Curso",
-        ],
+          "Gestão em Enfermagem",
+          "Trabalho de Fim de Curso"
+        ]
       },
-      "T\u00e9cnico de Farm\u00e1cia": {
-        "10\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Qu\u00edmica",
-          "F\u00edsica",
+      "Técnico de Farmácia": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Química",
+          "Física",
           "Biologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Inform\u00e1tica",
+          "Inglês",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Informática",
           "Empreendedorismo",
           "Anatomia",
           "Fisiologia",
-          "Bot\u00e2nica Farmac\u00eautica",
-          "Qu\u00edmica Org\u00e2nica",
-          "\u00c9tica e Deontologia",
+          "Botânica Farmacêutica",
+          "Química Orgânica",
+          "Ética e Deontologia"
         ],
-        "11\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Qu\u00edmica",
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Química",
           "Biologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
-          "Inform\u00e1tica",
+          "Informática",
           "Empreendedorismo",
           "Farmacologia I",
           "Farmacognosia",
-          "Qu\u00edmica Farmac\u00eautica",
+          "Química Farmacêutica",
           "Microbiologia",
-          "Bioqu\u00edmica",
+          "Bioquímica",
           "Anatomia",
-          "\u00c9tica e Deontologia",
+          "Ética e Deontologia"
         ],
-        "12\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
           "Empreendedorismo",
-          "Inform\u00e1tica",
+          "Informática",
           "Farmacologia II",
-          "Tecnologia Farmac\u00eautica",
-          "Gest\u00e3o de Farm\u00e1cia",
+          "Tecnologia Farmacêutica",
+          "Gestão de Farmácia",
           "Toxicologia",
-          "Farm\u00e1cia Cl\u00ednica",
+          "Farmácia Clínica",
           "Controlo de Qualidade",
-          "Legisla\u00e7\u00e3o Farmac\u00eautica",
+          "Legislação Farmacêutica",
           "Farmacoterapia",
-          "\u00c9tica e Deontologia",
+          "Ética e Deontologia"
         ],
-        "13\u00aa Classe": [
-          "Est\u00e1gio Profissional",
-          "Dispensa\u00e7\u00e3o de Medicamentos",
-          "Aten\u00e7\u00e3o Farmac\u00eautica",
-          "Gest\u00e3o de Farm\u00e1cia",
-          "\u00c9tica e Deontologia Profissional",
+        "13ª Classe": [
+          "Estágio Profissional",
+          "Dispensação de Medicamentos",
+          "Atenção Farmacêutica",
+          "Gestão de Farmácia",
+          "Ética e Deontologia Profissional",
           "Empreendedorismo",
-          "Trabalho de Fim de Curso",
-        ],
+          "Trabalho de Fim de Curso"
+        ]
       },
-      "T\u00e9cnico de Fisioterapia": {
-        "10\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Qu\u00edmica",
-          "F\u00edsica",
+      "Técnico de Fisioterapia": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Química",
+          "Física",
           "Biologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Inform\u00e1tica",
+          "Inglês",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Informática",
           "Empreendedorismo",
           "Anatomia",
           "Fisiologia",
-          "Biomec\u00e2nica",
+          "Biomecânica",
           "Histologia",
-          "\u00c9tica e Deontologia",
+          "Ética e Deontologia"
         ],
-        "11\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
           "Biologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
-          "Inform\u00e1tica",
+          "Informática",
           "Empreendedorismo",
           "Cinesioterapia",
           "Massoterapia",
@@ -501,122 +584,122 @@ const CURRICULO = {
           "Hidroterapia",
           "Anatomia",
           "Fisiologia",
-          "\u00c9tica e Deontologia",
+          "Ética e Deontologia"
         ],
-        "12\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
           "Empreendedorismo",
-          "Inform\u00e1tica",
-          "Fisioterapia Respirat\u00f3ria",
-          "Fisioterapia Neurol\u00f3gica",
-          "Fisioterapia Ortop\u00e9dica",
-          "Fisioterapia Pedi\u00e1trica",
-          "Reabilita\u00e7\u00e3o",
-          "Fisioterapia Geri\u00e1trica",
-          "Avalia\u00e7\u00e3o Funcional",
+          "Informática",
+          "Fisioterapia Respiratória",
+          "Fisioterapia Neurológica",
+          "Fisioterapia Ortopédica",
+          "Fisioterapia Pediátrica",
+          "Reabilitação",
+          "Fisioterapia Geriátrica",
+          "Avaliação Funcional",
           "Fisioterapia Desportiva",
-          "\u00c9tica e Deontologia",
+          "Ética e Deontologia"
         ],
-        "13\u00aa Classe": [
-          "Est\u00e1gio Profissional",
+        "13ª Classe": [
+          "Estágio Profissional",
           "Fisioterapia Desportiva",
-          "Reabilita\u00e7\u00e3o Comunit\u00e1ria",
-          "\u00c9tica e Deontologia Profissional",
+          "Reabilitação Comunitária",
+          "Ética e Deontologia Profissional",
           "Empreendedorismo",
-          "Trabalho de Fim de Curso",
-        ],
+          "Trabalho de Fim de Curso"
+        ]
       },
-      "T\u00e9cnico de Radiologia / Imagiologia": {
-        "10\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Qu\u00edmica",
-          "F\u00edsica",
+      "Técnico de Radiologia / Imagiologia": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Química",
+          "Física",
           "Biologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Inform\u00e1tica",
+          "Inglês",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Informática",
           "Empreendedorismo",
           "Anatomia",
           "Fisiologia",
-          "F\u00edsica das Radia\u00e7\u00f5es",
-          "\u00c9tica e Deontologia",
-          "Biosseguran\u00e7a",
+          "Física das Radiações",
+          "Ética e Deontologia",
+          "Biossegurança"
         ],
-        "11\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
           "Biologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
-          "Inform\u00e1tica",
+          "Informática",
           "Empreendedorismo",
           "Radiologia Convencional",
-          "Prote\u00e7\u00e3o Radiol\u00f3gica",
-          "Anatomia Radiol\u00f3gica",
+          "Proteção Radiológica",
+          "Anatomia Radiológica",
           "Patologia",
-          "F\u00edsica M\u00e9dica",
+          "Física Médica",
           "Anatomia",
-          "\u00c9tica e Deontologia",
+          "Ética e Deontologia"
         ],
-        "12\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
           "Empreendedorismo",
-          "Inform\u00e1tica",
+          "Informática",
           "Tomografia Computorizada",
-          "Resson\u00e2ncia Magn\u00e9tica",
+          "Ressonância Magnética",
           "Ecografia",
           "Mamografia",
           "Radiologia Intervencionista",
           "Medicina Nuclear",
           "Controlo de Qualidade",
-          "Radiologia Pedi\u00e1trica",
-          "\u00c9tica e Deontologia",
+          "Radiologia Pediátrica",
+          "Ética e Deontologia"
         ],
-        "13\u00aa Classe": [
-          "Est\u00e1gio Profissional",
-          "Radiologia de Urg\u00eancia",
-          "Tomografia Computorizada Avan\u00e7ada",
-          "\u00c9tica e Deontologia Profissional",
+        "13ª Classe": [
+          "Estágio Profissional",
+          "Radiologia de Urgência",
+          "Tomografia Computorizada Avançada",
+          "Ética e Deontologia Profissional",
           "Empreendedorismo",
-          "Trabalho de Fim de Curso",
-        ],
+          "Trabalho de Fim de Curso"
+        ]
       },
-      "T\u00e9cnico de Estomatologia / Sa\u00fade Oral": {
-        "10\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Qu\u00edmica",
-          "F\u00edsica",
+      "Técnico de Estomatologia / Saúde Oral": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Química",
+          "Física",
           "Biologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Inform\u00e1tica",
+          "Inglês",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Informática",
           "Empreendedorismo",
           "Anatomia",
           "Fisiologia",
           "Biologia Oral",
           "Higiene Oral",
           "Histologia",
-          "\u00c9tica e Deontologia",
+          "Ética e Deontologia"
         ],
-        "11\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
           "Biologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
-          "Inform\u00e1tica",
+          "Informática",
           "Empreendedorismo",
           "Patologia Oral",
           "Dentisteria",
@@ -624,465 +707,1132 @@ const CURRICULO = {
           "Farmacologia",
           "Radiologia Oral",
           "Anatomia Oral",
-          "\u00c9tica e Deontologia",
+          "Ética e Deontologia"
         ],
-        "12\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
           "Empreendedorismo",
-          "Inform\u00e1tica",
+          "Informática",
           "Cirurgia Oral",
           "Ortodontia",
-          "Pr\u00f3tese Dent\u00e1ria",
+          "Prótese Dentária",
           "Odontopediatria",
           "Endodontia",
-          "Sa\u00fade Oral Comunit\u00e1ria",
-          "Biosseguran\u00e7a",
+          "Saúde Oral Comunitária",
+          "Biossegurança",
           "Anestesiologia Oral",
-          "\u00c9tica e Deontologia",
+          "Ética e Deontologia"
         ],
-        "13\u00aa Classe": [
-          "Est\u00e1gio Profissional",
-          "Cl\u00ednica Estomatol\u00f3gica",
-          "Sa\u00fade Oral Comunit\u00e1ria",
-          "\u00c9tica e Deontologia Profissional",
+        "13ª Classe": [
+          "Estágio Profissional",
+          "Clínica Estomatológica",
+          "Saúde Oral Comunitária",
+          "Ética e Deontologia Profissional",
           "Empreendedorismo",
-          "Trabalho de Fim de Curso",
-        ],
+          "Trabalho de Fim de Curso"
+        ]
       },
-      "T\u00e9cnico de Nutri\u00e7\u00e3o e Diet\u00e9tica": {
-        "10\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Qu\u00edmica",
-          "F\u00edsica",
+      "Técnico de Nutrição e Dietética": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Química",
+          "Física",
           "Biologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Inform\u00e1tica",
+          "Inglês",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Informática",
           "Empreendedorismo",
           "Anatomia",
           "Fisiologia",
-          "Qu\u00edmica dos Alimentos",
-          "Nutri\u00e7\u00e3o B\u00e1sica",
+          "Química dos Alimentos",
+          "Nutrição Básica",
           "Histologia",
-          "\u00c9tica e Deontologia",
+          "Ética e Deontologia"
         ],
-        "11\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
           "Biologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
-          "Inform\u00e1tica",
+          "Informática",
           "Empreendedorismo",
-          "Diet\u00e9tica I",
+          "Dietética I",
           "Bromatologia",
           "Microbiologia dos Alimentos",
           "Fisiologia",
-          "Bioqu\u00edmica",
+          "Bioquímica",
           "Anatomia",
-          "\u00c9tica e Deontologia",
+          "Ética e Deontologia"
         ],
-        "12\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
           "Empreendedorismo",
-          "Inform\u00e1tica",
-          "Diet\u00e9tica II",
-          "Nutri\u00e7\u00e3o Cl\u00ednica",
-          "Nutri\u00e7\u00e3o Comunit\u00e1ria",
+          "Informática",
+          "Dietética II",
+          "Nutrição Clínica",
+          "Nutrição Comunitária",
           "Higiene Alimentar",
-          "Nutri\u00e7\u00e3o Materno-Infantil",
-          "Avalia\u00e7\u00e3o Nutricional",
+          "Nutrição Materno-Infantil",
+          "Avaliação Nutricional",
           "Tecnologia dos Alimentos",
-          "Nutri\u00e7\u00e3o Desportiva",
-          "\u00c9tica e Deontologia",
+          "Nutrição Desportiva",
+          "Ética e Deontologia"
         ],
-        "13\u00aa Classe": [
-          "Est\u00e1gio Profissional",
-          "Educa\u00e7\u00e3o Alimentar",
-          "Nutri\u00e7\u00e3o Cl\u00ednica Avan\u00e7ada",
-          "\u00c9tica e Deontologia Profissional",
+        "13ª Classe": [
+          "Estágio Profissional",
+          "Educação Alimentar",
+          "Nutrição Clínica Avançada",
+          "Ética e Deontologia Profissional",
           "Empreendedorismo",
-          "Trabalho de Fim de Curso",
-        ],
+          "Trabalho de Fim de Curso"
+        ]
       },
-      "T\u00e9cnico de Sa\u00fade Ambiental": {
-        "10\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Qu\u00edmica",
-          "F\u00edsica",
+      "Técnico de Saúde Ambiental": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Química",
+          "Física",
           "Biologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Inform\u00e1tica",
+          "Inglês",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Informática",
           "Empreendedorismo",
           "Ecologia",
-          "Sa\u00fade P\u00fablica",
+          "Saúde Pública",
           "Geografia",
-          "\u00c9tica e Deontologia",
+          "Ética e Deontologia"
         ],
-        "11\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
           "Biologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
-          "Inform\u00e1tica",
+          "Informática",
           "Empreendedorismo",
           "Higiene Ambiental",
-          "Saneamento B\u00e1sico",
+          "Saneamento Básico",
           "Epidemiologia",
           "Microbiologia",
-          "Qu\u00edmica Ambiental",
+          "Química Ambiental",
           "Ecologia",
-          "\u00c9tica e Deontologia",
+          "Ética e Deontologia"
         ],
-        "12\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
           "Empreendedorismo",
-          "Inform\u00e1tica",
-          "Gest\u00e3o de Res\u00edduos",
-          "Qualidade da \u00c1gua",
-          "Inspe\u00e7\u00e3o Sanit\u00e1ria",
-          "Sa\u00fade Ocupacional",
+          "Informática",
+          "Gestão de Resíduos",
+          "Qualidade da Água",
+          "Inspeção Sanitária",
+          "Saúde Ocupacional",
           "Controlo de Vetores",
-          "Legisla\u00e7\u00e3o Ambiental",
-          "Educa\u00e7\u00e3o Ambiental",
-          "\u00c9tica e Deontologia",
+          "Legislação Ambiental",
+          "Educação Ambiental",
+          "Ética e Deontologia"
         ],
-        "13\u00aa Classe": [
-          "Est\u00e1gio Profissional",
-          "Vigil\u00e2ncia Sanit\u00e1ria",
-          "Gest\u00e3o Ambiental",
-          "\u00c9tica e Deontologia Profissional",
+        "13ª Classe": [
+          "Estágio Profissional",
+          "Vigilância Sanitária",
+          "Gestão Ambiental",
+          "Ética e Deontologia Profissional",
           "Empreendedorismo",
-          "Trabalho de Fim de Curso",
-        ],
+          "Trabalho de Fim de Curso"
+        ]
       },
-      "T\u00e9cnico de Optometria": {
-        "10\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Qu\u00edmica",
-          "F\u00edsica",
+      "Técnico de Optometria": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Química",
+          "Física",
           "Biologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Inform\u00e1tica",
+          "Inglês",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Informática",
           "Empreendedorismo",
           "Anatomia",
           "Fisiologia",
-          "F\u00edsica \u00d3ptica",
+          "Física Óptica",
           "Histologia",
-          "\u00c9tica e Deontologia",
+          "Ética e Deontologia"
         ],
-        "11\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
           "Biologia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
-          "Inform\u00e1tica",
+          "Informática",
           "Empreendedorismo",
-          "\u00d3ptica Fisiol\u00f3gica",
+          "Óptica Fisiológica",
           "Optometria I",
           "Patologia Ocular",
           "Farmacologia Ocular",
           "Anatomia Ocular",
-          "F\u00edsica \u00d3ptica",
-          "\u00c9tica e Deontologia",
+          "Física Óptica",
+          "Ética e Deontologia"
         ],
-        "12\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
           "Empreendedorismo",
-          "Inform\u00e1tica",
+          "Informática",
           "Optometria II",
           "Contactologia",
-          "\u00d3ptica Oft\u00e1lmica",
-          "Vis\u00e3o Binocular",
-          "Optometria Pedi\u00e1trica",
-          "Baixa Vis\u00e3o",
-          "Gest\u00e3o de \u00d3ptica",
-          "\u00d3ptica Instrumental",
-          "\u00c9tica e Deontologia",
+          "Óptica Oftálmica",
+          "Visão Binocular",
+          "Optometria Pediátrica",
+          "Baixa Visão",
+          "Gestão de Óptica",
+          "Óptica Instrumental",
+          "Ética e Deontologia"
         ],
-        "13\u00aa Classe": [
-          "Est\u00e1gio Profissional",
-          "Pr\u00e1tica Optom\u00e9trica",
-          "Contactologia Avan\u00e7ada",
-          "\u00c9tica e Deontologia Profissional",
+        "13ª Classe": [
+          "Estágio Profissional",
+          "Prática Optométrica",
+          "Contactologia Avançada",
+          "Ética e Deontologia Profissional",
           "Empreendedorismo",
-          "Trabalho de Fim de Curso",
-        ],
+          "Trabalho de Fim de Curso"
+        ]
       },
-      "T\u00e9cnico de Inform\u00e1tica": {
-        "10\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "F\u00edsica",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Inform\u00e1tica",
+      "Técnico de Informática": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Física",
+          "Inglês",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Informática",
           "Empreendedorismo",
-          "L\u00f3gica de Programa\u00e7\u00e3o",
+          "Lógica de Programação",
           "Arquitetura de Computadores",
           "Sistemas Operativos",
-          "Eletr\u00f3nica",
-          "\u00c9tica Profissional",
+          "Eletrónica",
+          "Ética Profissional"
         ],
-        "11\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
-          "Inform\u00e1tica",
+          "Informática",
           "Empreendedorismo",
-          "Programa\u00e7\u00e3o I",
+          "Programação I",
           "Redes de Computadores",
           "Base de Dados",
           "Sistemas Operativos",
-          "Manuten\u00e7\u00e3o de Computadores",
+          "Manutenção de Computadores",
           "Desenho Web",
-          "\u00c9tica Profissional",
+          "Ética Profissional"
         ],
-        "12\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
           "Empreendedorismo",
-          "Inform\u00e1tica",
-          "Programa\u00e7\u00e3o II",
+          "Informática",
+          "Programação II",
           "Desenvolvimento Web",
-          "Manuten\u00e7\u00e3o de Computadores",
-          "Seguran\u00e7a Inform\u00e1tica",
-          "Programa\u00e7\u00e3o Mobile",
-          "Gest\u00e3o de Projetos",
-          "Intelig\u00eancia Artificial",
-          "\u00c9tica Profissional",
+          "Manutenção de Computadores",
+          "Segurança Informática",
+          "Programação Mobile",
+          "Gestão de Projetos",
+          "Inteligência Artificial",
+          "Ética Profissional"
         ],
-        "13\u00aa Classe": [
-          "Est\u00e1gio Profissional",
+        "13ª Classe": [
+          "Estágio Profissional",
           "Projeto Final",
           "Desenvolvimento de Software",
-          "\u00c9tica Profissional",
+          "Ética Profissional",
           "Empreendedorismo",
-          "Trabalho de Fim de Curso",
-        ],
+          "Trabalho de Fim de Curso"
+        ]
       },
-      "T\u00e9cnico de Electricidade": {
-        "10\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "F\u00edsica",
-          "Qu\u00edmica",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Inform\u00e1tica",
+      "Técnico de Electricidade": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Física",
+          "Química",
+          "Inglês",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Informática",
           "Empreendedorismo",
           "Electrotecnia",
-          "Desenho T\u00e9cnico",
-          "Eletr\u00f3nica B\u00e1sica",
-          "\u00c9tica Profissional",
+          "Desenho Técnico",
+          "Eletrónica Básica",
+          "Ética Profissional"
         ],
-        "11\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "F\u00edsica",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Física",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
-          "Inform\u00e1tica",
+          "Informática",
           "Empreendedorismo",
-          "Instala\u00e7\u00f5es El\u00e9tricas I",
-          "M\u00e1quinas El\u00e9tricas",
-          "Eletr\u00f3nica",
-          "Seguran\u00e7a El\u00e9trica",
-          "Desenho T\u00e9cnico",
-          "\u00c9tica Profissional",
+          "Instalações Elétricas I",
+          "Máquinas Elétricas",
+          "Eletrónica",
+          "Segurança Elétrica",
+          "Desenho Técnico",
+          "Ética Profissional"
         ],
-        "12\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
           "Empreendedorismo",
-          "Inform\u00e1tica",
-          "Instala\u00e7\u00f5es El\u00e9tricas II",
-          "Automa\u00e7\u00e3o",
-          "Energias Renov\u00e1veis",
-          "Manuten\u00e7\u00e3o El\u00e9trica",
-          "Eletr\u00f3nica Industrial",
-          "Medidas El\u00e9tricas",
-          "Dom\u00f3tica",
-          "\u00c9tica Profissional",
+          "Informática",
+          "Instalações Elétricas II",
+          "Automação",
+          "Energias Renováveis",
+          "Manutenção Elétrica",
+          "Eletrónica Industrial",
+          "Medidas Elétricas",
+          "Domótica",
+          "Ética Profissional"
         ],
-        "13\u00aa Classe": [
-          "Est\u00e1gio Profissional",
-          "Projeto El\u00e9trico",
-          "Automa\u00e7\u00e3o Industrial",
-          "\u00c9tica Profissional",
+        "13ª Classe": [
+          "Estágio Profissional",
+          "Projeto Elétrico",
+          "Automação Industrial",
+          "Ética Profissional",
           "Empreendedorismo",
-          "Trabalho de Fim de Curso",
-        ],
+          "Trabalho de Fim de Curso"
+        ]
       },
-      "T\u00e9cnico de Mec\u00e2nica": {
-        "10\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "F\u00edsica",
-          "Qu\u00edmica",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Inform\u00e1tica",
+      "Técnico de Mecânica": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Física",
+          "Química",
+          "Inglês",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Informática",
           "Empreendedorismo",
-          "Desenho T\u00e9cnico",
-          "Tecnologia Mec\u00e2nica",
-          "Eletricidade B\u00e1sica",
-          "\u00c9tica Profissional",
+          "Desenho Técnico",
+          "Tecnologia Mecânica",
+          "Eletricidade Básica",
+          "Ética Profissional"
         ],
-        "11\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
-          "F\u00edsica",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Física",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
-          "Inform\u00e1tica",
+          "Informática",
           "Empreendedorismo",
-          "Mec\u00e2nica Geral",
-          "M\u00e1quinas T\u00e9rmicas",
+          "Mecânica Geral",
+          "Máquinas Térmicas",
           "Eletricidade Auto",
           "Materiais",
-          "Desenho T\u00e9cnico",
-          "\u00c9tica Profissional",
+          "Desenho Técnico",
+          "Ética Profissional"
         ],
-        "12\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
           "Empreendedorismo",
-          "Inform\u00e1tica",
-          "Manuten\u00e7\u00e3o Mec\u00e2nica",
-          "Hidr\u00e1ulica e Pneum\u00e1tica",
+          "Informática",
+          "Manutenção Mecânica",
+          "Hidráulica e Pneumática",
           "Motores",
-          "Seguran\u00e7a no Trabalho",
-          "Diagn\u00f3stico Auto",
+          "Segurança no Trabalho",
+          "Diagnóstico Auto",
           "Soldadura",
-          "Mec\u00e2nica de Precis\u00e3o",
-          "\u00c9tica Profissional",
+          "Mecânica de Precisão",
+          "Ética Profissional"
         ],
-        "13\u00aa Classe": [
-          "Est\u00e1gio Profissional",
-          "Projeto Mec\u00e2nico",
-          "Manuten\u00e7\u00e3o Industrial",
-          "\u00c9tica Profissional",
+        "13ª Classe": [
+          "Estágio Profissional",
+          "Projeto Mecânico",
+          "Manutenção Industrial",
+          "Ética Profissional",
           "Empreendedorismo",
-          "Trabalho de Fim de Curso",
-        ],
+          "Trabalho de Fim de Curso"
+        ]
       },
-      "T\u00e9cnico de Contabilidade e Gest\u00e3o": {
-        "10\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
+      "Técnico de Contabilidade e Gestão": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
           "Economia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
-          "Educa\u00e7\u00e3o Moral e C\u00edvica",
-          "Inform\u00e1tica",
+          "Inglês",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Informática",
           "Empreendedorismo",
           "Contabilidade Geral",
           "Direito",
-          "Hist\u00f3ria",
+          "História",
           "Geografia",
-          "\u00c9tica Profissional",
+          "Ética Profissional"
         ],
-        "11\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Matem\u00e1tica",
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
           "Economia",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
-          "Inform\u00e1tica",
+          "Informática",
           "Empreendedorismo",
           "Contabilidade Financeira",
           "Fiscalidade",
-          "Gest\u00e3o de Empresas",
+          "Gestão de Empresas",
           "Direito Comercial",
-          "Estat\u00edstica",
-          "\u00c9tica Profissional",
+          "Estatística",
+          "Ética Profissional"
         ],
-        "12\u00aa Classe": [
-          "L\u00edngua Portuguesa",
-          "Ingl\u00eas",
-          "Educa\u00e7\u00e3o F\u00edsica",
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
           "Filosofia",
           "Empreendedorismo",
-          "Inform\u00e1tica",
-          "Contabilidade Anal\u00edtica",
+          "Informática",
+          "Contabilidade Analítica",
           "Auditoria",
-          "Gest\u00e3o Financeira",
-          "Inform\u00e1tica de Gest\u00e3o",
+          "Gestão Financeira",
+          "Informática de Gestão",
           "Marketing",
-          "Gest\u00e3o de Recursos Humanos",
-          "Gest\u00e3o de Stocks",
-          "\u00c9tica Profissional",
+          "Gestão de Recursos Humanos",
+          "Gestão de Stocks",
+          "Ética Profissional"
         ],
-        "13\u00aa Classe": [
-          "Est\u00e1gio Profissional",
+        "13ª Classe": [
+          "Estágio Profissional",
           "Projeto Empresarial",
-          "Contabilidade Avan\u00e7ada",
-          "\u00c9tica Profissional",
+          "Contabilidade Avançada",
+          "Ética Profissional",
+          "Empreendedorismo",
+          "Trabalho de Fim de Curso"
+        ]
+      },
+      "Técnico de Anatomia Patológica": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Inglês",
+          "Educação Física",
+          "Informática",
+          "Empreendedorismo",
+          "Anatomia",
+          "Histologia",
+          "Técnicas de Laboratório"
+        ],
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
+          "Filosofia",
+          "Empreendedorismo",
+          "Técnicas de Histopatologia",
+          "Citopatologia",
+          "Anatomia Patológica",
+          "Biossegurança"
+        ],
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
+          "Filosofia",
+          "Empreendedorismo",
+          "Técnicas de Necropsia",
+          "Imunohistoquímica",
+          "Gestão de Laboratório"
+        ],
+        "13ª Classe": [
+          "Estágio Profissional",
+          "Ética Profissional",
+          "Empreendedorismo"
+        ]
+      },
+      "Técnico de Cardiopneumologia": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Inglês",
+          "Educação Física",
+          "Informática",
+          "Empreendedorismo",
+          "Anatomia",
+          "Fisiologia",
+          "Biologia"
+        ],
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
+          "Filosofia",
+          "Empreendedorismo",
+          "Cardiologia",
+          "Pneumologia",
+          "Electrocardiografia"
+        ],
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
+          "Filosofia",
+          "Empreendedorismo",
+          "Espirometria",
+          "Técnicas Cardiopneumológicas",
+          "Urgência e Emergência"
+        ],
+        "13ª Classe": [
+          "Estágio Profissional",
+          "Ética Profissional",
+          "Empreendedorismo"
+        ]
+      },
+      "Técnico de Ortótica": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Inglês",
+          "Educação Física",
+          "Informática",
+          "Empreendedorismo",
+          "Anatomia",
+          "Biomecânica",
+          "Desenho Técnico"
+        ],
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
+          "Filosofia",
+          "Empreendedorismo",
+          "Biomecânica Aplicada",
+          "Materiais para Órteses",
+          "Avaliação Funcional"
+        ],
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
+          "Filosofia",
+          "Empreendedorismo",
+          "Construção de Órteses",
+          "Reabilitação"
+        ],
+        "13ª Classe": [
+          "Estágio Profissional",
+          "Ética Profissional",
+          "Empreendedorismo"
+        ]
+      },
+      "Técnico de Ortoprotesia": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Inglês",
+          "Educação Física",
+          "Informática",
+          "Empreendedorismo",
+          "Anatomia",
+          "Biomecânica",
+          "Desenho Técnico"
+        ],
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
+          "Filosofia",
+          "Empreendedorismo",
+          "Biomecânica Aplicada",
+          "Materiais para Próteses",
+          "Avaliação Funcional"
+        ],
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Inglês",
+          "Educação Física",
+          "Filosofia",
+          "Empreendedorismo",
+          "Construção de Próteses",
+          "Reabilitação"
+        ],
+        "13ª Classe": [
+          "Estágio Profissional",
+          "Ética Profissional",
+          "Empreendedorismo"
+        ]
+      }
+    },
+    "Ensino Secundário Pedagógico": {
+      "Educação de Infância": {
+        "10ª Classe": [
+          "Angola - O Nosso País",
+          "Filosofia",
+          "Informática",
+          "Língua Inglesa",
+          "O Mundo em que Vivemos",
+          "Humanismo e Solidariedade",
+          "Língua Portuguesa",
+          "Matemática",
+          "Ciências Integradas",
+          "Expressões"
+        ],
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Ciências Integradas",
+          "Expressões",
+          "Pedagogia",
+          "Didáctica Geral",
+          "Psicologia do Desenvolvimento e das Aprendizagens",
+          "Sociologia da Educação"
+        ],
+        "12ª Classe": [
+          "Administração e Gestão Escolar",
+          "Educação Especial e Inclusiva",
+          "Noções de Investigação Científica",
+          "Metodologia de Avaliação Educacional",
+          "Metodologia da Educação Pré-Escolar",
+          "Prática Pedagógica"
+        ],
+        "13ª Classe": [
+          "Estágio Curricular Supervisionado",
+          "Prática de Pedagogia e Metodologia de Ensino",
+          "Estudos Complementares de Pedagogia e Metodologia de Ensino",
+          "Micro-Projecto"
+        ]
+      },
+      "Ensino Primário": {
+        "10ª Classe": [
+          "Angola - O Nosso País",
+          "Filosofia",
+          "Informática",
+          "Língua Inglesa",
+          "O Mundo em que Vivemos",
+          "Humanismo e Solidariedade",
+          "Língua Portuguesa",
+          "Matemática",
+          "Ciências Integradas",
+          "Expressões"
+        ],
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Ciências Integradas",
+          "Expressões",
+          "Pedagogia",
+          "Didáctica Geral",
+          "Psicologia do Desenvolvimento e das Aprendizagens",
+          "Sociologia da Educação"
+        ],
+        "12ª Classe": [
+          "Administração e Gestão Escolar",
+          "Educação Especial e Inclusiva",
+          "Noções de Investigação Científica",
+          "Metodologia de Avaliação Educacional",
+          "Metodologia de Ensino de Língua Portuguesa",
+          "Metodologia de Ensino de Matemática",
+          "Metodologia de Ensino de Ciências Integradas",
+          "Metodologia de Ensino de Expressões",
+          "Prática Pedagógica"
+        ],
+        "13ª Classe": [
+          "Estágio Curricular Supervisionado",
+          "Prática de Pedagogia e Metodologia de Ensino",
+          "Estudos Complementares de Pedagogia e Metodologia de Ensino",
+          "Micro-Projecto"
+        ]
+      }
+    },
+    "Educação de Adultos": {
+      "Ensino Primário de Adultos": {
+        "Alfabetização": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Estudo do Meio",
+          "Educação Moral e Cívica"
+        ],
+        "Pós-alfabetização": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Ciências da Natureza",
+          "História",
+          "Geografia",
+          "Educação Moral e Cívica",
+          "Educação Manual e Plástica",
+          "Educação Musical",
+          "Educação Física"
+        ]
+      },
+      "I Ciclo Geral de Adultos": {
+        "7ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "História",
+          "Geografia",
+          "Biologia",
+          "Química",
+          "Física",
+          "Inglês",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Educação Musical",
+          "Educação Visual e Plástica",
+          "Educação Laboral",
+          "Informática"
+        ],
+        "8ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "História",
+          "Geografia",
+          "Biologia",
+          "Química",
+          "Física",
+          "Inglês",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Educação Musical",
+          "Educação Visual e Plástica",
+          "Educação Laboral",
+          "Informática"
+        ],
+        "9ª Classe": [
+          "Língua Portuguesa",
+          "Matemática",
+          "História",
+          "Geografia",
+          "Biologia",
+          "Química",
+          "Física",
+          "Inglês",
+          "Educação Física",
+          "Educação Moral e Cívica",
+          "Educação Musical",
+          "Educação Visual e Plástica",
+          "Educação Laboral",
+          "Informática"
+        ]
+      },
+      "II Ciclo Geral de Adultos": {
+        "10ª Classe": [
+          "Língua Portuguesa",
+          "Língua Estrangeira",
+          "Matemática",
+          "Informática",
+          "Educação Física",
+          "História",
+          "Geografia"
+        ],
+        "11ª Classe": [
+          "Língua Portuguesa",
+          "Língua Estrangeira",
+          "Matemática",
+          "Educação Física",
+          "Filosofia",
+          "História",
+          "Geografia"
+        ],
+        "12ª Classe": [
+          "Língua Portuguesa",
+          "Língua Estrangeira",
+          "Matemática",
+          "Educação Física",
+          "Filosofia",
+          "História",
+          "Geografia"
+        ]
+      }
+    }
+  },
+  "MESCTI": {
+    "Ciências Naturais": {
+      "Matemática": {
+        "1º Ano": [
+          "Cálculo I",
+          "Álgebra Linear",
+          "Geometria Analítica",
+          "Lógica e Teoria dos Conjuntos",
+          "Física Geral I",
+          "Programação I"
+        ],
+        "2º Ano": [
+          "Cálculo II",
+          "Análise Matemática I",
+          "Álgebra",
+          "Probabilidades e Estatística",
+          "Física Geral II"
+        ],
+        "3º Ano": [
+          "Análise Matemática II",
+          "Equações Diferenciais",
+          "Estatística",
+          "Análise Numérica",
+          "Topologia"
+        ],
+        "4º Ano": [
+          "Variáveis Complexas",
+          "Teoria dos Números",
+          "Geometria Diferencial",
+          "Estágio Profissional",
+          "Trabalho de Fim de Curso"
+        ]
+      },
+      "Física": {
+        "1º Ano": [
+          "Mecânica",
+          "Cálculo I",
+          "Álgebra Linear",
+          "Laboratório de Física I"
+        ],
+        "2º Ano": [
+          "Electricidade e Magnetismo",
+          "Termodinâmica",
+          "Cálculo II",
+          "Laboratório de Física II"
+        ],
+        "3º Ano": [
+          "Oscilações e Ondas",
+          "Mecânica Quântica I",
+          "Física Estatística",
+          "Laboratório de Física III"
+        ],
+        "4º Ano": [
+          "Física Nuclear",
+          "Física do Estado Sólido",
+          "Estágio Profissional",
+          "Trabalho de Fim de Curso"
+        ]
+      },
+      "Química": {
+        "1º Ano": [
+          "Química Geral e Inorgânica I",
+          "Cálculo I",
+          "Física Geral",
+          "Laboratório de Química I"
+        ],
+        "2º Ano": [
+          "Química Orgânica I",
+          "Físico-Química I",
+          "Química Analítica",
+          "Laboratório de Química II"
+        ],
+        "3º Ano": [
+          "Química Orgânica II",
+          "Físico-Química II",
+          "Bioquímica",
+          "Laboratório de Química III"
+        ],
+        "4º Ano": [
+          "Química Industrial",
+          "Análise Instrumental",
+          "Estágio Profissional",
+          "Trabalho de Fim de Curso"
+        ]
+      },
+      "Biologia": {
+        "1º Ano": [
+          "Biologia Celular",
+          "Botânica",
+          "Zoologia",
+          "Química Geral",
+          "Matemática"
+        ],
+        "2º Ano": [
+          "Genética",
+          "Fisiologia Animal",
+          "Fisiologia Vegetal",
+          "Ecologia",
+          "Bioquímica"
+        ],
+        "3º Ano": [
+          "Microbiologia",
+          "Fisiologia Humana",
+          "Evolução",
+          "Biologia Molecular"
+        ],
+        "4º Ano": [
+          "Biologia do Desenvolvimento",
+          "Biotecnologia",
+          "Estágio Profissional",
+          "Trabalho de Fim de Curso"
+        ]
+      },
+      "Estatística": {
+        "1º Ano": [
+          "Cálculo I",
+          "Álgebra Linear",
+          "Probabilidades",
+          "Introdução à Estatística",
+          "Programação I"
+        ],
+        "2º Ano": [
+          "Inferência Estatística",
+          "Estatística Matemática",
+          "Métodos Computacionais"
+        ],
+        "3º Ano": [
+          "Estatística Aplicada",
+          "Séries Temporais",
+          "Amostragem"
+        ],
+        "4º Ano": [
+          "Modelos Estatísticos",
+          "Estágio Profissional",
+          "Trabalho de Fim de Curso"
+        ]
+      }
+    },
+    "Ciências da Educação": {
+      "Ensino Primário": {
+        "1º Ano": [
+          "Língua Portuguesa",
+          "Matemática",
+          "Psicologia Geral",
+          "Pedagogia Geral",
+          "Filosofia da Educação",
+          "História da Educação",
+          "Informática"
+        ],
+        "2º Ano": [
+          "Didáctica Geral",
+          "Psicologia do Desenvolvimento",
+          "Metodologia do Ensino Primário",
+          "Didáctica da Língua Portuguesa",
+          "Didáctica da Matemática"
+        ],
+        "3º Ano": [
+          "Didáctica das Ciências Integradas",
+          "Gestão Escolar",
+          "Educação Especial e Inclusiva",
+          "Avaliação das Aprendizagens",
+          "Prática Pedagógica I"
+        ],
+        "4º Ano": [
+          "Prática Pedagógica II",
+          "Estágio Pedagógico Supervisionado",
+          "Investigação Educacional",
+          "Trabalho de Fim de Curso"
+        ]
+      },
+      "Educação de Infância": {
+        "1º Ano": [
+          "Psicologia do Desenvolvimento",
+          "Pedagogia Geral",
+          "Desenvolvimento da Linguagem",
+          "Expressão Musical",
+          "Expressão Motora"
+        ],
+        "2º Ano": [
+          "Didáctica da Educação Pré-Escolar",
+          "Literatura Infantil",
+          "Matemática na Infância",
+          "Ciências na Infância"
+        ],
+        "3º Ano": [
+          "Gestão de Sala de Aula",
+          "Educação Especial e Inclusiva",
+          "Avaliação na Infância",
+          "Prática Pedagógica I"
+        ],
+        "4º Ano": [
+          "Estágio em Jardim-de-Infância",
+          "Seminário Pedagógico",
+          "Trabalho de Fim de Curso"
+        ]
+      }
+    },
+    "Engenharias e Tecnologias": {
+      "Engenharia Informática": {
+        "1º Ano": [
+          "Matemática I",
+          "Programação I",
+          "Arquitetura de Computadores",
+          "Física",
+          "Inglês",
+          "Lógica",
+          "Ética",
+          "Álgebra Linear"
+        ],
+        "2º Ano": [
+          "Base de Dados",
+          "Redes de Computadores",
+          "Programação II",
+          "Sistemas Operativos",
+          "Estrutura de Dados",
+          "Matemática II",
+          "Engenharia de Software"
+        ],
+        "3º Ano": [
+          "Engenharia de Software",
+          "Inteligência Artificial",
+          "Segurança Informática",
+          "Desenvolvimento Web",
+          "Gestão de Projetos",
+          "Programação Mobile",
+          "Computação em Nuvem"
+        ],
+        "4º Ano": [
+          "Projeto Final",
+          "Estágio Profissional",
           "Empreendedorismo",
           "Trabalho de Fim de Curso",
-        ],
+          "Defesa do Trabalho de Fim de Curso"
+        ]
       },
+      "Engenharia Civil": {
+        "1º Ano": [
+          "Matemática I",
+          "Física I",
+          "Química",
+          "Desenho Técnico",
+          "Geologia",
+          "Inglês",
+          "Informática",
+          "Álgebra Linear"
+        ],
+        "2º Ano": [
+          "Resistência dos Materiais",
+          "Topografia",
+          "Hidráulica",
+          "Materiais de Construção",
+          "Mecânica dos Solos",
+          "Estruturas"
+        ],
+        "3º Ano": [
+          "Estruturas",
+          "Geotecnia",
+          "Hidrologia",
+          "Gestão de Obras",
+          "Betão Armado",
+          "Vias de Comunicação"
+        ],
+        "4º Ano": [
+          "Projeto Final",
+          "Estágio Profissional",
+          "Gestão de Obras",
+          "Trabalho de Fim de Curso",
+          "Defesa do Trabalho de Fim de Curso"
+        ]
+      },
+      "Engenharia Electrotécnica": {
+        "1º Ano": [
+          "Matemática I",
+          "Física I",
+          "Electrotecnia",
+          "Desenho Técnico",
+          "Inglês",
+          "Informática",
+          "Química"
+        ],
+        "2º Ano": [
+          "Máquinas Elétricas",
+          "Eletrónica",
+          "Instalações Elétricas",
+          "Automação",
+          "Circuitos Elétricos",
+          "Sinais e Sistemas"
+        ],
+        "3º Ano": [
+          "Energias Renováveis",
+          "Sistemas de Potência",
+          "Controlo",
+          "Telecomunicações",
+          "Eletrónica de Potência",
+          "Redes Elétricas"
+        ],
+        "4º Ano": [
+          "Projeto Final",
+          "Estágio Profissional",
+          "Gestão de Energia",
+          "Trabalho de Fim de Curso",
+          "Defesa do Trabalho de Fim de Curso"
+        ]
+      },
+      "Engenharia Mecânica": {
+        "1º Ano": [
+          "Matemática I",
+          "Física I",
+          "Desenho Técnico",
+          "Química",
+          "Inglês",
+          "Informática",
+          "Materiais"
+        ],
+        "2º Ano": [
+          "Mecânica Geral",
+          "Termodinâmica",
+          "Resistência dos Materiais",
+          "Máquinas Térmicas",
+          "Desenho Mecânico"
+        ],
+        "3º Ano": [
+          "Manutenção Mecânica",
+          "Hidráulica e Pneumática",
+          "Automação",
+          "Mecânica dos Fluidos",
+          "Projeto Mecânico"
+        ],
+        "4º Ano": [
+          "Projeto Final",
+          "Estágio Profissional",
+          "Trabalho de Fim de Curso",
+          "Defesa do Trabalho de Fim de Curso"
+        ]
+      }
     },
-  },
-  MESCTI: {
-    "Ci\u00eancias da Sa\u00fade": {
-      Medicina: {
-        "1\u00ba Ano": [
+    "Ciências Médicas e da Saúde": {
+      "Medicina": {
+        "1º Ano": [
           "Anatomia I",
-          "Bioqu\u00edmica I",
+          "Bioquímica I",
           "Histologia",
           "Fisiologia",
           "Biologia Celular",
           "Embriologia",
-          "Gen\u00e9tica",
-          "Ingl\u00eas",
-          "Inform\u00e1tica",
-          "\u00c9tica M\u00e9dica",
-          "Sa\u00fade P\u00fablica",
-          "Psicologia M\u00e9dica",
-          "Educa\u00e7\u00e3o F\u00edsica",
+          "Genética",
+          "Inglês",
+          "Informática",
+          "Ética Médica",
+          "Saúde Pública",
+          "Psicologia Médica",
+          "Educação Física"
         ],
-        "2\u00ba Ano": [
+        "2º Ano": [
           "Anatomia II",
           "Farmacologia I",
           "Patologia",
@@ -1090,536 +1840,708 @@ const CURRICULO = {
           "Parasitologia",
           "Imunologia",
           "Semiologia",
-          "Psicologia M\u00e9dica",
-          "Bioqu\u00edmica II",
+          "Psicologia Médica",
+          "Bioquímica II",
           "Fisiopatologia",
           "Epidemiologia",
-          "\u00c9tica M\u00e9dica",
+          "Ética Médica"
         ],
-        "3\u00ba Ano": [
+        "3º Ano": [
           "Semiologia",
-          "Cl\u00ednica M\u00e9dica",
+          "Clínica Médica",
           "Pediatria",
           "Cirurgia Geral",
-          "Ginecologia e Obstetr\u00edcia",
+          "Ginecologia e Obstetrícia",
           "Farmacologia II",
           "Medicina Interna",
-          "Sa\u00fade Comunit\u00e1ria",
+          "Saúde Comunitária",
           "Ortopedia",
           "Dermatologia",
           "Oftalmologia",
-          "Otorrinolaringologia",
+          "Otorrinolaringologia"
         ],
-        "4\u00ba Ano": [
-          "Cl\u00ednica Cir\u00fargica",
-          "Ginecologia e Obstetr\u00edcia",
-          "Pediatria Avan\u00e7ada",
+        "4º Ano": [
+          "Clínica Cirúrgica",
+          "Ginecologia e Obstetrícia",
+          "Pediatria Avançada",
           "Ortopedia",
           "Oftalmologia",
           "Otorrinolaringologia",
-          "Est\u00e1gio Hospitalar",
-          "Sa\u00fade P\u00fablica",
+          "Estágio Hospitalar",
+          "Saúde Pública",
           "Medicina Legal",
           "Anestesiologia",
           "Radiologia",
-          "Urologia",
+          "Urologia"
         ],
-        "5\u00ba Ano": [
-          "Est\u00e1gio Hospitalar",
-          "Internato M\u00e9dico",
-          "Cl\u00ednica M\u00e9dica Avan\u00e7ada",
-          "Cirurgia Avan\u00e7ada",
-          "Medicina de Urg\u00eancia",
+        "5º Ano": [
+          "Estágio Hospitalar",
+          "Internato Médico",
+          "Clínica Médica Avançada",
+          "Cirurgia Avançada",
+          "Medicina de Urgência",
           "Oncologia",
           "Cardiologia",
           "Neurologia",
           "Psiquiatria",
-          "Trabalho de Fim de Curso",
+          "Trabalho de Fim de Curso"
         ],
-        "6\u00ba Ano": [
+        "6º Ano": [
           "Internato Rotativo",
           "Medicina Interna",
           "Cirurgia",
           "Pediatria",
-          "Ginecologia e Obstetr\u00edcia",
+          "Ginecologia e Obstetrícia",
           "Medicina Familiar",
-          "Defesa do Trabalho de Fim de Curso",
-        ],
+          "Defesa do Trabalho de Fim de Curso"
+        ]
       },
-      Enfermagem: {
-        "1\u00ba Ano": [
+      "Enfermagem": {
+        "1º Ano": [
           "Anatomia",
           "Fisiologia",
           "Fundamentos de Enfermagem",
-          "Bioqu\u00edmica",
+          "Bioquímica",
           "Microbiologia",
-          "Ingl\u00eas",
-          "Inform\u00e1tica",
-          "\u00c9tica e Deontologia",
-          "Sa\u00fade P\u00fablica",
+          "Inglês",
+          "Informática",
+          "Ética e Deontologia",
+          "Saúde Pública",
           "Psicologia",
-          "Histologia",
+          "Histologia"
         ],
-        "2\u00ba Ano": [
-          "Enfermagem M\u00e9dico-Cir\u00fargica",
+        "2º Ano": [
+          "Enfermagem Médico-Cirúrgica",
           "Farmacologia",
           "Patologia",
-          "Nutri\u00e7\u00e3o",
+          "Nutrição",
           "Psicologia",
-          "Sa\u00fade Materno-Infantil",
+          "Saúde Materno-Infantil",
           "Anatomia",
-          "Epidemiologia",
+          "Epidemiologia"
         ],
-        "3\u00ba Ano": [
-          "Sa\u00fade Materno-Infantil",
-          "Sa\u00fade Comunit\u00e1ria",
+        "3º Ano": [
+          "Saúde Materno-Infantil",
+          "Saúde Comunitária",
           "Pediatria",
-          "Sa\u00fade Mental",
-          "Enfermagem de Urg\u00eancia",
-          "Gest\u00e3o em Enfermagem",
-          "Obstetr\u00edcia",
-          "Geriatria",
+          "Saúde Mental",
+          "Enfermagem de Urgência",
+          "Gestão em Enfermagem",
+          "Obstetrícia",
+          "Geriatria"
         ],
-        "4\u00ba Ano": [
-          "Est\u00e1gio Profissional",
-          "Enfermagem Comunit\u00e1ria",
-          "Investiga\u00e7\u00e3o em Enfermagem",
-          "Gest\u00e3o em Sa\u00fade",
+        "4º Ano": [
+          "Estágio Profissional",
+          "Enfermagem Comunitária",
+          "Investigação em Enfermagem",
+          "Gestão em Saúde",
           "Trabalho de Fim de Curso",
-          "Defesa do Trabalho de Fim de Curso",
-        ],
+          "Defesa do Trabalho de Fim de Curso"
+        ]
       },
-      "An\u00e1lises Cl\u00ednicas e Sa\u00fade P\u00fablica": {
-        "1\u00ba Ano": [
+      "Análises Clínicas": {
+        "1º Ano": [
           "Anatomia",
-          "Bioqu\u00edmica",
+          "Bioquímica",
           "Hematologia I",
           "Biologia Celular",
-          "Qu\u00edmica",
-          "Ingl\u00eas",
-          "Inform\u00e1tica",
-          "\u00c9tica Profissional",
+          "Química",
+          "Inglês",
+          "Informática",
+          "Ética Profissional",
           "Fisiologia",
-          "Histologia",
+          "Histologia"
         ],
-        "2\u00ba Ano": [
+        "2º Ano": [
           "Microbiologia",
           "Parasitologia",
           "Imunologia",
-          "Bioqu\u00edmica Cl\u00ednica",
+          "Bioquímica Clínica",
           "Hematologia II",
           "Patologia",
           "Bacteriologia",
-          "Virologia",
+          "Virologia"
         ],
-        "3\u00ba Ano": [
-          "Bioqu\u00edmica Cl\u00ednica",
+        "3º Ano": [
+          "Bioquímica Clínica",
           "Hematologia II",
           "Bacteriologia",
           "Virologia",
           "Citologia",
           "Hemoterapia",
-          "Sa\u00fade P\u00fablica",
+          "Saúde Pública",
           "Controlo de Qualidade",
-          "Urin\u00e1lise",
-          "Coprologia",
+          "Urinálise",
+          "Coprologia"
         ],
-        "4\u00ba Ano": [
-          "Est\u00e1gio Profissional",
+        "4º Ano": [
+          "Estágio Profissional",
           "Controlo de Qualidade",
-          "Gest\u00e3o de Laborat\u00f3rio",
-          "Biosseguran\u00e7a",
+          "Gestão de Laboratório",
+          "Biossegurança",
           "Trabalho de Fim de Curso",
-          "Defesa do Trabalho de Fim de Curso",
-        ],
+          "Defesa do Trabalho de Fim de Curso"
+        ]
       },
-      "Farm\u00e1cia": {
-        "1\u00ba Ano": [
+      "Saúde Pública": {
+        "1º Ano": [
+          "Saúde Pública",
           "Anatomia",
-          "Qu\u00edmica Geral",
-          "Biologia",
-          "Bioqu\u00edmica",
-          "Bot\u00e2nica Farmac\u00eautica",
-          "Ingl\u00eas",
-          "Inform\u00e1tica",
-          "Fisiologia",
-          "\u00c9tica Farmac\u00eautica",
+          "Bioquímica",
+          "Biologia Celular",
+          "Informática"
         ],
-        "2\u00ba Ano": [
+        "2º Ano": [
+          "Epidemiologia",
+          "Microbiologia",
+          "Parasitologia",
+          "Estatística em Saúde",
+          "Biostatística"
+        ],
+        "3º Ano": [
+          "Saúde Ambiental",
+          "Saneamento Básico",
+          "Promoção da Saúde",
+          "Gestão em Saúde",
+          "Imunologia"
+        ],
+        "4º Ano": [
+          "Vigilância Sanitária",
+          "Políticas de Saúde",
+          "Estágio Profissional",
+          "Trabalho de Fim de Curso"
+        ]
+      },
+      "Ciências Farmacêuticas": {
+        "1º Ano": [
+          "Anatomia",
+          "Química Geral",
+          "Biologia",
+          "Bioquímica",
+          "Botânica Farmacêutica",
+          "Inglês",
+          "Informática",
+          "Fisiologia",
+          "Ética Farmacêutica"
+        ],
+        "2º Ano": [
           "Farmacologia I",
-          "Qu\u00edmica Farmac\u00eautica",
+          "Química Farmacêutica",
           "Farmacognosia",
           "Microbiologia",
           "Fisiologia",
-          "Bioqu\u00edmica",
-          "Patologia",
+          "Bioquímica",
+          "Patologia"
         ],
-        "3\u00ba Ano": [
+        "3º Ano": [
           "Farmacologia II",
-          "Tecnologia Farmac\u00eautica",
-          "Farm\u00e1cia Cl\u00ednica",
+          "Tecnologia Farmacêutica",
+          "Farmácia Clínica",
           "Toxicologia",
-          "Sa\u00fade P\u00fablica",
+          "Saúde Pública",
           "Farmacoterapia",
-          "Gest\u00e3o Farmac\u00eautica",
+          "Gestão Farmacêutica"
         ],
-        "4\u00ba Ano": [
-          "Est\u00e1gio Profissional",
-          "Gest\u00e3o Farmac\u00eautica",
-          "Aten\u00e7\u00e3o Farmac\u00eautica",
+        "4º Ano": [
+          "Estágio Profissional",
+          "Gestão Farmacêutica",
+          "Atenção Farmacêutica",
           "Trabalho de Fim de Curso",
-          "Defesa do Trabalho de Fim de Curso",
-        ],
+          "Defesa do Trabalho de Fim de Curso"
+        ]
       },
-      Fisioterapia: {
-        "1\u00ba Ano": [
+      "Nutrição": {
+        "1º Ano": [
+          "Anatomia",
+          "Bioquímica",
+          "Química dos Alimentos",
+          "Nutrição Básica",
+          "Biologia",
+          "Inglês",
+          "Informática",
+          "Fisiologia"
+        ],
+        "2º Ano": [
+          "Dietética I",
+          "Bromatologia",
+          "Microbiologia dos Alimentos",
+          "Fisiologia",
+          "Bioquímica",
+          "Nutrição Clínica"
+        ],
+        "3º Ano": [
+          "Dietética II",
+          "Nutrição Clínica",
+          "Nutrição Comunitária",
+          "Higiene Alimentar",
+          "Avaliação Nutricional",
+          "Tecnologia dos Alimentos"
+        ],
+        "4º Ano": [
+          "Estágio Profissional",
+          "Educação Alimentar",
+          "Trabalho de Fim de Curso",
+          "Defesa do Trabalho de Fim de Curso"
+        ]
+      },
+      "Fisioterapia": {
+        "1º Ano": [
           "Anatomia",
           "Fisiologia",
-          "Biomec\u00e2nica",
+          "Biomecânica",
           "Biologia",
-          "Ingl\u00eas",
-          "Inform\u00e1tica",
-          "\u00c9tica Profissional",
+          "Inglês",
+          "Informática",
+          "Ética Profissional",
           "Histologia",
-          "Psicologia",
+          "Psicologia"
         ],
-        "2\u00ba Ano": [
+        "2º Ano": [
           "Cinesioterapia",
           "Massoterapia",
           "Electroterapia",
           "Patologia",
-          "Avalia\u00e7\u00e3o Funcional",
+          "Avaliação Funcional",
           "Termoterapia",
-          "Hidroterapia",
+          "Hidroterapia"
         ],
-        "3\u00ba Ano": [
-          "Fisioterapia Respirat\u00f3ria",
-          "Fisioterapia Neurol\u00f3gica",
-          "Fisioterapia Ortop\u00e9dica",
-          "Fisioterapia Pedi\u00e1trica",
-          "Fisioterapia Geri\u00e1trica",
-          "Reabilita\u00e7\u00e3o",
+        "3º Ano": [
+          "Fisioterapia Respiratória",
+          "Fisioterapia Neurológica",
+          "Fisioterapia Ortopédica",
+          "Fisioterapia Pediátrica",
+          "Fisioterapia Geriátrica",
+          "Reabilitação"
         ],
-        "4\u00ba Ano": [
-          "Est\u00e1gio Profissional",
-          "Reabilita\u00e7\u00e3o",
+        "4º Ano": [
+          "Estágio Profissional",
+          "Reabilitação",
           "Fisioterapia Desportiva",
-          "Investiga\u00e7\u00e3o",
+          "Investigação",
           "Trabalho de Fim de Curso",
-          "Defesa do Trabalho de Fim de Curso",
-        ],
+          "Defesa do Trabalho de Fim de Curso"
+        ]
       },
-      "Nutri\u00e7\u00e3o e Diet\u00e9tica": {
-        "1\u00ba Ano": [
+      "Medicina Dentária": {
+        "1º Ano": [
+          "Anatomia Dentária",
+          "Biologia Celular",
+          "Bioquímica",
+          "Histologia e Embriologia",
+          "Inglês"
+        ],
+        "2º Ano": [
+          "Fisiologia Oral",
+          "Microbiologia",
+          "Anatomia da Cabeça e Pescoço",
+          "Materiais Dentários",
+          "Patologia Geral"
+        ],
+        "3º Ano": [
+          "Dentisteria Operatória",
+          "Periodontologia",
+          "Radiologia Oral",
+          "Farmacologia",
+          "Anestesiologia"
+        ],
+        "4º Ano": [
+          "Endodontia",
+          "Prótese Dentária",
+          "Cirurgia Oral",
+          "Ortodontia",
+          "Estágio Profissional",
+          "Trabalho de Fim de Curso"
+        ]
+      },
+      "Cardiopneumologia": {
+        "1º Ano": [
           "Anatomia",
-          "Bioqu\u00edmica",
-          "Qu\u00edmica dos Alimentos",
-          "Nutri\u00e7\u00e3o B\u00e1sica",
+          "Fisiologia",
+          "Bioquímica",
+          "Biologia Celular",
+          "Informática"
+        ],
+        "2º Ano": [
+          "Cardiologia",
+          "Pneumologia",
+          "Fisiopatologia",
+          "Farmacologia",
+          "Imagiologia"
+        ],
+        "3º Ano": [
+          "Electrocardiografia",
+          "Espirometria e Função Respiratória",
+          "Técnicas Cardiopneumológicas",
+          "Urgência e Emergência"
+        ],
+        "4º Ano": [
+          "Ecocardiografia",
+          "Prova de Esforço",
+          "Estágio Profissional",
+          "Trabalho de Fim de Curso"
+        ]
+      },
+      "Tecnologias de Saúde": {
+        "1º Ano": [
+          "Anatomia",
+          "Fisiologia",
+          "Bioquímica",
+          "Biologia Celular",
+          "Informática"
+        ],
+        "2º Ano": [
+          "Microbiologia",
+          "Hematologia",
+          "Imagiologia Médica",
+          "Laboratório Clínico"
+        ],
+        "3º Ano": [
+          "Gestão de Serviços de Saúde",
+          "Biossegurança",
+          "Controlo de Qualidade",
+          "Saúde Pública"
+        ],
+        "4º Ano": [
+          "Estágio Profissional",
+          "Gestão de Laboratório",
+          "Trabalho de Fim de Curso"
+        ]
+      }
+    },
+    "Ciências Agrárias": {
+      "Medicina Veterinária": {
+        "1º Ano": [
+          "Anatomia Veterinária",
+          "Bioquímica",
+          "Biologia Celular",
+          "Química Geral",
+          "Matemática"
+        ],
+        "2º Ano": [
+          "Fisiologia Veterinária",
+          "Microbiologia Veterinária",
+          "Parasitologia Veterinária",
+          "Genética Animal"
+        ],
+        "3º Ano": [
+          "Patologia Veterinária",
+          "Farmacologia Veterinária",
+          "Nutrição Animal",
+          "Clínica Médica Veterinária"
+        ],
+        "4º Ano": [
+          "Clínica Cirúrgica Veterinária",
+          "Medicina Preventiva",
+          "Inspecção Sanitária",
+          "Estágio Profissional",
+          "Trabalho de Fim de Curso"
+        ]
+      },
+      "Engenharia Agronómica": {
+        "1º Ano": [
+          "Botânica",
+          "Química",
           "Biologia",
-          "Ingl\u00eas",
-          "Inform\u00e1tica",
-          "Fisiologia",
+          "Matemática",
+          "Solos"
         ],
-        "2\u00ba Ano": [
-          "Diet\u00e9tica I",
-          "Bromatologia",
-          "Microbiologia dos Alimentos",
-          "Fisiologia",
-          "Bioqu\u00edmica",
-          "Nutri\u00e7\u00e3o Cl\u00ednica",
+        "2º Ano": [
+          "Física do Solo",
+          "Fisiologia Vegetal",
+          "Entomologia",
+          "Climatologia"
         ],
-        "3\u00ba Ano": [
-          "Diet\u00e9tica II",
-          "Nutri\u00e7\u00e3o Cl\u00ednica",
-          "Nutri\u00e7\u00e3o Comunit\u00e1ria",
-          "Higiene Alimentar",
-          "Avalia\u00e7\u00e3o Nutricional",
-          "Tecnologia dos Alimentos",
+        "3º Ano": [
+          "Culturas Alimentares",
+          "Nutrição Vegetal",
+          "Fitopatologia",
+          "Irrigação"
         ],
-        "4\u00ba Ano": [
-          "Est\u00e1gio Profissional",
-          "Educa\u00e7\u00e3o Alimentar",
-          "Trabalho de Fim de Curso",
-          "Defesa do Trabalho de Fim de Curso",
-        ],
+        "4º Ano": [
+          "Mecanização Agrícola",
+          "Economia Agrária",
+          "Estágio Profissional",
+          "Trabalho de Fim de Curso"
+        ]
       },
+      "Engenharia Florestal": {
+        "1º Ano": [
+          "Botânica Florestal",
+          "Química",
+          "Biologia",
+          "Matemática",
+          "Geografia Física"
+        ],
+        "2º Ano": [
+          "Silvicultura",
+          "Solos Florestais",
+          "Dendrometria",
+          "Zoologia"
+        ],
+        "3º Ano": [
+          "Gestão Florestal",
+          "Ecologia Florestal",
+          "Indústria da Madeira"
+        ],
+        "4º Ano": [
+          "Exploração Florestal",
+          "Conservação da Natureza",
+          "Estágio Profissional",
+          "Trabalho de Fim de Curso"
+        ]
+      }
     },
-    "Ci\u00eancias Exatas e Engenharias": {
-      "Engenharia Inform\u00e1tica": {
-        "1\u00ba Ano": [
-          "Matem\u00e1tica I",
-          "Programa\u00e7\u00e3o I",
-          "Arquitetura de Computadores",
-          "F\u00edsica",
-          "Ingl\u00eas",
-          "L\u00f3gica",
-          "\u00c9tica",
-          "\u00c1lgebra Linear",
-        ],
-        "2\u00ba Ano": [
-          "Base de Dados",
-          "Redes de Computadores",
-          "Programa\u00e7\u00e3o II",
-          "Sistemas Operativos",
-          "Estrutura de Dados",
-          "Matem\u00e1tica II",
-          "Engenharia de Software",
-        ],
-        "3\u00ba Ano": [
-          "Engenharia de Software",
-          "Intelig\u00eancia Artificial",
-          "Seguran\u00e7a Inform\u00e1tica",
-          "Desenvolvimento Web",
-          "Gest\u00e3o de Projetos",
-          "Programa\u00e7\u00e3o Mobile",
-          "Computa\u00e7\u00e3o em Nuvem",
-        ],
-        "4\u00ba Ano": [
-          "Projeto Final",
-          "Est\u00e1gio Profissional",
-          "Empreendedorismo",
-          "Trabalho de Fim de Curso",
-          "Defesa do Trabalho de Fim de Curso",
-        ],
-      },
-      "Engenharia Civil": {
-        "1\u00ba Ano": [
-          "Matem\u00e1tica I",
-          "F\u00edsica I",
-          "Qu\u00edmica",
-          "Desenho T\u00e9cnico",
-          "Geologia",
-          "Ingl\u00eas",
-          "Inform\u00e1tica",
-          "\u00c1lgebra Linear",
-        ],
-        "2\u00ba Ano": [
-          "Resist\u00eancia dos Materiais",
-          "Topografia",
-          "Hidr\u00e1ulica",
-          "Materiais de Constru\u00e7\u00e3o",
-          "Mec\u00e2nica dos Solos",
-          "Estruturas",
-        ],
-        "3\u00ba Ano": [
-          "Estruturas",
-          "Geotecnia",
-          "Hidrologia",
-          "Gest\u00e3o de Obras",
-          "Bet\u00e3o Armado",
-          "Vias de Comunica\u00e7\u00e3o",
-        ],
-        "4\u00ba Ano": [
-          "Projeto Final",
-          "Est\u00e1gio Profissional",
-          "Gest\u00e3o de Obras",
-          "Trabalho de Fim de Curso",
-          "Defesa do Trabalho de Fim de Curso",
-        ],
-      },
-      "Engenharia Electrot\u00e9cnica": {
-        "1\u00ba Ano": [
-          "Matem\u00e1tica I",
-          "F\u00edsica I",
-          "Electrotecnia",
-          "Desenho T\u00e9cnico",
-          "Ingl\u00eas",
-          "Inform\u00e1tica",
-          "Qu\u00edmica",
-        ],
-        "2\u00ba Ano": [
-          "M\u00e1quinas El\u00e9tricas",
-          "Eletr\u00f3nica",
-          "Instala\u00e7\u00f5es El\u00e9tricas",
-          "Automa\u00e7\u00e3o",
-          "Circuitos El\u00e9tricos",
-          "Sinais e Sistemas",
-        ],
-        "3\u00ba Ano": [
-          "Energias Renov\u00e1veis",
-          "Sistemas de Pot\u00eancia",
-          "Controlo",
-          "Telecomunica\u00e7\u00f5es",
-          "Eletr\u00f3nica de Pot\u00eancia",
-          "Redes El\u00e9tricas",
-        ],
-        "4\u00ba Ano": [
-          "Projeto Final",
-          "Est\u00e1gio Profissional",
-          "Gest\u00e3o de Energia",
-          "Trabalho de Fim de Curso",
-          "Defesa do Trabalho de Fim de Curso",
-        ],
-      },
-      "Engenharia Mec\u00e2nica": {
-        "1\u00ba Ano": [
-          "Matem\u00e1tica I",
-          "F\u00edsica I",
-          "Desenho T\u00e9cnico",
-          "Qu\u00edmica",
-          "Ingl\u00eas",
-          "Inform\u00e1tica",
-          "Materiais",
-        ],
-        "2\u00ba Ano": [
-          "Mec\u00e2nica Geral",
-          "Termodin\u00e2mica",
-          "Resist\u00eancia dos Materiais",
-          "M\u00e1quinas T\u00e9rmicas",
-          "Desenho Mec\u00e2nico",
-        ],
-        "3\u00ba Ano": [
-          "Manuten\u00e7\u00e3o Mec\u00e2nica",
-          "Hidr\u00e1ulica e Pneum\u00e1tica",
-          "Automa\u00e7\u00e3o",
-          "Mec\u00e2nica dos Fluidos",
-          "Projeto Mec\u00e2nico",
-        ],
-        "4\u00ba Ano": [
-          "Projeto Final",
-          "Est\u00e1gio Profissional",
-          "Trabalho de Fim de Curso",
-          "Defesa do Trabalho de Fim de Curso",
-        ],
-      },
-    },
-    "Ci\u00eancias Sociais e Humanas": {
-      Direito: {
-        "1\u00ba Ano": [
-          "Introdu\u00e7\u00e3o ao Direito",
-          "Hist\u00f3ria do Direito",
+    "Ciências Sociais": {
+      "Direito": {
+        "1º Ano": [
+          "Introdução ao Direito",
+          "História do Direito",
           "Filosofia do Direito",
-          "L\u00edngua Portuguesa",
-          "Ingl\u00eas",
+          "Língua Portuguesa",
+          "Inglês",
           "Sociologia",
-          "Ci\u00eancia Pol\u00edtica",
+          "Ciência Política"
         ],
-        "2\u00ba Ano": [
+        "2º Ano": [
           "Direito Civil",
           "Direito Penal",
           "Direito Constitucional",
           "Direito Administrativo",
           "Direito Processual",
-          "Economia",
+          "Economia"
         ],
-        "3\u00ba Ano": [
+        "3º Ano": [
           "Direito Comercial",
           "Direito do Trabalho",
           "Direito Processual",
           "Direito Fiscal",
           "Direito Internacional",
-          "Direito da Fam\u00edlia",
+          "Direito da Família"
         ],
-        "4\u00ba Ano": [
-          "Est\u00e1gio Profissional",
-          "Pr\u00e1tica Jur\u00eddica",
+        "4º Ano": [
+          "Estágio Profissional",
+          "Prática Jurídica",
           "Direito Ambiental",
           "Trabalho de Fim de Curso",
-          "Defesa do Trabalho de Fim de Curso",
-        ],
+          "Defesa do Trabalho de Fim de Curso"
+        ]
       },
-      "Gest\u00e3o de Empresas": {
-        "1\u00ba Ano": [
-          "Matem\u00e1tica",
+      "Gestão de Empresas": {
+        "1º Ano": [
+          "Matemática",
           "Economia",
           "Contabilidade Geral",
-          "Ingl\u00eas",
-          "Inform\u00e1tica",
-          "Gest\u00e3o",
+          "Inglês",
+          "Informática",
+          "Gestão",
           "Direito Comercial",
-          "Psicologia Organizacional",
+          "Psicologia Organizacional"
         ],
-        "2\u00ba Ano": [
+        "2º Ano": [
           "Contabilidade Financeira",
           "Marketing",
-          "Gest\u00e3o de Recursos Humanos",
+          "Gestão de Recursos Humanos",
           "Direito Comercial",
-          "Estat\u00edstica",
-          "Finan\u00e7as",
+          "Estatística",
+          "Finanças"
         ],
-        "3\u00ba Ano": [
-          "Gest\u00e3o Financeira",
+        "3º Ano": [
+          "Gestão Financeira",
           "Auditoria",
           "Empreendedorismo",
-          "Gest\u00e3o Estrat\u00e9gica",
-          "Gest\u00e3o de Projetos",
-          "Comportamento Organizacional",
+          "Gestão Estratégica",
+          "Gestão de Projetos",
+          "Comportamento Organizacional"
         ],
-        "4\u00ba Ano": [
-          "Est\u00e1gio Profissional",
+        "4º Ano": [
+          "Estágio Profissional",
           "Projeto Empresarial",
-          "Gest\u00e3o Internacional",
+          "Gestão Internacional",
           "Trabalho de Fim de Curso",
-          "Defesa do Trabalho de Fim de Curso",
-        ],
+          "Defesa do Trabalho de Fim de Curso"
+        ]
       },
-      Psicologia: {
-        "1\u00ba Ano": [
-          "Introdu\u00e7\u00e3o \u00e0 Psicologia",
-          "Biologia",
-          "Sociologia",
-          "Filosofia",
-          "Ingl\u00eas",
-          "Estat\u00edstica",
-          "Antropologia",
-        ],
-        "2\u00ba Ano": [
-          "Psicologia do Desenvolvimento",
-          "Psicologia Social",
-          "Psicopatologia",
-          "M\u00e9todos de Investiga\u00e7\u00e3o",
-          "Psicologia Cognitiva",
-          "Neuropsicologia",
-        ],
-        "3\u00ba Ano": [
-          "Psicologia Cl\u00ednica",
-          "Psicologia Educacional",
-          "Psicologia Organizacional",
-          "Avalia\u00e7\u00e3o Psicol\u00f3gica",
-          "Psicoterapia",
-          "Psicologia da Sa\u00fade",
-        ],
-        "4\u00ba Ano": [
-          "Est\u00e1gio Profissional",
-          "Investiga\u00e7\u00e3o",
-          "Trabalho de Fim de Curso",
-          "Defesa do Trabalho de Fim de Curso",
-        ],
-      },
-      "Contabilidade e Finan\u00e7as": {
-        "1\u00ba Ano": [
-          "Matem\u00e1tica",
+      "Contabilidade e Finanças": {
+        "1º Ano": [
+          "Matemática",
           "Economia",
           "Contabilidade Geral",
-          "Ingl\u00eas",
-          "Inform\u00e1tica",
+          "Inglês",
+          "Informática",
           "Direito",
-          "Gest\u00e3o",
+          "Gestão"
         ],
-        "2\u00ba Ano": [
+        "2º Ano": [
           "Contabilidade Financeira",
           "Fiscalidade",
           "Auditoria",
-          "Estat\u00edstica",
-          "Finan\u00e7as",
+          "Estatística",
+          "Finanças"
         ],
-        "3\u00ba Ano": [
-          "Contabilidade Anal\u00edtica",
-          "Gest\u00e3o Financeira",
-          "Auditoria Avan\u00e7ada",
-          "Fiscalidade Avan\u00e7ada",
-          "Gest\u00e3o de Riscos",
+        "3º Ano": [
+          "Contabilidade Analítica",
+          "Gestão Financeira",
+          "Auditoria Avançada",
+          "Fiscalidade Avançada",
+          "Gestão de Riscos"
         ],
-        "4\u00ba Ano": [
-          "Est\u00e1gio Profissional",
+        "4º Ano": [
+          "Estágio Profissional",
           "Projeto Final",
           "Trabalho de Fim de Curso",
-          "Defesa do Trabalho de Fim de Curso",
-        ],
+          "Defesa do Trabalho de Fim de Curso"
+        ]
       },
+      "Psicologia": {
+        "1º Ano": [
+          "Introdução à Psicologia",
+          "Biologia",
+          "Sociologia",
+          "Filosofia",
+          "Inglês",
+          "Estatística",
+          "Antropologia"
+        ],
+        "2º Ano": [
+          "Psicologia do Desenvolvimento",
+          "Psicologia Social",
+          "Psicopatologia",
+          "Métodos de Investigação",
+          "Psicologia Cognitiva",
+          "Neuropsicologia"
+        ],
+        "3º Ano": [
+          "Psicologia Clínica",
+          "Psicologia Educacional",
+          "Psicologia Organizacional",
+          "Avaliação Psicológica",
+          "Psicoterapia",
+          "Psicologia da Saúde"
+        ],
+        "4º Ano": [
+          "Estágio Profissional",
+          "Investigação",
+          "Trabalho de Fim de Curso",
+          "Defesa do Trabalho de Fim de Curso"
+        ]
+      },
+      "Economia": {
+        "1º Ano": [
+          "Matemática",
+          "Economia",
+          "Contabilidade Geral",
+          "Inglês",
+          "Informática",
+          "Gestão",
+          "Direito Comercial",
+          "Psicologia Organizacional"
+        ],
+        "2º Ano": [
+          "Contabilidade Financeira",
+          "Marketing",
+          "Gestão de Recursos Humanos",
+          "Direito Comercial",
+          "Estatística",
+          "Finanças"
+        ],
+        "3º Ano": [
+          "Gestão Financeira",
+          "Auditoria",
+          "Empreendedorismo",
+          "Gestão Estratégica",
+          "Gestão de Projetos",
+          "Comportamento Organizacional"
+        ],
+        "4º Ano": [
+          "Estágio Profissional",
+          "Projeto Empresarial",
+          "Gestão Internacional",
+          "Trabalho de Fim de Curso",
+          "Defesa do Trabalho de Fim de Curso"
+        ]
+      }
     },
-  },
-};
+    "Humanidades e Artes": {
+      "História": {
+        "1º Ano": [
+          "História de Angola",
+          "História de África",
+          "Introdução à História",
+          "Geografia Humana",
+          "Filosofia"
+        ],
+        "2º Ano": [
+          "História Moderna",
+          "História Contemporânea",
+          "Arqueologia",
+          "Antropologia",
+          "Língua Portuguesa"
+        ],
+        "3º Ano": [
+          "História de Angola Contemporânea",
+          "Ciências Auxiliares da História",
+          "Didáctica da História"
+        ],
+        "4º Ano": [
+          "Estágio Pedagógico",
+          "Investigação Histórica",
+          "Trabalho de Fim de Curso"
+        ]
+      },
+      "Línguas e Literaturas": {
+        "1º Ano": [
+          "Língua Portuguesa",
+          "Literatura Angolana",
+          "Linguística Geral",
+          "Inglês",
+          "História de Angola"
+        ],
+        "2º Ano": [
+          "Literatura Portuguesa",
+          "Fonética e Fonologia",
+          "Morfossintaxe",
+          "Francês"
+        ],
+        "3º Ano": [
+          "Literatura Africana",
+          "Semântica",
+          "Análise do Discurso",
+          "Didáctica de Línguas"
+        ],
+        "4º Ano": [
+          "Estágio Pedagógico",
+          "Investigação em Literatura",
+          "Trabalho de Fim de Curso"
+        ]
+      },
+      "Artes Visuais": {
+        "1º Ano": [
+          "Desenho",
+          "História das Artes",
+          "Pintura",
+          "Escultura",
+          "Geometria Descritiva"
+        ],
+        "2º Ano": [
+          "Teoria e Prática do Design",
+          "Gravura",
+          "Fotografia",
+          "História da Arte Angolana"
+        ],
+        "3º Ano": [
+          "Técnicas de Expressão Artística",
+          "Arte Contemporânea",
+          "Curadoria"
+        ],
+        "4º Ano": [
+          "Projecto Artístico Individual",
+          "Estágio Profissional",
+          "Trabalho de Fim de Curso"
+        ]
+      }
+    }
+  }
+};;
 
 window.CURRICULO = CURRICULO;
 
@@ -1629,7 +2551,7 @@ window.CURRICULO = CURRICULO;
     if (window.__melhLoaded) return;
     window.__melhLoaded = true;
     var s = document.createElement("script");
-    s.src = "melhorias.js?v=8";
+    s.src = "melhorias.js?v=9";
     document.body.appendChild(s);
   }
   if (document.readyState === "complete") c();
