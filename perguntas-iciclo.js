@@ -1345,6 +1345,271 @@
     ],
   };
 
+  /* ============ ACRESCENTOS — 7ª CLASSE (formação geral) =============== */
+
+  (function () {
+    var D = BLOCO.dados["7ª Classe"];
+    function mais(disc, niv, arr) {
+      D[disc] = D[disc] || {};
+      D[disc][niv] = (D[disc][niv] || []).concat(arr);
+    }
+
+    mais("Educação Física", "Fácil", [
+      ["Quantos tempos tem um jogo oficial de basquetebol?", ["4", "2", "3", "5"], 0, "São quatro períodos de 10 minutos (FIBA)."],
+      ["O guarda-redes pode usar as mãos dentro da sua área?", ["Sim, dentro da área", "Nunca", "Só fora da área", "Só nos penáltis"], 0, "Dentro da área o guarda-redes pode agarrar a bola."],
+      ["O estilo de natação mais rápido é o:", ["crawl", "bruços", "costas", "mariposa"], 0, "O crawl (livres) é o mais rápido."],
+    ]);
+    mais("Educação Física", "Médio", [
+      ["O fora-de-jogo acontece quando o atacante recebe a bola:", ["adiantado em relação ao último defensor no momento do passe", "atrás do último defensor", "dentro da sua área", "após um canto"], 0, "É avaliado no momento do passe."],
+      ["No voleibol, quantos toques a equipa pode dar antes de devolver a bola?", ["3", "2", "4", "1"], 0, "Três toques (o bloco não conta)."],
+      ["O teste de sentar e alcançar avalia:", ["flexibilidade", "força", "velocidade", "resistência"], 0, "Mede a flexibilidade da cintura e isquiotibiais."],
+    ]);
+    mais("Educação Física", "Difícil", [
+      ["No andebol, quantos passos pode dar o jogador com a bola sem driblar?", ["3", "2", "4", "5"], 0, "Até três passos; depois tem de driblar, passar ou rematar."],
+      ["Um aquecimento completo deve incluir:", ["parte geral, alongamentos e parte específica", "apenas corrida", "apenas alongamentos", "apenas alongamentos estáticos longos"], 0, "Geral → mobilidade → específico."],
+      ["A frequência cardíaca máxima estima-se por:", ["220 menos a idade", "200 menos a idade", "180 mais a idade", "a idade vezes 2"], 0, "Fórmula simples: FCmáx ≈ 220 - idade."],
+      ["Nas estafetas 4×100 m, o testemunho deve ser passado:", ["dentro da zona de transmissão", "em qualquer ponto", "só no fim da pista", "fora da pista"], 0, "Fora da zona é desclassificação."],
+    ]);
+    mais("Educação Física", "Muito Difícil", [
+      ["O VO₂ máximo exprime-se habitualmente em:", ["ml/kg/min", "km/h", "batimentos por minuto", "kg/m²"], 0, "Mililitros de oxigénio por quilo por minuto."],
+      ["A via anaeróbia aláctica usa sobretudo:", ["fosfocreatina", "glicose sanguínea", "ácidos gordos", "lactato"], 0, "ATP-CP em esforços até ~10 s."],
+      ["A recuperação cardíaca é melhor quando, após 1 minuto de repouso, a FC desce:", ["20 batimentos ou mais", "menos de 5", "não desce", "aumenta"], 0, "Quanto maior a descida, melhor a condição aeróbia."],
+      ["O teste de Wingate avalia:", ["potência anaeróbia", "flexibilidade", "resistência aeróbia", "coordenação"], 0, "30 s de esforço máximo em cicloergómetro."],
+      ["A regra dos 24 segundos no basquetebol obriga a equipa a:", ["rematar ao cesto nesse tempo", "passar a bola", "pedir falta", "substituir jogadores"], 0, "Evita posse passiva da bola."],
+    ]);
+
+    mais("Educação Moral e Cívica", "Fácil", [
+      ["A bandeira nacional de Angola tem as cores:", ["vermelho, preto e amarelo", "verde e branco", "azul e branco", "vermelho e verde"], 0, "Vermelho, preto e amarelo, com o emblema ao centro."],
+      ["Ajudar um colega em dificuldade é um acto de:", ["solidariedade", "inveja", "orgulho", "indiferença"], 0, "A solidariedade une a comunidade."],
+      ["Chegar a horas à escola demonstra:", ["responsabilidade", "preguiça", "medo", "vaidade"], 0, "A pontualidade é um sinal de respeito."],
+    ]);
+    mais("Educação Moral e Cívica", "Médio", [
+      ["O hino nacional deve ser ouvido:", ["de pé e em silêncio", "sentado a conversar", "a correr", "sem atenção"], 0, "É uma marca de respeito pelos símbolos nacionais."],
+      ["A escola é um espaço onde se aprende a:", ["conviver e respeitar regras", "evitar colegas", "não cumprir horários", "destruir materiais"], 0, "A escola forma cidadãos."],
+      ["A preservação do ambiente é responsabilidade:", ["de todos", "só do governo", "só das empresas", "só dos professores"], 0, "Cada cidadão contribui para o ambiente."],
+    ]);
+    mais("Educação Moral e Cívica", "Difícil", [
+      ["A liberdade individual termina quando:", ["começa a liberdade dos outros", "o Estado decide", "há eleições", "há escolas"], 0, "Os direitos de cada um limitam-se pelos dos outros."],
+      ["O termo «bem comum» refere-se a:", ["condições que beneficiam toda a comunidade", "propriedade privada", "lucro das empresas", "interesses partidários"], 0, "É o que serve ao conjunto da sociedade."],
+      ["A participação em associações de estudantes desenvolve:", ["liderança e cidadania activa", "obediência cega", "individualismo", "isolamento"], 0, "Pratica democracia e trabalho em equipa."],
+      ["A denúncia de actos de corrupção deve ser feita:", ["pelos canais legais competentes", "em redes sociais apenas", "através de violência", "por boatos"], 0, "Os canais formais protegem o denunciante e o processo."],
+    ]);
+    mais("Educação Moral e Cívica", "Muito Difícil", [
+      ["A «igualdade perante a lei» significa que:", ["todos são tratados do mesmo modo pela lei", "só alguns têm direitos", "a lei depende da riqueza", "os juízes decidem por simpatia"], 0, "Ninguém está acima da lei nem abaixo dela."],
+      ["Os deveres do Estado incluem:", ["garantir direitos, segurança e serviços essenciais", "aumentar impostos sem retorno", "limitar a liberdade de imprensa", "escolher empregos"], 0, "O Estado existe para servir os cidadãos."],
+      ["A «cidadania digital» implica:", ["usar a Internet com responsabilidade e respeito", "partilhar tudo", "criar perfis falsos", "ignorar a privacidade"], 0, "Direitos e deveres também no espaço digital."],
+      ["A discriminação positiva (acções afirmativas) procura:", ["corrigir desigualdades históricas", "beneficiar sempre os mesmos", "eliminar concursos", "reduzir direitos"], 0, "Tenta compensar desvantagens estruturais."],
+      ["O «pluralismo» político significa:", ["existência legal de várias opiniões e partidos", "um só partido", "proibição de críticas", "governo militar"], 0, "É base da democracia moderna."],
+    ]);
+
+    mais("Educação Musical", "Fácil", [
+      ["O compasso 2/4 tem:", ["2 tempos", "4 tempos", "3 tempos", "1 tempo"], 0, "Dois tempos por compasso."],
+      ["O silêncio que vale o mesmo que uma semínima é a:", ["pausa", "colcheia", "semibreve", "mínima"], 0, "A pausa de semínima vale um tempo."],
+      ["A música tradicional angolana inclui:", ["semba, kuduro e kizomba", "ópera e sinfonia", "fado e samba", "jazz e blues"], 0, "São géneros nacionais."],
+    ]);
+    mais("Educação Musical", "Médio", [
+      ["A mínima vale:", ["2 tempos", "1 tempo", "4 tempos", "meio tempo"], 0, "A mínima vale duas semínimas."],
+      ["Um dueto é uma formação de:", ["2 intérpretes", "3 intérpretes", "4 intérpretes", "1 intérprete"], 0, "Dueto = duas vozes ou instrumentos."],
+      ["A indicação «crescendo» significa:", ["aumentar gradualmente a intensidade", "diminuir o som", "acelerar", "parar"], 0, "Crescendo = som cada vez mais forte."],
+    ]);
+    mais("Educação Musical", "Difícil", [
+      ["A escala de ré maior tem:", ["dois sustenidos (fá#, dó#)", "um sustenido", "três bemóis", "nenhum acidente"], 0, "Ré maior tem fá# e dó#."],
+      ["O intervalo de 5ª justa tem:", ["7 semitons", "5 semitons", "12 semitons", "4 semitons"], 0, "Ex.: dó a sol."],
+      ["A forma binária é representada por:", ["A-B", "A-B-A", "A-A-A", "A-B-A-C-A"], 0, "Duas secções contrastantes."],
+      ["O «andamento» indica:", ["a velocidade da execução", "a altura das notas", "a intensidade", "o timbre"], 0, "Ex.: adagio, allegro, presto."],
+    ]);
+    mais("Educação Musical", "Muito Difícil", [
+      ["A tonalidade relativa menor de dó maior é:", ["lá menor", "ré menor", "sol menor", "mi menor"], 0, "Partilham a mesma armadura sem acidentes."],
+      ["Um acorde de sétima dominante é formado por:", ["tríade maior + 7ª menor", "tríade menor + 7ª maior", "tríade diminuta + 6ª", "duas quintas"], 0, "Ex.: sol-si-ré-fá."],
+      ["A «fuga» é uma forma baseada em:", ["imitação contrapontística do tema", "improviso livre", "variação de dinâmica", "ostinato rítmico"], 0, "O sujeito é imitado por várias vozes."],
+      ["O «rubato» significa:", ["liberdade expressiva no tempo", "manter o tempo rígido", "tocar mais forte", "mudar de tonalidade"], 0, "Rouba e devolve tempo por expressividade."],
+      ["Um compasso composto tem o numerador:", ["6, 9 ou 12", "2, 3 ou 4", "5 ou 7", "sempre 4"], 0, "Os compostos dividem-se em três."],
+    ]);
+
+    mais("Educação Visual e Plástica", "Fácil", [
+      ["O lápis de grafite serve para:", ["desenhar", "esculpir", "colar", "pintar a óleo"], 0, "É o material básico do desenho."],
+      ["A forma geométrica com três lados é o:", ["triângulo", "quadrado", "círculo", "losango"], 0, "Triângulo tem três lados e três ângulos."],
+      ["O pincel é uma ferramenta de:", ["pintura", "escultura", "gravura", "fotografia"], 0, "Aplica tinta na superfície."],
+    ]);
+    mais("Educação Visual e Plástica", "Médio", [
+      ["A cor resulta da mistura de pigmentos, enquanto a luz se decompõe em:", ["cores do espectro", "preto e branco", "apenas azul", "tons de cinza"], 0, "O prisma decompõe a luz branca no espectro."],
+      ["O espaço negativo numa composição é:", ["o vazio entre as formas", "a cor de fundo apenas", "a moldura", "a assinatura"], 0, "É tão importante como as formas."],
+      ["A técnica mista combina:", ["vários materiais na mesma obra", "só tinta", "só papel", "só pedra"], 0, "Ex.: tinta e colagem."],
+      ["A linha do horizonte representa:", ["o limite visual entre céu e terra", "a moldura", "o centro da folha", "a assinatura"], 0, "Orienta a perspectiva."],
+    ]);
+    mais("Educação Visual e Plástica", "Difícil", [
+      ["A cor complementar do azul é:", ["laranja", "verde", "violeta", "amarelo"], 0, "Azul e laranja são complementares."],
+      ["O «esfumado» serve para:", ["suavizar transições de luz e sombra", "marcar contornos", "criar textura grossa", "pintar fundos lisos"], 0, "Cria volume suave."],
+      ["A tridimensionalidade no desenho obtém-se com:", ["perspectiva, luz e sombra", "apenas cor", "apenas linhas rectas", "colagem"], 0, "Três recursos fundamentais."],
+      ["A monotipia é uma técnica de:", ["gravura/impressão", "escultura", "mosaico", "cerâmica"], 0, "Imprime-se uma superfície pintada."],
+    ]);
+    mais("Educação Visual e Plástica", "Muito Difícil", [
+      ["As cores complementares justapostas produzem:", ["maior vibração e contraste", "harmonia neutra", "cinzento", "preto"], 0, "Reforçam-se mutuamente."],
+      ["A «perspectiva aérea» baseia-se em:", ["cores e contrastes mais suaves ao longe", "linhas de fuga apenas", "sombras duras", "formas geométricas"], 0, "A distância atenua cores e detalhes."],
+      ["Na composição, o «peso visual» depende de:", ["tamanho, cor, posição e contraste", "apenas o tamanho", "apenas a cor", "apenas o tema"], 0, "Vários factores equilibram a imagem."],
+      ["A «tinta têmpera» usa como aglutinante:", ["gema de ovo", "água apenas", "cola branca", "óleo de linhaça"], 0, "Têmpera de ovo é uma técnica antiga."],
+      ["O «ponto áureo» numa composição situa-se:", ["nas intersecções da proporção áurea", "no centro exacto", "no canto superior", "na moldura"], 0, "Marcas da secção áurea do enquadramento."],
+    ]);
+
+    mais("Educação Laboral", "Fácil", [
+      ["O metro é usado para:", ["medir comprimentos", "cortar", "furar", "soldar"], 0, "A fita ou régua mede comprimentos."],
+      ["Antes de pintar uma parede devemos:", ["limpar e preparar a superfície", "pintar sobre pó", "molhar a tinta", "cobrir os móveis e não preparar"], 0, "A preparação garante melhor acabamento."],
+      ["O cesto de lixo deve ter resíduos:", ["separados por tipo", "todos misturados", "só plástico", "só vidro"], 0, "A separação facilita a reciclagem."],
+    ]);
+    mais("Educação Laboral", "Médio", [
+      ["A chave inglesa serve para:", ["apertar porcas e parafusos", "serrar madeira", "medir", "furar paredes"], 0, "Ajusta-se a diferentes medidas."],
+      ["Ao usar cola de madeira devemos:", ["aplicar e prensar até secar", "espalhar e desligar logo", "usar em excesso", "aquecer até ferver"], 0, "A pressão garante boa ligação."],
+      ["A sementeira em linha serve para:", ["facilitar os cuidados e a colheita", "gastar mais sementes", "evitar a rega", "impedir o crescimento"], 0, "Alinha as plantas para tratos culturais."],
+      ["A electricidade doméstica em Angola é normalmente de:", ["220 V", "110 V", "380 V", "12 V"], 0, "A rede doméstica é de 220 V."],
+    ]);
+    mais("Educação Laboral", "Difícil", [
+      ["O paquímetro mede também:", ["diâmetros internos e profundidades", "apenas comprimentos", "temperaturas", "pesos"], 0, "Tem bicos e vareta para várias medições."],
+      ["A ligação de terra numa tomada serve para:", ["proteger as pessoas de choques eléctricos", "aumentar a tensão", "reduzir a conta", "aquecer o fio"], 0, "Conduz correntes de fuga à terra."],
+      ["No corte de metal, o óleo de corte serve para:", ["lubrificar e arrefecer", "limpar a lima", "pintar a peça", "colar"], 0, "Reduz atrito e desgaste da ferramenta."],
+      ["A horta em canteiros elevados melhora:", ["drenagem e controlo do solo", "a quantidade de sol", "o vento", "o preço"], 0, "Evita encharcamento das raízes."],
+    ]);
+    mais("Educação Laboral", "Muito Difícil", [
+      ["Um disjuntor de 16 A em 220 V suporta uma carga máxima de cerca de:", ["3 520 W", "160 W", "1 600 W", "22 000 W"], 0, "P = U × I = 220 × 16."],
+      ["A soldadura eléctrica exige protecção ocular porque o arco emite:", ["radiação ultravioleta intensa", "apenas calor", "apenas ruído", "gases inertes"], 0, "A UV pode lesionar a retina."],
+      ["A rotação de culturas com leguminosas é útil porque:", ["fixam azoto no solo", "consomem mais azoto", "secam o solo", "atraem pragas"], 0, "As leguminosas têm bactérias fixadoras."],
+      ["Numa instalação, a secção do condutor deve aumentar quando:", ["aumenta a corrente ou a distância", "aumenta o preço", "diminui a carga", "muda a cor"], 0, "Evita aquecimento e quedas de tensão."],
+      ["A manutenção preventiva caracteriza-se por:", ["intervir antes da falha, segundo plano", "reparar só após avaria", "substituir tudo", "desligar a máquina"], 0, "Reduz paragens e custos."],
+    ]);
+
+    mais("Informática", "Fácil", [
+      ["A impressora é um dispositivo de:", ["saída", "entrada", "armazenamento", "processamento"], 0, "Produz uma saída em papel."],
+      ["O «rato» serve para:", ["apontar e clicar", "imprimir", "digitalizar", "ligar à corrente"], 0, "É um dispositivo apontador."],
+      ["Guardar um trabalho evita:", ["perder os dados", "melhorar o texto", "aumentar a memória", "imprimir"], 0, "Sem guardar, o trabalho perde-se."],
+    ]);
+    mais("Informática", "Médio", [
+      ["Uma pasta dentro de outra chama-se:", ["subpasta", "ficheiro", "atalho", "extensão"], 0, "Organiza hierarquicamente os ficheiros."],
+      ["A tecla «Enter» serve para:", ["confirmar ou mudar de linha", "apagar", "copiar", "imprimir"], 0, "Confirma comandos e cria linhas."],
+      ["Um ficheiro .mp3 é:", ["áudio", "imagem", "texto", "folha de cálculo"], 0, "MP3 é um formato de som."],
+      ["A «lixeira» guarda:", ["ficheiros apagados temporariamente", "programas instalados", "a memória RAM", "a internet"], 0, "Permite recuperar até esvaziar."],
+    ]);
+    mais("Informática", "Difícil", [
+      ["O «sistema operativo» serve para:", ["gerir hardware e programas", "escrever textos apenas", "navegar na net", "imprimir"], 0, "É a base de todo o funcionamento."],
+      ["Uma «rede local» liga computadores:", ["numa área limitada", "em países diferentes", "por satélite sempre", "sem cabos"], 0, "LAN cobre um espaço pequeno."],
+      ["O «Ctrl+Z» faz:", ["desfazer a última acção", "repetir", "guardar", "imprimir"], 0, "Anula o último comando."],
+      ["Um ficheiro comprimido (.zip):", ["ocupa menos espaço", "é sempre vírus", "não se abre", "perde qualidade sempre"], 0, "Reduz o tamanho para transporte."],
+    ]);
+    mais("Informática", "Muito Difícil", [
+      ["O «BIOS/UEFI» é responsável por:", ["iniciar o computador e testar o hardware", "guardar os documentos", "navegar na internet", "imprimir"], 0, "Faz a inicialização do sistema."],
+      ["Uma «VPN» permite:", ["ligação segura e cifrada a outra rede", "aumentar a RAM", "imprimir", "formatar discos"], 0, "Cria um túnel protegido."],
+      ["O «cache» do navegador serve para:", ["guardar dados para acelerar visitas", "bloquear vírus sempre", "aumentar o ecrã", "mudar de idioma"], 0, "Evita descarregar tudo outra vez."],
+      ["A «resolução» de um ecrã mede-se em:", ["píxeis", "polegadas", "hertz", "bytes"], 0, "Ex.: 1920 × 1080 píxeis."],
+      ["Um «servidor» é um computador que:", ["fornece serviços a outros na rede", "só imprime", "não tem sistema", "é sempre portátil"], 0, "Responde a pedidos dos clientes."],
+    ]);
+  })();
+
+  /* ============ ACRESCENTOS — 7ª CLASSE (disciplinas centrais) ========= */
+
+  (function () {
+    var D = BLOCO.dados["7ª Classe"];
+    function mais(disc, niv, arr) {
+      D[disc][niv] = (D[disc][niv] || []).concat(arr);
+    }
+
+    mais("História", "Fácil", [
+      ["A Grande Muralha foi construída na:", ["China", "Índia", "Grécia", "Egipto"], 0, "É uma defesa histórica do norte da China."],
+    ]);
+    mais("História", "Médio", [
+      ["As fontes escritas da História incluem:", ["documentos, inscrições e cartas", "apenas objectos", "apenas lendas", "apenas ruínas"], 0, "Registos escritos transmitem informação do passado."],
+    ]);
+    mais("História", "Difícil", [
+      ["A escrita cuneiforme era feita em:", ["tábuas de argila", "papiro", "pergaminho", "papel"], 0, "Gravava-se com estilete em argila húmida."],
+    ]);
+    mais("História", "Muito Difícil", [
+      ["O Código de Hamurabi é:", ["um conjunto de leis da antiga Babilónia", "um tratado de paz", "um mapa", "uma obra literária grega"], 0, "É um dos primeiros códigos legais escritos."],
+      ["A cultura Nok, na actual Nigéria, é conhecida por:", ["esculturas em terracota e metalurgia do ferro", "pirâmides", "escrita alfabética", "navegação oceânica"], 0, "Foi pioneira na fundição de ferro na África Ocidental."],
+    ]);
+
+    mais("Geografia", "Fácil", [
+      ["O instrumento que indica o norte é a:", ["bússola", "régua", "balança", "luneta"], 0, "A agulha imantada aponta o norte magnético."],
+    ]);
+    mais("Geografia", "Médio", [
+      ["Numa escala 1:50 000, 1 cm representa:", ["500 m", "50 m", "5 km", "50 km"], 0, "50 000 cm = 500 m."],
+    ]);
+    mais("Geografia", "Difícil", [
+      ["As projecções cartográficas servem para:", ["representar a superfície curva da Terra num plano", "medir a temperatura", "calcular a população", "desenhar casas"], 0, "Toda a projecção implica alguma distorção."],
+    ]);
+    mais("Geografia", "Muito Difícil", [
+      ["A densidade populacional calcula-se por:", ["número de habitantes por km²", "habitantes por cidade", "nados-vivos por ano", "km por habitante"], 0, "É um indicador de ocupação do território."],
+      ["O relevo de Angola organiza-se sobretudo em:", ["planície costeira, meseta central e planaltos", "apenas montanhas", "apenas planícies", "cordilheira central"], 0, "Desce do interior para o litoral."],
+    ]);
+
+    mais("Biologia", "Fácil", [
+      ["Que parte da planta absorve água e sais minerais?", ["A raiz", "A flor", "A folha", "O fruto"], 0, "As raízes absorvem do solo."],
+    ]);
+    mais("Biologia", "Médio", [
+      ["Os animais com coluna vertebral chamam-se:", ["vertebrados", "invertebrados", "insectos", "protozoários"], 0, "Têm esqueleto interno com coluna vertebral."],
+    ]);
+    mais("Biologia", "Difícil", [
+      ["A célula animal distingue-se da vegetal por não possuir:", ["parede celular de celulose", "membrana", "citoplasma", "núcleo"], 0, "A parede celular é típica das células vegetais."],
+    ]);
+    mais("Biologia", "Muito Difícil", [
+      ["A mitose serve para:", ["crescimento e renovação das células", "formar gâmetas", "reduzir cromossomas", "produzir energia"], 0, "Forma células geneticamente iguais."],
+      ["Um exemplo de mutualismo é:", ["líquen (alga e fungo)", "carraça no cão", "lombriga no intestino", "fungo na pele"], 0, "Ambos os organismos beneficiam."],
+    ]);
+
+    mais("Química", "Fácil", [
+      ["A água a 0 °C encontra-se no estado:", ["sólido", "líquido", "gasoso", "plasma"], 0, "A 0 °C a água solidifica (a 1 atm)."],
+      ["Uma substância pura tem:", ["composição constante", "vários componentes", "cor variável", "temperatura de fusão variável"], 0, "As propriedades mantêm-se constantes."],
+    ]);
+    mais("Química", "Médio", [
+      ["A decantação é usada para separar:", ["sólidos em suspensão ou líquidos imiscíveis", "gases", "soluções homogéneas", "metais"], 0, "Deixa-se depositar ou separam-se camadas."],
+      ["O sal de cozinha é:", ["cloreto de sódio (NaCl)", "carbonato de cálcio", "sulfato de cobre", "hidróxido de sódio"], 0, "É o NaCl."],
+    ]);
+    mais("Química", "Difícil", [
+      ["A água destilada é considerada:", ["uma substância pura (composto)", "uma mistura homogénea", "uma mistura heterogénea", "uma solução"], 0, "Só tem moléculas de H₂O."],
+      ["Um exemplo de mistura homogénea é:", ["água com sal dissolvido", "água com areia", "água com óleo", "granito"], 0, "Não se distinguem componentes."],
+      ["A sublimação é a passagem de:", ["sólido a gás directamente", "líquido a gás", "gás a líquido", "sólido a líquido"], 0, "Sem passar pelo estado líquido."],
+    ]);
+    mais("Química", "Muito Difícil", [
+      ["Um átomo com 17 protões e 18 neutrões tem número de massa:", ["35", "17", "18", "34"], 0, "A = 17 + 18 = 35."],
+      ["Na destilação, evapora primeiro o componente com:", ["menor ponto de ebulição", "maior massa", "maior densidade", "maior ponto de fusão"], 0, "É o mais volátil."],
+      ["Um elemento com 2 electrões de valência pertence ao grupo:", ["2", "1", "13", "17"], 0, "Dois electrões na última camada."],
+    ]);
+
+    mais("Física", "Fácil", [
+      ["A massa mede-se com uma:", ["balança", "régua", "bússola", "lâmpada"], 0, "A balança determina a massa."],
+      ["O tempo mede-se em:", ["segundos", "metros", "newtons", "graus"], 0, "No SI usa-se o segundo."],
+    ]);
+    mais("Física", "Médio", [
+      ["A unidade de volume no SI é o:", ["metro cúbico (m³)", "litro", "quilograma", "newton"], 0, "O litro é aceite, mas não é unidade SI."],
+      ["Um corpo em repouso tem velocidade:", ["nula", "constante e positiva", "variável", "máxima"], 0, "Não há deslocamento."],
+    ]);
+    mais("Física", "Difícil", [
+      ["Um carro percorre 90 km em 1,5 h. A velocidade média é:", ["60 km/h", "45 km/h", "135 km/h", "90 km/h"], 0, "v = 90 ÷ 1,5 = 60 km/h."],
+      ["Um litro corresponde a:", ["1 dm³", "1 m³", "1 cm³", "10 dm³"], 0, "1 L = 1 dm³ = 1 000 cm³."],
+      ["O peso de um corpo varia com:", ["a gravidade do local", "a cor do corpo", "a temperatura apenas", "o volume apenas"], 0, "P = m·g; g varia com o local."],
+    ]);
+    mais("Física", "Muito Difícil", [
+      ["Um atleta percorre 200 m em 25 s. A velocidade média é:", ["8 m/s", "25 m/s", "5 m/s", "200 m/s"], 0, "v = 200 ÷ 25 = 8 m/s."],
+      ["A densidade da água é aproximadamente:", ["1 g/cm³", "10 g/cm³", "0,1 g/cm³", "100 g/cm³"], 0, "1 g/cm³ = 1 000 kg/m³."],
+      ["A energia mecânica total é a soma da energia:", ["cinética e potencial", "térmica e eléctrica", "química e nuclear", "só cinética"], 0, "Em = Ec + Ep."],
+    ]);
+
+    mais("Inglês", "Fácil", [
+      ["Complete: «My father ___ a doctor.»", ["is", "are", "am", "be"], 0, "He/my father → is."],
+      ["«Good morning» usa-se:", ["de manhã", "à noite", "à tarde", "a qualquer hora"], 0, "É a saudação da manhã."],
+    ]);
+    mais("Inglês", "Médio", [
+      ["Complete: «There ___ a book on the table.»", ["is", "are", "am", "be"], 0, "Um só objecto → there is."],
+      ["The opposite of «hot» is:", ["cold", "warm", "cool", "wet"], 0, "Hot (quente) / cold (frio)."],
+    ]);
+    mais("Inglês", "Difícil", [
+      ["Complete: «She doesn't ___ TV.»", ["watch", "watches", "watching", "watched"], 0, "Depois de doesn't usa-se o verbo base."],
+      ["Choose the correct question: «___ you like tea?»", ["Do", "Does", "Are", "Is"], 0, "Com «you» usa-se Do."],
+      ["The plural of «woman» is:", ["women", "womans", "womens", "woman"], 0, "Plural irregular: women."],
+    ]);
+    mais("Inglês", "Muito Difícil", [
+      ["Complete: «He has been working here ___ 2018.»", ["since", "for", "ago", "during"], 0, "Since + momento inicial."],
+      ["Choose the correct: «I look forward ___ you.»", ["to seeing", "to see", "seeing", "for seeing"], 0, "Look forward to + gerúndio."],
+      ["Reported speech: She said, «I will come». → She said she ___ come.", ["would", "will", "will have", "would have"], 0, "Will passa a would."],
+    ]);
+  })();
+
   /* ======================= API de leitura ============================= */
 
   /* Devolve a lista de perguntas (formato Firestore) que correspondem ao filtro.
@@ -1449,6 +1714,84 @@
     return p;
   }
 
+  /* ---------------- Relógio (cronómetro + contagem) ---------------- */
+
+  var _relogioTimer = null,
+    _relogioInicio = 0,
+    _relogioTotal = 0;
+
+  function fmtTempo(ms) {
+    var s = Math.floor(ms / 1000),
+      m = Math.floor(s / 60);
+    s = s % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function elementoRelogio() {
+    var el = document.getElementById("relogioBloco");
+    if (el) return el;
+    el = document.createElement("div");
+    el.id = "relogioBloco";
+    el.style.cssText =
+      "position:fixed;right:10px;bottom:78px;z-index:70;background:#0f172a;color:#fff;" +
+      "padding:8px 14px;border-radius:999px;font-size:13px;font-weight:bold;" +
+      "box-shadow:0 4px 14px rgba(0,0,0,.28);display:none;align-items:center;gap:6px";
+    document.body.appendChild(el);
+    return el;
+  }
+
+  function pararRelogio() {
+    if (_relogioTimer) {
+      clearInterval(_relogioTimer);
+      _relogioTimer = null;
+    }
+    var el = document.getElementById("relogioBloco");
+    if (el) el.style.display = "none";
+  }
+
+  function iniciarRelogio(total) {
+    pararRelogio();
+    _relogioInicio = Date.now();
+    _relogioTotal = total || 0;
+    var el = elementoRelogio();
+    el.style.display = "flex";
+    var tick = function () {
+      var decorrido = Date.now() - _relogioInicio;
+      var idx = typeof indice === "number" ? indice : 0;
+      var feitas = Math.min(idx + 1, _relogioTotal || 1);
+      el.innerText = "⏱ " + fmtTempo(decorrido) + "  ·  " + feitas + "/" + _relogioTotal;
+    };
+    tick();
+    _relogioTimer = setInterval(tick, 1000);
+  }
+
+  /* Liga o relógio ao fim do quiz e à saída, sem mexer no resto do app */
+  function ligarAoApp() {
+    if (window.__relogioBlocoLigado) return;
+    if (typeof terminar !== "function") return;
+    window.__relogioBlocoLigado = true;
+    var _terminar = terminar;
+    terminar = function () {
+      var ms = _relogioInicio ? Date.now() - _relogioInicio : 0;
+      _relogioInicio = 0;
+      pararRelogio();
+      var r = _terminar.apply(this, arguments);
+      if (ms > 1500) {
+        var msg = document.getElementById("mensagem");
+        if (msg) msg.innerText += " · ⏱ Tempo: " + fmtTempo(ms);
+      }
+      return r;
+    };
+    if (typeof voltarHome === "function") {
+      var _voltar = voltarHome;
+      voltarHome = function () {
+        _relogioInicio = 0;
+        pararRelogio();
+        return _voltar.apply(this, arguments);
+      };
+    }
+  }
+
   function iniciarQuizBloco(lista, titulo) {
     /* Reutiliza o ecrã de quiz do app (variáveis globais do index.html) */
     if (typeof mostrarPergunta !== "function") {
@@ -1473,6 +1816,8 @@
     if (st) st.innerText = "";
     var ct = document.getElementById("contTitulo");
     if (ct) ct.innerText = titulo;
+    ligarAoApp();
+    iniciarRelogio(lista.length);
     mostrarPergunta();
   }
 
@@ -1538,14 +1883,36 @@
     var info = document.getElementById("blocoInfo");
     if (!info) return;
     var n = perguntasDoBloco({ classe: cla, disciplina: disc, nivel: niv }).length;
-    info.innerText =
+    var alvo = BLOCO.alvoPorNivel;
+    var partes;
+    if (cla === "*") {
+      partes = BLOCO.classes
+        .map(function (c) {
+          var t = BLOCO.niveis.reduce(function (a, nv) {
+            return a + contarCelula(c, disc, nv);
+          }, 0);
+          return c.replace(" Classe", "") + ": " + t;
+        })
+        .join(" · ");
+    } else {
+      partes = BLOCO.niveis
+        .map(function (nv) {
+          return nv + " " + contarCelula(cla, disc, nv) + "/" + alvo;
+        })
+        .join(" · ");
+    }
+    info.innerHTML =
+      "<b>⏱ " +
       n +
-      " pergunta(s) disponíveis • " +
+      "</b> pergunta(s) prontas · " +
       (cla === "*" ? "todas as classes" : cla) +
       " › " +
       disc +
       " › " +
-      (niv === "*" ? "todos os níveis" : niv);
+      (niv === "*" ? "todos os níveis" : niv) +
+      '<br><span style="font-size:12px;color:#475569">' +
+      partes +
+      "</span>";
   }
 
   window.mostrarEstadoBloco = function () {
@@ -1727,6 +2094,7 @@
     window.__blocoICicloOk = true;
     try {
       montarCartao();
+      ligarAoApp();
     } catch (e) {
       console && console.warn && console.warn("[I Ciclo] cartão:", e);
     }

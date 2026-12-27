@@ -14,12 +14,14 @@ Ficheiro novo: **`perguntas-iciclo.js`** (já incluído no `index.html` depois d
 | Botão no ADM → separador **Importar** → envia o bloco para o Firestore | ✅ |
 | IDs determinísticos (reenviar não duplica perguntas) | ✅ |
 | Nível “Muito Difícil” também no formulário do ADM | ✅ |
+| ⏱ **Relógio/contagem** no canto do quiz (“00:47 · 3/25”) e tempo final no resultado | ✅ |
+| Contagem “Fácil 8/25 · Médio 8/25 · …” logo no cartão do bloco | ✅ |
 
 ## Perguntas que já existem
 
-**813 perguntas**, todas validadas (4 opções, resposta correcta, explicação, sem repetições):
+**951 perguntas**, todas validadas (4 opções, resposta correcta, explicação, sem repetições):
 
-- 7ª Classe — 319
+- 7ª Classe — 457 (todas as 14 disciplinas já com **8 ou mais por nível**)
 - 8ª Classe — 251
 - 9ª Classe — 243
 
