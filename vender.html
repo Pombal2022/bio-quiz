@@ -3,101 +3,88 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bio Quiz — 7 670 perguntas do currículo angolano, sem internet</title>
-<meta name="description" content="Bio Quiz: 7 670 perguntas do currículo angolano por classe e disciplina, com explicação e cronómetro. Funciona sem internet. Acesso de 30 dias.">
-<meta property="og:title" content="Bio Quiz — estuda sem gastar dados">
-<meta property="og:description" content="7 670 perguntas do currículo angolano, com explicação. Funciona offline. 2 000 Kz por 30 dias.">
+<title>Bio Quiz Pro — Estuda sem gastar dados</title>
+<meta name="description" content="Bio Quiz Pro: 7 670 perguntas do currículo angolano por classe e disciplina, com explicação e funcionamento offline. Acesso de 30 dias.">
+<meta property="og:title" content="Bio Quiz Pro — estuda sem gastar dados">
+<meta property="og:description" content="7 670 perguntas do currículo angolano, com explicação. Funciona offline.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0f172a">
-<style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f1f5f9;color:#0f172a;padding-bottom:90px}
-.header{background:linear-gradient(135deg,#0f172a,#1e40af);color:#fff;padding:26px 18px 22px;border-radius:0 0 26px 26px}
-.header h1{margin:0;font-size:25px;line-height:1.2}
-.header p{margin:8px 0 0;color:#cbd5e1;font-size:14px}
-.badge{display:inline-block;background:#22c55e;color:#052e13;font-size:12px;font-weight:bold;padding:5px 10px;border-radius:20px;margin-bottom:10px}
-.card{background:#fff;border-radius:16px;padding:16px;margin:14px 16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.card h2{margin:0 0 10px;font-size:18px}
-ul{margin:0;padding-left:20px;line-height:1.65;font-size:15px}
-.prova{display:flex;gap:10px;margin:10px 0}
-.prova b{display:block;font-size:15px}
-.prova small{color:#475569;font-size:13px}
-.num{flex:0 0 40px;height:40px;border-radius:12px;background:#e0f2fe;color:#0369a1;font-weight:bold;display:flex;align-items:center;justify-content:center;font-size:18px}
-.preco{display:flex;justify-content:space-between;align-items:center;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin:10px 0}
-.preco b{font-size:17px;display:block}
-.preco small{color:#475569;font-size:12px}
-.preco .valor{font-weight:bold;color:#15803d;font-size:18px;white-space:nowrap}
-.destaque{background:#f0fdf4;border:1px solid #bbf7d0}
-button,.btn{display:block;width:100%;text-align:center;text-decoration:none;padding:15px;border:0;border-radius:12px;background:#22c55e;color:#fff;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px}
-.btn.sec{background:#0f172a}
-.btn.blue{background:#2563eb}
-.faq p{margin:6px 0 14px;font-size:14px;line-height:1.55;color:#334155}
-.faq b{color:#0f172a}
-.footer{text-align:center;font-size:12px;color:#64748b;margin:22px 16px}
-.sticky{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;padding:10px 16px;display:flex;gap:8px}
-.sticky a{flex:1;margin:0}
-.tab{display:flex;gap:8px;margin:0 16px;flex-wrap:wrap}
-.chip{background:#e2e8f0;border-radius:20px;padding:6px 12px;font-size:13px;color:#334155}
-</style>
+<meta name="theme-color" content="#102a43">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
-<body>
+<body class="landing">
+<header class="landingHeader">
+  <nav class="landingNav" aria-label="Navegação da página">
+    <a class="landingBrand" href="index.html"><img src="imagens/logo-mark.png?v=2" alt=""><span>BIO QUIZ <span>PRO</span></span></a>
+    <a class="landingLogin" href="index.html">Já tenho código →</a>
+  </nav>
+  <div class="landingHero">
+    <div>
+      <span class="landingBadge">✓ Funciona sem internet</span>
+      <h1>Estuda com confiança.<br><span>Sem gastar dados.</span></h1>
+      <p>7 670 perguntas do currículo angolano, organizadas por classe e disciplina. Com explicação em cada resposta e a liberdade de estudar em casa, na escola ou no chapa.</p>
+      <div class="landingActions">
+        <a class="btn" href="https://wa.me/244950379385?text=Ol%C3%A1!%20Quero%20o%20acesso%20ao%20Bio%20Quiz%20(30%20dias).">Quero o acesso — WhatsApp</a>
+        <a class="btn sec" href="#precos">Ver preços</a>
+      </div>
+    </div>
+    <div class="previewCard" aria-label="Exemplo de pergunta do Bio Quiz">
+      <div class="previewTop"><span>Pergunta 08 <b>/ 25</b></span><span>⭐ 7 acertos</span></div>
+      <div class="previewProgress" aria-hidden="true"><span></span></div>
+      <p class="previewQuestion">Qual órgão é responsável por bombear o sangue pelo corpo?</p>
+      <div class="previewOption"><span>A</span> Pulmões</div>
+      <div class="previewOption correct"><span>B</span> Coração</div>
+      <div class="previewOption"><span>C</span> Fígado</div>
+      <div class="previewStats"><div><b>7 670</b><small>perguntas</small></div><div><b>Offline</b><small>para estudar</small></div><div><b>30 dias</b><small>de acesso</small></div></div>
+    </div>
+  </div>
+</header>
 
-<div class="header">
-  <span class="badge">✓ Funciona sem internet</span>
-  <h1>7 670 perguntas do teu currículo,<br>com explicação em cada resposta</h1>
-  <p>Primário · I Ciclo · II Ciclo · Técnico · Superior — por classe e disciplina.</p>
-</div>
+<main class="landingMain">
+  <section class="card wideCard">
+    <h2>Porque é que os alunos estudam melhor aqui</h2>
+    <div class="prova"><div class="num">1</div><div><b>Todas as disciplinas da tua classe</b><small>Perguntas organizadas como na escola: escolhes nível, classe e disciplina.</small></div></div>
+    <div class="prova"><div class="num">2</div><div><b>Explicação em cada resposta</b><small>Não ficas só a saber que erraste — ficas a saber porquê.</small></div></div>
+    <div class="prova"><div class="num">3</div><div><b>Ritmo de preparação</b><small>Treinas por disciplina e accompagnas o teu progresso com XP e estrelas.</small></div></div>
+    <div class="prova"><div class="num">4</div><div><b>Sem gastar dados</b><small>Depois de carregar as perguntas, podes jogar offline. Na escola, em casa, no chapa.</small></div></div>
+  </section>
 
-<div class="card">
-  <h2>Porque é que os alunos estudam melhor aqui</h2>
-  <div class="prova"><div class="num">1</div><div><b>Todas as disciplinas da tua classe</b><small>Perguntas organizadas como na escola: escolhes nível, classe e disciplina.</small></div></div>
-  <div class="prova"><div class="num">2</div><div><b>Explicação em cada resposta</b><small>Não ficas só a saber que erraste — ficas a saber porquê.</small></div></div>
-  <div class="prova"><div class="num">3</div><div><b>Cronómetro tipo exame</b><small>Treinas ao ritmo da prova: tempo a acabar, resposta certa e explicação.</small></div></div>
-  <div class="prova"><div class="num">4</div><div><b>Sem gastar dados</b><small>Depois de instalar, jogas offline. Na escola, em casa, no chapa.</small></div></div>
-</div>
+  <section class="card" id="precos">
+    <h2>Preços — 30 dias de acesso</h2>
+    <div class="preco"><div><b>Área da Saúde</b><small>Enfermagem, Análises, Farmácia, Fisioterapia, Radiologia, Nutrição…</small></div><div class="valor">2 000 Kz</div></div>
+    <div class="preco"><div><b>Estudante universitário</b><small>Anatomia, Fisiologia, Bioquímica, Estatística, Matemática, Direito…</small></div><div class="valor">2 500 Kz</div></div>
+    <div class="preco destaque"><div><b>Escolas e colégios</b><small>Pacotes de 10 a 50 alunos, a partir de 1 100 Kz por aluno. A escola fica com margem e não paga nada adiantado.</small></div><div class="valor">1 100 Kz</div></div>
+    <p>Alunos de aulas particulares com o professor: condições especiais — fala comigo no WhatsApp.</p>
+  </section>
 
-<div class="card">
-  <h2>Preços — 30 dias de acesso</h2>
-  <div class="preco"><div><b>Área da Saúde</b><small>Enfermagem, Análises, Farmácia, Fisioterapia, Radiologia, Nutrição…</small></div><div class="valor">2 000 Kz</div></div>
-  <div class="preco"><div><b>Estudante universitário</b><small>Anatomia, Fisiologia, Bioquímica, Estatística, Matemática, Direito…</small></div><div class="valor">2 500 Kz</div></div>
-  <div class="preco destaque"><div><b>Escolas e colégios</b><small>Pacotes de 10 a 50 alunos, a partir de 1 100 Kz por aluno. A escola fica com margem e não paga nada adiantado.</small></div><div class="valor">1 100 Kz</div></div>
-  <p style="font-size:13px;color:#475569;margin:12px 0 0">Alunos de aulas particulares com o professor: condições especiais — fala comigo no WhatsApp.</p>
-</div>
+  <section class="card">
+    <h2>Como recebes o acesso</h2>
+    <ul>
+      <li>Falas comigo no WhatsApp e dizes a tua <b>classe/curso</b>.</li>
+      <li>Pagas por <b>Multicaixa Express</b> ou <b>Unitel Money</b> (950 379 385) — ou transferência.</li>
+      <li>Recebes <b>um código de 30 dias</b>, na hora.</li>
+      <li>Escreves o código na app, uma vez. Fica ligado ao teu telemóvel.</li>
+    </ul>
+    <a class="btn" href="https://wa.me/244950379385?text=Ol%C3%A1!%20Quero%20o%20acesso%20ao%20Bio%20Quiz%20(30%20dias).">Quero o acesso — falar no WhatsApp</a>
+    <a class="btn sec" href="https://wa.me/244950379385?text=Ol%C3%A1!%20Quero%20os%203%20dias%20gr%C3%A1tis%20do%20Bio%20Quiz.">Testar 3 dias grátis</a>
+  </section>
 
-<div class="card">
-  <h2>Como recebes o acesso</h2>
-  <ul>
-    <li>Falas comigo no WhatsApp e dizes a tua <b>classe/curso</b>.</li>
-    <li>Pagas por <b>Multicaixa Express</b> ou <b>Unitel Money</b> (950 379 385) — ou transferência.</li>
-    <li>Recebes <b>um código de 30 dias</b>, na hora.</li>
-    <li>Escreves o código na app, uma vez. Fica ligado ao teu telemóvel.</li>
-  </ul>
-  <a class="btn" id="btnComprar" href="https://wa.me/244950379385?text=Ol%C3%A1!%20Quero%20o%20acesso%20ao%20Bio%20Quiz%20(30%20dias).">💬 Quero o acesso — falar no WhatsApp</a>
-  <a class="btn sec" id="btnTeste" href="https://wa.me/244950379385?text=Ol%C3%A1!%20Quero%20os%203%20dias%20gr%C3%A1tis%20do%20Bio%20Quiz.">🎁 Testar 3 dias grátis</a>
-</div>
+  <section class="card faq wideCard">
+    <h2>Perguntas frequentes</h2>
+    <p><b>Preciso de internet?</b><br>Só para carregar as perguntas. Depois podes jogar sempre sem net.</p>
+    <p><b>Serve para que classes?</b><br>Pré-escolar, 1.ª à 6.ª, 7.ª à 9.ª, 10.ª à 12.ª, ensino técnico (10.ª à 13.ª) e cursos superiores.</p>
+    <p><b>Posso usar no telemóvel de um colega?</b><br>O código fica ligado a um telemóvel. Se mudares de aparelho, eu liberto o teu código.</p>
+    <p><b>E se não gostar?</b><br>Testa 3 dias grátis antes de pagar. Se pagaste e não te serve, devolvo o valor.</p>
+    <p><b>Sou escola/colégio. Como funciona?</b><br>Recebes os códigos para os alunos e ficas com uma margem por cada um. Num pacote de 30 alunos são 21 000 Kz para a escola. Fala comigo no WhatsApp.</p>
+  </section>
 
-<div class="card faq">
-  <h2>Perguntas frequentes</h2>
-  <p><b>Preciso de internet?</b><br>Só para instalar. Depois podes jogar sempre sem net.</p>
-  <p><b>Serve para que classes?</b><br>Pré-escolar, 1.ª à 6.ª, 7.ª à 9.ª, 10.ª à 12.ª, ensino técnico (10.ª à 13.ª) e cursos superiores.</p>
-  <p><b>Posso usar no telemóvel de um colega?</b><br>O código fica ligado a um telemóvel. Se mudares de aparelho, eu liberto o teu código.</p>
-  <p><b>E se não gostar?</b><br>Testa 3 dias grátis antes de pagar. Se pagaste e não te serve, devolvo o valor.</p>
-  <p><b>Sou escola/colégio. Como funciona?</b><br>Recebes os códigos para os alunos e ficas com uma margem por cada um. Num pacote de 30 alunos são 21 000 Kz para a escola. Fala comigo no WhatsApp.</p>
-</div>
+  <section class="card wideCard">
+    <h2>Já tens código?</h2>
+    <p>Entra directamente na aplicação e continua de onde parou.</p>
+    <a class="btn blue" href="index.html">Abrir a aplicação →</a>
+  </section>
+</main>
 
-<div class="card">
-  <h2>Já tens código?</h2>
-  <a class="btn blue" href="index.html">▶️ Abrir a aplicação</a>
-</div>
-
-<div class="footer">
-  Bio Quiz · Angola · WhatsApp 950 379 385<br>
-  Preços em kwanzas, acesso de 30 dias a contar da activação.
-</div>
-
-<div class="sticky">
-  <a class="btn" href="https://wa.me/244950379385?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Bio%20Quiz.">💬 Falar no WhatsApp</a>
-</div>
-
+<footer class="footer">Bio Quiz Pro · Angola · WhatsApp 950 379 385<br>Preços em kwanzas, acesso de 30 dias a contar da activação.</footer>
+<div class="sticky"><a class="btn" href="https://wa.me/244950379385?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Bio%20Quiz.">Falar no WhatsApp</a></div>
 </body>
 </html>
