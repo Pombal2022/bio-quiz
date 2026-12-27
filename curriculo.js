@@ -260,11 +260,17 @@ const CURRICULO = {
       },
     },
     "Ensino T\u00e9cnico M\u00e9dio Profissional": {
+      /* Proposta ITS Luanda 2022 (Scribd 564602604): apenas as alterações
+         explícitas do texto. As classes de Hematologia I/II, Imunologia,
+         Urinologia e das práticas laboratoriais mantêm-se por não serem
+         confirmáveis na OCR. Tempos semanais não são guardados neste formato:
+         FAI 10ª=3; AFH 10ª=4/11ª=3; Microbiologia I/II=3; Coprologia 11ª=2;
+         Parasitologia 12ª=3; Gestão e Projecto 13ª=4 (1º trimestre). */
       "T\u00e9cnico de An\u00e1lises Cl\u00ednicas": {
         "10\u00aa Classe": [
           "L\u00edngua Portuguesa",
           "Matem\u00e1tica",
-          "Qu\u00edmica",
+          "Qu\u00edmica Geral",
           "F\u00edsica",
           "Biologia",
           "Ingl\u00eas",
@@ -272,35 +278,34 @@ const CURRICULO = {
           "Educa\u00e7\u00e3o Moral e C\u00edvica",
           "Inform\u00e1tica",
           "Empreendedorismo",
-          "Anatomia",
-          "Fisiologia",
+          "Anatomia e Fisiologia Humana",
           "Histologia",
           "T\u00e9cnicas de Laborat\u00f3rio",
           "Hematologia I",
           "Qu\u00edmica Cl\u00ednica",
           "Biosseguran\u00e7a",
-          "\u00c9tica e Deontologia",
+          "Introdu\u00e7\u00e3o \u00e0 Profiss\u00e3o, \u00c9tica e Deontologia",
+          "Forma\u00e7\u00e3o de Atitudes Integradoras",
         ],
         "11\u00aa Classe": [
           "L\u00edngua Portuguesa",
           "Matem\u00e1tica",
-          "Qu\u00edmica",
+          "Qu\u00edmica Org\u00e2nica",
           "Biologia",
           "Ingl\u00eas",
           "Educa\u00e7\u00e3o F\u00edsica",
           "Filosofia",
           "Inform\u00e1tica",
           "Empreendedorismo",
-          "Anatomia",
-          "Fisiologia",
+          "Anatomia e Fisiologia Humana",
           "Hematologia II",
-          "Parasitologia",
-          "Microbiologia",
+          "Coprologia",
+          "Microbiologia Cl\u00ednica I",
           "Imunologia",
           "Bioqu\u00edmica",
           "Bacteriologia",
           "Micologia",
-          "\u00c9tica e Deontologia",
+          "Introdu\u00e7\u00e3o \u00e0 Profiss\u00e3o, \u00c9tica e Deontologia",
         ],
         "12\u00aa Classe": [
           "L\u00edngua Portuguesa",
@@ -310,28 +315,30 @@ const CURRICULO = {
           "Empreendedorismo",
           "Inform\u00e1tica",
           "Urin\u00e1lise",
-          "Coprologia",
+          "Parasitologia",
           "Bioqu\u00edmica Cl\u00ednica",
           "Bacteriologia",
           "Micologia",
           "Virologia",
           "Citologia",
           "Hemoterapia",
-          "Gest\u00e3o de Laborat\u00f3rio",
           "Controlo de Qualidade",
-          "\u00c9tica e Deontologia",
+          "Introdu\u00e7\u00e3o \u00e0 Profiss\u00e3o, \u00c9tica e Deontologia",
           "Sa\u00fade P\u00fablica",
+          "Microbiologia Cl\u00ednica II",
+          "Informa\u00e7\u00e3o, Educa\u00e7\u00e3o e Comunica\u00e7\u00e3o",
         ],
         "13\u00aa Classe": [
-          "Est\u00e1gio Profissional",
+          "Est\u00e1gio Curricular",
           "T\u00e9cnicas de Laborat\u00f3rio Avan\u00e7adas",
           "Controlo de Qualidade",
           "Biosseguran\u00e7a",
-          "\u00c9tica e Deontologia Profissional",
+          "Introdu\u00e7\u00e3o \u00e0 Profiss\u00e3o, \u00c9tica e Deontologia",
           "Empreendedorismo",
-          "Gest\u00e3o de Laborat\u00f3rio",
+          "Gest\u00e3o em An\u00e1lises Cl\u00ednicas",
           "Sa\u00fade P\u00fablica",
           "Trabalho de Fim de Curso",
+          "Projecto Tecnol\u00f3gico",
         ],
       },
       "T\u00e9cnico de Enfermagem": {
@@ -1629,7 +1636,7 @@ window.CURRICULO = CURRICULO;
     if (window.__melhLoaded) return;
     window.__melhLoaded = true;
     var s = document.createElement("script");
-    s.src = "melhorias.js?v=8";
+    s.src = "melhorias.js?v=9";
     document.body.appendChild(s);
   }
   if (document.readyState === "complete") c();
