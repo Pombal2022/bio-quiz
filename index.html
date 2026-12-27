@@ -14,7 +14,12 @@
 .header h2{margin:0;font-size:22px}.header p{margin:4px 0 0;color:#cbd5e1;font-size:13px}
 .stats{display:flex;gap:8px;margin-top:14px}.stat{flex:1;background:rgba(255,255,255,.15);border-radius:12px;padding:10px;text-align:center;font-size:12px}.stat b{display:block;font-size:15px}
 .xpbar{height:10px;background:rgba(255,255,255,.25);border-radius:10px;margin-top:12px;overflow:hidden}.xpbar div{height:100%;background:#22c55e;width:0%}
-.card{background:#fff;border-radius:16px;padding:16px;margin:14px 16px;box-shadow:0 2px 8px rgba(0,0,0,.06);overflow:hidden}.card h3{margin:0 0 10px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:14px 16px;box-shadow:0 2px 8px rgba(0,0,0,.06);overflow:hidden}
+.homeTabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px;margin:14px 0 -4px;-webkit-overflow-scrolling:touch}
+.homeTabs::-webkit-scrollbar{display:none}
+.hTab{width:auto;flex:0 0 auto;padding:9px 13px;font-size:13px;background:#e2e8f0;color:#0f172a;margin:0;border-radius:20px;font-weight:bold}
+.hTab.on{background:#2563eb;color:#fff}
+.heroP{font-size:18px;font-weight:bold;margin:0 0 4px}.card h3{margin:0 0 10px}
 label{font-size:13px;font-weight:bold;color:#334155}select,input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;margin:6px 0 10px;font-size:15px;background:#fff}
 button{width:100%;padding:14px;border:0;border-radius:12px;background:#22c55e;color:#fff;font-weight:bold;font-size:16px;cursor:pointer;margin-top:8px}
 button.sec{background:#0f172a}button.blue{background:#2563eb}button.orange{background:#f59e0b;color:#000}button.purple{background:#7c3aed}button.red{background:#ef4444}button.small{padding:8px;font-size:13px;width:auto;margin:4px}
@@ -45,13 +50,21 @@ button.sec{background:#0f172a}button.blue{background:#2563eb}button.orange{backg
 <p style="font-size:12px;color:#fde68a">💾 Offline: <span id="qtdOffline">0</span> perguntas guardadas</p>
 </div>
 <div id="telaHome">
-<div class="card"><h3>Continuar de onde parou</h3><p id="contTitulo">Ainda não jogaste nenhuma disciplina.</p><p><small id="contSub">Escolhe uma disciplina em Praticar para começar.</small></p><button class="blue" onclick="irPara('praticar')">Começar a Praticar →</button><button class="sec" onclick="sincronizarAgora()">🔄 Sincronizar Agora</button></div>
-<div class="card"><h3>🎁 Partilhar com um colega</h3><p style="font-size:13px;color:#475569;margin:0 0 6px">Cada colega que entra contigo ganha <b>7 dias extra</b> e tu também (traz 2 pagantes e o teu próximo mês fica com desconto).</p><button class="orange" onclick="partilharApp()">📲 Partilhar o Bio Quiz no WhatsApp</button></div>
-<div class="card"><h3>Praticar Hoje</h3><button class="blue" onclick="quizRapido('BIOMED / MINSA')">🧬 BIOMED / MINSA - 25 perguntas</button><button onclick="quizRapido('Matemática')">🔢 Matemática - 25 perguntas</button><button class="purple" onclick="quizRapido('Língua Portuguesa')">📖 Língua Portuguesa - 25 perguntas</button><button class="purple" onclick="irPara('praticar');var c=document.getElementById('cartaoBlocoICiclo');if(c)c.scrollIntoView({behavior:'smooth'})">🎯 I Ciclo (7ª-9ª) - Todas as Disciplinas</button></div>
-<div class="card"><h3>🎟️ Tens um Código?</h3><p style="font-size:13px">O professor deu-te um código? Escreve aqui e ganha XP extra.</p><input id="inputCodigoResgate" placeholder="Ex: BRAIN-7K2P" style="text-transform:uppercase"><button class="purple" onclick="resgatarCodigo()">🎟️ RESGATAR CÓDIGO</button><p id="msgCodigo" style="font-size:13px"></p></div>
-<div class="card"><h3>🏆 Conquistas</h3><div id="conquistas">Ainda sem conquistas. Joga para ganhar!</div></div>
-<div class="card"><h3>📴 Modo Offline</h3><p style="font-size:13px">Liga a net 1 vez, joga 1 quiz. Depois podes jogar sem net.</p><button class="orange" onclick="guardarParaOffline()">💾 Guardar Disciplina Para Offline</button><button class="blue" onclick="descarregarTudoOffline()">⬇️ Descarregar TUDO Para Offline</button><p id="infoOffline" style="font-size:12px;color:#64748b"></p></div>
+<div class="card"><h3>Continuar de onde parou</h3><p class="heroP" id="contTitulo">Ainda não jogaste nenhuma disciplina.</p><p style="margin:0"><small id="contSub">Escolhe uma disciplina em Praticar para começar.</small></p><button class="blue" onclick="irPara('praticar')">Começar a Praticar →</button><button class="small sec" onclick="sincronizarAgora()">🔄 Sincronizar</button></div>
+<div class="homeTabs">
+<button class="hTab on" data-t="praticar" onclick="homeTab('praticar')">▶️ Praticar</button>
+<button class="hTab" data-t="codigo" onclick="homeTab('codigo')">🎟️ Código</button>
+<button class="hTab" data-t="conquistas" onclick="homeTab('conquistas')">🏆 Conquistas</button>
+<button class="hTab" data-t="offline" onclick="homeTab('offline')">📴 Offline</button>
+<button class="hTab" data-t="partilhar" onclick="homeTab('partilhar')">🎁 Partilhar</button>
 </div>
+<div id="homeTabPraticar" class="card"><h3>Praticar Hoje</h3><button class="blue" onclick="quizRapido('BIOMED / MINSA')">🧬 BIOMED / MINSA - 25 perguntas</button><button onclick="quizRapido('Matemática')">🔢 Matemática - 25 perguntas</button><button class="purple" onclick="quizRapido('Língua Portuguesa')">📖 Língua Portuguesa - 25 perguntas</button><button class="purple" onclick="irPara('praticar');var c=document.getElementById('cartaoBlocoICiclo');if(c)c.scrollIntoView({behavior:'smooth'})">🎯 I Ciclo (7ª-9ª) - Todas as Disciplinas</button></div>
+<div id="homeTabCodigo" class="card hide"><h3>🎟️ Tens um Código?</h3><p style="font-size:13px">O professor deu-te um código? Escreve aqui e ganha XP extra.</p><input id="inputCodigoResgate" placeholder="Ex: BRAIN-7K2P" style="text-transform:uppercase"><button class="purple" onclick="resgatarCodigo()">🎟️ RESGATAR CÓDIGO</button><p id="msgCodigo" style="font-size:13px"></p></div>
+<div id="homeTabConquistas" class="card hide"><h3>🏆 Conquistas</h3><div id="conquistas">Ainda sem conquistas. Joga para ganhar!</div></div>
+<div id="homeTabOffline" class="card hide"><h3>📴 Modo Offline</h3><p style="font-size:13px">Liga a net 1 vez, joga 1 quiz. Depois podes jogar sem net.</p><button class="orange" onclick="guardarParaOffline()">💾 Guardar Disciplina Para Offline</button><button class="blue" onclick="descarregarTudoOffline()">⬇️ Descarregar TUDO Para Offline</button><p id="infoOffline" style="font-size:12px;color:#64748b"></p></div>
+<div id="homeTabPartilhar" class="card hide"><h3>🎁 Partilhar com um colega</h3><p style="font-size:13px;color:#475569;margin:0 0 6px">Cada colega que entra contigo ganha <b>7 dias extra</b> e tu também (traz 2 pagantes e o teu próximo mês fica com desconto).</p><button class="orange" onclick="partilharApp()">📲 Partilhar o Bio Quiz no WhatsApp</button></div>
+</div>
+
 <div id="telaPraticar" class="hide">
 <div class="card"><h3>📚 Bio Quiz - Currículo Oficial Completo de Angola</h3>
 <label>1. Ministério</label><select id="selMinisterio" onchange="atualizarNivel()"><option value="MED">MED - Ministério da Educação</option><option value="MESCTI">MESCTI - Ensino Superior</option></select>
@@ -148,7 +161,7 @@ button.sec{background:#0f172a}button.blue{background:#2563eb}button.orange{backg
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-<script src="curriculo.js?v=21"></script>
+<script src="curriculo.js?v=22"></script>
 <script src="perguntas-app.js?v=6"></script>
 <script src="gerador-perguntas.js?v=1"></script>
 <script>
@@ -424,6 +437,7 @@ function rotuloAt(tipo){return tipo==="saude"?"alunos da área da Saúde":tipo==
 function atualizarAtendimento(){const tipo=(document.getElementById("atTipo")||{}).value||"saude";const sit=(document.getElementById("atSituacao")||{}).value||"apresentacao";const nome=(document.getElementById("atNome")||{}).value||"";const ta=document.getElementById("atTexto");if(ta)ta.value=msgAtendimento(tipo,sit,nome);const m=document.getElementById("atMsg");if(m)m.textContent="";}
 function copiarAtendimento(){const ta=document.getElementById("atTexto"),m=document.getElementById("atMsg");if(!ta)return;const t=ta.value;const ok=()=>{if(m)m.textContent="✅ Copiado. Cola no WhatsApp.";};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>{try{ta.select();document.execCommand("copy");ok();}catch(e){}});else{try{ta.select();document.execCommand("copy");ok();}catch(e){alert(t);}}}
 function abrirWhatsAppCliente(){const tel=((document.getElementById("atTel")||{}).value||"").replace(/[^0-9]/g,"");const ta=document.getElementById("atTexto");const t=ta?ta.value:"";const url="https://wa.me/"+(tel||"")+"?text="+encodeURIComponent(t);window.open(url,"_blank");}
+function homeTab(nome){try{["praticar","codigo","conquistas","offline","partilhar"].forEach(function(t){var el=document.getElementById("homeTab"+t.charAt(0).toUpperCase()+t.slice(1));if(el)el.classList.toggle("hide",t!==nome);});var bs=document.querySelectorAll("#telaHome .hTab");for(var i=0;i<bs.length;i++){bs[i].classList.toggle("on",bs[i].getAttribute("data-t")===nome);}localStorage.setItem("brain_home_tab",nome);}catch(e){}}
 function linkVendas(){try{return new URL("vender.html",location.href).href;}catch(e){return "vender.html";}}
 function partilharApp(){const l=linkVendas();
 const msg="Olá! 👋 Encontrei o *Bio Quiz* — 7 670 perguntas do currículo angolano, com explicação em cada resposta e *funciona sem internet*.\n\nEstou a estudar por aqui e está a ajudar muito. Dá uma vista: "+l;
@@ -513,6 +527,7 @@ async function publicarAtualizacao(){if(!exigirAdmin())return;const m=document.g
 async function checarAtualizacao(){if(!navigator.onLine)return;try{const ag=Date.now(),ult=Number(localStorage.getItem("brain_v_check")||0);if(ag-ult<1800000)return;localStorage.setItem("brain_v_check",String(ag));const d=await db.collection("config").doc("perguntas").get();if(!d.exists)return;const v=String(d.data().v||"");if(v&&v!==localStorage.getItem("brain_v_perguntas")){localStorage.setItem("brain_v_perguntas",v);localStorage.setItem("brain_sync_v1","{}");}}catch(e){}}
 checarAtualizacao();
 </script>
-<script src="perguntas-iciclo.js?v=19"></script>
+<script src="perguntas-iciclo.js?v=20">try{var _ht=localStorage.getItem("brain_home_tab");if(_ht)homeTab(_ht);}catch(e){}
+</script>
 </body>
 </html>
