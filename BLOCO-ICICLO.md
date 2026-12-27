@@ -17,6 +17,10 @@ Ficheiro novo: **`perguntas-iciclo.js`** (já incluído no `index.html` depois d
 | ⏳ **Contagem decrescente por pergunta** (20/30/45/60 s ou sem limite): esgotou = resposta errada | ✅ |
 | Explicação fica no ecrã até tocar em **Continuar →** (sem passagem automática) | ✅ |
 | Tempo total gasto mostrado no resultado | ✅ |
+| O cronómetro + “Continuar →” valem em **todos os quizzes** (não só no bloco) | ✅ |
+| **Imagens nas perguntas** (Pré-Escolar): campo `imagem`/`imagemUrl` ou link no texto, e opções que são desenhos | ✅ |
+| ADM: campo “Link da imagem (opcional)” ao criar/editar perguntas | ✅ |
+| Etiqueta de **versão** no fundo da página + aviso “versão nova” (via `versao.txt`) | ✅ |
 | Contagem “Fácil 8/25 · Médio 8/25 · …” logo no cartão do bloco | ✅ |
 
 ## Perguntas que já existem
@@ -64,6 +68,28 @@ No `perguntas-iciclo.js`, dentro de `BLOCO.dados[classe][disciplina][nivel]`:
 
 O número antes da explicação é o índice da opção correcta (`0` = A, `1` = B, `2` = C, `3` = D).
 Para um nível novo numa disciplina que ainda não existe, basta criar a chave do nível e a lista.
+
+## Imagens (Pré-Escolar e outras)
+
+O ecrã do quiz passou a mostrar imagens. Basta, na pergunta, ter um destes campos:
+
+```json
+{ "pergunta": "Qual é o animal?", "imagem": "https://.../cavalo.png" }
+```
+
+Também funciona se o link estiver dentro do texto da pergunta, e há suporte para
+`opcoesImagens: ["urlA","urlB","urlC","urlD"]` (opções que são desenhos) ou para opções
+que sejam directamente links de imagem.
+
+No ADM há agora o campo **“Link da imagem (opcional)”**. Se a imagem não carregar,
+o aluno vê “⚠️ A imagem desta pergunta não carregou”.
+
+## Versão / cache (se o telemóvel mostrar a versão antiga)
+
+- O fundo da página mostra `Bloco I Ciclo · versão 2026-12-27.5`.
+- Se aparecer no topo **“🔄 Versão nova disponível”**, basta tocar para actualizar.
+- À mão: abrir `https://pombal2022.github.io/bio-quiz/?v=5` uma vez (muda o endereço,
+  logo o browser não usa a cópia em cache).
 
 ## Ficheiros alterados
 

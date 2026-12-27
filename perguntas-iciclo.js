@@ -1714,6 +1714,140 @@
     return p;
   }
 
+  /* ================== IMAGENS NAS PERGUNTAS ==========================
+     O ecrã do quiz só mostrava texto; as perguntas do Pré-Escolar (e as
+     que têm desenhos) precisam de mostrar a imagem. Aqui passa a ser
+     suportado, sem mexer no resto do app:
+       - campo da pergunta: imagem / imagemUrl / img / foto / image
+       - opção que é um link de imagem (ex.: https://.../bola.png)
+       - campo opcional opcoesImagens: [urlA, urlB, urlC, urlD]            */
+
+  function urlDeImagem(p) {
+    if (!p) return "";
+    var campos = ["imagem", "imagemUrl", "imagem_url", "img", "foto", "image"];
+    for (var i = 0; i < campos.length; i++) {
+      var v = p[campos[i]];
+      if (typeof v === "string" && v.trim()) return v.trim();
+    }
+    return "";
+  }
+
+  function ehUrlImagem(txt) {
+    return (
+      typeof txt === "string" &&
+      /^https?:\/\/\S+\.(png|jpe?g|gif|webp|svg|bmp)(\?\S*)?$/i.test(txt.trim())
+    );
+  }
+
+  function textoDe(el) {
+    return (el && (el.textContent || el.innerText) || "").trim();
+  }
+
+  function desenharMidiaDaPergunta(pForcado) {
+    var p =
+      pForcado ||
+      (typeof perguntas !== "undefined" && perguntas ? perguntas[indice] : null);
+    if (!p) return;
+    var txt = document.getElementById("txtPergunta");
+    var opcoes = document.getElementById("opcoes");
+    var caixa = document.getElementById("imgPergunta");
+    if (!caixa) {
+      caixa = document.createElement("div");
+      caixa.id = "imgPergunta";
+      caixa.style.cssText = "margin:10px 0";
+      if (txt && txt.parentNode) txt.parentNode.insertBefore(caixa, txt);
+      else if (opcoes && opcoes.parentNode)
+        opcoes.parentNode.insertBefore(caixa, opcoes);
+    }
+    caixa.innerHTML = "";
+    var url = urlDeImagem(p);
+    if (!url) {
+      var elTxt = document.getElementById("txtPergunta");
+      var t = textoDe(elTxt);
+      var m = t.match(/<img[^>]+src=["']([^"']+)["']/i);
+      if (m) {
+        url = m[1];
+        elTxt.textContent = t.replace(m[0], "").trim();
+      } else if (ehUrlImagem(t)) {
+        url = t;
+        elTxt.textContent = "";
+      }
+    }
+    if (url) {
+      var img = document.createElement("img");
+      img.src = url;
+      img.alt = "Imagem da pergunta";
+      img.style.cssText =
+        "width:100%;max-width:420px;display:block;margin:0 auto;border-radius:12px;background:#f1f5f9";
+      img.onerror = function () {
+        caixa.innerHTML =
+          '<span style="font-size:12px;color:#b45309">⚠️ A imagem desta pergunta não carregou (link quebrado ou sem internet).</span>';
+      };
+      caixa.appendChild(img);
+    }
+    /* opções que são desenhos (típico do Pré-Escolar) */
+    if (opcoes) {
+      Array.prototype.forEach.call(
+        opcoes.querySelectorAll(".opt"),
+        function (el, i) {
+          var fonte = "";
+          if (Array.isArray(p.opcoesImagens) && p.opcoesImagens[i])
+            fonte = String(p.opcoesImagens[i]).trim();
+          else if (ehUrlImagem(textoDe(el))) fonte = textoDe(el);
+          if (!fonte) return;
+          el.innerHTML = "";
+          var im = document.createElement("img");
+          im.src = fonte;
+          im.alt = "Opção " + (i + 1);
+          im.style.cssText = "height:64px;display:block;margin:0 auto;border-radius:8px";
+          el.appendChild(im);
+        }
+      );
+    }
+  }
+
+  /* ================== VERSÃO / ACTUALIZAÇÃO ==========================
+     GitHub Pages guarda o index.html em cache. Além das meta tags
+     anti-cache, a app verifica versao.txt: se o ficheiro publicado for
+     mais recente, aparece um aviso para actualizar com um toque.        */
+
+  var APP_VERSAO = "2026-12-27.5";
+
+  function mostrarVersao() {
+    var el = document.getElementById("versaoApp");
+    if (el) el.textContent = "Bloco I Ciclo · versão " + APP_VERSAO;
+  }
+
+  function avisoNovaVersao() {
+    if (document.getElementById("avisoNovaVersao")) return;
+    var b = document.createElement("div");
+    b.id = "avisoNovaVersao";
+    b.style.cssText =
+      "position:fixed;left:10px;right:10px;top:10px;z-index:200;background:#2563eb;color:#fff;" +
+      "border-radius:12px;padding:10px 14px;font-size:14px;font-weight:bold;text-align:center;" +
+      "box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer";
+    b.textContent = "🔄 Versão nova disponível — toca para actualizar";
+    b.onclick = function () {
+      location.href = location.pathname + "?v=" + Date.now();
+    };
+    document.body.appendChild(b);
+  }
+
+  function verificarVersao() {
+    if (typeof fetch !== "function") return;
+    try {
+      fetch("versao.txt?_=" + Date.now(), { cache: "no-store" })
+        .then(function (r) {
+          return r && r.ok ? r.text() : "";
+        })
+        .then(function (t) {
+          var v = (t || "").trim();
+          if (v && v !== APP_VERSAO) avisoNovaVersao();
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+
   /* ======== Cronómetro POR PERGUNTA (contagem decrescente) ==========
      - Cada pergunta tem um tempo limite (20/30/45/60 s ou sem limite).
      - Se o tempo acabar, a resposta conta como ERRADA e a correcta é
@@ -1890,7 +2024,7 @@
     var b = botaoContinuar();
     if (b) {
       b.style.display = "block";
-      b.innerText =
+      b.textContent =
         indice + 1 < perguntas.length ? "Continuar →" : "Ver resultado →";
     }
     var ct = document.getElementById("contTitulo");
@@ -1919,12 +2053,12 @@
     var _terminar = terminar;
     terminar = function () {
       var ms = _relogioInicio ? Date.now() - _relogioInicio : 0;
-      var eraBloco = modoBloco.ativo;
+      var teveTempo = modoBloco.ativo;
       modoBloco.ativo = false;
       _relogioInicio = 0;
       pararTudo();
       var r = _terminar.apply(this, arguments);
-      if (eraBloco && ms > 1500) {
+      if (teveTempo && ms > 1500) {
         var msg = document.getElementById("mensagem");
         if (msg) msg.innerText += " · ⏱ Tempo: " + fmtTempo(ms);
       }
@@ -1963,12 +2097,20 @@
     var _mostrar = mostrarPergunta;
     mostrarPergunta = function () {
       var r = _mostrar.apply(this, arguments);
-      if (modoBloco.ativo) {
-        botaoContinuar();
-        var ex = document.getElementById("explicacao");
-        if (ex) ex.classList.add("hide");
-        iniciarPerguntaCronometro();
-      }
+      try {
+        desenharMidiaDaPergunta();
+      } catch (e) {}
+      /* Vale para TODOS os quizzes (bloco, disciplina normal, preparatório) */
+      modoBloco.ativo = true;
+      modoBloco.segundos = lerSegundosDoCartao();
+      if (!_relogioInicio)
+        iniciarRelogio(
+          typeof perguntas !== "undefined" && perguntas ? perguntas.length : 0
+        );
+      botaoContinuar();
+      var ex = document.getElementById("explicacao");
+      if (ex) ex.classList.add("hide");
+      iniciarPerguntaCronometro();
       return r;
     };
   }
@@ -2317,7 +2459,11 @@
     } catch (e) {
       console && console.warn && console.warn("[I Ciclo] cartão:", e);
     }
+    mostrarVersao();
+    verificarVersao();
     window.BLOCO_ICICLO = BLOCO;
+    window.__versaoApp = APP_VERSAO;
+    window.__desenharMidiaPergunta = desenharMidiaDaPergunta; /* usado nos testes */
     window.perguntasDoBlocoICiclo = perguntasDoBloco;
     window.todasPerguntasDoBlocoICiclo = todasPerguntasDoBloco;
     window.estatisticasBlocoICiclo = estatisticasDoBloco;
