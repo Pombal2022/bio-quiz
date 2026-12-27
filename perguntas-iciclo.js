@@ -1828,6 +1828,59 @@
     });
   }
 
+  /* No Pré-Escolar o campo "imagem" guarda EMOJIS (🍎, 🐶, 🍎🍎🍎) e não links.
+     Aqui decide-se o que desenhar: imagem (link/caminho) ou emoji grande.   */
+  function pareceUrlOuCaminho(v) {
+    var t = String(v == null ? "" : v).trim();
+    if (!t) return false;
+    if (/^(https?:|data:)/i.test(t)) return true;
+    if (/\.(png|jpe?g|gif|webp|svg|bmp)(\?\S*)?$/i.test(t)) return true;
+    if (/^[\w.\/\\-]+$/.test(t) && /[\/]/.test(t)) return true;
+    return false;
+  }
+
+  function temEmoji(t) {
+    return /[\u2600-\u27BF\u2190-\u21FF\u2B00-\u2BFF\uD83C-\uDBFF\uDC00-\uDFFF]/.test(
+      String(t || "")
+    );
+  }
+
+  /* conta símbolos (emoji ocupa 2 unidades UTF-16; conta-se como 1) */
+  function contarSimbolos(t) {
+    var s = String(t || "").replace(/\s/g, "");
+    var n = 0;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c >= 0xd800 && c <= 0xdbff && i + 1 < s.length) i++;
+      n++;
+    }
+    return n;
+  }
+
+  function mostrarEmoji(el, valor, ehOpcao) {
+    var t = String(valor || "").trim();
+    var n = contarSimbolos(t);
+    var tamanho = ehOpcao ? 28 : n > 12 ? 30 : n > 6 ? 36 : n > 3 ? 46 : 64;
+    var div = document.createElement("div");
+    div.textContent = t;
+    div.setAttribute("data-emoji", "1");
+    div.style.cssText =
+      "font-size:" +
+      tamanho +
+      "px;line-height:1.3;text-align:center;letter-spacing:4px;" +
+      "margin:6px 0;word-break:break-word;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
+    el.appendChild(div);
+  }
+
+  /* Decide sozinho: emoji -> desenha grande; link/caminho -> tenta carregar */
+  function mostrarMidia(el, valor, ehOpcao) {
+    var v = String(valor == null ? "" : valor).trim();
+    if (!v) return false;
+    if (pareceUrlOuCaminho(v)) return carregarImagem(el, v, ehOpcao);
+    mostrarEmoji(el, v, ehOpcao);
+    return true;
+  }
+
   /* Mostra a imagem com todas as alternativas; só no fim dá erro.
      (não usa onerror inline: não há CSP, mas mantém-se isolado do app)   */
   function carregarImagem(el, valor, ehOpcao) {
@@ -1937,7 +1990,7 @@
         txt.textContent = "";
       }
     }
-    if (url) carregarImagem(caixa, url, false);
+    if (url) mostrarMidia(caixa, url, false);
 
     /* opções que são desenhos (pré-escolar) */
     if (opcoes) {
@@ -1948,9 +2001,14 @@
           if (Array.isArray(p.opcoesImagens) && p.opcoesImagens[i])
             fonte = String(p.opcoesImagens[i]).trim();
           else if (ehUrlImagem(textoDe(el))) fonte = textoDe(el);
-          if (!fonte) return;
-          el.innerHTML = "";
-          carregarImagem(el, fonte, true);
+          if (fonte) {
+            el.innerHTML = "";
+            mostrarMidia(el, fonte, true);
+          } else if (temEmoji(textoDe(el)) && contarSimbolos(textoDe(el)) <= 4) {
+            var so = textoDe(el);
+            el.innerHTML = "";
+            mostrarEmoji(el, so, true);
+          }
         }
       );
     }
@@ -2011,6 +2069,14 @@
         "</small>";
       div.appendChild(linha);
       var estado = linha.querySelector(".diagEstado");
+      if (!pareceUrlOuCaminho(item.url)) {
+        estado.textContent = "🙂 desenhada com emoji";
+        estado.style.color = "#15803d";
+        ok++;
+        feitos++;
+        resumo.textContent = feitos + " testadas · ✅ " + ok + " · ❌ " + mau;
+        return;
+      }
       var marcado = false;
       var marcar = function (txt, cor) {
         if (marcado) return;
@@ -2072,7 +2138,7 @@
      anti-cache, a app verifica versao.txt: se o ficheiro publicado for
      mais recente, aparece um aviso para actualizar com um toque.        */
 
-  var APP_VERSAO = "2026-12-27.7";
+  var APP_VERSAO = "2026-12-27.8";
 
   function mostrarVersao() {
     var el = document.getElementById("versaoApp");
@@ -2722,8 +2788,8 @@
       alvo.innerHTML = "";
       var v = (campo.value || "").trim();
       if (!v) return;
-      alvo.textContent = "A testar o link…";
-      carregarImagem(alvo, v, false);
+      alvo.textContent = pareceUrlOuCaminho(v) ? "A testar o link…" : "";
+      mostrarMidia(alvo, v, false);
     };
     campo.addEventListener("input", function () {
       clearTimeout(temporizador);
