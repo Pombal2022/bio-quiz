@@ -1735,12 +1735,144 @@
   function ehUrlImagem(txt) {
     return (
       typeof txt === "string" &&
-      /^https?:\/\/\S+\.(png|jpe?g|gif|webp|svg|bmp)(\?\S*)?$/i.test(txt.trim())
+      /^(https?:)?\/\/\S+\.(png|jpe?g|gif|webp|svg|bmp)(\?\S*)?$/i.test(txt.trim())
     );
   }
 
   function textoDe(el) {
     return (el && (el.textContent || el.innerText) || "").trim();
+  }
+
+  function escaparAttr(t) {
+    return String(t == null ? "" : t)
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  /* Limpa o valor recebido e apresenta as várias formas de o abrir:
+     - link normal, link dentro de <img src="...">, markdown ![](url)
+     - Google Drive (file/d/ID/view)  -> thumbnail directo
+     - Dropbox (?dl=0)                -> ?raw=1
+     - http://                       -> tenta primeiro https://
+     - caminho relativo (imagens/x.png) -> resolvido contra a página     */
+  function candidatosDeImagem(valor) {
+    var u = String(valor == null ? "" : valor)
+      .trim()
+      .replace(/^["']|["']$/g, "");
+    if (!u) return [];
+
+    var mHtml = u.match(/<img[^>]+src=["']([^"']+)["']/i);
+    if (mHtml) u = mHtml[1].trim();
+    var mMd = u.match(/!\[[^\]]*\]\(([^)\s]+)[^)]*\)/);
+    if (mMd) u = mMd[1].trim();
+
+    if (/^data:image\//i.test(u)) return [u];
+
+    var lista = [];
+
+    /* Google Drive (link de partilha -> imagem directa) */
+    var drive = u.match(
+      /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&(?:amp;)?)?id=)([\w-]{10,})/
+    );
+    if (drive) {
+      lista.push("https://drive.google.com/thumbnail?id=" + drive[1] + "&sz=w1200");
+      lista.push("https://drive.google.com/uc?export=view&id=" + drive[1]);
+    }
+
+    /* Dropbox */
+    if (/dropbox\.com/i.test(u)) {
+      if (/[?&]dl=/i.test(u)) lista.push(u.replace(/([?&])dl=\d/i, "$1raw=1"));
+      if (/[?&]raw=/i.test(u)) lista.push(u);
+      if (!/\?/i.test(u)) lista.push(u + "?raw=1");
+    }
+
+    /* protocolo relativo e http -> https */
+    if (/^\/\//.test(u)) u = (location.protocol || "https:") + u;
+    if (/^http:\/\//i.test(u)) lista.push(u.replace(/^http:/i, "https:"));
+    if (/^https?:\/\//i.test(u)) lista.push(u);
+    else {
+      /* caminho relativo (ex.: imagens/pre-escolar/1.png) */
+      lista.push(u);
+      try {
+        lista.push(new URL(u, (location.href || "")).href);
+      } catch (e) {}
+      /* tentativas úteis para imagens guardadas no próprio site */
+      var rel = u.replace(/^\.?\//, "");
+      ["imagens/", "fotos/", "img/", "imgs/", "assets/"].forEach(function (pre) {
+        try {
+          lista.push(new URL(pre + rel, (location.href || "")).href);
+        } catch (e) {}
+      });
+    }
+    lista.push(u.replace(/ /g, "%20"));
+
+    return lista.filter(function (x, i, a) {
+      return x && a.indexOf(x) === i;
+    });
+  }
+
+  /* Mostra a imagem com todas as alternativas; só no fim dá erro.
+     (não usa onerror inline: não há CSP, mas mantém-se isolado do app)   */
+  function carregarImagem(el, valor, ehOpcao) {
+    var urls = candidatosDeImagem(valor);
+    if (!urls.length) return false;
+    var i = 0;
+    var img = document.createElement("img");
+    img.alt = ehOpcao ? "Opção" : "Imagem da pergunta";
+    img.loading = "lazy";
+    img.referrerPolicy = "no-referrer";
+    img.style.cssText = ehOpcao
+      ? "height:64px;display:block;margin:0 auto;border-radius:8px"
+      : "width:100%;max-width:420px;display:block;margin:0 auto;border-radius:12px;background:#f1f5f9";
+
+    img.onload = function () {
+      el.innerHTML = "";
+      el.appendChild(img);
+    };
+    img.onerror = function () {
+      i++;
+      if (i < urls.length) {
+        img.src = urls[i];
+        return;
+      }
+      el.innerHTML = "";
+      var aviso = document.createElement("div");
+      aviso.style.cssText =
+        "font-size:12px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;" +
+        "border-radius:10px;padding:8px;text-align:center";
+      aviso.innerHTML =
+        "⚠️ A imagem desta pergunta não carregou." +
+        (navigator.onLine === false
+          ? "<br>Parece que estás sem internet — volta a ligar e ela aparece."
+          : '<br><a href="' +
+            escaparAttr(valor) +
+            '" target="_blank" rel="noopener" style="color:#2563eb">Abrir o link da imagem</a>') +
+        '<br><span style="font-size:10px;color:#94a3b8;word-break:break-all">' +
+        escaparAttr(String(valor).slice(0, 120)) +
+        "</span>";
+      el.appendChild(aviso);
+    };
+
+    img.src = urls[0];
+    el.appendChild(img);
+
+    /* se ficou sem net, tenta outra vez quando voltar */
+    if (!window.__imgRetryLigado) {
+      window.__imgRetryLigado = true;
+      window.addEventListener("online", function () {
+        var imagens = document.querySelectorAll("#imgPergunta img, #opcoes .opt img");
+        Array.prototype.forEach.call(imagens, function (im) {
+          if (!im.complete || im.naturalWidth === 0) {
+            var s2 = im.src;
+            im.src = "";
+            im.src = s2;
+          }
+        });
+      });
+    }
+    return true;
   }
 
   function desenharMidiaDaPergunta(pForcado) {
@@ -1760,32 +1892,28 @@
         opcoes.parentNode.insertBefore(caixa, opcoes);
     }
     caixa.innerHTML = "";
+
     var url = urlDeImagem(p);
-    if (!url) {
-      var elTxt = document.getElementById("txtPergunta");
-      var t = textoDe(elTxt);
-      var m = t.match(/<img[^>]+src=["']([^"']+)["']/i);
-      if (m) {
-        url = m[1];
-        elTxt.textContent = t.replace(m[0], "").trim();
-      } else if (ehUrlImagem(t)) {
+
+    /* também aceita o link dentro do texto ou markdown */
+    if (!url && txt) {
+      var t = textoDe(txt);
+      var mHtml = t.match(/<img[^>]+src=["']([^"']+)["']/i);
+      var mMd = t.match(/!\[[^\]]*\]\(([^)\s]+)/);
+      if (mHtml) {
+        url = mHtml[1];
+        txt.textContent = t.replace(mHtml[0], "").trim();
+      } else if (mMd) {
+        url = mMd[1];
+        txt.textContent = t.replace(mMd[0], "").trim();
+      } else if (ehUrlImagem(t) || /^https?:\/\/\S+$/i.test(t)) {
         url = t;
-        elTxt.textContent = "";
+        txt.textContent = "";
       }
     }
-    if (url) {
-      var img = document.createElement("img");
-      img.src = url;
-      img.alt = "Imagem da pergunta";
-      img.style.cssText =
-        "width:100%;max-width:420px;display:block;margin:0 auto;border-radius:12px;background:#f1f5f9";
-      img.onerror = function () {
-        caixa.innerHTML =
-          '<span style="font-size:12px;color:#b45309">⚠️ A imagem desta pergunta não carregou (link quebrado ou sem internet).</span>';
-      };
-      caixa.appendChild(img);
-    }
-    /* opções que são desenhos (típico do Pré-Escolar) */
+    if (url) carregarImagem(caixa, url, false);
+
+    /* opções que são desenhos (pré-escolar) */
     if (opcoes) {
       Array.prototype.forEach.call(
         opcoes.querySelectorAll(".opt"),
@@ -1796,22 +1924,97 @@
           else if (ehUrlImagem(textoDe(el))) fonte = textoDe(el);
           if (!fonte) return;
           el.innerHTML = "";
-          var im = document.createElement("img");
-          im.src = fonte;
-          im.alt = "Opção " + (i + 1);
-          im.style.cssText = "height:64px;display:block;margin:0 auto;border-radius:8px";
-          el.appendChild(im);
+          carregarImagem(el, fonte, true);
         }
       );
     }
   }
+
+  /* ============ Diagnóstico dos links de imagem (ADM) =================
+     Lista as imagens das perguntas guardadas no telemóvel e diz quais
+     abrem e quais estão quebradas, para se corrigir o link certo.       */
+
+  window.diagnosticarImagens = function () {
+    var antigo = document.getElementById("modalDiagnostico");
+    if (antigo) antigo.remove();
+    var lista = [];
+    try {
+      var cache =
+        typeof getCachePerguntas === "function" ? getCachePerguntas() : [];
+      cache.forEach(function (q) {
+        var u = urlDeImagem(q);
+        if (u) lista.push({ url: u, de: (q.classe || "") + " " + (q.disciplina || "") });
+        if (Array.isArray(q.opcoesImagens))
+          q.opcoesImagens.forEach(function (x) {
+            if (x) lista.push({ url: String(x), de: "opção · " + (q.disciplina || "") });
+          });
+      });
+    } catch (e) {}
+
+    var modal = document.createElement("div");
+    modal.id = "modalDiagnostico";
+    modal.className = "modal";
+    modal.innerHTML =
+      '<div class="modalBox"><h3>🔍 Diagnóstico de imagens</h3>' +
+      '<p id="diagResumo" style="font-size:13px">A testar…</p><div id="diagLista"></div>' +
+      '<button class="sec" onclick="document.getElementById(\'modalDiagnostico\').remove()">Fechar</button></div>';
+    document.body.appendChild(modal);
+
+    var div = document.getElementById("diagLista");
+    var resumo = document.getElementById("diagResumo");
+
+    if (!lista.length) {
+      resumo.textContent =
+        "Não encontrei perguntas com imagem guardadas neste telemóvel. Abre a disciplina uma vez com internet e volta a tentar.";
+      return;
+    }
+
+    var ok = 0,
+      mau = 0,
+      feitos = 0;
+    lista.slice(0, 40).forEach(function (item) {
+      var linha = document.createElement("div");
+      linha.className = "itemPerg";
+      linha.innerHTML =
+        '<span class="diagEstado">⏳ a testar…</span><br><small style="word-break:break-all">' +
+        escaparAttr(item.url) +
+        "</small><br><small style='color:#64748b'>" +
+        escaparAttr(item.de) +
+        "</small>";
+      div.appendChild(linha);
+      var estado = linha.querySelector(".diagEstado");
+      var im = new Image();
+      im.referrerPolicy = "no-referrer";
+      im.onload = function () {
+        ok++;
+        estado.textContent = "✅ abre";
+        estado.style.color = "#15803d";
+        fim();
+      };
+      im.onerror = function () {
+        mau++;
+        estado.textContent = "❌ não abre";
+        estado.style.color = "#b91c1c";
+        fim();
+      };
+      im.src = candidatosDeImagem(item.url)[0] || item.url;
+    });
+
+    function fim() {
+      feitos++;
+      resumo.textContent =
+        feitos + " de " + Math.min(lista.length, 40) + " testadas · ✅ " + ok + " · ❌ " + mau;
+      if (feitos === Math.min(lista.length, 40))
+        resumo.textContent += " — copia os links que dão ❌ e corrige no ADM.";
+    }
+  };
 
   /* ================== VERSÃO / ACTUALIZAÇÃO ==========================
      GitHub Pages guarda o index.html em cache. Além das meta tags
      anti-cache, a app verifica versao.txt: se o ficheiro publicado for
      mais recente, aparece um aviso para actualizar com um toque.        */
 
-  var APP_VERSAO = "2026-12-27.5";
+  var APP_VERSAO = "2026-12-27.6";
 
   function mostrarVersao() {
     var el = document.getElementById("versaoApp");
@@ -2450,6 +2653,27 @@
 
   /* ======================= Arranque ================================== */
 
+  /* Pré-visualização do link de imagem no formulário do ADM */
+  function ligarPrevisualizacaoImagem() {
+    var campo = document.getElementById("admImagem");
+    var alvo = document.getElementById("admImgPreview");
+    if (!campo || !alvo || campo.getAttribute("data-ligado") === "1") return;
+    campo.setAttribute("data-ligado", "1");
+    var temporizador = null;
+    var mostrar = function () {
+      alvo.innerHTML = "";
+      var v = (campo.value || "").trim();
+      if (!v) return;
+      alvo.textContent = "A testar o link…";
+      carregarImagem(alvo, v, false);
+    };
+    campo.addEventListener("input", function () {
+      clearTimeout(temporizador);
+      temporizador = setTimeout(mostrar, 600);
+    });
+    campo.addEventListener("change", mostrar);
+  }
+
   function arrancar() {
     if (window.__blocoICicloOk) return;
     window.__blocoICicloOk = true;
@@ -2461,6 +2685,9 @@
     }
     mostrarVersao();
     verificarVersao();
+    try {
+      ligarPrevisualizacaoImagem();
+    } catch (e) {}
     window.BLOCO_ICICLO = BLOCO;
     window.__versaoApp = APP_VERSAO;
     window.__desenharMidiaPergunta = desenharMidiaDaPergunta; /* usado nos testes */

@@ -81,8 +81,26 @@ Também funciona se o link estiver dentro do texto da pergunta, e há suporte pa
 `opcoesImagens: ["urlA","urlB","urlC","urlD"]` (opções que são desenhos) ou para opções
 que sejam directamente links de imagem.
 
-No ADM há agora o campo **“Link da imagem (opcional)”**. Se a imagem não carregar,
-o aluno vê “⚠️ A imagem desta pergunta não carregou”.
+No ADM há agora o campo **“Link da imagem (opcional)”**, com pré-visualização do link
+enquanto escreves.
+
+### Se a imagem não carregar
+
+O carregador tenta vários formatos do mesmo link antes de desistir:
+
+- link normal, `<img src="...">` no texto, ou markdown `![](url)`;
+- **Google Drive** (`file/d/ID/view`) → convertido para imagem directa (thumbnail);
+- **Dropbox** → `?raw=1`;
+- `http://` → tentado primeiro em `https://`;
+- **caminho relativo** (`imagens/pre-escolar/bola.png`) → resolvido contra a página
+  e ainda tentado dentro de `imagens/`, `fotos/`, `img/`, `imgs/`, `assets/`;
+- sem internet → avisa e **recarrega sozinho** quando a rede volta.
+
+Só depois de todas as tentativas aparece “⚠️ A imagem desta pergunta não carregou”, com
+um link **“Abrir o link da imagem”** e o próprio link (para se perceber o que falhou).
+
+Para ver o estado real dos links: **ADM → Importar → 🔍 DIAGNOSTICAR IMAGENS** —
+lista as imagens das perguntas guardadas no telemóvel e marca cada uma ✅ abre / ❌ não abre.
 
 ## Versão / cache (se o telemóvel mostrar a versão antiga)
 
