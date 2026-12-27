@@ -1,7 +1,7 @@
 # Banco de perguntas do app (`perguntas-app.js`)
 
 O app já **não depende do Firebase para ter perguntas**. O ficheiro `perguntas-app.js`
-traz um banco embutido com **5 079 perguntas**, carregado em todas as páginas.
+traz um banco embutido com **5 079 perguntas**, carregado em todas as páginas, mais um **gerador** de perguntas (`gerador-perguntas.js`).
 
 ```html
 <script src="perguntas-app.js?v=1"></script>
@@ -28,6 +28,26 @@ Farmácia, Fisioterapia, Radiologia, Estomatologia, Optometria, Nutrição, Saú
 Informática, Electricidade, Mecânica, Contabilidade) com **3 perguntas por disciplina e classe**,
 e as disciplinas gerais (Matemática, Língua Portuguesa, Inglês, Física, Química, Filosofia,
 Empreendedorismo, EMC…) reaproveitam o banco do II Ciclo.
+
+## Perguntas geradas na hora (`gerador-perguntas.js`)
+
+Algumas disciplinas **não precisam de banco**: as perguntas são calculadas no telemóvel no
+momento em que o aluno escolhe a disciplina e a classe. São sempre novas e sempre com a
+resposta certa conferida pelo próprio cálculo.
+
+| Família | Disciplinas | Exemplos |
+|---|---|---|
+| Matemática | Matemática, Matemática Aplicada | somas/multiplicações por classe, percentagens, áreas, equações, PA, sen 30°/45°/60°, logaritmos |
+| Física | Física, Física Médica, Física das Radiações, Física Óptica | v = d/t, F = m·a, U = R·I, P = m·g |
+| Química | Química, Química Geral/Clínica/Orgânica/Ambiental | n = m/M, C = n/V, massas moleculares, pH |
+| Estatística | Estatística, Estatística Aplicada | média, mediana, amplitude com dados aleatórios |
+| Contabilidade | Contabilidade Geral/Financeira/Analítica/Avançada | juros simples, capital próprio, IVA |
+| Electricidade | Eletricidade Básica, Electrotecnia, Medidas/Instalações Elétricas | I = U/R, P = U·I, consumo em kWh |
+
+O quiz mostra `Pergunta 3 de 25 · gerada agora` nas perguntas criadas desta forma.
+
+As disciplinas **factuais** (Anatomia, História, Enfermagem, Direito…) não podem ser inventadas
+por um programa: essas vêm do banco escrito.
 
 ## Como o quiz chega às 25 perguntas
 
