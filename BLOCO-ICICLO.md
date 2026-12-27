@@ -14,7 +14,9 @@ Ficheiro novo: **`perguntas-iciclo.js`** (já incluído no `index.html` depois d
 | Botão no ADM → separador **Importar** → envia o bloco para o Firestore | ✅ |
 | IDs determinísticos (reenviar não duplica perguntas) | ✅ |
 | Nível “Muito Difícil” também no formulário do ADM | ✅ |
-| ⏱ **Relógio/contagem** no canto do quiz (“00:47 · 3/25”) e tempo final no resultado | ✅ |
+| ⏳ **Contagem decrescente por pergunta** (20/30/45/60 s ou sem limite): esgotou = resposta errada | ✅ |
+| Explicação fica no ecrã até tocar em **Continuar →** (sem passagem automática) | ✅ |
+| Tempo total gasto mostrado no resultado | ✅ |
 | Contagem “Fácil 8/25 · Médio 8/25 · …” logo no cartão do bloco | ✅ |
 
 ## Perguntas que já existem
@@ -33,7 +35,12 @@ acrescentado célula a célula; vê o estado real em **Praticar → Bloco I Cicl
 
 1. Abre **Praticar**.
 2. No cartão **🎯 Bloco I Ciclo do Ensino Secundário** escolhe Classe, Disciplina e Nível.
-3. Toca em **▶ COMEÇAR BLOCO - 25 PERGUNTAS**.
+3. Escolhe o **tempo por pergunta** (20/30/45/60 segundos ou ∞ sem limite) — fica guardado no telemóvel.
+4. Toca em **▶ COMEÇAR BLOCO - 25 PERGUNTAS**.
+
+Durante o quiz: o relógio no canto mostra a **contagem decrescente** da pergunta actual (fica laranja a 10 s e vermelho a 5 s).
+Se o tempo acabar, a pergunta **conta como errada**, a opção correcta fica destacada e a explicação aparece.
+Depois de responderes, a explicação fica no ecrã — só avanças quando tocas em **Continuar →**.
 
 As perguntas e as opções são baralhadas em cada tentativa; o quiz usa o mesmo ecrã, XP e estrelas do resto do app.
 

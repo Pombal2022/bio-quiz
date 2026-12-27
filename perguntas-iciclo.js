@@ -1714,11 +1714,24 @@
     return p;
   }
 
-  /* ---------------- Relógio (cronómetro + contagem) ---------------- */
+  /* ======== Cronómetro POR PERGUNTA (contagem decrescente) ==========
+     - Cada pergunta tem um tempo limite (20/30/45/60 s ou sem limite).
+     - Se o tempo acabar, a resposta conta como ERRADA e a correcta é
+       destacada (para se aprender na hora).
+     - Depois de responder, a explicação fica no ecrã até se tocar em
+       "Continuar →": ninguém é atropelado pela passagem automática.      */
 
   var _relogioTimer = null,
     _relogioInicio = 0,
     _relogioTotal = 0;
+
+  var modoBloco = {
+    ativo: false,
+    segundos: 30, /* 0 = sem limite */
+    timer: null,
+    restante: 0,
+    respondida: false,
+  };
 
   function fmtTempo(ms) {
     var s = Math.floor(ms / 1000),
@@ -1734,62 +1747,246 @@
     el.id = "relogioBloco";
     el.style.cssText =
       "position:fixed;right:10px;bottom:78px;z-index:70;background:#0f172a;color:#fff;" +
-      "padding:8px 14px;border-radius:999px;font-size:13px;font-weight:bold;" +
-      "box-shadow:0 4px 14px rgba(0,0,0,.28);display:none;align-items:center;gap:6px";
+      "padding:8px 14px;border-radius:999px;font-weight:bold;text-align:center;line-height:1.2;" +
+      "box-shadow:0 4px 14px rgba(0,0,0,.28);display:none;flex-direction:column;min-width:96px";
     document.body.appendChild(el);
     return el;
   }
 
-  function pararRelogio() {
+  function pintarRelogio() {
+    var el = elementoRelogio();
+    var idx = (typeof indice === "number" ? indice : 0) + 1;
+    var total =
+      _relogioTotal ||
+      (typeof perguntas !== "undefined" && perguntas.length) ||
+      0;
+    var totalTempo = _relogioInicio ? fmtTempo(Date.now() - _relogioInicio) : "00:00";
+    if (modoBloco.ativo && modoBloco.segundos > 0) {
+      var seg = Math.max(0, modoBloco.restante);
+      el.innerHTML =
+        '<span style="font-size:17px">⏳ ' +
+        fmtTempo(seg * 1000) +
+        "</span>" +
+        '<span style="opacity:.7;font-size:11px">pergunta ' +
+        Math.min(idx, total) +
+        "/" +
+        total +
+        " · total " +
+        totalTempo +
+        "</span>";
+      el.style.background = seg <= 5 ? "#b91c1c" : seg <= 10 ? "#b45309" : "#0f172a";
+    } else {
+      el.innerHTML =
+        '<span style="font-size:15px">⏱ ' +
+        totalTempo +
+        "</span>" +
+        '<span style="opacity:.7;font-size:11px">pergunta ' +
+        Math.min(idx, total) +
+        "/" +
+        total +
+        "</span>";
+      el.style.background = "#0f172a";
+    }
+  }
+
+  function pararTudo() {
     if (_relogioTimer) {
       clearInterval(_relogioTimer);
       _relogioTimer = null;
     }
+    if (modoBloco.timer) {
+      clearInterval(modoBloco.timer);
+      modoBloco.timer = null;
+    }
     var el = document.getElementById("relogioBloco");
     if (el) el.style.display = "none";
+    var b = document.getElementById("btnContinuarBloco");
+    if (b) b.style.display = "none";
+    var ex = document.getElementById("explicacao");
+    if (ex) ex.classList.add("hide");
   }
 
   function iniciarRelogio(total) {
-    pararRelogio();
+    if (_relogioTimer) clearInterval(_relogioTimer);
     _relogioInicio = Date.now();
     _relogioTotal = total || 0;
     var el = elementoRelogio();
     el.style.display = "flex";
-    var tick = function () {
-      var decorrido = Date.now() - _relogioInicio;
-      var idx = typeof indice === "number" ? indice : 0;
-      var feitas = Math.min(idx + 1, _relogioTotal || 1);
-      el.innerText = "⏱ " + fmtTempo(decorrido) + "  ·  " + feitas + "/" + _relogioTotal;
-    };
-    tick();
-    _relogioTimer = setInterval(tick, 1000);
+    pintarRelogio();
+    _relogioTimer = setInterval(pintarRelogio, 500);
   }
 
-  /* Liga o relógio ao fim do quiz e à saída, sem mexer no resto do app */
+  function iniciarPerguntaCronometro() {
+    if (modoBloco.timer) {
+      clearInterval(modoBloco.timer);
+      modoBloco.timer = null;
+    }
+    modoBloco.respondida = false;
+    modoBloco.restante = modoBloco.segundos;
+    pintarRelogio();
+    if (!modoBloco.segundos) return; /* sem limite */
+    modoBloco.timer = setInterval(function () {
+      modoBloco.restante--;
+      pintarRelogio();
+      if (modoBloco.restante <= 0) {
+        clearInterval(modoBloco.timer);
+        modoBloco.timer = null;
+        responderBloco(null, null); /* tempo esgotado -> errada */
+      }
+    }, 1000);
+  }
+
+  function botaoContinuar() {
+    var b = document.getElementById("btnContinuarBloco");
+    if (b) return b;
+    var op = document.getElementById("opcoes");
+    if (!op || !op.parentNode) return null;
+    b = document.createElement("button");
+    b.id = "btnContinuarBloco";
+    b.className = "blue";
+    b.style.display = "none";
+    b.onclick = continuarBloco;
+    op.parentNode.insertBefore(b, op.nextSibling);
+    return b;
+  }
+
+  function responderBloco(escolha, el) {
+    if (modoBloco.respondida) return;
+    modoBloco.respondida = true;
+    if (modoBloco.timer) {
+      clearInterval(modoBloco.timer);
+      modoBloco.timer = null;
+    }
+    var p = perguntas[indice];
+    if (!p) return;
+    var acertou = escolha !== null && escolha === p.correta;
+    var opts = document.querySelectorAll("#opcoes .opt");
+    Array.prototype.forEach.call(opts, function (o) {
+      o.style.pointerEvents = "none";
+    });
+    if (acertou) {
+      if (el) el.classList.add("certo");
+      acertos = acertos + 1;
+      XP = XP + 10;
+      estrelas = estrelas + 1;
+      totalAcertos = totalAcertos + 1;
+      if (typeof atualizarHeader === "function") atualizarHeader();
+      if (typeof guardarProgresso === "function") guardarProgresso();
+    } else {
+      if (el) el.classList.add("errado");
+      if (opts[p.correta]) opts[p.correta].classList.add("certo");
+    }
+    /* explicação: aparece sempre (certa ou errada) e fica até ao Continuar */
+    var ex = document.getElementById("explicacao");
+    if (ex) {
+      var partes = [];
+      if (escolha === null) partes.push("⏳ Tempo esgotado — contou como errada.");
+      if (p.explicacao) partes.push("💡 " + p.explicacao);
+      if (partes.length) {
+        ex.innerText = partes.join(" ");
+        ex.classList.remove("hide");
+      }
+    }
+    var b = botaoContinuar();
+    if (b) {
+      b.style.display = "block";
+      b.innerText =
+        indice + 1 < perguntas.length ? "Continuar →" : "Ver resultado →";
+    }
+    var ct = document.getElementById("contTitulo");
+    if (ct) ct.innerText = disciplinaAtual || "";
+    var cs = document.getElementById("contSub");
+    if (cs) cs.innerText = p.pergunta || "";
+    pintarRelogio();
+  }
+
+  function continuarBloco() {
+    var b = document.getElementById("btnContinuarBloco");
+    if (b) b.style.display = "none";
+    var ex = document.getElementById("explicacao");
+    if (ex) ex.classList.add("hide");
+    indice = indice + 1;
+    if (indice < perguntas.length) mostrarPergunta();
+    else terminar();
+  }
+
+  /* Liga o cronómetro ao quiz, sem mexer no resto do app */
   function ligarAoApp() {
     if (window.__relogioBlocoLigado) return;
-    if (typeof terminar !== "function") return;
+    if (typeof terminar !== "function" || typeof responder !== "function") return;
     window.__relogioBlocoLigado = true;
+
     var _terminar = terminar;
     terminar = function () {
       var ms = _relogioInicio ? Date.now() - _relogioInicio : 0;
+      var eraBloco = modoBloco.ativo;
+      modoBloco.ativo = false;
       _relogioInicio = 0;
-      pararRelogio();
+      pararTudo();
       var r = _terminar.apply(this, arguments);
-      if (ms > 1500) {
+      if (eraBloco && ms > 1500) {
         var msg = document.getElementById("mensagem");
         if (msg) msg.innerText += " · ⏱ Tempo: " + fmtTempo(ms);
       }
       return r;
     };
+
     if (typeof voltarHome === "function") {
       var _voltar = voltarHome;
       voltarHome = function () {
+        modoBloco.ativo = false;
         _relogioInicio = 0;
-        pararRelogio();
+        pararTudo();
         return _voltar.apply(this, arguments);
       };
     }
+
+    var _responder = responder;
+    responder = function (escolha, el) {
+      if (modoBloco.ativo) return responderBloco(escolha, el);
+      return _responder.apply(this, arguments);
+    };
+
+    /* sair do quiz pelo menu de baixo também pára o cronómetro */
+    if (typeof irPara === "function") {
+      var _ir = irPara;
+      irPara = function () {
+        if (modoBloco.ativo) {
+          modoBloco.ativo = false;
+          _relogioInicio = 0;
+          pararTudo();
+        }
+        return _ir.apply(this, arguments);
+      };
+    }
+
+    var _mostrar = mostrarPergunta;
+    mostrarPergunta = function () {
+      var r = _mostrar.apply(this, arguments);
+      if (modoBloco.ativo) {
+        botaoContinuar();
+        var ex = document.getElementById("explicacao");
+        if (ex) ex.classList.add("hide");
+        iniciarPerguntaCronometro();
+      }
+      return r;
+    };
+  }
+
+  /* Tempo por pergunta escolhido no cartão (guardado no telemóvel) */
+  function lerSegundosDoCartao() {
+    var sel = document.getElementById("blocoTempo");
+    var v = sel ? parseInt(sel.value, 10) : NaN;
+    if (isNaN(v)) {
+      try {
+        v = parseInt(localStorage.getItem("brain_bloco_segundos"), 10);
+      } catch (e) {}
+    }
+    if (isNaN(v)) v = 30;
+    try {
+      localStorage.setItem("brain_bloco_segundos", String(v));
+    } catch (e) {}
+    return v;
   }
 
   function iniciarQuizBloco(lista, titulo) {
@@ -1817,6 +2014,9 @@
     var ct = document.getElementById("contTitulo");
     if (ct) ct.innerText = titulo;
     ligarAoApp();
+    modoBloco.ativo = true;
+    modoBloco.segundos = lerSegundosDoCartao();
+    modoBloco.respondida = false;
     iniciarRelogio(lista.length);
     mostrarPergunta();
   }
@@ -1996,6 +2196,15 @@
       "<label>Classe</label><select id=\"blocoClasse\"></select>" +
       "<label>Disciplina</label><select id=\"blocoDisc\"></select>" +
       "<label>Nível</label><select id=\"blocoNivel\"></select>" +
+      "<label>Tempo por pergunta (contagem decrescente)</label>" +
+      '<select id="blocoTempo">' +
+      '<option value="20">⏳ 20 segundos</option>' +
+      '<option value="30">⏳ 30 segundos</option>' +
+      '<option value="45">⏳ 45 segundos</option>' +
+      '<option value="60">⏳ 60 segundos</option>' +
+      '<option value="0">∞ Sem limite</option>' +
+      "</select>" +
+      '<p style="font-size:12px;color:#64748b;margin:0 0 6px">Se o tempo acabar, a pergunta conta como errada. Depois de responder, a explicação fica no ecrã até tocares em <b>Continuar →</b> — lê com calma.</p>' +
       '<div class="caminho" id="blocoInfo">Escolhe acima</div>' +
       '<button class="purple" onclick="comecarBlocoICiclo()">▶ COMEÇAR BLOCO - 25 PERGUNTAS</button>' +
       '<button class="sec" onclick="mostrarEstadoBloco()">📊 Ver progresso do bloco</button>' +
@@ -2017,6 +2226,16 @@
       var el = document.getElementById(id);
       if (el) el.onchange = actualizarInfoBloco;
     });
+    var selTempo = document.getElementById("blocoTempo");
+    if (selTempo) {
+      var guardado = 30;
+      try {
+        var g = localStorage.getItem("brain_bloco_segundos");
+        if (g !== null) guardado = parseInt(g, 10);
+      } catch (e) {}
+      selTempo.value = String(isNaN(guardado) ? 30 : guardado);
+      selTempo.onchange = lerSegundosDoCartao;
+    }
     actualizarInfoBloco();
   }
 
