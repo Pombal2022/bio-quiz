@@ -82,6 +82,25 @@ As perguntas de revisão aparecem identificadas no topo do quiz:
 O quiz **completa sempre até 25** dentro do mesmo curso — nunca mistura cursos diferentes
 (foi o que dava Estágio de Enfermagem dentro de Mecânica).
 
+## Relatório do ADM (painel do administrador)
+
+O cartão **📊 Dashboard** mostra agora duas coisas diferentes, para não haver confusão:
+
+| Linha | De onde vem |
+|---|---|
+| **Total no Firebase** | só as perguntas que foram enviadas para a nuvem (`perguntas`) |
+| **📦 Banco do app (já no telemóvel)** | o `perguntas-app.js` — **7 671** perguntas + repartição por nível |
+| **⚙️ Gerador** | 22 disciplinas com perguntas criadas na hora |
+
+A lista **📚 Disciplinas com Perguntas** conta também o banco do app, por isso já não aparece
+tudo a zero quando ainda não se enviou nada para o Firebase:
+
+- ✅ tem perguntas no banco do app
+- ☁️ só existe na nuvem
+- ⚪ sem perguntas próprias (o quiz completa com outras disciplinas do curso)
+
+O botão **📥 Enviar banco do app** passou a mostrar o número real (7 671) em vez do valor antigo.
+
 ## Como o quiz usa o banco
 
 Funções globais:
