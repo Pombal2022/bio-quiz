@@ -1,7 +1,7 @@
 # Banco de perguntas do app (`perguntas-app.js`)
 
 O app já **não depende do Firebase para ter perguntas**. O ficheiro `perguntas-app.js`
-traz um banco embutido com **1 733 perguntas**, carregado em todas as páginas.
+traz um banco embutido com **4 738 perguntas**, carregado em todas as páginas.
 
 ```html
 <script src="perguntas-app.js?v=1"></script>
@@ -12,16 +12,22 @@ traz um banco embutido com **1 733 perguntas**, carregado em todas as páginas.
 | Ministério | Nível | Pares classe × disciplina | Com perguntas | Perguntas |
 |---|---|---|---|---|
 | MED | Educação Pré-Escolar | 6 | **6** | 71 |
-| MED | Ensino Primário (1ª–6ª) | 54 | **54** | 451 |
+| MED | Ensino Primário (1ª–6ª) | 54 | **54** | 453 |
 | MED | I Ciclo (7ª–9ª) | 42 | — (noutro ficheiro) | 951 em `perguntas-iciclo.js` |
 | MED | II Ciclo (10ª–12ª, 3 cursos) | 99 | **99** | 1 788 |
-| MED | Ensino Técnico Médio Profissional | 673 | 0 | — (faltam) |
+| MED | Ensino Técnico Médio Profissional (13 cursos, 10ª–13ª) | 673 | **673** | 2 268 |
 | MESCTI | Ciências da Saúde | 213 | 0 | — (faltam) |
 | MESCTI | Ciências Exatas e Engenharias | 97 | 0 | — (faltam) |
 | MESCTI | Ciências Sociais e Humanas | 93 | 0 | — (faltam) |
 
 Além disso entraram as **415 perguntas** que estavam em `perguntas.json` (PR #3), incluindo
 Formação Média-Técnica (180) e Ciências Médicas/Fisiologia (108).
+
+No técnico, cada curso tem as suas disciplinas profissionais (Enfermagem, Análises Clínicas,
+Farmácia, Fisioterapia, Radiologia, Estomatologia, Optometria, Nutrição, Saúde Ambiental,
+Informática, Electricidade, Mecânica, Contabilidade) com **3 perguntas por disciplina e classe**,
+e as disciplinas gerais (Matemática, Língua Portuguesa, Inglês, Física, Química, Filosofia,
+Empreendedorismo, EMC…) reaproveitam o banco do II Ciclo.
 
 ## Como o quiz usa o banco
 
@@ -62,7 +68,8 @@ Formato de cada pergunta no banco:
 
 ## Ainda falta
 
-- **Ensino Técnico Médio Profissional** (673 pares) — maior lacuna do currículo.
-- **MESCTI**: Ciências da Saúde (213), Exatas e Engenharias (97), Sociais e Humanas (93).
-- Aumentar os pares mais finos para 25 perguntas cada (Pré-Escolar tem 11 por disciplina,
-  II Ciclo tem 6 por classe/disciplina).
+- **MESCTI**: Ciências da Saúde (213 pares), Exatas e Engenharias (97), Sociais e Humanas (93).
+- **Aprofundar**: as disciplinas técnicas têm 3 perguntas cada; o Pré-Escolar tem ~11 por
+  disciplina e o II Ciclo 6 por classe/disciplina. O objectivo é 25.
+- O ficheiro pesa ~1,7 MB (≈ 400 KB comprimido). Se pesar na net lenta, pode ser dividido
+  por níveis.
