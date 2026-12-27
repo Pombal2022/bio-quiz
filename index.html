@@ -46,6 +46,7 @@ button.sec{background:#0f172a}button.blue{background:#2563eb}button.orange{backg
 </div>
 <div id="telaHome">
 <div class="card"><h3>Continuar de onde parou</h3><p id="contTitulo">Ainda não jogaste nenhuma disciplina.</p><p><small id="contSub">Escolhe uma disciplina em Praticar para começar.</small></p><button class="blue" onclick="irPara('praticar')">Começar a Praticar →</button><button class="sec" onclick="sincronizarAgora()">🔄 Sincronizar Agora</button></div>
+<div class="card"><h3>🎁 Partilhar com um colega</h3><p style="font-size:13px;color:#475569;margin:0 0 6px">Cada colega que entra contigo ganha <b>7 dias extra</b> e tu também (traz 2 pagantes e o teu próximo mês fica com desconto).</p><button class="orange" onclick="partilharApp()">📲 Partilhar o Bio Quiz no WhatsApp</button></div>
 <div class="card"><h3>Praticar Hoje</h3><button class="blue" onclick="quizRapido('BIOMED / MINSA')">🧬 BIOMED / MINSA - 25 perguntas</button><button onclick="quizRapido('Matemática')">🔢 Matemática - 25 perguntas</button><button class="purple" onclick="quizRapido('Língua Portuguesa')">📖 Língua Portuguesa - 25 perguntas</button><button class="purple" onclick="irPara('praticar');var c=document.getElementById('cartaoBlocoICiclo');if(c)c.scrollIntoView({behavior:'smooth'})">🎯 I Ciclo (7ª-9ª) - Todas as Disciplinas</button></div>
 <div class="card"><h3>🎟️ Tens um Código?</h3><p style="font-size:13px">O professor deu-te um código? Escreve aqui e ganha XP extra.</p><input id="inputCodigoResgate" placeholder="Ex: BRAIN-7K2P" style="text-transform:uppercase"><button class="purple" onclick="resgatarCodigo()">🎟️ RESGATAR CÓDIGO</button><p id="msgCodigo" style="font-size:13px"></p></div>
 <div class="card"><h3>🏆 Conquistas</h3><div id="conquistas">Ainda sem conquistas. Joga para ganhar!</div></div>
@@ -65,7 +66,7 @@ button.sec{background:#0f172a}button.blue{background:#2563eb}button.orange{backg
 <div class="card"><h3>Acesso Rápido</h3><button class="blue" onclick="quizRapido('BIOMED / MINSA')">🧬 BIOMED / MINSA</button><button onclick="quizRapido('Matemática')">🔢 Matemática</button><button class="purple" onclick="quizRapido('Língua Portuguesa')">📖 Língua Portuguesa</button><button class="orange" onclick="quizRapido('Estudo do Meio')">🌍 Estudo do Meio</button></div>
 </div>
 <div id="telaQuiz" class="card hide"><div class="top"><span id="contador">Pergunta 1 de 25</span><span>⭐ <span id="pontosQuiz">0</span></span></div><div class="progress"><div id="barra" class="bar"></div></div><h3 id="txtPergunta" style="margin-top:16px"></h3><div id="opcoes"></div><p id="explicacao" style="font-size:13px;color:#334155;background:#fef9c3;padding:10px;border-radius:10px" class="hide"></p><button class="sec" onclick="voltarHome()">⬅ Sair</button></div>
-<div id="telaFim" class="card hide"><h2>🎉 Parabéns!</h2><h1 id="resultado"></h1><p id="mensagem"></p><div id="badges"></div><button onclick="voltarHome()">Jogar Outra Vez</button><button class="blue" onclick="irPara('praticar')">Praticar Outra Disciplina</button></div>
+<div id="telaFim" class="card hide"><h2>🎉 Parabéns!</h2><h1 id="resultado"></h1><p id="mensagem"></p><div id="badges"></div><button onclick="voltarHome()">Jogar Outra Vez</button><button class="blue" onclick="irPara('praticar')">Praticar Outra Disciplina</button><button class="orange" onclick="partilharResultado()">🎁 Mostrar a um colega</button></div>
 <div id="telaDesafios" class="hide"><div class="card"><h3>⚡ Desafios</h3><button onclick="quizRapido('BIOMED / MINSA')">🧬 Desafio Diário - BIOMED</button><button class="orange" onclick="quizRapido('Matemática')">🔢 Desafio Semanal - Matemática</button><button class="purple" onclick="quizRapido('Língua Portuguesa')">📖 Desafio - Língua Portuguesa</button></div></div>
 <div id="telaRanking" class="hide"><div class="card"><h3>🏆 Ranking Real</h3><div id="listaRanking">A carregar...</div><button class="sec" onclick="carregarRanking()">Atualizar Ranking</button></div></div>
 <div id="telaPerfil" class="hide"><div class="card"><h3>👤 Perfil</h3><p><b id="perfilNome">Visitante</b></p><p>Estrelas: <span id="perfilEstrelas">0</span></p><p>XP: <span id="perfilXP">0</span></p><p>Acertadas: <span id="perfilAcertos">0</span></p><p>Código de acesso: <b id="perfilCodigo">-</b></p><p>Acesso válido até: <b id="perfilValidade">-</b></p><p>Dias restantes: <b id="perfilDias">-</b></p><input id="inputNome" placeholder="Escreve o teu nome para o Ranking"><button onclick="salvarNome()">Guardar Nome</button><button class="sec" onclick="sincronizarAgora()">🔄 Sincronizar Progresso</button><button class="red" onclick="sairDaConta()">🚪 Sair da conta</button></div></div>
@@ -147,7 +148,7 @@ button.sec{background:#0f172a}button.blue{background:#2563eb}button.orange{backg
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-<script src="curriculo.js?v=20"></script>
+<script src="curriculo.js?v=21"></script>
 <script src="perguntas-app.js?v=6"></script>
 <script src="gerador-perguntas.js?v=1"></script>
 <script>
@@ -423,6 +424,16 @@ function rotuloAt(tipo){return tipo==="saude"?"alunos da área da Saúde":tipo==
 function atualizarAtendimento(){const tipo=(document.getElementById("atTipo")||{}).value||"saude";const sit=(document.getElementById("atSituacao")||{}).value||"apresentacao";const nome=(document.getElementById("atNome")||{}).value||"";const ta=document.getElementById("atTexto");if(ta)ta.value=msgAtendimento(tipo,sit,nome);const m=document.getElementById("atMsg");if(m)m.textContent="";}
 function copiarAtendimento(){const ta=document.getElementById("atTexto"),m=document.getElementById("atMsg");if(!ta)return;const t=ta.value;const ok=()=>{if(m)m.textContent="✅ Copiado. Cola no WhatsApp.";};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>{try{ta.select();document.execCommand("copy");ok();}catch(e){}});else{try{ta.select();document.execCommand("copy");ok();}catch(e){alert(t);}}}
 function abrirWhatsAppCliente(){const tel=((document.getElementById("atTel")||{}).value||"").replace(/[^0-9]/g,"");const ta=document.getElementById("atTexto");const t=ta?ta.value:"";const url="https://wa.me/"+(tel||"")+"?text="+encodeURIComponent(t);window.open(url,"_blank");}
+function linkVendas(){try{return new URL("vender.html",location.href).href;}catch(e){return "vender.html";}}
+function partilharApp(){const l=linkVendas();
+const msg="Olá! 👋 Encontrei o *Bio Quiz* — 7 670 perguntas do currículo angolano, com explicação em cada resposta e *funciona sem internet*.\n\nEstou a estudar por aqui e está a ajudar muito. Dá uma vista: "+l;
+if(navigator.share){navigator.share({title:"Bio Quiz",text:msg,url:l}).catch(()=>{});return;}
+window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");}
+function partilharResultado(){const r=(document.getElementById("resultado")||{}).textContent||"";
+const l=linkVendas();
+const msg="Acabei de treinar no *Bio Quiz* 🎯"+(r?" — "+r:"")+"\n\n7 670 perguntas do currículo angolano, com explicação e *sem gastar dados*. Dá uma vista: "+l;
+if(navigator.share){navigator.share({title:"Bio Quiz",text:msg,url:l}).catch(()=>{});return;}
+window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");}
 function kz(n){var v=Math.round(Number(n)||0);return String(v).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" Kz";}
 function inicioDoMes(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),1).getTime();}
 function carregarVendas(){if(!exigirAdmin())return;const res=document.getElementById("resumoVendas"),div=document.getElementById("listaVendas");
@@ -502,6 +513,6 @@ async function publicarAtualizacao(){if(!exigirAdmin())return;const m=document.g
 async function checarAtualizacao(){if(!navigator.onLine)return;try{const ag=Date.now(),ult=Number(localStorage.getItem("brain_v_check")||0);if(ag-ult<1800000)return;localStorage.setItem("brain_v_check",String(ag));const d=await db.collection("config").doc("perguntas").get();if(!d.exists)return;const v=String(d.data().v||"");if(v&&v!==localStorage.getItem("brain_v_perguntas")){localStorage.setItem("brain_v_perguntas",v);localStorage.setItem("brain_sync_v1","{}");}}catch(e){}}
 checarAtualizacao();
 </script>
-<script src="perguntas-iciclo.js?v=18"></script>
+<script src="perguntas-iciclo.js?v=19"></script>
 </body>
 </html>
