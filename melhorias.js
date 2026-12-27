@@ -2115,6 +2115,7 @@
           const banco = perguntasDoBancoApp({
             ministerio: f.ministerio,
             nivel: f.nivel,
+            curso: f.curso,
             classe: f.classe,
             disciplina: ds[0],
           });
@@ -2123,13 +2124,14 @@
             local.forEach((p) => {
               vistos[String(p.pergunta).toLowerCase()] = 1;
             });
-            banco.forEach((p) => {
+            /* o banco vem ordenado: 1.º a disciplina escolhida, depois revisão */
+            for (const p of banco) {
+              if (local.length >= 25) break;
               const k = String(p.pergunta).toLowerCase();
-              if (!vistos[k]) {
-                vistos[k] = 1;
-                local.push(p);
-              }
-            });
+              if (vistos[k]) continue;
+              vistos[k] = 1;
+              local.push(p);
+            }
           }
         }
       } catch (e) {}

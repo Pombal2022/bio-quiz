@@ -1,7 +1,7 @@
 # Banco de perguntas do app (`perguntas-app.js`)
 
 O app já **não depende do Firebase para ter perguntas**. O ficheiro `perguntas-app.js`
-traz um banco embutido com **4 738 perguntas**, carregado em todas as páginas.
+traz um banco embutido com **5 079 perguntas**, carregado em todas as páginas.
 
 ```html
 <script src="perguntas-app.js?v=1"></script>
@@ -15,7 +15,7 @@ traz um banco embutido com **4 738 perguntas**, carregado em todas as páginas.
 | MED | Ensino Primário (1ª–6ª) | 54 | **54** | 453 |
 | MED | I Ciclo (7ª–9ª) | 42 | — (noutro ficheiro) | 951 em `perguntas-iciclo.js` |
 | MED | II Ciclo (10ª–12ª, 3 cursos) | 99 | **99** | 1 788 |
-| MED | Ensino Técnico Médio Profissional (13 cursos, 10ª–13ª) | 673 | **673** | 2 268 |
+| MED | Ensino Técnico Médio Profissional (13 cursos, 10ª–13ª) | 673 | **673** | 2 609 |
 | MESCTI | Ciências da Saúde | 213 | 0 | — (faltam) |
 | MESCTI | Ciências Exatas e Engenharias | 97 | 0 | — (faltam) |
 | MESCTI | Ciências Sociais e Humanas | 93 | 0 | — (faltam) |
@@ -29,12 +29,21 @@ Informática, Electricidade, Mecânica, Contabilidade) com **3 perguntas por dis
 e as disciplinas gerais (Matemática, Língua Portuguesa, Inglês, Física, Química, Filosofia,
 Empreendedorismo, EMC…) reaproveitam o banco do II Ciclo.
 
-## Como o quiz usa o banco
+## Como o quiz chega às 25 perguntas
 
-1. O aluno escolhe Ministério → Nível → Curso → Classe → Disciplina.
-2. O app procura no Firestore; se não houver (ou se estiver offline), usa o cache do telemóvel.
-3. **Se ainda faltarem perguntas, completa até 25 com o banco embutido** (`comBancoApp`).
-4. O resultado é que qualquer par classe/disciplina coberto **joga offline desde o primeiro dia**.
+1. Perguntas **da disciplina escolhida, na classe certa**.
+2. Se forem poucas, perguntas **da mesma disciplina noutras classes** (revisão da matéria).
+3. Se ainda faltarem, perguntas **de outras disciplinas da mesma classe e do mesmo curso**
+   (ex.: num curso de Enfermagem, perguntas de Anatomia e Saúde Pública).
+4. Por fim, do **mesmo curso** em qualquer classe.
+
+As perguntas de revisão aparecem identificadas no topo do quiz:
+`Pergunta 7 de 25 · revisão de Anatomia · 10ª Classe`.
+
+O quiz só mistura o curso quando a disciplina tem **menos de 10 perguntas**; a partir daí
+joga-se só a matéria da disciplina (é o caso de Matemática do Primário, que tem 25 próprias).
+
+## Como o quiz usa o banco
 
 Funções globais:
 
@@ -69,7 +78,8 @@ Formato de cada pergunta no banco:
 ## Ainda falta
 
 - **MESCTI**: Ciências da Saúde (213 pares), Exatas e Engenharias (97), Sociais e Humanas (93).
-- **Aprofundar**: as disciplinas técnicas têm 3 perguntas cada; o Pré-Escolar tem ~11 por
-  disciplina e o II Ciclo 6 por classe/disciplina. O objectivo é 25.
+- **Aprofundar**: as disciplinas técnicas têm 3 a 9 perguntas próprias (Enfermagem/Saúde já
+  têm 9); o Pré-Escolar tem ~11 por disciplina e o II Ciclo 6 por classe/disciplina.
+  O quiz completa com revisão do curso, mas o objectivo é ter 25 próprias.
 - O ficheiro pesa ~1,7 MB (≈ 400 KB comprimido). Se pesar na net lenta, pode ser dividido
   por níveis.

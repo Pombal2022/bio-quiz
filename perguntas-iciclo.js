@@ -2138,7 +2138,7 @@
      anti-cache, a app verifica versao.txt: se o ficheiro publicado for
      mais recente, aparece um aviso para actualizar com um toque.        */
 
-  var APP_VERSAO = "2026-12-27.10";
+  var APP_VERSAO = "2026-12-27.11";
 
   function mostrarVersao() {
     var el = document.getElementById("versaoApp");
@@ -2437,6 +2437,20 @@
       botaoContinuar();
       var ex = document.getElementById("explicacao");
       if (ex) ex.classList.add("hide");
+      /* mostra a disciplina de origem quando a pergunta vem do banco do curso */
+      try {
+        var cont = document.getElementById("contador");
+        var atual =
+          typeof perguntas !== "undefined" && perguntas ? perguntas[indice] : null;
+        if (cont && atual && atual.revisao)
+          cont.textContent =
+            "Pergunta " +
+            (indice + 1) +
+            " de " +
+            perguntas.length +
+            " · revisão de " +
+            atual.revisao;
+      } catch (e) {}
       iniciarPerguntaCronometro();
       return r;
     };
