@@ -2108,7 +2108,31 @@
         s.forEach((d) => l.push({ id: d.id, ...d.data() }));
         return l;
       };
-      const local = getCachePerguntas().filter(doCaminho);
+      /* Banco do app: entra já, para funcionar mesmo sem net/Firestore. */
+      let local = getCachePerguntas().filter(doCaminho);
+      try {
+        if (typeof perguntasDoBancoApp === "function") {
+          const banco = perguntasDoBancoApp({
+            ministerio: f.ministerio,
+            nivel: f.nivel,
+            classe: f.classe,
+            disciplina: ds[0],
+          });
+          if (banco.length) {
+            const vistos = {};
+            local.forEach((p) => {
+              vistos[String(p.pergunta).toLowerCase()] = 1;
+            });
+            banco.forEach((p) => {
+              const k = String(p.pergunta).toLowerCase();
+              if (!vistos[k]) {
+                vistos[k] = 1;
+                local.push(p);
+              }
+            });
+          }
+        }
+      } catch (e) {}
       const e = sync()[key],
         fresco = !!(e && e.t > Date.now() - SEMANA);
       const vazio = () =>
