@@ -2138,7 +2138,7 @@
      anti-cache, a app verifica versao.txt: se o ficheiro publicado for
      mais recente, aparece um aviso para actualizar com um toque.        */
 
-  var APP_VERSAO = "2026-12-27.11";
+  var APP_VERSAO = "2026-12-27.12";
 
   function mostrarVersao() {
     var el = document.getElementById("versaoApp");
@@ -2450,6 +2450,9 @@
             perguntas.length +
             " · revisão de " +
             atual.revisao;
+        else if (cont && atual && atual.gerada)
+          cont.textContent =
+            "Pergunta " + (indice + 1) + " de " + perguntas.length + " · gerada agora";
       } catch (e) {}
       iniciarPerguntaCronometro();
       return r;
