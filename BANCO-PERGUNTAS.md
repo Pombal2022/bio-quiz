@@ -1,7 +1,7 @@
 # Banco de perguntas do app (`perguntas-app.js`)
 
 O app já **não depende do Firebase para ter perguntas**. O ficheiro `perguntas-app.js`
-traz um banco embutido com **7 671 perguntas**, carregado em todas as páginas, mais um **gerador** de perguntas (`gerador-perguntas.js`).
+traz um banco embutido com **7 670 perguntas**, carregado em todas as páginas, mais um **gerador** de perguntas (`gerador-perguntas.js`).
 
 ```html
 <script src="perguntas-app.js?v=5"></script>
@@ -89,7 +89,7 @@ O cartão **📊 Dashboard** mostra agora duas coisas diferentes, para não have
 | Linha | De onde vem |
 |---|---|
 | **Total no Firebase** | só as perguntas que foram enviadas para a nuvem (`perguntas`) |
-| **📦 Banco do app (já no telemóvel)** | o `perguntas-app.js` — **7 671** perguntas + repartição por nível |
+| **📦 Banco do app (já no telemóvel)** | o `perguntas-app.js` — **7 670** perguntas + repartição por nível |
 | **⚙️ Gerador** | 22 disciplinas com perguntas criadas na hora |
 
 A lista **📚 Disciplinas com Perguntas** conta também o banco do app, por isso já não aparece
@@ -99,7 +99,23 @@ tudo a zero quando ainda não se enviou nada para o Firebase:
 - ☁️ só existe na nuvem
 - ⚪ sem perguntas próprias (o quiz completa com outras disciplinas do curso)
 
-O botão **📥 Enviar banco do app** passou a mostrar o número real (7 671) em vez do valor antigo.
+O botão **📥 Enviar banco do app** passou a mostrar o número real (7 670) em vez do valor antigo.
+
+## Imagens do Pré-Escolar (corrigido em 2026-12-27.17)
+
+O banco tem perguntas com **emoji no campo `imagem`** (`🍎`, `🦵🦵`, `⭐⭐⭐⭐⭐`) e o quiz
+desenha-os em grande. Se desapareciam depois de o aluno jogar uma vez, a causa era o **cache**:
+as perguntas guardadas no telemóvel (sem imagem) tapavam as do banco, porque têm o mesmo texto.
+
+Correcções:
+
+1. **O banco é a referência** — ao montar o quiz, se a cópia guardada não tiver `imagem`,
+   `explicacao` ou `dificuldade`, é completada com a versão do banco.
+2. **Cache com selo de versão** (`brain_cache_ver`): quando o banco muda de tamanho, as perguntas
+   que também existem no banco saem do cache e voltam frescas. As criadas no ADM ficam.
+3. **ADM → Importar → 🧹 Limpar perguntas guardadas** — força o telemóvel a recarregar tudo.
+4. Build do banco passou a ser **determinístico** (`PYTHONHASHSEED=0`): antes variava 1–2
+   perguntas de máquina para máquina.
 
 ## Como o quiz usa o banco
 
