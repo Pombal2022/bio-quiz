@@ -1,33 +1,50 @@
 # Banco de perguntas do app (`perguntas-app.js`)
 
 O app já **não depende do Firebase para ter perguntas**. O ficheiro `perguntas-app.js`
-traz um banco embutido com **5 079 perguntas**, carregado em todas as páginas, mais um **gerador** de perguntas (`gerador-perguntas.js`).
+traz um banco embutido com **7 671 perguntas**, carregado em todas as páginas, mais um **gerador** de perguntas (`gerador-perguntas.js`).
 
 ```html
-<script src="perguntas-app.js?v=1"></script>
+<script src="perguntas-app.js?v=5"></script>
 ```
 
 ## O que está coberto
 
-| Ministério | Nível | Pares classe × disciplina | Com perguntas | Perguntas |
+| Ministério | Nível | Pares classe × disciplina | Pares que chegam a 25 | Perguntas |
 |---|---|---|---|---|
-| MED | Educação Pré-Escolar | 6 | **6** | 71 |
-| MED | Ensino Primário (1ª–6ª) | 54 | **54** | 453 |
-| MED | I Ciclo (7ª–9ª) | 42 | — (noutro ficheiro) | 951 em `perguntas-iciclo.js` |
-| MED | II Ciclo (10ª–12ª, 3 cursos) | 99 | **99** | 1 788 |
-| MED | Ensino Técnico Médio Profissional (13 cursos, 10ª–13ª) | 673 | **673** | 2 609 |
-| MESCTI | Ciências da Saúde | 213 | 0 | — (faltam) |
-| MESCTI | Ciências Exatas e Engenharias | 97 | 0 | — (faltam) |
-| MESCTI | Ciências Sociais e Humanas | 93 | 0 | — (faltam) |
+| MED | Educação Pré-Escolar | 6 | **6 (100%)** | 86 |
+| MED | Ensino Primário (1ª–6ª) | 54 | **54 (100%)** | 543 |
+| MED | I Ciclo (7ª–9ª) | 42 | **42 (100%)** | 258 (+951 em `perguntas-iciclo.js`) |
+| MED | II Ciclo (10ª–12ª, 3 cursos) | 99 | **99 (100%)** | 1 052 |
+| MED | Ensino Técnico Médio Profissional (20 cursos, 10ª–13ª) | 1 001 | **1 001 (100%)** | 4 883 |
+| MESCTI | Ciências da Saúde | 279 | 236 (85%) | 254 |
+| MESCTI | Ciências Exatas e Engenharias | 287 | 47 (16%) | 54 |
+| MESCTI | Ciências Sociais e Humanas | 153 | 81 (53%) | 90 |
+| MESCTI | Ciências Agrárias e Naturais | 221 | 101 (46%) | 128 |
+| MESCTI | Ciências da Educação | 302 | 164 (54%) | 118 |
+
+**Todos os níveis até ao ensino técnico (1 202 pares) chegam às 25 perguntas.** No ensino
+superior (MESCTI, 1 242 pares) o banco ainda é fino: as cadeiras do 3.º ano em diante não têm
+perguntas nenhumas (85 pares vazios), sobretudo em engenharias.
 
 Além disso entraram as **415 perguntas** que estavam em `perguntas.json` (PR #3), incluindo
 Formação Média-Técnica (180) e Ciências Médicas/Fisiologia (108).
 
-No técnico, cada curso tem as suas disciplinas profissionais (Enfermagem, Análises Clínicas,
-Farmácia, Fisioterapia, Radiologia, Estomatologia, Optometria, Nutrição, Saúde Ambiental,
-Informática, Electricidade, Mecânica, Contabilidade) com **3 perguntas por disciplina e classe**,
-e as disciplinas gerais (Matemática, Língua Portuguesa, Inglês, Física, Química, Filosofia,
+O técnico tem agora **20 cursos** (os 13 de saúde/tecnologia + Agropecuária, Construção Civil,
+Hotelaria e Turismo, Formação de Professores, Electrónica e Telecomunicações, Geologia e Minas,
+Secretariado e Administração). As disciplinas profissionais têm 3–9 perguntas por disciplina e
+classe e as gerais (Matemática, Língua Portuguesa, Inglês, Física, Química, Filosofia,
 Empreendedorismo, EMC…) reaproveitam o banco do II Ciclo.
+
+### Perguntas factuais escritas à mão (reforço de 2026-12-27.13)
+
+Foram escritas **95 perguntas novas** (repetidas por classe e nível) para as disciplinas com
+mais turmas e menos banco: Empreendedorismo, Informática, Educação Física, Filosofia, Biologia,
+Trabalho de Fim de Curso (metodologia científica), Educação Moral e Cívica, Ética e Deontologia,
+Anatomia, Fisiologia, Histologia, Bioquímica e Saúde Pública — com **explicação em cada uma**.
+
+No ensino superior estas mesmas perguntas cobrem as cadeiras equivalentes
+(`Anatomia I`, `Fisiologia II`, `Bioquímica I`, `Metodologia de Investigação Científica`, …)
+através de uma tabela de equivalências em `fact.py`.
 
 ## Perguntas geradas na hora (`gerador-perguntas.js`)
 
@@ -56,12 +73,14 @@ por um programa: essas vêm do banco escrito.
 3. Se ainda faltarem, perguntas **de outras disciplinas da mesma classe e do mesmo curso**
    (ex.: num curso de Enfermagem, perguntas de Anatomia e Saúde Pública).
 4. Por fim, do **mesmo curso** em qualquer classe.
+5. Último recurso (curso novo, sem banco próprio): outras disciplinas da mesma classe e do
+   mesmo nível, para o aluno nunca ficar sem perguntas.
 
 As perguntas de revisão aparecem identificadas no topo do quiz:
 `Pergunta 7 de 25 · revisão de Anatomia · 10ª Classe`.
 
-O quiz só mistura o curso quando a disciplina tem **menos de 10 perguntas**; a partir daí
-joga-se só a matéria da disciplina (é o caso de Matemática do Primário, que tem 25 próprias).
+O quiz **completa sempre até 25** dentro do mesmo curso — nunca mistura cursos diferentes
+(foi o que dava Estágio de Enfermagem dentro de Mecânica).
 
 ## Como o quiz usa o banco
 
@@ -97,9 +116,13 @@ Formato de cada pergunta no banco:
 
 ## Ainda falta
 
-- **MESCTI**: Ciências da Saúde (213 pares), Exatas e Engenharias (97), Sociais e Humanas (93).
-- **Aprofundar**: as disciplinas técnicas têm 3 a 9 perguntas próprias (Enfermagem/Saúde já
-  têm 9); o Pré-Escolar tem ~11 por disciplina e o II Ciclo 6 por classe/disciplina.
-  O quiz completa com revisão do curso, mas o objectivo é ter 25 próprias.
-- O ficheiro pesa ~1,7 MB (≈ 400 KB comprimido). Se pesar na net lenta, pode ser dividido
+- **Ensino superior (MESCTI)**: 1 242 pares, só 629 chegam às 25 e **85 estão vazios**
+  (3.º ano em diante das engenharias, sobretudo). É o maior buraco do banco.
+- **Cursos técnicos novos**: Agropecuária, Construção Civil, Hotelaria e Turismo, Formação de
+  Professores, Electrónica e Telecomunicações, Geologia e Minas e Secretariado e Administração
+  chegam às 25, mas as cadeiras próprias (Zootecnia, Solos, Betão Armado, Cozinha, Topografia…)
+  ainda não têm perguntas — o quiz completa com as disciplinas gerais do mesmo curso.
+- **Aprofundar**: as disciplinas técnicas têm 3 a 9 perguntas próprias; o objectivo é ter 25
+  próprias por disciplina e classe.
+- O ficheiro pesa ~2,7 MB (≈ 500 KB comprimido). Se pesar na net lenta, pode ser dividido
   por níveis.
