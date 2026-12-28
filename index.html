@@ -9,47 +9,48 @@
 <title>Bio Quiz Pro — Estuda em casa</title>
 <meta name="theme-color" content="#102a43">
 <link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="quiz-theme.css?v=1">
 </head>
 <body class="app">
 <div id="offlineBar" class="offlineBar">📴 Offline — a jogar com as perguntas guardadas.</div>
 <div class="header" id="areaSecreta">
 <div class="header-inner">
-  <div class="brandRow">
+  <div class="brandRow appProfileRow">
     <img class="brandLogo" src="imagens/logo-mark.png?v=2" alt="Bio Quiz Pro">
-    <div><div class="brandName">BIO QUIZ <span>PRO</span></div><div class="brandTag">ESTUDO COM FOCO</div></div>
-    <span class="onlinePill" id="netStatus">Online</span>
+    <div class="profileGreeting"><span class="headerHello">Bom dia!</span><h2>Olá, <span id="nomeUser">Visitante</span>.</h2></div>
+    <div class="pointsPill" title="As tuas estrelas"><span aria-hidden="true">◆</span><b id="estrelas">0</b></div>
   </div>
   <div class="welcomeRow">
-    <div><span class="eyebrow">O teu espaço de estudo</span><h2>Olá, <span id="nomeUser">Visitante</span>.</h2><p>O que vamos estudar hoje?</p></div>
-    <span class="headerBadge">Bio Quiz Pro</span>
+    <div><span class="eyebrow">Bio Quiz Pro</span><p>O que vamos estudar hoje?</p></div>
+    <span class="onlinePill" id="netStatus">Online</span>
   </div>
-  <div class="stats">
+  <div class="stats headerStatsHidden">
     <div class="stat"><span class="statIcon">🔥</span><div><b id="streak">0 dias</b><small>Sequência</small></div></div>
-    <div class="stat"><span class="statIcon">⭐</span><div><b id="estrelas">0</b><small>Estrelas</small></div></div>
     <div class="stat"><span class="levelIcon" id="nivelBadge">L1</span><div><b id="nivelNomeBadge">Iniciante</b><small>Nível atual</small></div></div>
   </div>
-  <div class="xpMeta"><span>Progresso para o próximo nível</span><span><span id="xpTxt">0 / 1200</span> XP</span></div>
+  <div class="xpMeta"><span>O teu progresso</span><span><span id="xpTxt">0 / 1200</span> XP</span></div>
   <div class="xpbar"><div id="xpBar"></div></div>
-  <div class="headerMeta"><span id="statusFirebase">A ligar ao Firebase...</span><span>💾 Offline: <b id="qtdOffline">0</b> perguntas guardadas</span></div>
+  <div class="headerMeta"><span id="statusFirebase">A ligar ao Firebase...</span><span>Offline: <b id="qtdOffline">0</b></span></div>
 </div>
 </div>
 <div id="telaHome">
-<div class="card continueCard">
-  <span class="cardKicker">O teu próximo passo</span>
-  <h3>Continuar de onde parou</h3>
-  <p class="heroP" id="contTitulo">Ainda não jogaste nenhuma disciplina.</p>
-  <p class="continueSub" id="contSub">Escolhe uma disciplina em Praticar para começar.</p>
-  <div class="cardActions"><button type="button" class="blue" onclick="irPara('praticar')">Começar a estudar <span aria-hidden="true">→</span></button></div>
+<div id="homeTabPraticar" class="browsePanel">
+<div class="card continueCard weeklyCard">
+  <div class="weeklyTop"><span class="weeklyLabel">Ranking da semana</span><span class="weeklyCrown" aria-hidden="true">♛</span></div>
+  <div class="weeklyUser"><span class="weeklyAvatar"><img src="imagens/logo-mark.png?v=2" alt=""></span><div><b id="weeklyName">Visitante</b><small id="weeklyScore">0 estrelas · 0 XP</small></div></div>
+  <div class="weeklyFooter"><button type="button" class="weeklyButton" onclick="irPara('ranking')">Ver ranking <span aria-hidden="true">→</span></button></div>
+  <div class="continueData hide" aria-hidden="true"><p id="contTitulo">Continuar de onde parou</p><p id="contSub">Escolhe uma disciplina para começar.</p></div>
 </div>
-<div class="homeTabs" aria-label="Secções da página inicial">
-  <button type="button" class="hTab on" data-t="praticar" onclick="homeTab('praticar')">Estudar</button>
-  <button type="button" class="hTab optionalTab" data-t="codigo" onclick="homeTab('codigo')">Código</button>
-  <button type="button" class="hTab" data-t="conquistas" onclick="homeTab('conquistas')">Progresso</button>
-  <button type="button" class="hTab" data-t="offline" onclick="homeTab('offline')">Offline</button>
-  <button type="button" class="hTab optionalTab" data-t="partilhar" onclick="homeTab('partilhar')">Partilhar</button>
+<div class="actionGrid" aria-label="Atalhos de estudo">
+  <button type="button" class="actionTile actionPurple" onclick="irPara('praticar')"><span class="actionIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><b>Estudar</b></button>
+  <button type="button" class="actionTile actionGreen" onclick="irPara('ranking')"><span class="actionIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><b>Ranking</b></button>
+  <button type="button" class="actionTile actionOrange" onclick="homeTab('conquistas')"><span class="actionIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H3v2a4 4 0 0 0 4 4M17 6h4v2a4 4 0 0 1-4 4"/></svg></span><b>Conquistas</b></button>
 </div>
-<div id="homeTabPraticar" class="card">
-  <div class="cardHeading"><div><span class="cardKicker">Escolhe um desafio</span><h3>Praticar hoje</h3></div><span class="countBadge">25 perguntas</span></div>
+  <div class="dailyCard">
+    <div class="dailyCopy"><span class="dailyKicker">Desafio diário</span><h3>Desafio de hoje</h3><p>25 perguntas para treinares.</p><button type="button" onclick="quizRapido('BIOMED / MINSA')">Jogar agora <span aria-hidden="true">→</span></button></div>
+    <div class="dailyArt" aria-hidden="true"><span class="dailyBubble">?</span><span class="dailyMini dailyMiniOne">?</span><span class="dailyMini dailyMiniTwo">?</span></div>
+  </div>
+  <div class="browseHeader"><div><span class="cardKicker">Escolhe o que queres estudar</span><h3>Explora disciplinas</h3></div><button type="button" class="textButton" onclick="irPara('praticar')">Ver tudo <span aria-hidden="true">→</span></button></div>
   <div class="quickGrid">
     <button type="button" class="quickButton blue" onclick="quizRapido('BIOMED / MINSA')"><span class="quickIcon" aria-hidden="true">B</span><span class="quickCopy"><b>BIOMED / MINSA</b><small>25 perguntas</small></span><span class="quickArrow" aria-hidden="true">→</span></button>
     <button type="button" class="quickButton" onclick="quizRapido('Matemática')"><span class="quickIcon" aria-hidden="true">Σ</span><span class="quickCopy"><b>Matemática</b><small>25 perguntas</small></span><span class="quickArrow" aria-hidden="true">→</span></button>
@@ -58,8 +59,8 @@
   </div>
 </div>
 <div id="homeTabCodigo" class="card hide"><span class="cardKicker">Bónus de estudo</span><h3>Tens um código?</h3><p>O professor deu-te um código? Escreve aqui e ganha XP extra.</p><input id="inputCodigoResgate" placeholder="Ex: BRAIN-7K2P" style="text-transform:uppercase"><button class="purple" onclick="resgatarCodigo()">Resgatar código</button><p id="msgCodigo" style="font-size:13px"></p><button type="button" class="sec small" onclick="homeTab('praticar')">Voltar ao início</button></div>
-<div id="homeTabConquistas" class="card hide"><span class="cardKicker">O teu progresso</span><h3>Conquistas</h3><div id="conquistas">Ainda sem conquistas. Joga para ganhar!</div></div>
-<div id="homeTabOffline" class="card hide"><span class="cardKicker">Estuda sem internet</span><h3>Modo Offline</h3><p>Liga à net uma vez, joga um quiz e depois podes estudar sem net.</p><button class="orange" onclick="guardarParaOffline()">Guardar disciplina para offline</button><button class="blue" onclick="descarregarTudoOffline()">Descarregar tudo para offline</button><p id="infoOffline" style="font-size:12px;color:#64748b"></p></div>
+<div id="homeTabConquistas" class="card hide"><span class="cardKicker">O teu progresso</span><h3>Conquistas</h3><div id="conquistas">Ainda sem conquistas. Joga para ganhar!</div><button type="button" class="sec small" onclick="homeTab('praticar')">Voltar ao início</button></div>
+<div id="homeTabOffline" class="card hide"><span class="cardKicker">Estuda sem internet</span><h3>Modo Offline</h3><p>Liga à net uma vez, joga um quiz e depois podes estudar sem net.</p><button class="orange" onclick="guardarParaOffline()">Guardar disciplina para offline</button><button class="blue" onclick="descarregarTudoOffline()">Descarregar tudo para offline</button><p id="infoOffline" style="font-size:12px;color:#64748b"></p><button type="button" class="sec small" onclick="homeTab('praticar')">Voltar ao início</button></div>
 <div id="homeTabPartilhar" class="card hide"><span class="cardKicker">Estuda em conjunto</span><h3>Partilhar com um colega</h3><p>Cada colega que entra contigo ganha <b>7 dias extra</b> e tu também (traz 2 pagantes e o teu próximo mês fica com desconto).</p><button class="orange" onclick="partilharApp()">Partilhar o Bio Quiz no WhatsApp</button><button type="button" class="sec small" onclick="homeTab('praticar')">Voltar ao início</button></div>
 </div>
 
@@ -113,7 +114,7 @@
   <div class="profileAccess"><p>Código de acesso: <b id="perfilCodigo">-</b></p><p>Válido até: <b id="perfilValidade">-</b></p><p>Dias restantes: <b id="perfilDias">-</b></p></div>
   <label for="inputNome">Nome para o ranking</label><input id="inputNome" placeholder="Escreve o teu nome">
   <div class="profileActions"><button type="button" onclick="salvarNome()">Guardar nome</button><button type="button" class="sec" onclick="sincronizarAgora()">Sincronizar</button></div>
-  <div class="profileLinks profileMoreLinks"><button type="button" class="sec small" onclick="irPara('desafios')">Desafios</button><button type="button" class="sec small" onclick="irPara('ranking')">Ranking</button><button type="button" class="sec small" onclick="irPara('home');homeTab('codigo')">Código</button><button type="button" class="sec small" onclick="irPara('home');homeTab('partilhar')">Partilhar</button></div>
+  <div class="profileLinks profileMoreLinks"><button type="button" class="sec small" onclick="irPara('desafios')">Desafios</button><button type="button" class="sec small" onclick="irPara('ranking')">Ranking</button><button type="button" class="sec small" onclick="irPara('home');homeTab('codigo')">Código</button><button type="button" class="sec small" onclick="irPara('home');homeTab('partilhar')">Partilhar</button><button type="button" class="sec small" onclick="irPara('home');homeTab('offline')">Offline</button></div>
   <button type="button" class="red" onclick="sairDaConta()">Sair da conta</button>
 </div></div>
 <div id="telaAcesso" class="modal"><div class="modalBox">
@@ -193,8 +194,9 @@
 <nav class="nav" aria-label="Navegação principal">
   <button type="button" id="navHome" class="ativo" onclick="irPara('home')"><span class="navIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></span><span>Início</span></button>
   <button type="button" id="navPraticar" onclick="irPara('praticar')"><span class="navIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg></span><span>Praticar</span></button>
+  <button type="button" class="navQuizButton" id="navQuiz" onclick="quizRapido('BIOMED / MINSA')" aria-label="Iniciar quiz" title="Iniciar quiz"><span class="navQuizPlus" aria-hidden="true">+</span></button>
   <button type="button" id="navDesafios" class="navOptional" onclick="irPara('desafios')"><span class="navIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 9-12h-7l1-8Z"/></svg></span><span>Desafios</span></button>
-  <button type="button" id="navRanking" class="navOptional" onclick="irPara('ranking')"><span class="navIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H3v2a4 4 0 0 0 4 4M17 6h4v2a4 4 0 0 1-4 4"/></svg></span><span>Ranking</span></button>
+  <button type="button" id="navRanking" onclick="irPara('ranking')"><span class="navIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H3v2a4 4 0 0 0 4 4M17 6h4v2a4 4 0 0 1-4 4"/></svg></span><span>Ranking</span></button>
   <button type="button" id="navPerfil" onclick="irPara('perfil')"><span class="navIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Perfil</span></button>
 </nav>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
@@ -390,9 +392,9 @@ let toquesADM=0,ultimoToque=0;document.getElementById("areaSecreta").addEventLis
 if(window.location.search.includes("adm=1"))setTimeout(()=>document.getElementById("modalADMLogin").classList.remove("hide"),500);
 function abrirADM(){if(!isAdmin()){document.getElementById("modalADMLogin").classList.remove("hide");return;}["telaHome","telaPraticar","telaDesafios","telaRanking","telaPerfil","telaQuiz","telaFim"].forEach(id=>document.getElementById(id).classList.add("hide"));document.getElementById("telaADM").classList.remove("hide");carregarDashboard();}
 function sairADM(){admLogado=false;try{auth.signOut();}catch(e){}document.getElementById("telaADM").classList.add("hide");irPara('home');alert("Saíste do ADM.");}
-function irPara(t){["Home","Praticar","Desafios","Ranking","Perfil"].forEach(x=>{document.getElementById("tela"+x).classList.add("hide");const n=document.getElementById("nav"+x);if(n)n.classList.remove("ativo");});document.getElementById("telaADM").classList.add("hide");let nome=t.charAt(0).toUpperCase()+t.slice(1);document.getElementById("tela"+nome).classList.remove("hide");let navNome=(t==="desafios"||t==="ranking")?"Perfil":nome;const navEl=document.getElementById("nav"+navNome);if(navEl)navEl.classList.add("ativo");if(t==="home"&&typeof homeTab==="function")homeTab("praticar");if(t==="ranking")carregarRanking();}
+function irPara(t){["Home","Praticar","Desafios","Ranking","Perfil"].forEach(x=>{document.getElementById("tela"+x).classList.add("hide");const n=document.getElementById("nav"+x);if(n)n.classList.remove("ativo");});document.getElementById("telaADM").classList.add("hide");let nome=t.charAt(0).toUpperCase()+t.slice(1);document.getElementById("tela"+nome).classList.remove("hide");let navNome=t==="desafios"?"Perfil":nome;const navEl=document.getElementById("nav"+navNome);if(navEl)navEl.classList.add("ativo");if(t==="home"&&typeof homeTab==="function")homeTab("praticar");if(t==="ranking")carregarRanking();}
 function voltarHome(){["telaQuiz","telaFim","telaADM"].forEach(id=>document.getElementById(id).classList.add("hide"));irPara('home');}
-function atualizarHeader(){document.getElementById("estrelas").innerText=estrelas;document.getElementById("xpTxt").innerText=XP+" / 1200";document.getElementById("xpBar").style.width=Math.min(XP/1200*100,100)+"%";document.getElementById("perfilEstrelas").innerText=estrelas;document.getElementById("perfilXP").innerText=XP;document.getElementById("perfilAcertos").innerText=totalAcertos;document.getElementById("conquistas").innerHTML=totalAcertos>0?`🔥 ${totalAcertos} acertadas • ⭐ ${estrelas} estrelas`:"Ainda sem conquistas. Joga para ganhar!";if(XP>=1200){document.getElementById("nivelBadge").innerText="L3";document.getElementById("nivelNomeBadge").innerText="Brain Master";}else if(XP>=300){document.getElementById("nivelBadge").innerText="L2";document.getElementById("nivelNomeBadge").innerText="Math Explorer";}else{document.getElementById("nivelBadge").innerText="L1";document.getElementById("nivelNomeBadge").innerText="Iniciante";}localStorage.setItem("brain_local_progress",JSON.stringify({xp:XP,estrelas,acertos:totalAcertos,nome:document.getElementById("nomeUser").innerText}));}
+function atualizarHeader(){document.getElementById("estrelas").textContent=estrelas;const nome=document.getElementById("nomeUser").textContent;const weeklyName=document.getElementById("weeklyName");if(weeklyName)weeklyName.textContent=nome;const weeklyScore=document.getElementById("weeklyScore");if(weeklyScore)weeklyScore.textContent=estrelas+(estrelas===1?" estrela":" estrelas")+" · "+XP+" XP";document.getElementById("xpTxt").innerText=XP+" / 1200";document.getElementById("xpBar").style.width=Math.min(XP/1200*100,100)+"%";document.getElementById("perfilEstrelas").innerText=estrelas;document.getElementById("perfilXP").innerText=XP;document.getElementById("perfilAcertos").innerText=totalAcertos;document.getElementById("conquistas").innerHTML=totalAcertos>0?`🔥 ${totalAcertos} acertadas • ⭐ ${estrelas} estrelas`:"Ainda sem conquistas. Joga para ganhar!";if(XP>=1200){document.getElementById("nivelBadge").innerText="L3";document.getElementById("nivelNomeBadge").innerText="Brain Master";}else if(XP>=300){document.getElementById("nivelBadge").innerText="L2";document.getElementById("nivelNomeBadge").innerText="Math Explorer";}else{document.getElementById("nivelBadge").innerText="L1";document.getElementById("nivelNomeBadge").innerText="Iniciante";}localStorage.setItem("brain_local_progress",JSON.stringify({xp:XP,estrelas,acertos:totalAcertos,nome:document.getElementById("nomeUser").innerText}));}
 async function carregarPerfil(){try{let l=JSON.parse(localStorage.getItem("brain_local_progress")||"{}");if(l.xp){XP=l.xp;estrelas=l.estrelas||0;totalAcertos=l.acertos||0;if(l.nome){document.getElementById("nomeUser").innerText=l.nome;document.getElementById("perfilNome").innerText=l.nome;}atualizarHeader();}}catch(e){}try{const doc=await db.collection("usuarios").doc(userId).get();if(doc.exists){const u=doc.data();if((u.xp||0)>=XP){XP=u.xp||0;estrelas=u.estrelas||0;totalAcertos=u.acertos||0;}document.getElementById("nomeUser").innerText=u.nome||document.getElementById("nomeUser").innerText;document.getElementById("perfilNome").innerText=u.nome||document.getElementById("perfilNome").innerText;document.getElementById("statusFirebase").innerText="✅ Ligado: "+(u.nome||"Visitante");}else document.getElementById("statusFirebase").innerText="✅ Ligado - Novo jogador";atualizarHeader();atualizarQtdOffline();}catch(e){document.getElementById("statusFirebase").innerText="📴 Offline - Guardado no telefone";atualizarHeader();atualizarQtdOffline();}}
 async function salvarNome(){const n=document.getElementById("inputNome").value;if(!n)return;document.getElementById("nomeUser").innerText=n;document.getElementById("perfilNome").innerText=n;atualizarHeader();try{await db.collection("usuarios").doc(userId).set({nome:n,xp:XP,estrelas,acertos:totalAcertos},{merge:true});alert("Nome guardado!");}catch(e){alert("Nome guardado offline.");}}
 async function guardarProgresso(){atualizarHeader();_progDirty=true;clearTimeout(_progTimer);_progTimer=setTimeout(enviarProgresso,180000);}

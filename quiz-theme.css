@@ -1,0 +1,275 @@
+/* Bio Quiz Pro — clean mobile study dashboard.
+   This theme is scoped to .app and loaded only by index.html. */
+.app {
+  --quiz-purple: #7c3aed;
+  --quiz-purple-dark: #5b21b6;
+  --quiz-ink: #292638;
+  --quiz-muted: #7c8796;
+  padding-bottom: 124px;
+  background: #f7f7fb;
+}
+
+/* A quiet, compact profile header. */
+.app .header {
+  padding: 16px max(16px, calc((100vw - 760px) / 2));
+  color: var(--quiz-ink);
+  background: #fff;
+  border: 0;
+  border-bottom: 1px solid #efedf5;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 5px 18px rgba(41, 38, 56, .04);
+}
+.app .header::after { display: none; }
+.app .header-inner { max-width: 760px; }
+.app .header .welcomeRow,
+.app .header .stats,
+.app .header .xpMeta,
+.app .header .xpbar,
+.app .header .headerMeta,
+.app .header .headerBadge { display: none !important; }
+.app .appProfileRow { align-items: center; gap: 11px; margin: 0; }
+.app .brandLogo {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 3px;
+  object-fit: contain;
+  background: #f3efff;
+  border: 1px solid #e9e2fb;
+  border-radius: 13px;
+  box-shadow: none;
+}
+.app .profileGreeting { min-width: 0; flex: 1; }
+.app .headerHello { display: block; color: #8b8798; font-size: 11px; font-weight: 600; line-height: 1.2; }
+.app .profileGreeting h2 {
+  margin: 3px 0 0;
+  overflow: hidden;
+  color: var(--quiz-ink);
+  font-size: 20px;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app .pointsPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  border-radius: 999px;
+  box-shadow: 0 5px 12px rgba(124, 58, 237, .2);
+}
+.app .pointsPill span { font-size: 13px; }
+.app .pointsPill b { font-size: 13px; line-height: 1; }
+
+/* Home is a single, easy-to-scan column. */
+.app #telaHome { width: min(720px, calc(100% - 24px)); margin: 14px auto 0; }
+.app .browsePanel { margin: 0; }
+.app #telaHome > .card { margin: 0 0 14px; padding: 20px; }
+.app #telaHome .weeklyCard {
+  position: relative;
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 17px 18px;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 58%, #6d28d9 100%);
+  border: 0;
+  border-radius: 19px;
+  box-shadow: 0 10px 24px rgba(124, 58, 237, .2);
+}
+.app #telaHome .weeklyCard::after {
+  position: absolute;
+  right: -42px;
+  bottom: -82px;
+  width: 190px;
+  height: 190px;
+  content: "";
+  border: 25px solid rgba(255, 255, 255, .055);
+  border-radius: 50%;
+  box-shadow: 0 0 0 25px rgba(255, 255, 255, .025);
+  pointer-events: none;
+}
+.app .weeklyTop { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; }
+.app .weeklyLabel { display: inline-block; padding: 5px 9px; color: #ede9fe; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .13); border-radius: 999px; font-size: 10px; font-weight: 750; }
+.app .weeklyCrown { position: absolute; right: 4px; bottom: -37px; color: rgba(255, 255, 255, .17); font-size: 82px; line-height: 1; transform: rotate(-12deg); pointer-events: none; }
+.app .weeklyUser { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.app .weeklyAvatar { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 40px; padding: 3px; background: #fff; border-radius: 50%; box-shadow: 0 4px 10px rgba(76, 29, 149, .18); }
+.app .weeklyAvatar img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+.app .weeklyUser b { display: block; overflow: hidden; max-width: 230px; color: #fff; font-size: 16px; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+.app .weeklyUser small { display: block; margin-top: 3px; color: #ddd6fe; font-size: 11px; }
+.app .weeklyFooter { position: relative; z-index: 1; display: flex; justify-content: flex-end; margin-top: 10px; }
+.app .weeklyFooter .weeklyButton { width: auto; min-height: 31px; padding: 6px 10px; color: #6d28d9; background: #fff; border: 0; border-radius: 9px; font-size: 10px; box-shadow: none; }
+.app .weeklyFooter .weeklyButton:hover:not(:disabled) { box-shadow: 0 4px 10px rgba(76, 29, 149, .16); }
+.app .continueData { display: none !important; }
+
+/* Three colourful shortcuts, with one clear action per tile. */
+.app .actionGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 15px; }
+.app .actionTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 105px;
+  padding: 13px 7px;
+  color: #fff;
+  text-align: center;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 7px 16px rgba(41, 38, 56, .1);
+}
+.app .actionTile:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(41, 38, 56, .14); }
+.app .actionPurple { background: linear-gradient(145deg, #8b5cf6, #6d28d9); }
+.app .actionGreen { background: linear-gradient(145deg, #34d399, #059669); }
+.app .actionOrange { background: linear-gradient(145deg, #fb923c, #ea580c); }
+.app .actionIcon { display: grid; place-items: center; width: 36px; height: 36px; color: #fff; background: rgba(255, 255, 255, .22); border-radius: 11px; }
+.app .actionIcon svg { width: 21px; height: 21px; }
+.app .actionTile b { color: #fff; font-size: 11px; line-height: 1.2; }
+
+/* Daily challenge banner. */
+.app .dailyCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 158px;
+  margin: 0 0 17px;
+  padding: 18px;
+  overflow: hidden;
+  color: #713f12;
+  background: linear-gradient(135deg, #fde68a 0%, #fbbf24 58%, #f59e0b 100%);
+  border: 0;
+  border-radius: 19px;
+  box-shadow: 0 10px 24px rgba(245, 158, 11, .17);
+}
+.app .dailyCopy { position: relative; z-index: 1; max-width: 66%; }
+.app .dailyKicker { display: block; margin-bottom: 5px; color: #92400e; font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.app .dailyCopy h3 { margin: 0 0 5px; color: #713f12; font-size: 20px; line-height: 1.2; }
+.app .dailyCopy p { margin: 0 0 12px; color: #92400e; font-size: 11px; }
+.app .dailyCopy button { width: auto; min-height: 33px; padding: 7px 12px; color: #6d28d9; background: #fff; border: 0; border-radius: 999px; font-size: 10px; box-shadow: 0 4px 10px rgba(146, 64, 14, .12); }
+.app .dailyCopy button:hover:not(:disabled) { box-shadow: 0 6px 14px rgba(146, 64, 14, .18); }
+.app .dailyArt { position: relative; width: 108px; height: 108px; flex: 0 0 108px; }
+.app .dailyBubble { position: absolute; top: 8px; left: 13px; display: grid; place-items: center; width: 80px; height: 80px; color: #7c3aed; background: #fff; border-radius: 50% 50% 50% 12px; box-shadow: 0 8px 0 rgba(255, 255, 255, .18); font-size: 56px; font-weight: 850; line-height: 1; transform: rotate(-8deg); }
+.app .dailyMini { position: absolute; display: grid; place-items: center; border-radius: 50%; font-weight: 850; line-height: 1; }
+.app .dailyMiniOne { right: 0; bottom: 8px; width: 37px; height: 37px; color: #059669; background: #ecfdf5; font-size: 24px; transform: rotate(12deg); }
+.app .dailyMiniTwo { left: 0; bottom: 0; width: 29px; height: 29px; color: #d97706; background: #fff7ed; font-size: 19px; }
+
+/* Subject browser stays horizontal on a phone. */
+.app .browseHeader { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 2px 11px; }
+.app .browseHeader h3 { margin: 0; color: var(--quiz-ink); font-size: 18px; }
+.app .browseHeader .cardKicker { margin-bottom: 3px; color: #8b8798; font-size: 9px; }
+.app .textButton { width: auto; min-height: 31px; padding: 5px 0; color: var(--quiz-purple); background: transparent; border: 0; font-size: 10px; box-shadow: none; }
+.app .textButton:hover:not(:disabled) { box-shadow: none; transform: none; }
+.app .browsePanel .quickGrid { display: flex; gap: 9px; overflow-x: auto; padding: 0 0 5px; scrollbar-width: none; }
+.app .browsePanel .quickGrid::-webkit-scrollbar { display: none; }
+.app .browsePanel .quickButton { flex: 0 0 218px; width: auto; min-height: 68px; background: #fff; border: 1px solid #e9e4f5; border-radius: 15px; box-shadow: 0 5px 14px rgba(41, 38, 56, .05); }
+.app .browsePanel .quickButton.blue { color: #fff; background: linear-gradient(135deg, #8b5cf6, #6d28d9); border-color: transparent; }
+.app .browsePanel .quickButton.blue .quickCopy small, .app .browsePanel .quickButton.blue .quickArrow { color: #ede9fe; }
+.app .browsePanel .quickIcon { color: #6d28d9; background: #f3efff; }
+.app .browsePanel .quickButton.blue .quickIcon { color: #fff; background: rgba(255, 255, 255, .2); }
+.app .browsePanel .quickCopy b { font-size: 12px; }
+.app .browsePanel .quickCopy small { font-size: 10px; }
+.app #telaHome .homeTabs { display: none; }
+
+/* Keep secondary screens calm and consistent. */
+.app #telaPraticar,
+.app #telaDesafios,
+.app #telaRanking,
+.app #telaPerfil { width: min(720px, calc(100% - 24px)); margin: 14px auto 0; }
+.app #telaPraticar > .card,
+.app #telaDesafios > .card,
+.app #telaRanking > .card,
+.app #telaPerfil > .card { margin: 0 0 14px; padding: 20px; }
+.app #telaPraticar .quickButton.blue { background: linear-gradient(135deg, #8b5cf6, #6d28d9); border-color: transparent; }
+.app #telaPraticar .quickIcon { color: #6d28d9; }
+.app #telaQuiz { width: min(700px, calc(100% - 24px)); margin: 14px auto; padding: 22px; }
+.app #telaQuiz .bar { background: linear-gradient(90deg, #8b5cf6, #6d28d9); }
+.app #telaQuiz .scorePill { color: #6d28d9; background: #f3efff; border-color: #ddd6fe; }
+.app #resultado { color: var(--quiz-purple); }
+.app #telaAcesso { background: linear-gradient(145deg, rgba(76, 29, 149, .96), rgba(124, 58, 237, .92)); }
+.app #btnEntrar { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+
+/* Bottom navigation: two destinations on each side of the quiz action. */
+.app .nav {
+  bottom: 10px;
+  gap: 2px;
+  width: min(560px, calc(100% - 12px));
+  padding: 6px 7px;
+  border: 1px solid #ebe7f3;
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(41, 38, 56, .16);
+}
+.app .nav button { min-height: 52px; color: #8a8797; font-size: 9px; }
+.app .nav button.ativo { color: var(--quiz-purple); background: #f3efff; }
+.app .nav button.navOptional { display: none; }
+.app .nav .navIcon, .app .nav .navIcon svg { width: 20px; height: 20px; }
+.app .nav .navQuizButton {
+  position: relative;
+  top: -18px;
+  z-index: 2;
+  display: flex;
+  flex: 0 0 58px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 58px;
+  min-width: 58px;
+  height: 58px;
+  min-height: 58px;
+  margin: 0 2px;
+  padding: 0;
+  color: #fff;
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(124, 58, 237, .3);
+}
+.app .nav .navQuizButton:hover:not(:disabled) { color: #fff; background: linear-gradient(135deg, #8b5cf6, #6d28d9); box-shadow: 0 10px 24px rgba(124, 58, 237, .36); transform: translateY(-2px); }
+.app .navQuizPlus { font-size: 29px; font-weight: 400; line-height: 1; }
+
+@media (min-width: 761px) {
+  .app .browsePanel .quickGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
+  .app .browsePanel .quickButton { width: 100%; flex: auto; }
+}
+
+@media (max-width: 760px) {
+  .app .header { padding: 14px 14px; }
+  .app .brandLogo { width: 42px; height: 42px; flex-basis: 42px; }
+  .app .profileGreeting h2 { font-size: 19px; }
+  .app #telaHome { margin-top: 12px; }
+  .app #telaHome .weeklyCard { padding: 15px 16px; }
+  .app .actionGrid { gap: 7px; }
+  .app .actionTile { min-height: 100px; padding: 11px 5px; border-radius: 15px; }
+  .app .actionIcon { width: 33px; height: 33px; }
+  .app .dailyCard { min-height: 150px; padding: 16px; }
+  .app .dailyCopy h3 { font-size: 18px; }
+  .app .dailyArt { width: 94px; flex-basis: 94px; transform: scale(.88); transform-origin: right center; }
+  .app .browsePanel .quickButton { flex-basis: 210px; }
+  .app #telaPraticar, .app #telaDesafios, .app #telaRanking, .app #telaPerfil { margin-top: 12px; }
+  .app #telaQuiz { margin: 12px auto; padding: 19px 16px; }
+  .app .nav { bottom: 7px; width: calc(100% - 10px); padding: 6px 5px; border-radius: 18px; }
+  .app .nav button { min-height: 50px; font-size: 9px; }
+  .app .nav .navQuizButton { top: -15px; flex-basis: 55px; width: 55px; min-width: 55px; height: 55px; min-height: 55px; border-width: 3px; }
+  .app .navQuizPlus { font-size: 26px; }
+}
+
+@media (max-width: 390px) {
+  .app .profileGreeting h2 { font-size: 18px; }
+  .app .pointsPill { padding: 7px 9px; }
+  .app .actionTile { min-height: 96px; }
+  .app .actionTile b { font-size: 10px; }
+  .app .dailyCopy { max-width: 69%; }
+  .app .dailyCopy h3 { font-size: 16px; }
+  .app .dailyArt { width: 78px; flex-basis: 78px; transform: scale(.74); }
+  .app .browseHeader h3 { font-size: 16px; }
+  .app .browseHeader .cardKicker { font-size: 8px; }
+  .app .nav .navQuizButton { top: -13px; flex-basis: 52px; width: 52px; min-width: 52px; height: 52px; min-height: 52px; }
+  .app .nav button { font-size: 9px; }
+}
