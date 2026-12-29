@@ -55,6 +55,8 @@ export function resumoDoAno(documentos = [], ano) {
 
   for (const documento of documentos) {
     if (documento.estado !== 'emitida') continue;
+    // Orçamentos não são facturação: ficam fora dos mapas.
+    if (documento.tipo === 'orcamento') continue;
     if (anoDeData(documento.dataEmissao) !== exercicio) continue;
     const numeroMes = mesDeData(documento.dataEmissao);
     if (!numeroMes) continue;
@@ -117,12 +119,76 @@ export function mesesComMovimento(resumo) {
 export function anosDisponiveis(documentos = [], anoActual = null) {
   const anos = new Set();
   for (const documento of documentos) {
-    if (documento.estado !== 'emitida') continue;
+    if (documento.estado !== 'emitida' || documento.tipo === 'orcamento') continue;
     const ano = anoDeData(documento.dataEmissao);
     if (ano) anos.add(ano);
   }
   if (anoActual) anos.add(Number(anoActual));
   return [...anos].sort((a, b) => b - a);
+}
+
+/** Dias entre duas datas ISO (positivo = atraso). */
+function diasEntre(isoA, isoB) {
+  const a = Date.parse(`${isoA}T12:00:00Z`);
+  const b = Date.parse(`${isoB}T12:00:00Z`);
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return 0;
+  return Math.round((b - a) / 86400000);
+}
+
+export const BALDES_AGING = [
+  { chave: 'a-vencer', rotulo: 'A vencer', maxDias: 0 },
+  { chave: '1-30', rotulo: '1 a 30 dias', maxDias: 30 },
+  { chave: '31-60', rotulo: '31 a 60 dias', maxDias: 60 },
+  { chave: '61-90', rotulo: '61 a 90 dias', maxDias: 90 },
+  { chave: '90-mais', rotulo: 'Mais de 90 dias', maxDias: null },
+];
+
+/**
+ * Antiguidade de saldos: distribui o valor em dívida pelos intervalos de
+ * atraso (com base no vencimento, ou na emissão quando não há vencimento).
+ */
+export function agingSaldos(linhas = [], hoje) {
+  const baldes = BALDES_AGING.map((balde) => ({ ...balde, valor: 0, documentos: 0 }));
+  let total = 0;
+
+  for (const linha of linhas) {
+    const fatura = linha.fatura || linha;
+    const devido = Number(linha.devido ?? fatura.totais?.total ?? 0);
+    if (devido <= 0) continue;
+    const limite = fatura.dataVencimento || fatura.dataEmissao;
+    const atraso = limite ? diasEntre(limite, hoje) : 0;
+    const balde = atraso <= 0
+      ? baldes[0]
+      : baldes.find((candidato) => candidato.maxDias !== null && atraso <= candidato.maxDias) || baldes[baldes.length - 1];
+    balde.valor += devido;
+    balde.documentos += 1;
+    total += devido;
+  }
+
+  return { baldes, total, documentos: linhas.filter((l) => Number(l.devido ?? 0) > 0).length };
+}
+
+/** Texto de lembrete de cobrança, pronto a enviar ao cliente. */
+export function textoLembreteCobranca({ empresa, fatura, devido, vencimento, hoje }) {
+  const valor = (devido / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const dataVenc = vencimento ? vencimento.split('-').reverse().join('/') : null;
+  const atraso = vencimento ? diasEntre(vencimento, hoje) : 0;
+  const atrasoTexto = atraso > 0
+    ? `venceu há ${atraso} dia${atraso === 1 ? '' : 's'}`
+    : 'está por liquidar';
+
+  return [
+    `Bom dia, ${fatura.cliente?.nome || 'cliente'}.`,
+    '',
+    `Escrevemos da ${empresa.nome || 'empresa'} sobre a factura ${fatura.numero}` +
+      `${dataVenc ? `, que ${atrasoTexto} (vencimento a ${dataVenc})` : `, ainda ${atrasoTexto}`}.`,
+    `Valor em falta: ${valor} Kz.`,
+    '',
+    'Se o pagamento já foi feito, envie-nos por favor o comprovativo para regularizarmos o registo.',
+    'Com os melhores cumprimentos,',
+    empresa.nome || '',
+    empresa.telefone || '',
+  ].filter((linha) => linha !== undefined).join('\n');
 }
 
 const CABECALHO_CSV = [

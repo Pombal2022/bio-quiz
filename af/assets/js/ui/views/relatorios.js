@@ -2,7 +2,7 @@
 import { criar, descarregarFicheiro, esc, icone, notificar } from '../dom.js';
 import { aviso, cabecalhoVista, cartao, kpi, vazio } from '../componentes.js';
 import { formatarKz, formatarPercentagem } from '../../core/money.js';
-import { anosDisponiveis, linhasCsvResumo, resumoDoAno } from '../../core/relatorios.js';
+import { agingSaldos, anosDisponiveis, linhasCsvResumo, resumoDoAno } from '../../core/relatorios.js';
 import { criarCsv } from '../../core/csv.js';
 import { hojeIso } from '../../core/format.js';
 
@@ -105,6 +105,42 @@ export function vistaRelatorios(ctx) {
               </tr>
             `).join('')}
           </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function tabelaAging() {
+    const situacao = agingSaldos(repo.faturasPorReceber());
+    if (!situacao.documentos) {
+      return '<p class="pequeno muted" style="margin:0">Nada por receber: todas as facturas estão liquidadas.</p>';
+    }
+    return `
+      <div class="tabela-envolvente">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>Intervalo</th>
+              <th class="agora">Documentos</th>
+              <th class="agora">Valor em dívida</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${situacao.baldes.map((balde) => `
+              <tr${balde.chave === '90-mais' && balde.valor ? ' class="tabela__linha--risco"' : ''}>
+                <td>${esc(balde.rotulo)}</td>
+                <td class="agora">${balde.documentos || '—'}</td>
+                <td class="agora">${balde.valor ? formatarKz(balde.valor) : '—'}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>Total por receber</td>
+              <td class="agora">${situacao.documentos}</td>
+              <td class="agora">${formatarKz(situacao.total)}</td>
+            </tr>
+          </tfoot>
         </table>
       </div>
     `;
@@ -220,6 +256,12 @@ export function vistaRelatorios(ctx) {
           ${cartao({ titulo: 'IVA por taxa', descricao: 'Base e imposto do exercício.', corpo: tabelaIva(resumo) })}
           ${cartao({ titulo: 'Principais clientes', descricao: 'Total líquido facturado no ano.', corpo: listaClientes(resumo) })}
         </div>
+
+        ${cartao({
+          titulo: 'Antiguidade de saldos',
+          descricao: 'Quanto está por receber, por tempo de atraso. Inclui todos os exercícios.',
+          corpo: tabelaAging(),
+        })}
 
         ${cartao({
           titulo: 'Contas correntes',

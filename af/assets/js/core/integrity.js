@@ -18,8 +18,9 @@ const encoder = new TextEncoder();
  * 2 — acrescenta o código de série e, nas notas de crédito, o documento
  *     relacionado e o motivo. Documentos com versão 1 continuam a verificar
  *     correctamente porque a versão fica gravada em cada documento.
+ * 3 — acrescenta a retenção na fonte (taxa e valor retido).
  */
-export const HASH_VERSAO = 2;
+export const HASH_VERSAO = 3;
 
 /** JSON canónico: chaves ordenadas, sem espaços, para hashes reprodutíveis. */
 export function jsonCanonico(valor) {
@@ -95,6 +96,10 @@ export function dadosParaHash(documento, versao = HASH_VERSAO) {
   };
   if (Number(versao) >= 2) {
     base.serieCodigo = documento.serieCodigo || '';
+  }
+  if (Number(versao) >= 3) {
+    base.retencaoBp = documento.retencaoBp || 0;
+    base.retencao = documento.retencao || 0;
   }
   // Documentos ligados à factura (notas de crédito e recibos).
   if (documento.tipo === 'nota-credito' || documento.tipo === 'recibo') {

@@ -43,6 +43,9 @@ const ROTAS = [
   { padrao: /^#\/facturas\/([^/]+)\/recibo$/, vista: (ctx, m) => vistaRecibo(ctx, { id: m[1] }), titulo: 'Registar pagamento', chave: 'facturas' },
   { padrao: /^#\/facturas\/([^/]+)$/, vista: (ctx, m) => vistaDetalhe(ctx, { id: m[1] }), titulo: 'Factura', chave: 'facturas' },
   { padrao: /^#\/facturas$/, vista: vistaFacturas, titulo: 'Facturas', chave: 'facturas' },
+  { padrao: /^#\/orcamentos\/novo$/, vista: (ctx) => vistaEditor(ctx, { tipo: 'orcamento' }), titulo: 'Novo orçamento', chave: 'facturas' },
+  { padrao: /^#\/orcamentos\/([^/]+)\/editar$/, vista: (ctx, m) => vistaEditor(ctx, { id: m[1] }), titulo: 'Editar orçamento', chave: 'facturas' },
+  { padrao: /^#\/orcamentos$/, vista: (ctx) => vistaFacturas(ctx, { tipo: 'orcamento' }), titulo: 'Orçamentos', chave: 'facturas' },
   { padrao: /^#\/clientes$/, vista: vistaClientes, titulo: 'Clientes', chave: 'clientes' },
   { padrao: /^#\/produtos$/, vista: vistaProdutos, titulo: 'Artigos', chave: 'produtos' },
   { padrao: /^#\/relatorios$/, vista: vistaRelatorios, titulo: 'Relatórios', chave: 'relatorios' },
@@ -252,8 +255,50 @@ async function iniciar() {
 iniciar();
 
 /* Service worker: offline apenas em produção (HTTPS), nunca no ambiente de pré-visualização. */
+/**
+ * Aviso de versão nova. O service worker usa skipWaiting, por isso a página
+ * antiga pode continuar aberta com código velho: aqui pedimos ao utilizador
+ * para recarregar quando a nova versão já está instalada.
+ */
+function mostrarAvisoActualizacao(novoWorker) {
+  if (document.querySelector('[data-actualizacao]')) return;
+  const barra = document.createElement('div');
+  barra.className = 'faixa-actualizacao';
+  barra.dataset.actualizacao = 'sim';
+  barra.setAttribute('role', 'status');
+  barra.innerHTML = `
+    <span>Há uma versão mais recente do A&amp;F. Guarde o que estiver a fazer e actualize.</span>
+    <button class="botao botao--pequeno" type="button" data-actualizar>Actualizar agora</button>
+  `;
+  barra.querySelector('[data-actualizar]').addEventListener('click', () => {
+    barra.remove();
+    novoWorker.postMessage('SKIP_WAITING');
+  });
+  document.body.appendChild(barra);
+}
+
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !location.hostname.endsWith('.e2b.app')) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch((erro) => console.warn('[A&F] service worker', erro));
+  window.addEventListener('load', async () => {
+    try {
+      const registo = await navigator.serviceWorker.register('sw.js');
+      registo.addEventListener('updatefound', () => {
+        const novo = registo.installing;
+        if (!novo) return;
+        novo.addEventListener('statechange', () => {
+          if (novo.state === 'installed' && navigator.serviceWorker.controller) {
+            mostrarAvisoActualizacao(novo);
+          }
+        });
+      });
+    } catch (erro) {
+      console.warn('[A&F] service worker', erro);
+    }
+  });
+  // Quando o worker novo assume o controlo, recarrega uma única vez.
+  let aRecarregar = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (aRecarregar) return;
+    aRecarregar = true;
+    location.reload();
   });
 }

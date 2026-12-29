@@ -572,6 +572,11 @@ textarea {
   color: #3730a3;
   border-color: #dbe1fb;
 }
+.selo--orcamento {
+  background: #f5f0ff;
+  color: #5b21b6;
+  border-color: #e4d9fb;
+}
 .selo--neutro {
   background: #eef2f6;
   color: var(--tinta-2);
@@ -737,6 +742,10 @@ textarea {
 .tabela--relatorio tfoot tr:hover td,
 .tabela--relatorio tbody tr.tabela__linha--vazia:hover td {
   background: var(--verde-50);
+}
+.tabela__linha--risco td {
+  color: var(--vermelho);
+  font-weight: 620;
 }
 .tabela__linha--vazia td {
   color: #9aa8a3;
@@ -1536,4 +1545,25 @@ dialog.dialogo--largo {
   .documento-preview {
     border: 0;
   }
+}
+
+/* Aviso de nova versão instalada (service worker). */
+.faixa-actualizacao {
+  position: fixed;
+  z-index: 90;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  width: min(560px, calc(100vw - 24px));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--superficie);
+  box-shadow: 0 12px 30px rgba(16, 34, 28, 0.18);
+  font-size: 0.9rem;
 }

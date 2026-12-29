@@ -10,10 +10,11 @@ import {
 import { aviso, cabecalhoVista, cartao, migalhas, seloEstado, seloPagamento, seloTipo } from '../componentes.js';
 import { calcularLinha, calcularTotais } from '../../core/taxes.js';
 import { formatarKz, formatarNumero, formatarPercentagem, formatarQuantidade } from '../../core/money.js';
-import { formatarData, formatarDataHora } from '../../core/format.js';
+import { formatarData, formatarDataHora, hojeIso } from '../../core/format.js';
+import { textoLembreteCobranca } from '../../core/relatorios.js';
 import { ESTADO } from '../../data/repositorio.js';
 import { metaTipo } from '../../core/validation.js';
-import { abrirPdfFatura, descarregarPdfFatura } from '../pdf-utils.js';
+import { abrirPdfFatura, descarregarPdfFatura, partilharFatura } from '../pdf-utils.js';
 
 function tabelaLinhas(linhas) {
   return `
@@ -47,7 +48,7 @@ function tabelaLinhas(linhas) {
   `;
 }
 
-function resumo(linhas, rotuloTotal = 'Total') {
+function resumo(linhas, rotuloTotal = 'Total', retencao = 0) {
   const totais = calcularTotais(linhas);
   return `
     <div class="resumo-doc">
@@ -59,7 +60,9 @@ function resumo(linhas, rotuloTotal = 'Total') {
           <span>${formatarKz(grupo.imposto)}</span>
         </div>
       `).join('')}
+      ${retencao ? `<div class="resumo-doc__linha"><span>Retenção na fonte</span><span>- ${formatarKz(retencao)}</span></div>` : ''}
       <div class="resumo-doc__linha resumo-doc__total"><span>${esc(rotuloTotal)}</span><span>${formatarKz(totais.total)}</span></div>
+      ${retencao ? `<div class="resumo-doc__linha"><span>A receber</span><span>${formatarKz(totais.total - retencao)}</span></div>` : ''}
     </div>
   `;
 }
@@ -81,6 +84,8 @@ export function vistaDetalhe(ctx, { id }) {
   const ehNota = fatura.tipo === 'nota-credito';
   const ehRecibo = fatura.tipo === 'recibo';
   const ehFactura = fatura.tipo === 'factura';
+  const ehOrcamento = fatura.tipo === 'orcamento';
+  const linkVoltar = ehOrcamento ? '#/orcamentos' : '#/facturas';
   const notas = ehFactura ? repo.notasCreditoDaFatura(fatura.id) : [];
   const recibos = ehFactura ? repo.recibosDaFatura(fatura.id) : [];
   const situacao = ehFactura ? repo.estadoPagamento(fatura) : null;
@@ -95,13 +100,17 @@ export function vistaDetalhe(ctx, { id }) {
       <button class="botao" data-acao="pdf">${icone('descarregar')} Descarregar PDF</button>
       <button class="botao botao--secundario" data-acao="abrir-pdf">${icone('factura')} Abrir PDF em nova janela</button>
       <button class="botao botao--secundario" data-acao="imprimir">${icone('imprimir')} Imprimir</button>
+      <button class="botao botao--secundario" data-acao="partilhar">${icone('copia')} Partilhar</button>
       ${emitida && ehFactura ? `<button class="botao botao--secundario" data-acao="duplicar">${icone('duplicar')} Duplicar para novo rascunho</button>` : ''}
       ${podeReceber ? `<a class="botao" href="#/facturas/${esc(fatura.id)}/recibo">${icone('verificado')} Registar pagamento</a>` : ''}
       ${podeCreditar ? `<a class="botao botao--secundario" href="#/facturas/${esc(fatura.id)}/nota-credito">${icone('anular')} Emitir nota de crédito</a>` : ''}
-      ${fatura.estado === ESTADO.EMITIDA ? `<button class="botao botao--perigo-suave" data-acao="anular">${icone('anular')} Anular ${ehNota ? 'nota de crédito' : ehRecibo ? 'recibo' : 'factura'}</button>` : ''}
+      ${ehFactura && fatura.estado === ESTADO.EMITIDA && situacao.devido > 0 ? `<button class="botao botao--secundario" data-acao="lembrete">${icone('info')} Lembrete de cobrança</button>` : ''}
+      ${ehOrcamento && fatura.estado === ESTADO.EMITIDA && !fatura.conversao ? `<button class="botao" data-acao="converter">${icone('factura')} Converter em factura</button>` : ''}
+      ${ehOrcamento && fatura.conversao ? `<a class="botao botao--secundario" href="#/facturas/${esc(fatura.conversao.facturaId)}">${icone('factura')} Ver factura gerada</a>` : ''}
+      ${fatura.estado === ESTADO.EMITIDA ? `<button class="botao botao--perigo-suave" data-acao="anular">${icone('anular')} Anular ${esc(metaTipo(fatura.tipo).rotulo.toLowerCase())}</button>` : ''}
       ${fatura.estado === ESTADO.RASCUNHO ? `
         <a class="botao botao--secundario" href="#/facturas/${esc(fatura.id)}/editar">${icone('editar')} Continuar a editar</a>
-        <button class="botao" data-acao="emitir">${icone('verificado')} Emitir factura</button>
+        <button class="botao" data-acao="emitir">${icone('verificado')} Emitir ${esc(metaTipo(fatura.tipo).rotulo.toLowerCase())}</button>
         <button class="botao botao--perigo-suave" data-acao="eliminar">${icone('apagar')} Eliminar rascunho</button>
       ` : ''}
     </div>
@@ -109,9 +118,9 @@ export function vistaDetalhe(ctx, { id }) {
 
   const raiz = criar(`
     <div>
-      ${migalhas([{ rotulo: 'Facturas', href: '#/facturas' }, { rotulo: fatura.numero || 'Rascunho' }])}
+      ${migalhas([{ rotulo: ehOrcamento ? 'Orçamentos' : 'Facturas', href: linkVoltar }, { rotulo: fatura.numero || 'Rascunho' }])}
       ${cabecalhoVista({
-        titulo: fatura.numero || 'Rascunho de factura',
+        titulo: fatura.numero || (ehOrcamento ? 'Rascunho de orçamento' : 'Rascunho de factura'),
         descricao: `${esc(fatura.cliente?.nome || 'Sem cliente')} · ${formatarData(fatura.dataEmissao)} · ${seloEstado(fatura.estado)} ${seloTipo(fatura.tipo)} ${situacao && fatura.estado === ESTADO.EMITIDA ? seloPagamento(situacao.estado) : ''}`,
         acoes: '',
       })}
@@ -119,6 +128,7 @@ export function vistaDetalhe(ctx, { id }) {
       <div class="grelha" style="gap:16px">
         ${anulada ? aviso('erro', `<strong>Documento anulado.</strong> Motivo: ${esc(fatura.cancelamento?.motivo || '—')} (${formatarDataHora(fatura.cancelamento?.data)}). O número ${esc(fatura.numero)} continua consumido e não é reutilizado.`) : ''}
         ${fatura.estado === ESTADO.RASCUNHO ? aviso('atencao', '<strong>Rascunho.</strong> Este documento ainda não tem número nem impressão digital. Só existe no dispositivo até ser emitido.') : ''}
+        ${ehOrcamento ? aviso('info', `<strong>Orçamento.</strong> Proposta de preço${fatura.dataVencimento ? ` válida até ${formatarData(fatura.dataVencimento)}` : ' sem validade definida'} — não é uma factura nem tem valor fiscal.${fatura.conversao ? ` Deu origem à factura <a href="#/facturas/${esc(fatura.conversao.facturaId)}">${esc(fatura.conversao.numero || 'criada')}</a>.` : ''}`) : ''}
         ${ehRecibo ? aviso('info', `<strong>Recibo de pagamento.</strong> Recebido contra a factura ${fatura.documentoRelacionado?.numero ? `<a href="#/facturas/${esc(fatura.documentoRelacionado.id)}">${esc(fatura.documentoRelacionado.numero)}</a>` : '—'} — ${esc(fatura.formaPagamento || '—')}${fatura.referencia ? ` · ${esc(fatura.referencia)}` : ''}.`) : ''}
         ${ehNota ? aviso('info', `<strong>Nota de crédito.</strong> Corrige a factura ${fatura.documentoRelacionado?.numero ? `<a href="#/facturas/${esc(fatura.documentoRelacionado.id)}">${esc(fatura.documentoRelacionado.numero)}</a>` : '—'} de ${formatarData(fatura.documentoRelacionado?.dataEmissao)}. Motivo: ${esc(fatura.motivo || '—')}.`) : ''}
 
@@ -159,7 +169,11 @@ export function vistaDetalhe(ctx, { id }) {
               </div>
 
               ${tabelaLinhas(fatura.linhas)}
-              ${resumo(fatura.linhas, ehNota ? 'Total do crédito' : ehRecibo ? 'Total recebido' : 'Total')}
+              ${resumo(
+                fatura.linhas,
+                ehNota ? 'Total do crédito' : ehRecibo ? 'Total recebido' : 'Total',
+                fatura.retencao || 0,
+              )}
 
               ${fatura.observacoes ? `<div style="margin-top:16px"><div class="pequeno muted" style="text-transform:uppercase;letter-spacing:.06em;font-weight:650">Observações</div><p class="pequeno" style="margin-top:4px">${esc(fatura.observacoes)}</p></div>` : ''}
 
@@ -179,6 +193,7 @@ export function vistaDetalhe(ctx, { id }) {
                   <div class="definicoes-lista__linha"><span>Total da factura</span><strong class="numero">${formatarKz(fatura.totais?.total || 0)}</strong></div>
                   <div class="definicoes-lista__linha"><span>Creditado</span><strong class="numero">- ${formatarKz(situacao.creditado)}</strong></div>
                   <div class="definicoes-lista__linha"><span>Recebido</span><strong class="numero">- ${formatarKz(situacao.recebido)}</strong></div>
+                  ${situacao.retido ? `<div class="definicoes-lista__linha"><span>Retenção na fonte</span><strong class="numero">- ${formatarKz(situacao.retido)}</strong></div>` : ''}
                   <div class="definicoes-lista__linha"><span>Por receber</span><strong class="numero">${formatarKz(situacao.devido)}</strong></div>
                   <div class="definicoes-lista__linha"><span>Vencimento</span><strong>${fatura.dataVencimento ? formatarData(fatura.dataVencimento) : 'à vista'}</strong></div>
                 </div>
@@ -263,6 +278,20 @@ export function vistaDetalhe(ctx, { id }) {
     notificar('PDF gerado.', 'sucesso');
   });
 
+  raiz.querySelector('[data-acao="partilhar"]')?.addEventListener('click', async () => {
+    const resumo = `${metaTipo(fatura.tipo).rotulo} ${fatura.numero || ''} · ${repo.empresa.nome} · ${formatarKz(fatura.totais?.total || 0)}`;
+    try {
+      const resultado = await partilharFatura(repo, fatura, { texto: resumo });
+      if (resultado.modo === 'manual') {
+        descarregarPdfFatura(repo, fatura);
+        copiarTexto(resumo);
+        notificar('Este dispositivo não tem partilha nativa: o PDF foi descarregado e o resumo copiado.', 'info', 6000);
+      }
+    } catch (erro) {
+      if (erro?.name !== 'AbortError') notificar('Não foi possível partilhar. Use «Descarregar PDF».', 'erro');
+    }
+  });
+
   raiz.querySelector('[data-acao="abrir-pdf"]')?.addEventListener('click', () => {
     abrirPdfFatura(repo, fatura);
   });
@@ -285,9 +314,79 @@ export function vistaDetalhe(ctx, { id }) {
     }
   });
 
+  raiz.querySelector('[data-acao="converter"]')?.addEventListener('click', () => {
+    abrirDialogo({
+      titulo: 'Converter em factura?',
+      descricao: `${fatura.numero} · ${formatarKz(fatura.totais?.total || 0)}`,
+      corpo: `<p class="limitado">É criado um <strong>rascunho de factura</strong> com o mesmo cliente e as mesmas linhas, com a data de hoje. Pode revê-lo antes de emitir. O orçamento continua registado e fica ligado à factura gerada.</p>`,
+      acoes: [
+        { rotulo: 'Cancelar' },
+        {
+          rotulo: 'Criar rascunho',
+          tipo: 'primario',
+          fechar: false,
+          accao: async ({ fechar }) => {
+            const resultado = await repo.converterOrcamentoEmFactura(fatura.id);
+            if (!resultado.ok) {
+              notificar(resultado.problemas?.[0]?.mensagem || 'Não foi possível converter.', 'erro');
+              return;
+            }
+            notificar('Rascunho de factura criado a partir do orçamento.', 'sucesso');
+            fechar(true);
+            ctx.ir(`#/facturas/${resultado.fatura.id}/editar`);
+          },
+        },
+      ],
+    });
+  });
+
+  raiz.querySelector('[data-acao="lembrete"]')?.addEventListener('click', () => {
+    const situacaoAtual = repo.estadoPagamento(fatura);
+    const texto = textoLembreteCobranca({
+      empresa: repo.empresa,
+      fatura,
+      devido: situacaoAtual.devido,
+      vencimento: fatura.dataVencimento || fatura.dataEmissao,
+      hoje: hojeIso(),
+    });
+    abrirDialogo({
+      titulo: 'Lembrete de cobrança',
+      descricao: `${fatura.numero} · ${formatarKz(situacaoAtual.devido)} em falta`,
+      largo: true,
+      corpo: `
+        <textarea class="area-texto" data-texto-lembrete rows="10" style="height:auto">${esc(texto)}</textarea>
+        <p class="pequeno muted" style="margin:10px 0 0">Edite à vontade antes de enviar. O texto não inclui dados bancários — acrescente-os se precisar.</p>
+      `,
+      acoes: [
+        { rotulo: 'Fechar' },
+        {
+          rotulo: 'Copiar',
+          fechar: false,
+          accao: ({ corpo }) => {
+            const campo = corpo.querySelector('[data-texto-lembrete]');
+            copiarTexto(campo.value);
+            notificar('Texto copiado. Cole no WhatsApp ou no e-mail.', 'sucesso');
+          },
+        },
+        {
+          rotulo: 'Enviar por WhatsApp',
+          tipo: 'primario',
+          fechar: false,
+          accao: ({ corpo, fechar }) => {
+            const telefone = String(fatura.cliente?.telefone || '').replace(/\D/g, '');
+            const campo = corpo.querySelector('[data-texto-lembrete]');
+            const url = `https://wa.me/${telefone ? telefone : ''}?text=${encodeURIComponent(campo.value)}`;
+            window.open(url, '_blank', 'noopener');
+            fechar(true);
+          },
+        },
+      ],
+    });
+  });
+
   raiz.querySelector('[data-acao="anular"]')?.addEventListener('click', () => {
     const dialogo = abrirDialogo({
-      titulo: `Anular ${ehNota ? 'nota de crédito' : ehRecibo ? 'recibo' : 'factura'} ${fatura.numero}?`,
+      titulo: `Anular ${metaTipo(fatura.tipo).rotulo.toLowerCase()} ${fatura.numero}?`,
       descricao: 'O número fica consumido e o documento guarda o motivo. Não é possível reverter a anulação.',
       corpo: `
         <div class="formulario">
@@ -355,7 +454,7 @@ export function vistaDetalhe(ctx, { id }) {
       });
       return;
     }
-    notificar(`Factura ${resultado.fatura.numero} emitida.`, 'sucesso');
+    notificar(`${metaTipo(fatura.tipo).rotulo} ${resultado.fatura.numero} ${ehOrcamento ? 'emitido' : 'emitida'}.`, 'sucesso');
     ctx.recarregar();
   });
 

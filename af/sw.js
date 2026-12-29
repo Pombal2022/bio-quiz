@@ -9,7 +9,7 @@
  * PRECACHE — caso contrário o cliente antigo pode ficar preso a uma versão.
  */
 
-const VERSION = 'af-v1.1.0-1';
+const VERSION = 'af-v1.2.0-1';
 
 const PRECACHE = [
   './',

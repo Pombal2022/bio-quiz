@@ -35,6 +35,16 @@ export function vistaDashboard(ctx) {
       <a href="#/facturas">Ver facturas</a>.
     `));
   }
+  const orcamentosAbertos = repo.faturas.filter(
+    (f) => f.tipo === 'orcamento' && f.estado === 'emitida' && !f.conversao,
+  );
+  if (orcamentosAbertos.length) {
+    const expirados = orcamentosAbertos.filter((f) => f.dataVencimento && f.dataVencimento < hoje).length;
+    alertas.push(aviso('info', `
+      <strong>${orcamentosAbertos.length} orçamento(s) à espera de resposta</strong>${expirados ? `, ${expirados} já fora de validade` : ''}.
+      <a href="#/orcamentos">Ver orçamentos</a>.
+    `));
+  }
   if (stats.rascunhos > 0) {
     alertas.push(aviso('info', `
       Tem <strong>${stats.rascunhos}</strong> ${stats.rascunhos === 1 ? 'rascunho' : 'rascunhos'} por emitir.

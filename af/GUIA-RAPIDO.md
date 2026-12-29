@@ -39,8 +39,27 @@ Ao emitir:
 
 ## 5. PDF e envio
 
-Na página da factura: **Descarregar PDF**, **Abrir PDF em nova janela** ou
-**Imprimir**. O PDF leva sempre a marca de documento de preparação.
+Na página da factura: **Descarregar PDF**, **Abrir PDF em nova janela**,
+**Imprimir** ou **Partilhar** (usa a partilha do telemóvel para enviar o PDF
+pelo WhatsApp, e-mail ou drive; se o dispositivo não tiver partilha, o PDF é
+descarregado e o resumo copiado). O PDF leva sempre a marca de documento de
+preparação.
+
+## Orçamento antes de começar o trabalho
+
+1. **Facturas → Orçamentos → Novo orçamento** (também em *Mais*).
+2. Preencha cliente e linhas como numa factura e indique **Válido até** (sem
+   data, a aplicação avisa).
+3. **Emitir orçamento** → número próprio `OR/ANO/0001` e PDF com a palavra
+   **ORÇAMENTO** e a nota «não é uma factura nem tem valor fiscal».
+4. Quando o cliente aceitar, abra o orçamento e escolha **Converter em factura**:
+   é criado um rascunho de factura com as mesmas linhas. Reveja datas e
+   **emita** — só aí é consumida a numeração `FT`.
+   O orçamento fica marcado com a factura gerada e não pode ser convertido
+   outra vez.
+
+Orçamentos não contam para a facturação, para o IVA nem para os valores em
+dívida: são propostas.
 
 ## Anular (quando algo corre mal)
 
@@ -72,6 +91,20 @@ Regras que a aplicação aplica:
 - a nota pode ser anulada (com motivo) e aí o saldo volta à factura;
 - o painel passa a mostrar a facturação **líquida** de notas de crédito.
 
+## Retenção na fonte
+
+Se o cliente retém imposto ao pagar (contratos de serviços, por exemplo):
+
+1. Ao emitir a factura, escolha a percentagem em **Retenção na fonte**
+   (0 %, 6,5 %, 10 % ou 15 %). O resumo mostra logo a retenção e o **valor a
+   receber do cliente**.
+2. O PDF apresenta a retenção e o valor a receber; o total da factura mantém-se.
+3. Ao registar o pagamento, receba o **líquido**: quando o valor recebido
+   igualar `total − retenção`, a factura passa a **Paga**.
+
+A retenção é calculada sobre a base sem IVA. Confirme com o contabilista a taxa
+e as obrigações de comunicação aplicáveis ao seu caso.
+
 ## Receber pagamentos (recibo)
 
 1. Abra a factura emitida e escolha **Registar pagamento** (ou no cartão
@@ -86,6 +119,13 @@ A factura passa a mostrar **Paga**, **Parcial**, **Pendente** ou **Vencida**
 a dívida à factura. Uma factura com recibos só se anula depois de anular os
 recibos.
 
+## Cobrar o que está em atraso
+
+Abra a factura em dívida e escolha **Lembrete de cobrança**: a aplicação escreve
+a mensagem com o número, o valor e o vencimento. Pode **Copiar** e colar no
+canal que usa com o cliente ou **Enviar por WhatsApp** (abre o WhatsApp com o
+texto pronto; nada é enviado sem o confirmar).
+
 ## Relatórios e mapa de IVA
 
 Em **Relatórios** escolha o exercício (ano) e veja:
@@ -94,6 +134,8 @@ Em **Relatórios** escolha o exercício (ano) e veja:
   líquido, recibos e recebido, com a linha do total do ano;
 - o **IVA por taxa** (base e imposto, já líquido de créditos);
 - os **principais clientes** do ano e o ticket médio;
+- a **antiguidade de saldos** (a vencer, 1–30, 31–60, 61–90 e mais de 90 dias
+  de atraso) — mostra onde está o dinheiro parado;
 - as **contas correntes** por cliente (facturado, creditado, recebido, em dívida
   e vencido).
 

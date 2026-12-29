@@ -21,6 +21,13 @@ export const TIPOS_DOCUMENTO = [
     totalPdf: 'TOTAL A PAGAR',
   },
   {
+    id: 'orcamento',
+    rotulo: 'Orçamento',
+    codigoPredefinido: 'OR',
+    tituloPdf: 'ORÇAMENTO',
+    totalPdf: 'TOTAL DO ORÇAMENTO',
+  },
+  {
     id: 'nota-credito',
     rotulo: 'Nota de crédito',
     codigoPredefinido: 'NC',
@@ -42,6 +49,14 @@ export const TIPOS_LIGADOS = ['nota-credito', 'recibo'];
 export function ehTipoLigado(tipo) {
   return TIPOS_LIGADOS.includes(tipo);
 }
+
+/** Taxas de retenção na fonte mais usadas em Angola (pontos base). */
+export const RETENCOES_FONTE = [
+  { taxaBp: 0, rotulo: 'Sem retenção' },
+  { taxaBp: 650, rotulo: '6,5% — serviços (predial, consultoria, etc.)' },
+  { taxaBp: 1000, rotulo: '10% — outros rendimentos' },
+  { taxaBp: 1500, rotulo: '15% — rendas e casos especiais' },
+];
 
 export const FORMAS_PAGAMENTO = [
   'Transferência bancária',
@@ -162,6 +177,9 @@ export function validarDocumento(documento = {}) {
     if (String(documento.motivo || '').trim().length < 8) {
       problemas.push({ nivel: 'erro', campo: 'motivo', mensagem: 'Indique o motivo da nota de crédito (mínimo 8 caracteres).' });
     }
+  }
+  if (documento.tipo === 'orcamento' && !documento.dataVencimento) {
+    problemas.push({ nivel: 'aviso', campo: 'dataVencimento', mensagem: 'Sem validade, o orçamento não dá prazo ao cliente (use a data de validade).' });
   }
   if (documento.tipo === 'recibo') {
     if (!documento.documentoRelacionado?.numero) {

@@ -135,7 +135,9 @@ function desenharCabecalho(pdf, documento, empresa) {
 
   const meta = [
     `Emissão: ${formatarData(documento.dataEmissao)}`,
-    documento.dataVencimento ? `Vencimento: ${formatarData(documento.dataVencimento)}` : '',
+    documento.dataVencimento
+      ? `${documento.tipo === 'orcamento' ? 'Validade' : 'Vencimento'}: ${formatarData(documento.dataVencimento)}`
+      : '',
     `Série: ${documento.serieCodigo || '—'}${documento.ano ? `/${documento.ano}` : ''}`,
   ].filter(Boolean);
   let yMeta = 70;
@@ -171,7 +173,12 @@ function desenharPartes(pdf, documento, inicioY) {
   // Bloco cliente
   const notaCredito = documento.tipo === 'nota-credito';
   const recibo = documento.tipo === 'recibo';
-  rotulo(pdf, notaCredito ? 'Cliente (a creditar)' : recibo ? 'Recebido de' : 'Facturado a', MARGEM, inicioY);
+  const tituloParte = notaCredito
+    ? 'Cliente (a creditar)'
+    : recibo
+      ? 'Recebido de'
+      : documento.tipo === 'orcamento' ? 'Orçamento para' : 'Facturado a';
+  rotulo(pdf, tituloParte, MARGEM, inicioY);
   let y = pdf.texto(cliente.nome || '—', MARGEM, inicioY + 12, {
     tamanho: 10.5,
     fonte: 'bold',
@@ -194,6 +201,7 @@ function desenharPartes(pdf, documento, inicioY) {
   }
 
   // Caixa de detalhes (altura calculada, porque os valores podem ocupar várias linhas)
+  const orcamento = documento.tipo === 'orcamento';
   const detalhes = notaCredito
     ? [
       ['Factura corrigida', documento.documentoRelacionado?.numero || '—'],
@@ -209,12 +217,19 @@ function desenharPartes(pdf, documento, inicioY) {
         ['Série / exercício', `${documento.serieCodigo || '—'} · ${documento.ano || '—'}`],
         ['Estado', documento.estado === 'anulada' ? 'ANULADA' : 'EMITIDA'],
       ]
-      : [
-        ['Forma de pagamento', documento.formaPagamento || 'A combinar'],
-        ['Local de prestação', documento.localPrestacao || '—'],
-        ['Série / exercício', `${documento.serieCodigo || '—'} · ${documento.ano || '—'}`],
-        ['Estado', documento.estado === 'anulada' ? 'ANULADA' : 'EMITIDA'],
-      ];
+      : orcamento
+        ? [
+          ['Validade', documento.dataVencimento ? formatarData(documento.dataVencimento) : 'sem prazo'],
+          ['Local de prestação', documento.localPrestacao || '—'],
+          ['Série / exercício', `${documento.serieCodigo || '—'} · ${documento.ano || '—'}`],
+          ['Estado', documento.estado === 'anulada' ? 'ANULADO' : 'EMITIDO'],
+        ]
+        : [
+          ['Forma de pagamento', documento.formaPagamento || 'A combinar'],
+          ['Local de prestação', documento.localPrestacao || '—'],
+          ['Série / exercício', `${documento.serieCodigo || '—'} · ${documento.ano || '—'}`],
+          ['Estado', documento.estado === 'anulada' ? 'ANULADA' : 'EMITIDA'],
+        ];
   const larguraRotulo = 74;
   const larguraValor = caixaLargura - 20 - larguraRotulo;
   const blocos = detalhes.map(([chave, valor]) => {
@@ -365,6 +380,10 @@ function desenharTotais(pdf, documento, y) {
     linhas.push([titulo, formatarNumero(grupo.imposto)]);
   }
 
+  if (documento.retencao > 0) {
+    linhas.push([`Retenção na fonte (${formatarPercentagem(documento.retencaoBp || 0)})`, `- ${formatarNumero(documento.retencao)}`]);
+  }
+
   let yAtual = y;
   for (const [titulo, valor] of linhas) {
     pdf.texto(titulo, x + 6, yAtual, { tamanho: 8.4, cor: COR.suave, largura: largura - 90 });
@@ -383,6 +402,18 @@ function desenharTotais(pdf, documento, y) {
     cor: '#FFFFFF',
     alinhamento: 'right',
   });
+
+  if (documento.retencao > 0) {
+    yAtual += 26 + 12;
+    pdf.texto('Valor a receber (total menos retenção)', x + 6, yAtual, { tamanho: 8.4, cor: COR.suave });
+    pdf.texto(formatarKz(totais.total - documento.retencao), x + largura - 6, yAtual, {
+      tamanho: 9.4,
+      fonte: 'bold',
+      cor: COR.marca,
+      alinhamento: 'right',
+    });
+    return yAtual + 14;
+  }
   return yAtual + 26 + 12;
 }
 

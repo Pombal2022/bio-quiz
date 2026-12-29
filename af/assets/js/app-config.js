@@ -2,9 +2,9 @@
 export const APP = {
   nome: 'A&F',
   nomeCompleto: 'A&F — Facturação',
-  versao: '1.1.0',
+  versao: '1.2.0',
   descricao: 'Facturação para empresários e empreendedores em Angola',
-  esquemaDados: 3,
+  esquemaDados: 4,
   /** Modo de operação do MVP. Só pode mudar depois de validação real pela AGT. */
   modo: 'preparacao',
   modoRotulo: 'Preparação (não validado pela AGT)',

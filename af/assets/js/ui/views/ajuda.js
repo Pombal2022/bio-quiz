@@ -40,7 +40,8 @@ export function vistaAjuda() {
               <ul class="limitado" style="margin:0;padding-left:18px;line-height:1.75">
                 <li>Cadastro da empresa com NIF, endereço e regime de IVA.</li>
                 <li>Clientes e catálogo de artigos/serviços.</li>
-                <li>Emissão de documentos com número sequencial por série e por ano.</li>
+                <li>Emissão de documentos com número sequencial por série e por ano (facturas, orçamentos, notas de crédito e recibos).</li>
+                <li>Orçamentos com validade e conversão em factura; retenção na fonte refletida no PDF e no saldo; lembretes de cobrança.</li>
                 <li>Rascunhos que não consomem numeração.</li>
                 <li>Anulação com motivo obrigatório, sem reutilizar o número.</li>
                 <li>PDF com os elementos habituais de uma factura e aviso de preparação.</li>
@@ -61,6 +62,7 @@ export function vistaAjuda() {
                 <li>Bloqueio automático após 60 dias sem comunicação com a AGT.</li>
                 <li>Ficheiro SAF-T (AO) e capacidade de resposta a inspecções.</li>
                 <li>Retenção/arquivo dos documentos pelos prazos legais e acesso imediato da AGT.</li>
+                <li>Apuramento e entrega do imposto retido na fonte: a aplicação apenas regista a retenção no documento.</li>
               </ul>
             `,
           })}

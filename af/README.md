@@ -1,9 +1,10 @@
 # A&F — Facturação para empresários e empreendedores em Angola
 
 Aplicação de facturação independente, pensada para o mercado angolano: empresa,
-clientes, artigos/serviços, facturas em PDF, notas de crédito, recibos de
-pagamento, controlo de numeração, cobrança (contas correntes e vencimentos),
-anulação com registo e relatório mensal de facturação/IVA. Funciona como **web app responsiva e PWA instalável**,
+clientes, artigos/serviços, orçamentos, facturas em PDF, notas de crédito,
+recibos de pagamento, controlo de numeração, retenção na fonte, cobrança
+(contas correntes, antiguidade de saldos e lembretes), anulação com registo e
+relatório mensal de facturação/IVA. Funciona como **web app responsiva e PWA instalável**,
 sem servidor e sem dependências em tempo de execução.
 
 > **Aviso importante — leia antes de usar**
@@ -21,7 +22,7 @@ aplicação faz, como abrir e o percurso de três minutos.
 
 ---
 
-## Estado actual (v1.1.0)
+## Estado actual (v1.2.0)
 
 | Área | Estado |
 | --- | --- |
@@ -31,7 +32,10 @@ aplicação faz, como abrir e o percurso de três minutos.
 | Notas de crédito com série própria e ligação à factura corrigida | ✅ |
 | Exportação CSV de documentos (Excel, separador `;`) | ✅ |
 | Recibos de pagamento: série própria, ligação à factura e limite ao valor em falta | ✅ |
-| Cobrança: estado por factura (paga/parcial/pendente/vencida) e contas correntes por cliente | ✅ |
+| Orçamentos: série própria, validade, conversão em factura | ✅ |
+| Retenção na fonte na factura (0 %, 6,5 %, 10 %, 15 %) e líquido a receber | ✅ |
+| Cobrança: estado por factura (paga/parcial/pendente/vencida), contas correntes, antiguidade de saldos e lembrete para WhatsApp/cópia | ✅ |
+| Partilha do PDF pelo telemóvel (partilha do sistema) | ✅ |
 | Relatório anual: mapa mensal de facturação/IVA/recebimentos, IVA por taxa, principais clientes | ✅ |
 | Dados de demonstração e reinício limpo, nas definições | ✅ |
 | Numeração sequencial por série e ano, sem reutilização | ✅ |
@@ -39,7 +43,7 @@ aplicação faz, como abrir e o percurso de três minutos.
 | Impressão digital SHA-256 encadeada + verificação de integridade | ✅ |
 | Registo de auditoria e cópia de segurança (exportar/importar) | ✅ |
 | PWA offline instalável | ✅ |
-| Retenções na fonte, recibos e notas de débito | ❌ (ver roadmap) |
+| Notas de débito, envio por e-mail, logótipo no PDF | ❌ (ver roadmap) |
 | Validação/certificação AGT, transmissão, SAF-T (AO) | ❌ (ver roadmap) |
 
 ## Como correr
@@ -69,8 +73,9 @@ Se só quiser os testes sem jsdom, `node --test tests/nucleo.test.js tests/repos
 
 Exemplos de PDF gerados pela aplicação (dados fictícios):
 [`docs/exemplo-factura.pdf`](docs/exemplo-factura.pdf),
-[`docs/exemplo-nota-credito.pdf`](docs/exemplo-nota-credito.pdf) e
-[`docs/exemplo-recibo.pdf`](docs/exemplo-recibo.pdf) — regenerar com
+[`docs/exemplo-nota-credito.pdf`](docs/exemplo-nota-credito.pdf),
+[`docs/exemplo-recibo.pdf`](docs/exemplo-recibo.pdf) e
+[`docs/exemplo-orcamento.pdf`](docs/exemplo-orcamento.pdf) — regenerar com
 `node tools/gerar-exemplo-pdf.mjs`.
 
 ## Funcionalidades do MVP
@@ -96,6 +101,24 @@ Exemplos de PDF gerados pela aplicação (dados fictícios):
     quantidades limitadas às facturadas;
   - anuláveis como qualquer documento; a anulação devolve o crédito ao saldo;
   - o PDF identifica a factura corrigida e assinala `TOTAL DO CRÉDITO`.
+- **Orçamentos** (proposta antes do trabalho):
+  - **série própria** (`OR`), com «Válido até» e aviso quando não tem prazo;
+  - o PDF diz **ORÇAMENTO** e «não é uma factura nem tem valor fiscal»;
+  - **Converter em factura** cria o rascunho com as mesmas linhas e cliente
+    (o orçamento fica marcado com a factura gerada e não pode ser convertido
+    duas vezes); a numeração só é consumida quando a factura é emitida;
+  - não entram na facturação, nos totais nem na antiguidade de saldos.
+- **Retenção na fonte** (contratos de serviços):
+  - percentagem por factura (0 %, 6,5 %, 10 %, 15 %), sobre a base sem IVA;
+  - o PDF mostra a retenção e o **valor a receber**;
+  - o saldo em dívida, o estado de pagamento e os recibos passam a descontar a
+    retenção: um recibo pelo líquido liquida a factura;
+  - a retenção entra na impressão digital de integridade (versão 3 do cálculo).
+- **Cobranças**:
+  - mapa de **antiguidade de saldos** (a vencer, 1–30, 31–60, 61–90, +90 dias);
+  - **lembrete de cobrança** gerado a partir da factura, com texto pronto a
+    copiar ou a enviar por WhatsApp (`wa.me`) — sem envio automático;
+  - **partilhar** o PDF pela partilha do sistema (telemóvel) ou descarregar.
 - **Exportação CSV**: todos os documentos visíveis na lista (respeitando
   pesquisa e filtros), pronta para Excel em português.
 - **Recibos e cobrança**:
@@ -119,9 +142,9 @@ Exemplos de PDF gerados pela aplicação (dados fictícios):
   e duplicados na auditoria.
 - **Integridade**: cada documento emitido tem uma impressão digital SHA-256 que
   inclui a impressão do documento anterior (cadeia). A verificação acusa
-  alterações ou remoções. Nas notas de crédito a impressão cobre também o
-  documento relacionado e o motivo (versão 2 do cálculo; os documentos antigos
-  continuam a verificar-se com a versão 1, gravada em cada documento).
+  alterações ou remoções. A versão 3 do cálculo cobre também o documento
+  relacionado, o motivo e a retenção na fonte; os documentos antigos continuam
+  a verificar-se com a versão gravada em cada um (v1 e v2).
 - **Auditoria**: registo de criação/alteração/emissão/anulação, cópias de
   segurança, verificações e alterações de configuração.
 - **Definições**: empresa, regras de facturação, séries, exportar/importar
@@ -161,8 +184,9 @@ af/
 │   └── js/
 │       ├── main.js             moldura, encaminhador, arranque
 │       ├── app-config.js       identidade e versão
-│       ├── core/               regras puras (dinheiro, impostos, numeração,
-│       │                       integridade, validação, datas)
+│       ├── core/               regras puras (dinheiro, impostos, retenção,
+│       │                       numeração, integridade, validação, datas,
+│       │                       relatórios e antiguidade de saldos)
 │       ├── data/               persistência (IndexedDB/memória) e repositório
 │       ├── pdf/                escritor de PDF e composição da factura
 │       └── ui/                 utilitários de DOM, componentes e vistas
@@ -187,9 +211,11 @@ af/
 
 - Um único emitente (empresa) por instalação.
 - Sem multi-utilizador, sem sincronização entre dispositivos.
-- Sem notas de débito (factura, nota de crédito e recibo).
-- Sem envio por e-mail; a cobrança é registada manualmente (sem pagamentos
-  online nem reconciliação bancária).
+- Sem notas de débito (existem factura, orçamento, nota de crédito e recibo).
+- Sem envio por e-mail nem WhatsApp automático: o lembrete é copiado ou aberto
+  no WhatsApp pelo utilizador. Sem pagamentos online nem reconciliação
+  bancária.
+- Sem facturação recorrente (planos/assinaturas) nem multi-empresa.
 - Sem logótipo no PDF (usa monograma com as iniciais).
 - Sem assinatura digital, transmissão à AGT nem ficheiro SAF-T (AO). Os
   relatórios e exportações são de gestão, não fiscais.
@@ -199,8 +225,8 @@ af/
 
 1. **Consolidar o MVP** com utilizadores reais: testes de usabilidade,
    correcções de fluxo, mais validações de NIF e de moradas.
-2. **Notas de débito**, retenções na fonte, lembretes de cobrança e mapa de
-   antiguidade de saldos (aging).
+2. **Notas de débito** (juros de mora, acertos a mais), envio de documentos por
+   e-mail com o próprio cliente de correio e logótipo no PDF.
 3. **Exportações fiscais**: ficheiro no formato SAF-T (AO) — só com o esquema
    oficial e o processo de validação à frente — e ligação ao Portal do
    Contribuinte.

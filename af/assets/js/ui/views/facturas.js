@@ -12,17 +12,25 @@ const FILTROS = [
   { id: ESTADO.RASCUNHO, rotulo: 'Rascunhos' },
 ];
 
-export function vistaFacturas(ctx) {
+export function vistaFacturas(ctx, opcoes = {}) {
   const { repo } = ctx;
-  const estado = { pesquisa: '', filtro: 'todas', tipo: 'todos' };
+  const tipoVista = opcoes.tipo || 'todos';
+  const estado = { pesquisa: '', filtro: 'todas', tipo: tipoVista };
   const raiz = criar(`
     <div>
       ${cabecalhoVista({
-        titulo: 'Facturas',
-        descricao: 'Documentos emitidos, anulados e rascunhos por emitir.',
+        titulo: tipoVista === 'orcamento' ? 'Orçamentos' : 'Facturas',
+        descricao: tipoVista === 'orcamento'
+          ? 'Propostas de preço para o cliente aprovar antes da factura.'
+          : 'Documentos emitidos, anulados e rascunhos por emitir.',
         acoes: `
-          <button class="botao botao--secundario" data-acao="exportar">${icone('descarregar')} Exportar CSV</button>
-          <a class="botao" href="#/facturas/nova">${icone('adicionar')} Nova factura</a>
+          ${tipoVista === 'orcamento'
+            ? '<a class="botao botao--secundario" href="#/facturas">Facturas</a>'
+            : `<a class="botao botao--secundario" href="#/orcamentos">Orçamentos</a>
+               <button class="botao botao--secundario" data-acao="exportar">${icone('descarregar')} Exportar CSV</button>`}
+          <a class="botao" href="${tipoVista === 'orcamento' ? '#/orcamentos/novo' : '#/facturas/nova'}">
+            ${icone('adicionar')} ${tipoVista === 'orcamento' ? 'Novo orçamento' : 'Nova factura'}
+          </a>
         `,
       })}
       <div data-zona-lista></div>
@@ -34,6 +42,9 @@ export function vistaFacturas(ctx) {
     return repo.faturas.filter((fatura) => {
       if (estado.filtro !== 'todas' && fatura.estado !== estado.filtro) return false;
       if (estado.tipo !== 'todos' && fatura.tipo !== estado.tipo) return false;
+      // A lista de facturas mostra facturas, notas de crédito e recibos;
+      // orçamentos têm a sua própria lista.
+      if (estado.tipo === 'todos' && fatura.tipo === 'orcamento') return false;
       if (!termo) return true;
       const alvo = normalizarPesquisa(`${fatura.numero || 'rascunho'} ${fatura.cliente?.nome || ''} ${fatura.cliente?.nif || ''}`);
       return alvo.includes(termo);
@@ -65,6 +76,7 @@ export function vistaFacturas(ctx) {
             <select class="seleccao" data-tipo style="max-width:220px" aria-label="Filtrar por tipo de documento">
               <option value="todos" ${estado.tipo === 'todos' ? 'selected' : ''}>Todos os documentos</option>
               <option value="factura" ${estado.tipo === 'factura' ? 'selected' : ''}>Só facturas</option>
+              <option value="orcamento" ${estado.tipo === 'orcamento' ? 'selected' : ''}>Só orçamentos</option>
               <option value="nota-credito" ${estado.tipo === 'nota-credito' ? 'selected' : ''}>Só notas de crédito</option>
               <option value="recibo" ${estado.tipo === 'recibo' ? 'selected' : ''}>Só recibos</option>
             </select>
@@ -107,7 +119,7 @@ export function vistaFacturas(ctx) {
     });
   }
 
-  raiz.querySelector('[data-acao="exportar"]').addEventListener('click', () => {
+  raiz.querySelector('[data-acao="exportar"]')?.addEventListener('click', () => {
     const lista = filtrar();
     if (!lista.length) {
       notificar('Não há documentos para exportar nesta vista.', 'erro');

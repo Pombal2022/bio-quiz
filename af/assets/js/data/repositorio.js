@@ -7,7 +7,12 @@
  *   - a cadeia de integridade dos documentos seja mantida.
  */
 import { APP } from '../app-config.js';
-import { TAXAS_PREDEFINIDAS, taxaPadraoPorRegime, calcularTotais } from '../core/taxes.js';
+import {
+  TAXAS_PREDEFINIDAS,
+  taxaPadraoPorRegime,
+  calcularTotais,
+  calcularRetencao,
+} from '../core/taxes.js';
 import {
   anoDe,
   contadorDepoisDeEmitir,
@@ -58,6 +63,7 @@ export function configuracaoInicial() {
       seriePredefinidaId: 'serie-ft',
       taxas: TAXAS_PREDEFINIDAS.map((t) => ({ ...t })),
       taxaPredefinidaBp: 1400,
+      retencaoBp: 0,
       diasVencimento: 30,
       condicoesPagamento: 'Transferência bancária',
       localPrestacao: '',
@@ -67,6 +73,7 @@ export function configuracaoInicial() {
       { id: 'serie-ft', tipo: 'factura', codigo: 'FT', rotulo: 'Factura', largura: 4, ativa: true },
       { id: 'serie-nc', tipo: 'nota-credito', codigo: 'NC', rotulo: 'Nota de crédito', largura: 4, ativa: true },
       { id: 'serie-rc', tipo: 'recibo', codigo: 'RC', rotulo: 'Recibo', largura: 4, ativa: true },
+      { id: 'serie-or', tipo: 'orcamento', codigo: 'OR', rotulo: 'Orçamento', largura: 4, ativa: true },
     ],
     software: {
       nome: APP.nome,
@@ -153,8 +160,19 @@ export class Repositorio {
     if (!dados.configuracao.series.some((serie) => serie.tipo === 'recibo')) {
       dados.configuracao.series.push({ id: 'serie-rc', tipo: 'recibo', codigo: 'RC', rotulo: 'Recibo', largura: 4, ativa: true });
     }
+    if (!dados.configuracao.series.some((serie) => serie.tipo === 'orcamento')) {
+      dados.configuracao.series.push({ id: 'serie-or', tipo: 'orcamento', codigo: 'OR', rotulo: 'Orçamento', largura: 4, ativa: true });
+    }
+    // v4: retenção na fonte (configuração e documentos antigos ficam a 0).
+    if (dados.configuracao.faturacao) {
+      dados.configuracao.faturacao.retencaoBp = Math.max(0, Math.round(Number(dados.configuracao.faturacao.retencaoBp) || 0));
+    }
     for (const chave of ['clientes', 'produtos', 'faturas', 'auditoria']) {
       dados[chave] = Array.isArray(guardado[chave]) ? guardado[chave] : [];
+    }
+    for (const documento of dados.faturas) {
+      if (!Number.isFinite(Number(documento.retencaoBp))) documento.retencaoBp = 0;
+      if (!Number.isFinite(Number(documento.retencao))) documento.retencao = 0;
     }
     dados.esquema = ESQUEMA;
     return dados;
@@ -432,12 +450,13 @@ export class Repositorio {
     });
 
     // Duas facturas emitidas no mês anterior, três no mês corrente.
-    const emitir = async ({ cliente, linhas, dataEmissao, anular = null }) => {
+    const emitir = async ({ cliente, linhas, dataEmissao, anular = null, retencaoBp = 0 }) => {
       const rascunho = await this.guardarRascunho({
         clienteId: cliente.id,
         cliente: { nome: cliente.nome, nif: cliente.nif, endereco: cliente.endereco },
         linhas,
         dataEmissao,
+        retencaoBp,
         dataVencimento: adicionarDias(dataEmissao, 30),
         localPrestacao: local,
         formaPagamento: 'Transferência bancária',
@@ -470,6 +489,13 @@ export class Repositorio {
       dataEmissao: data(0, 9),
       anular: 'Formação cancelada pelo cliente antes do início',
     });
+    // Serviços sujeitos a retenção na fonte: mostra o líquido a receber.
+    await emitir({
+      cliente: clientesGravados[2],
+      linhas: [linha(artigos[0], 1000)],
+      dataEmissao: data(0, 20),
+      retencaoBp: 650,
+    });
     await this.guardarRascunho({
       clienteId: clientesGravados[3].id,
       cliente: { nome: clientesGravados[3].nome, nif: clientesGravados[3].nif, endereco: clientesGravados[3].endereco },
@@ -477,6 +503,21 @@ export class Repositorio {
       dataEmissao: hoje,
       localPrestacao: local,
     });
+
+    // Um orçamento à espera de resposta, para experimentar a conversão.
+    const orcamento = await this.guardarRascunho({
+      tipo: 'orcamento',
+      clienteId: clientesGravados[1].id,
+      cliente: { nome: clientesGravados[1].nome, nif: clientesGravados[1].nif, endereco: clientesGravados[1].endereco },
+      linhas: [linha(artigos[3], 1000), linha(artigos[2], 3000)],
+      dataEmissao: data(0, 6),
+      dataVencimento: adicionarDias(hoje, 21),
+      localPrestacao: local,
+      observacoes: 'Proposta válida até à data indicada. Preços sujeitos a confirmação de stock.',
+    });
+    if (orcamento.ok) {
+      await this.emitirFatura(orcamento.fatura.id, { dataEmissao: data(0, 6) });
+    }
 
     // Um pagamento total e um parcial, para ver os estados de cobrança.
     const segunda = this.faturas.find((f) => f.numero === 'FT/2026/0002');
@@ -525,6 +566,46 @@ export class Repositorio {
     return { ok: true };
   }
 
+  /**
+   * Converte um orçamento emitido num rascunho de factura, com as mesmas
+   * linhas e cliente. O orçamento fica marcado com a factura gerada.
+   */
+  async converterOrcamentoEmFactura(id) {
+    const origem = this.faturaPorId(id);
+    if (!origem || origem.tipo !== 'orcamento') {
+      return { ok: false, problemas: [{ nivel: 'erro', mensagem: 'Orçamento não encontrado.' }] };
+    }
+    if (origem.estado !== ESTADO.EMITIDA) {
+      return { ok: false, problemas: [{ nivel: 'erro', mensagem: 'Só orçamentos emitidos podem ser convertidos.' }] };
+    }
+    if (origem.conversao?.facturaId) {
+      const referencia = origem.conversao.numero || 'um rascunho de factura';
+      return { ok: false, problemas: [{ nivel: 'erro', mensagem: `Este orçamento já deu origem a ${referencia}.` }] };
+    }
+    const hoje = hojeIso();
+    const rascunho = await this.guardarRascunho({
+      tipo: 'factura',
+      clienteId: origem.clienteId,
+      cliente: origem.cliente,
+      linhas: origem.linhas,
+      dataEmissao: hoje,
+      dataVencimento: adicionarDias(hoje, Number(this.dados.configuracao.faturacao.diasVencimento) || 0),
+      localPrestacao: origem.localPrestacao,
+      formaPagamento: origem.formaPagamento,
+      observacoes: origem.observacoes,
+    });
+    if (!rascunho.ok) return rascunho;
+
+    const indice = this.dados.faturas.findIndex((f) => f.id === origem.id);
+    this.dados.faturas[indice] = {
+      ...this.dados.faturas[indice],
+      conversao: { facturaId: rascunho.fatura.id, em: agoraIso() },
+    };
+    this.registar('orcamento.converter', 'documento', origem.id, `Orçamento ${origem.numero} convertido em rascunho de factura.`);
+    await this.persistir({ evento: { tipo: 'factura', id: rascunho.fatura.id } });
+    return { ok: true, fatura: rascunho.fatura, orcamento: this.faturaPorId(origem.id) };
+  }
+
   /** Recibos emitidos (não anulados) de uma factura. */
   recibosDaFatura(faturaId) {
     return this.dados.faturas.filter(
@@ -538,11 +619,21 @@ export class Repositorio {
     return this.recibosDaFatura(faturaId).reduce((soma, recibo) => soma + (recibo.totais?.total || 0), 0);
   }
 
-  /** Quanto falta receber de uma factura (total − créditos − recibos). */
+  /** Valor retido na fonte de uma factura. */
+  totalRetido(faturaId) {
+    const fatura = this.faturaPorId(faturaId);
+    if (!fatura) return 0;
+    return Math.max(0, Math.round(Number(fatura.retencao) || 0));
+  }
+
+  /** Quanto falta receber de uma factura (total − retenção − créditos − recibos). */
   saldoAReceber(faturaId) {
     const fatura = this.faturaPorId(faturaId);
     if (!fatura) return 0;
-    return Math.max(0, (fatura.totais?.total || 0) - this.totalCreditado(faturaId) - this.totalRecebido(faturaId));
+    return Math.max(0, (fatura.totais?.total || 0)
+      - this.totalRetido(faturaId)
+      - this.totalCreditado(faturaId)
+      - this.totalRecebido(faturaId));
   }
 
   /**
@@ -552,18 +643,20 @@ export class Repositorio {
   estadoPagamento(fatura, hoje = hojeIso()) {
     if (!fatura || fatura.tipo !== 'factura') return { estado: 'nao-aplicavel', devido: 0, recebido: 0, creditado: 0 };
     const total = fatura.totais?.total || 0;
+    const retido = Math.max(0, Math.round(Number(fatura.retencao) || 0));
     const creditado = this.totalCreditado(fatura.id);
     const recebido = this.totalRecebido(fatura.id);
-    const devido = Math.max(0, total - creditado - recebido);
-    if (fatura.estado === ESTADO.RASCUNHO) return { estado: 'rascunho', devido, recebido, creditado, total };
-    if (fatura.estado === ESTADO.ANULADA) return { estado: 'anulada', devido: 0, recebido, creditado, total };
-    const liquidado = total - creditado;
-    if (devido === 0 && liquidado > 0) return { estado: 'paga', devido: 0, recebido, creditado, total };
-    if (liquidado === 0) return { estado: 'anulada', devido: 0, recebido, creditado, total };
+    const devido = Math.max(0, total - retido - creditado - recebido);
+    const base = { devido, recebido, creditado, total, retido };
+    if (fatura.estado === ESTADO.RASCUNHO) return { ...base, estado: 'rascunho' };
+    if (fatura.estado === ESTADO.ANULADA) return { ...base, estado: 'anulada', devido: 0 };
+    const liquidado = total - retido - creditado;
+    if (devido === 0 && liquidado > 0) return { ...base, estado: 'paga', devido: 0 };
+    if (liquidado === 0) return { ...base, estado: 'anulada', devido: 0 };
     const limite = fatura.dataVencimento || fatura.dataEmissao;
     const vencida = Boolean(limite) && hoje > limite;
-    if (recebido > 0) return { estado: vencida ? 'parcial-vencida' : 'parcial', devido, recebido, creditado, total };
-    return { estado: vencida ? 'vencida' : 'pendente', devido, recebido, creditado, total };
+    if (recebido > 0) return { ...base, estado: vencida ? 'parcial-vencida' : 'parcial' };
+    return { ...base, estado: vencida ? 'vencida' : 'pendente' };
   }
 
   /** Facturas emitidas com valor por receber (para o painel e listas). */
@@ -834,7 +927,10 @@ export class Repositorio {
   saldoFatura(faturaId) {
     const fatura = this.faturaPorId(faturaId);
     if (!fatura) return 0;
-    return Math.max(0, (fatura.totais?.total || 0) - this.totalCreditado(faturaId) - this.totalRecebido(faturaId));
+    return Math.max(0, (fatura.totais?.total || 0)
+      - this.totalRetido(faturaId)
+      - this.totalCreditado(faturaId)
+      - this.totalRecebido(faturaId));
   }
 
   /**
@@ -916,6 +1012,11 @@ export class Repositorio {
       documentoRelacionado: relacionado,
       motivo: normalizarTexto(entrada.motivo),
       referencia: normalizarTexto(entrada.referencia),
+      retencaoBp: tipo === 'factura'
+        ? Math.max(0, Math.round(Number(
+          entrada.retencaoBp ?? existente?.retencaoBp ?? this.dados.configuracao.faturacao.retencaoBp ?? 0,
+        ) || 0))
+        : 0,
       linhas: clonar(entrada.linhas || []).map((linha) => ({
         id: linha.id || novoId(),
         descricao: normalizarTexto(linha.descricao),
@@ -925,7 +1026,7 @@ export class Repositorio {
         taxaBp: Math.round(Number(linha.taxaBp) || 0),
       })),
       dataEmissao: entrada.dataEmissao || existente?.dataEmissao || hojeIso(),
-      dataVencimento: tipo === 'factura' ? entrada.dataVencimento || null : null,
+      dataVencimento: tipo === 'factura' || tipo === 'orcamento' ? entrada.dataVencimento || null : null,
       localPrestacao: normalizarTexto(entrada.localPrestacao) || this.dados.configuracao.faturacao.localPrestacao || '',
       formaPagamento: tipo === 'factura'
         ? normalizarTexto(entrada.formaPagamento) || this.dados.configuracao.faturacao.condicoesPagamento || ''
@@ -943,6 +1044,7 @@ export class Repositorio {
       regimeIva: this.empresa.regimeIva,
     };
     rascunho.totais = calcularTotais(rascunho.linhas);
+    rascunho.retencao = calcularRetencao(rascunho.totais.base, rascunho.retencaoBp);
 
     const rotulo = metaTipo(tipo).rotulo.toLowerCase();
     if (existente) {
@@ -1033,6 +1135,8 @@ export class Repositorio {
       },
     };
     documento.totais = calcularTotais(documento.linhas);
+    documento.retencaoBp = documento.tipo === 'factura' ? Math.max(0, Math.round(Number(documento.retencaoBp) || 0)) : 0;
+    documento.retencao = calcularRetencao(documento.totais.base, documento.retencaoBp);
 
     // Regras específicas das notas de crédito.
     if (documento.tipo === 'nota-credito') {

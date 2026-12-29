@@ -104,8 +104,13 @@ test('demonstração: carrega empresa, cadastros, documentos e nota de crédito'
   const verificacao = await repo.verificarIntegridade();
   assert.equal(verificacao.ok, true, JSON.stringify(verificacao.falhas));
   const resumo = resumoDoAno(documentos, Number(new Date().getFullYear()));
-  assert.equal(resumo.documentos, 6, '3 facturas + 1 nota de crédito + 2 recibos');
-  assert.equal(resumo.totais.facturas, 3);
+  assert.ok(documentos.some((d) => d.tipo === 'orcamento' && d.estado === 'emitida'),
+    'a demonstração inclui um orçamento emitido');
+  assert.ok(documentos.some((d) => d.tipo === 'factura' && d.retencao > 0),
+    'a demonstração inclui uma factura com retenção na fonte');
+  assert.equal(resumo.documentos, 7, '4 facturas + 1 nota de crédito + 2 recibos');
+  assert.equal(resumo.totais.facturas, 4);
+  // O orçamento emitido fica fora da contagem de facturação (7 e não 8).
   assert.equal(resumo.totais.notas, 1);
   assert.equal(resumo.totais.recibos, 2);
   assert.ok(resumo.totais.total > 0);

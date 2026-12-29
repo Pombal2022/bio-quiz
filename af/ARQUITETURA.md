@@ -31,9 +31,9 @@ ui/  ──►  pdf/fatura-pdf ──►  pdf/pdf (+ pdf/metrics)
 | Módulo | Responsabilidade |
 | --- | --- |
 | `core/money.js` | Leitura/escrita de valores no formato angolano, arredondamento inteiro. |
-| `core/taxes.js` | Cálculo por linha (quantidade × preço − desconto + imposto) e agregação por taxa. |
+| `core/taxes.js` | Cálculo por linha (quantidade × preço − desconto + imposto), agregação por taxa e retenção na fonte. |
 | `core/numbering.js` | Formato `PREFIXO/ANO/0001`, sequência por série/ano, auditoria de falhas. |
-| `core/relatorios.js` | Agregações puras: resumo mensal, IVA por taxa, clientes, anos disponíveis, linhas de CSV. |
+| `core/relatorios.js` | Agregações puras: resumo mensal, IVA por taxa, clientes, anos disponíveis, antiguidade de saldos, texto do lembrete de cobrança, linhas de CSV. |
 | `core/csv.js` | CSV para Excel em português (separador `;`, vírgula decimal, BOM, CRLF). |
 | `core/integrity.js` | JSON canónico, SHA-256 (Web Crypto), cadeia de documentos. |
 | `core/validation.js` | Regras de empresa, cliente, artigo e documento (erro vs aviso). |
@@ -57,20 +57,21 @@ Forma do documento:
 
 ```js
 {
-  esquema: 3,                     // 4 quando o formato mudar de novo
+  esquema: 4,                     // 5 quando o formato mudar de novo
   configuracao: {
     onboardingConcluido: bool,
     empresa: { nome, nif, endereco, municipio, provincia, telefone, email, website, actividade, regimeIva },
     faturacao: { seriePredefinidaId, taxas[], taxaPredefinidaBp, diasVencimento,
-                 condicoesPagamento, localPrestacao, observacoesPredefinidas },
-    series: [{ id, tipo: 'factura' | 'nota-credito' | 'recibo', codigo, rotulo, largura, ativa }],
+                 condicoesPagamento, localPrestacao, observacoesPredefinidas, retencaoBp },
+    series: [{ id, tipo: 'factura' | 'orcamento' | 'nota-credito' | 'recibo', codigo, rotulo, largura, ativa }],
     software: { nome, versao, modo, validacaoAgt },
     seguranca: { ultimaCopiaEm, ultimaVerificacaoEm }
   },
   clientes: [{ id, nome, nif, endereco, municipio, telefone, email, arquivado, criadoEm, actualizadoEm }],
   produtos: [{ id, descricao, referencia, unidade, precoUnitario, taxaBp, criadoEm, actualizadoEm, arquivado }],
   faturas: [{
-    id, tipo: 'factura' | 'nota-credito' | 'recibo', estado: 'rascunho' | 'emitida' | 'anulada',
+    id, tipo: 'factura' | 'orcamento' | 'nota-credito' | 'recibo',
+    estado: 'rascunho' | 'emitida' | 'anulada',
     serieId, serieCodigo, serieRotulo, numero, ano, sequencia,
     clienteId, cliente: {…snapshot…}, emitente: {…snapshot…},
     linhas: [{ id, descricao, quantidade, precoUnitario, descontoBp, taxaBp }],
@@ -81,6 +82,8 @@ Forma do documento:
     documentoRelacionadoId, documentoRelacionado: { id, tipo, numero, dataEmissao, total },
     motivo,               // só notas de crédito
     referencia,           // só recibos (transferência, cheque, …)
+    retencaoBp, retencao, // só facturas (base × taxa; inteiro em cêntimos)
+    conversao: { facturaId, em } | undefined,  // só orçamentos convertidos
     criadaEm, actualizadaEm, emitidaEm,
     hash, hashVersao, hashAnterior, cancelamento: { motivo, data, registadoPor } | null
   }],
@@ -98,11 +101,16 @@ Decisões relevantes:
 - **Eliminação**: rascunhos podem ser apagados; emitidos nunca. Clientes com
   facturas passam a `arquivado` em vez de desaparecerem.
 - **Contadores por série** (não globais) e reinício em cada ano económico.
-- **Duas famílias de documentos** na mesma tabela `faturas` (`tipo`): a factura
-  e a nota de crédito que a corrige. Partilham numeração, hash e ciclo de vida
-  (rascunho → emitida → anulada), mas cada uma com a sua série.
-- **Saldo da factura** = `total − notas de crédito emitidas`. É calculado, não
-  guardado, para não haver dois valores que possam divergir.
+- **Quatro tipos de documento** na mesma tabela `faturas` (`tipo`): factura,
+  orçamento, nota de crédito e recibo. Partilham numeração, hash, PDF e ciclo
+  de vida (rascunho → emitida → anulada), mas cada um com a sua série.
+- **Orçamentos** não são facturação: ficam fora dos totais, dos anos e da
+  antiguidade de saldos; ao converter em factura, é criado um rascunho novo
+  (o orçamento guarda apenas `conversao`, que não entra no hash).
+- **Saldo da factura** = `total − retenção na fonte − notas de crédito −
+  recibos`. É calculado, não guardado, para não haver dois valores que possam
+  divergir. A retenção fica guardada no documento porque é acordada na emissão
+  e não pode ser recalculada sem conhecer a taxa aplicada.
 - **Anulação com créditos ou pagamentos**: uma factura com notas de crédito ou
   recibos emitidos não pode ser anulada antes deles; evita documentos sem
   origem válida e totais incoerentes.
@@ -127,7 +135,8 @@ usa `auditarSequencia` para listar números em falta e duplicados.
 (identificação, datas, partes, linhas, totais, `hashAnterior`). O estado de
 anulação fica de fora, para que anular não invalide o documento original.
 
-O conjunto de campos é versionado (`HASH_VERSAO`, actualmente 2) e a versão
+O conjunto de campos é versionado (`HASH_VERSAO`, actualmente 3: acrescentou a
+retenção na fonte aos campos da v2) e a versão
 usada fica gravada em cada documento (`hashVersao`). A v1 não cobria o código
 da série; a v2 cobre ainda, nas notas de crédito, o número e a data da factura
 corrigida e o motivo. Documentos antigos sem `hashVersao` continuam a ser
@@ -189,10 +198,12 @@ glifos vêm de `pdf/metrics.js`, gerado a partir dos AFM oficiais por
 | `tests/nucleo.test.js` | Dinheiro, impostos, numeração, hash, validação, datas. |
 | `tests/repositorio.test.js` | Emissão, sequência e ano, anulação, integridade, backups, auditoria, estatísticas. |
 | `tests/recibo.test.js` | Liquidação total e parcial, limites, vencimento, anulação, contas correntes, hash e CSV. |
-| `tests/relatorios.test.js` | Resumo mensal com sinais, IVA por taxa, CSV e dados de demonstração/reinício. |
+| `tests/relatorios.test.js` | Resumo mensal com sinais, IVA por taxa, CSV, antiguidade de saldos, lembrete de cobrança e dados de demonstração/reinício. |
+| `tests/orcamento.test.js` | Orçamentos: série própria, validade, conversão única em factura, retenção na fonte e saldos. |
 | `tests/nota-credito.test.js` | Numeração própria, ligação à factura, saldo, limites, anulação, hash, estatísticas líquidas, CSV. |
 | `tests/pdf.test.js` | Estrutura PDF (xref/objectos), acentos, conteúdo da factura, nota de crédito, multi-página, fluxo completo. |
 | `tests/interface.test.js` | Percurso completo no DOM com jsdom: onboarding → cliente → artigo → factura → nota de crédito → CSV → PDF → anulação → auditoria → backup. |
+| `tests/orcamento-interface.test.js` | No DOM: orçamento → conversão em rascunho → factura com retenção → lembrete de cobrança → antiguidade de saldos. |
 
 ## 10. Evolução prevista
 

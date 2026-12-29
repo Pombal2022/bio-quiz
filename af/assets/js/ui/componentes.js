@@ -3,9 +3,15 @@ import { esc, icone } from './dom.js';
 import { formatarData, formatarDataHora } from '../core/format.js';
 import { ESTADO } from '../data/repositorio.js';
 
+const ROTULOS_TIPO = {
+  'nota-credito': 'Nota de crédito',
+  recibo: 'Recibo',
+  orcamento: 'Orçamento',
+};
+
 export function seloTipo(tipo) {
-  if (tipo === 'nota-credito') return '<span class="selo selo--tipo">Nota de crédito</span>';
-  return '';
+  const rotulo = ROTULOS_TIPO[tipo];
+  return rotulo ? `<span class="selo selo--tipo">${rotulo}</span>` : '';
 }
 
 export function seloEstado(estado) {

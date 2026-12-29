@@ -10,7 +10,8 @@ import {
   notificar,
 } from '../dom.js';
 import { cabecalhoVista, cartao, migalhas } from '../componentes.js';
-import { calcularLinha, calcularTotais } from '../../core/taxes.js';
+import { calcularLinha, calcularRetencao, calcularTotais } from '../../core/taxes.js';
+import { RETENCOES_FONTE, metaTipo } from '../../core/validation.js';
 import {
   formatarKz,
   formatarNumero,
@@ -33,10 +34,14 @@ function campoLinha(rotulo, chave, valor, extra = '') {
   `;
 }
 
-export function vistaEditor(ctx, { id = null } = {}) {
+export function vistaEditor(ctx, { id = null, tipo = 'factura' } = {}) {
   const { repo } = ctx;
   const config = repo.configuracao;
   const existente = id ? repo.faturaPorId(id) : null;
+  const tipoDocumento = existente ? existente.tipo : tipo;
+  const meta = metaTipo(tipoDocumento);
+  const ehOrcamento = tipoDocumento === 'orcamento';
+  const listaVoltar = ehOrcamento ? '#/orcamentos' : '#/facturas';
   if (id && (!existente || existente.estado !== 'rascunho')) {
     return criar(`<div>${cabecalhoVista({ titulo: 'Documento não editável', descricao: 'Só rascunhos podem ser editados. Documentos emitidos anulam-se com registo.' })}<a class="botao botao--secundario" href="#/facturas">Voltar às facturas</a></div>`);
   }
@@ -45,12 +50,14 @@ export function vistaEditor(ctx, { id = null } = {}) {
   const modelo = existente
     ? JSON.parse(JSON.stringify(existente))
     : {
-        serieId: repo.serieParaTipo(config.faturacao.seriePredefinidaId, 'factura').id,
+        tipo: tipoDocumento,
+        serieId: repo.serieParaTipo(config.faturacao.seriePredefinidaId, tipoDocumento).id,
         clienteId: null,
         cliente: { nome: '', nif: '' },
         linhas: [],
         dataEmissao: hoje,
         dataVencimento: adicionarDias(hoje, config.faturacao.diasVencimento || 0),
+        retencaoBp: tipoDocumento === 'factura' ? config.faturacao.retencaoBp || 0 : 0,
         localPrestacao: config.faturacao.localPrestacao || '',
         formaPagamento: config.faturacao.condicoesPagamento || '',
         observacoes: config.faturacao.observacoesPredefinidas || '',
@@ -78,13 +85,13 @@ export function vistaEditor(ctx, { id = null } = {}) {
 
   const raiz = criar(`
     <div>
-      ${migalhas([{ rotulo: 'Facturas', href: '#/facturas' }, { rotulo: existente ? 'Editar rascunho' : 'Nova factura' }])}
+      ${migalhas([{ rotulo: ehOrcamento ? 'Orçamentos' : 'Facturas', href: listaVoltar }, { rotulo: existente ? 'Editar rascunho' : `Novo ${meta.rotulo.toLowerCase()}` }])}
       ${cabecalhoVista({
-        titulo: existente ? 'Editar rascunho' : 'Nova factura',
+        titulo: existente ? 'Editar rascunho' : (ehOrcamento ? 'Novo orçamento' : 'Nova factura'),
         descricao: existente
           ? `Rascunho sem número atribuído. Quando emitir, recebe o próximo número da série ${esc(existente.serieCodigo)}.`
           : `Ao emitir, o documento recebe o número <strong class="mono">${esc(previsao.numero)}</strong>. Enquanto for rascunho não consome numeração.`,
-        acoes: `<a class="botao botao--secundario" href="#/facturas">${icone('voltar')} Cancelar</a>`,
+        acoes: `<a class="botao botao--secundario" href="${listaVoltar}">${icone('voltar')} Cancelar</a>`,
       })}
 
       <div class="editor-grelha">
@@ -114,9 +121,19 @@ export function vistaEditor(ctx, { id = null } = {}) {
                   <input class="entrada" id="dataEmissao" type="date" data-campo="dataEmissao" value="${esc(modelo.dataEmissao)}" />
                 </div>
                 <div class="campo">
-                  <label class="campo__rotulo" for="dataVencimento">Vencimento</label>
+                  <label class="campo__rotulo" for="dataVencimento">${ehOrcamento ? 'Válido até' : 'Vencimento'}</label>
                   <input class="entrada" id="dataVencimento" type="date" data-campo="dataVencimento" value="${esc(modelo.dataVencimento || '')}" />
                 </div>
+                ${tipoDocumento === 'factura' ? `
+                  <div class="campo">
+                    <label class="campo__rotulo" for="retencaoBp">Retenção na fonte</label>
+                    <select class="seleccao" id="retencaoBp" data-campo="retencaoBp">
+                      ${RETENCOES_FONTE.map((opcao) => `
+                        <option value="${opcao.taxaBp}" ${Number(opcao.taxaBp) === Number(modelo.retencaoBp || 0) ? 'selected' : ''}>${esc(opcao.rotulo)}</option>
+                      `).join('')}
+                    </select>
+                    <span class="campo__ajuda">O cliente retém este valor ao pagar. Confirme a taxa aplicável ao seu serviço.</span>
+                  </div>` : ''}
                 <div class="campo">
                   <label class="campo__rotulo" for="localPrestacao">Local de prestação</label>
                   <input class="entrada" id="localPrestacao" data-campo="localPrestacao" value="${esc(modelo.localPrestacao)}" placeholder="Cidade — província" />
@@ -137,7 +154,7 @@ export function vistaEditor(ctx, { id = null } = {}) {
           })}
 
           ${cartao({
-            titulo: 'Linhas da factura',
+            titulo: `Linhas do ${meta.rotulo.toLowerCase()}`,
             descricao: 'Descrição, quantidade, preço unitário, desconto e taxa de IVA por linha.',
             accoes: `<button class="botao botao--secundario botao--pequeno" data-acao="adicionar-linha">${icone('adicionar')} Linha</button>`,
             corpo: `
@@ -155,7 +172,7 @@ export function vistaEditor(ctx, { id = null } = {}) {
             corpo: `<div class="resumo-totais" data-resumo></div>`,
             rodape: `
               <button class="botao botao--secundario botao--bloco" data-acao="guardar">${icone('guardar')} Guardar rascunho</button>
-              <button class="botao botao--bloco" data-acao="emitir">${icone('verificado')} ${existente ? 'Emitir factura' : 'Emitir factura'}</button>
+              <button class="botao botao--bloco" data-acao="emitir">${icone('verificado')} Emitir ${meta.rotulo.toLowerCase()}</button>
             `,
           })}
           ${cartao({
@@ -231,8 +248,14 @@ export function vistaEditor(ctx, { id = null } = {}) {
     atualizarResumo();
   }
 
+  raiz.querySelector('[data-campo="retencaoBp"]')?.addEventListener('change', (evento) => {
+    modelo.retencaoBp = Number(evento.target.value) || 0;
+    atualizarResumo();
+  });
+
   function atualizarResumo() {
     const totais = calcularTotais(modelo.linhas);
+    const retencao = calcularRetencao(totais.base, modelo.retencaoBp || 0);
     const zona = raiz.querySelector('[data-resumo]');
     if (!zona) return;
     zona.innerHTML = `
@@ -245,6 +268,11 @@ export function vistaEditor(ctx, { id = null } = {}) {
         </div>
       `).join('')}
       <div class="resumo-totais__linha resumo-totais__linha--total"><span>Total</span><span>${formatarKz(totais.total)}</span></div>
+      ${retencao ? `
+        <div class="resumo-totais__linha"><span>Retenção na fonte</span><span>- ${formatarKz(retencao)}</span></div>
+        <div class="resumo-totais__linha resumo-totais__linha--total" style="border-top:1px dashed var(--linha)">
+          <span>A receber do cliente</span><span>${formatarKz(totais.total - retencao)}</span>
+        </div>` : ''}
       <p class="pequeno muted" style="margin:0">${modelo.linhas.length} linha(s) · ${esc(repo.empresa.regimeIva === 'geral' ? 'IVA liquidado ao cliente' : 'Sem liquidação de IVA na factura')}</p>
     `;
   }
@@ -309,6 +337,8 @@ export function vistaEditor(ctx, { id = null } = {}) {
     modelo.localPrestacao = raiz.querySelector('[data-campo="localPrestacao"]').value.trim();
     modelo.formaPagamento = raiz.querySelector('[data-campo="formaPagamento"]').value.trim();
     modelo.observacoes = raiz.querySelector('[data-campo="observacoes"]').value.trim();
+    const retencao = raiz.querySelector('[data-campo="retencaoBp"]');
+    if (retencao) modelo.retencaoBp = Number(retencao.value) || 0;
   }
 
   raiz.querySelector('[data-campo="clienteNome"]').addEventListener('change', (evento) => {
@@ -381,9 +411,9 @@ export function vistaEditor(ctx, { id = null } = {}) {
     sincronizarCabecalho();
     const previsaoAtual = repo.preverNumero(modelo.serieId, modelo.dataEmissao);
     const confirmado = await confirmarAcao({
-      titulo: 'Emitir factura?',
+      titulo: `Emitir ${meta.rotulo.toLowerCase()}?`,
       mensagem: `O documento recebe o número ${previsaoAtual.numero} e passa a ser definitivo. Depois de emitido só pode ser anulado, com motivo registado.`,
-      textoConfirmar: 'Emitir factura',
+      textoConfirmar: `Emitir ${meta.rotulo.toLowerCase()}`,
       perigo: false,
     });
     if (!confirmado) return;
@@ -401,7 +431,7 @@ export function vistaEditor(ctx, { id = null } = {}) {
       });
       return;
     }
-    notificar(`Factura ${resultado.fatura.numero} emitida.`, 'sucesso');
+    notificar(`${meta.rotulo} ${resultado.fatura.numero} ${ehOrcamento ? 'emitido' : 'emitida'}.`, 'sucesso');
     ctx.ir(`#/facturas/${resultado.fatura.id}`);
   });
 

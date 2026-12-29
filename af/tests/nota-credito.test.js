@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 
 import { Repositorio, ESTADO } from '../assets/js/data/repositorio.js';
 import { criarPersistenciaMemoria } from '../assets/js/data/persistencia.js';
+import { HASH_VERSAO } from '../assets/js/core/integrity.js';
 import { csvDeDocumentos } from '../assets/js/core/csv.js';
 
 const EMPRESA = {
@@ -84,7 +85,7 @@ test('nota de crédito: numeração própria e ligação à factura corrigida', 
   // Contadores independentes por série.
   assert.equal(repo.dados.contadores['serie-ft'].ultimaSequencia, 1);
   assert.equal(repo.dados.contadores['serie-nc'].ultimaSequencia, 1);
-  assert.equal(nota.fatura.hashVersao, 2);
+  assert.equal(nota.fatura.hashVersao, HASH_VERSAO);
 });
 
 test('nota de crédito: não pode exceder o saldo da factura', async () => {

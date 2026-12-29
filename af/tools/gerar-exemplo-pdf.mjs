@@ -13,7 +13,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { gerarPdfFatura } from '../assets/js/pdf/fatura-pdf.js';
-import { calcularTotais } from '../assets/js/core/taxes.js';
+import { calcularRetencao, calcularTotais } from '../assets/js/core/taxes.js';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -45,6 +45,8 @@ const documento = {
   observacoes: 'Dados fictícios para revisão de layout. Pagamento até à data de vencimento.',
   linhas,
   totais: calcularTotais(linhas),
+  retencaoBp: 650,
+  retencao: calcularRetencao(calcularTotais(linhas).base, 650),
   moeda: 'AOA',
   hash: 'exemplo-sem-valor-fiscal'.repeat(3).slice(0, 64),
   hashAnterior: null,
@@ -62,7 +64,7 @@ const empresa = {
   regimeIva: 'geral',
 };
 
-const software = { nome: 'A&F', versao: '1.1.0' };
+const software = { nome: 'A&F', versao: '1.2.0' };
 const bytes = gerarPdfFatura({ documento, empresa, software });
 mkdirSync(join(raiz, 'docs'), { recursive: true });
 const destino = join(raiz, 'docs', 'exemplo-factura.pdf');
@@ -120,3 +122,31 @@ const bytesRecibo = gerarPdfFatura({ documento: recibo, empresa, software });
 const destinoRecibo = join(raiz, 'docs', 'exemplo-recibo.pdf');
 writeFileSync(destinoRecibo, bytesRecibo);
 console.log(`escrito ${destinoRecibo} (${bytesRecibo.length} bytes)`);
+
+// Orçamento de exemplo: proposta que ainda não é factura.
+const linhasOrcamento = [
+  { descricao: 'Aluguer de equipamento industrial — grua 25 t (por mês)', quantidade: 2000, precoUnitario: 900000, descontoBp: 0, taxaBp: 500 },
+  { descricao: 'Transporte e montagem no local', quantidade: 1000, precoUnitario: 350000, descontoBp: 0, taxaBp: 1400 },
+  { descricao: 'Formação da equipa do cliente (2 sessões)', quantidade: 2000, precoUnitario: 120000, descontoBp: 500, taxaBp: 1400 },
+];
+const orcamento = {
+  ...documento,
+  id: 'exemplo-or',
+  tipo: 'orcamento',
+  numero: 'OR/2026/0001',
+  serieCodigo: 'OR',
+  sequencia: 1,
+  dataEmissao: '2026-03-20',
+  dataVencimento: '2026-04-19',
+  linhas: linhasOrcamento,
+  totais: calcularTotais(linhasOrcamento),
+  retencaoBp: 0,
+  retencao: 0,
+  formaPagamento: 'Transferência bancária',
+  observacoes: 'Proposta válida até 19/04/2026. Prazo de montagem: 5 dias úteis após adjudicação.',
+  hash: 'exemplo-orcamento-sem-valor-fiscal'.padEnd(64, '0'),
+};
+const bytesOrcamento = gerarPdfFatura({ documento: orcamento, empresa, software });
+const destinoOrcamento = join(raiz, 'docs', 'exemplo-orcamento.pdf');
+writeFileSync(destinoOrcamento, bytesOrcamento);
+console.log(`escrito ${destinoOrcamento} (${bytesOrcamento.length} bytes)`);

@@ -6,6 +6,7 @@ export function vistaMais(ctx) {
   const { repo } = ctx;
   const empresa = repo.empresa;
   const ligacoes = [
+    { href: '#/orcamentos', icone: 'factura', titulo: 'Orçamentos', texto: 'Propostas de preço para o cliente aprovar antes de facturar.' },
     { href: '#/definicoes', icone: 'definicoes', titulo: 'Definições', texto: 'Empresa, séries, cópias de segurança.' },
     { href: '#/relatorios', icone: 'relatorio', titulo: 'Relatórios', texto: 'Mapa mensal de facturação e IVA, exportável para Excel.' },
     { href: '#/auditoria', icone: 'auditoria', titulo: 'Auditoria e integridade', texto: 'Sequências, registos e verificação dos documentos.' },

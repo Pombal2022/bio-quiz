@@ -59,6 +59,7 @@ const TIPOS = {
   factura: 'Factura',
   'nota-credito': 'Nota de crédito',
   recibo: 'Recibo',
+  orcamento: 'Orçamento',
 };
 
 /** Converte documentos do repositório em linhas CSV. */

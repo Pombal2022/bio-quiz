@@ -98,6 +98,8 @@ Fontes públicas consultadas (para revisão):
 | Imutabilidade após emissão | Sim: emitidos não são editáveis nem apagáveis; só anulados com motivo | Não — sem garantia legal/certificada |
 | Correcção por nota de crédito | Sim: `tipo: 'nota-credito'`, série própria, documento relacionado, motivo, limite ao saldo da factura | Não — o valor probatório depende da validação do software |
 | Recibo de pagamento | Sim: `tipo: 'recibo'`, série própria, ligado à factura, com forma de pagamento e referência | Não — é um comprovativo interno, não validado pela AGT |
+| Orçamento (proposta) | Sim: `tipo: 'orcamento'`, série própria (`OR`), validade e PDF com aviso de que não é factura | Não aplicável — um orçamento não é documento fiscal; o aviso evita que seja confundido com factura |
+| Retenção na fonte | Sim: taxa por factura (0/6,5/10/15 %), valor impresso no PDF e líquido a receber nos saldos | Não — a aplicação **não** apura nem entrega o imposto retido; só o reflecte no documento e no saldo. Confirme taxas e obrigações declarativas com o contabilista |
 | Rasto de auditoria | Sim: registo local de operações | Não |
 | Impressão digital por documento | Sim: SHA-256 encadeado (`core/integrity.js`) | **Não** — não é o código/hash definido pela AGT |
 | Menções da factura (emitente, adquirente, NIF, série, datas, descrição, quantidades, preços, descontos, base, taxa, imposto, total, local de prestação) | Sim, no PDF | Parcialmente — falta a identificação do software validado |
@@ -107,6 +109,12 @@ Fontes públicas consultadas (para revisão):
 | SAF-T (AO) | Não | Brecha assumida |
 | Bloqueio após 60 dias sem comunicação | Não aplicável (não há comunicação) | Brecha assumida |
 | Arquivo pelos prazos legais | Só local, com cópia manual | Insuficiente para uso fiscal |
+
+Nota sobre retenção na fonte: o A&F regista a retenção que o **cliente** desconta
+ao pagar (típico em contratos de serviços). Não calcula o imposto a entregar ao
+Estado, não gera guias nem declarações, e as taxas propostas são apenas valores
+de partida — a taxa aplicável depende do tipo de rendimento e do regime do
+adquirente.
 
 ## 5. Proibições internas do projecto
 
@@ -156,3 +164,4 @@ uma ferramenta de preparação.
 | Data | Alteração |
 | --- | --- |
 | 2026-12-29 | Versão inicial do documento: enquadramento, matriz de requisitos, proibições, caminho de validação. |
+| 2026-12-29 | v1.2: orçamentos (documento não fiscal) e retenção na fonte acrescentados à matriz, com os limites declarados. |

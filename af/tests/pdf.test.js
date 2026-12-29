@@ -169,7 +169,7 @@ test('pdf: recibo identifica a factura liquidada e a forma de pagamento', () => 
     referencia: 'TRF-2026-0451',
     documentoRelacionado: { id: 'doc-1', numero: 'FT/2026/0001', dataEmissao: '2026-03-05', total: 1 },
   });
-  const texto = textoDoPdf(gerarPdfFatura({ documento: recibo, empresa: EMPRESA, software: { nome: 'A&F', versao: '1.1.0' } }));
+  const texto = textoDoPdf(gerarPdfFatura({ documento: recibo, empresa: EMPRESA, software: { nome: 'A&F', versao: '1.2.0' } }));
 
   assert.match(texto, /RECIBO/);
   assert.match(texto, /TOTAL RECEBIDO/);
@@ -222,4 +222,45 @@ test('pdf: documento gerado pelo repositório (fluxo completo)', async () => {
   assert.ok(conteudo.includes('FT/2026/0001'));
   assert.ok(conteudo.includes(emitida.fatura.hash.slice(0, 20)));
   assert.equal(nomeFicheiroPdf(emitida.fatura), 'FT-2026-0001-Cliente-Final-Lda.pdf');
+});
+
+test('pdf: orçamento tem título próprio, validade e não é factura', () => {
+  const orcamento = documentoExemplo({
+    tipo: 'orcamento',
+    numero: 'OR/2026/0001',
+    serieCodigo: 'OR',
+    estado: 'emitida',
+    dataVencimento: '2026-04-30',
+    retencao: 0,
+    retencaoBp: 0,
+  });
+  const texto = textoDoPdf(gerarPdfFatura({ documento: orcamento, empresa: EMPRESA, software: { nome: 'A&F', versao: '1.2.0' } }));
+
+  assert.match(texto, /ORÇAMENTO/);
+  assert.match(texto, /TOTAL DO ORÇAMENTO/);
+  assert.match(texto, /Validade/);
+  assert.match(texto, /OR\/2026\/0001/);
+  // Um orçamento nunca se apresenta como factura.
+  assert.ok(!/TOTAL A PAGAR/.test(texto));
+  assert.ok(!/FACTURADO A/.test(texto));
+  assert.match(texto, /DOCUMENTO DE PREPARAÇÃO|não validado|prepara/i);
+});
+
+test('pdf: factura com retenção na fonte mostra o valor a receber', () => {
+  const linhas = [
+    { descricao: 'Consultoria mensal', quantidade: 1000, precoUnitario: 1000000, descontoBp: 0, taxaBp: 1400 },
+  ];
+  const totais = calcularTotais(linhas);
+  const factura = documentoExemplo({
+    linhas,
+    totais,
+    retencaoBp: 650,
+    retencao: 65000,
+  });
+  const texto = textoDoPdf(gerarPdfFatura({ documento: factura, empresa: EMPRESA, software: { nome: 'A&F', versao: '1.2.0' } }));
+
+  assert.match(texto, /Retenção na fonte \(6,5%\)/);
+  assert.match(texto, /650,00/);
+  assert.match(texto, /Valor a receber/);
+  assert.match(texto, /Valor a receber \(total menos retenção\) Kz 10\.750,00/);
 });

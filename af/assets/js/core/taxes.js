@@ -60,6 +60,21 @@ export function calcularTotais(linhas = []) {
   };
 }
 
+/**
+ * Retenção na fonte: valor retido ao fornecedor pelo cliente.
+ * `retencaoBp` em pontos base (6,5% = 650).
+ */
+export function calcularRetencao(base, retencaoBp = 0) {
+  const pontos = Math.max(0, Math.round(Number(retencaoBp) || 0));
+  return Math.round((Math.max(0, Math.round(Number(base) || 0)) * pontos) / 10000);
+}
+
+/** Valor que o cliente paga depois de descontar a retenção. */
+export function valorDepoisDeRetencao(total, base, retencaoBp = 0) {
+  const retencao = calcularRetencao(base, retencaoBp);
+  return { retencao, valor: Math.max(0, Math.round(Number(total) || 0) - retencao) };
+}
+
 /** Texto do motivo de não liquidação, conforme o regime de IVA da empresa. */
 export function motivoIsencaoPorRegime(regimeIva) {
   switch (regimeIva) {
