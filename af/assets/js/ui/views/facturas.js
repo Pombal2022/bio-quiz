@@ -33,8 +33,7 @@ export function vistaFacturas(ctx) {
     const termo = normalizarPesquisa(estado.pesquisa);
     return repo.faturas.filter((fatura) => {
       if (estado.filtro !== 'todas' && fatura.estado !== estado.filtro) return false;
-      if (estado.tipo === 'factura' && fatura.tipo === 'nota-credito') return false;
-      if (estado.tipo === 'nota-credito' && fatura.tipo !== 'nota-credito') return false;
+      if (estado.tipo !== 'todos' && fatura.tipo !== estado.tipo) return false;
       if (!termo) return true;
       const alvo = normalizarPesquisa(`${fatura.numero || 'rascunho'} ${fatura.cliente?.nome || ''} ${fatura.cliente?.nif || ''}`);
       return alvo.includes(termo);
@@ -67,10 +66,15 @@ export function vistaFacturas(ctx) {
               <option value="todos" ${estado.tipo === 'todos' ? 'selected' : ''}>Todos os documentos</option>
               <option value="factura" ${estado.tipo === 'factura' ? 'selected' : ''}>Só facturas</option>
               <option value="nota-credito" ${estado.tipo === 'nota-credito' ? 'selected' : ''}>Só notas de crédito</option>
+              <option value="recibo" ${estado.tipo === 'recibo' ? 'selected' : ''}>Só recibos</option>
             </select>
           </div>
           ${lista.length
-            ? `<div class="lista">${lista.map((fatura) => linhaFactura(fatura, formatarKz(fatura.totais?.total || 0))).join('')}</div>`
+            ? `<div class="lista">${lista.map((fatura) => linhaFactura(
+              fatura,
+              formatarKz(fatura.totais?.total || 0),
+              fatura.tipo === 'factura' ? repo.estadoPagamento(fatura) : null,
+            )).join('')}</div>`
             : vazio({
                 iconeNome: 'factura',
                 titulo: repo.faturas.length ? 'Nada encontrado com estes filtros' : 'Ainda não há facturas',

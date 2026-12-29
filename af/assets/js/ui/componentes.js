@@ -63,7 +63,21 @@ export function kpi({ rotulo, valor, nota = '', destaque = false }) {
 }
 
 /** Linha de uma lista de facturas. */
-export function linhaFactura(fatura, valorFormatado) {
+const SELOS_PAGAMENTO = {
+  paga: { rotulo: 'Paga', classe: 'selo--paga' },
+  parcial: { rotulo: 'Parcial', classe: 'selo--parcial' },
+  'parcial-vencida': { rotulo: 'Parcial vencida', classe: 'selo--vencida' },
+  pendente: { rotulo: 'Pendente', classe: 'selo--pendente' },
+  vencida: { rotulo: 'Vencida', classe: 'selo--vencida' },
+};
+
+export function seloPagamento(estado) {
+  const selo = SELOS_PAGAMENTO[estado];
+  if (!selo) return '';
+  return `<span class="selo ${selo.classe}">${selo.rotulo}</span>`;
+}
+
+export function linhaFactura(fatura, valorFormatado, pagamento = null) {
   const cancelada = fatura.estado === ESTADO.ANULADA;
   return `
     <a class="linha-lista" href="#/facturas/${esc(fatura.id)}">
@@ -72,6 +86,7 @@ export function linhaFactura(fatura, valorFormatado) {
           <span>${esc(fatura.numero || 'Rascunho')}</span>
           ${seloEstado(fatura.estado)}
           ${seloTipo(fatura.tipo)}
+          ${pagamento && fatura.estado === ESTADO.EMITIDA ? seloPagamento(pagamento.estado) : ''}
         </div>
         <div class="linha-lista__meta">
           <span>${esc(fatura.cliente?.nome || 'Sem cliente')}</span>

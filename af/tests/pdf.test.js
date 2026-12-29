@@ -154,6 +154,33 @@ test('pdf: nota de crédito identifica a factura corrigida e o motivo', () => {
   assert.ok(!/TOTAL A PAGAR/.test(texto));
 });
 
+test('pdf: recibo identifica a factura liquidada e a forma de pagamento', () => {
+  const linhas = [
+    { descricao: 'Recebimento da factura FT/2026/0001 (2026-03-05)', quantidade: 1000, precoUnitario: 14250000, descontoBp: 0, taxaBp: 0 },
+  ];
+  const recibo = documentoExemplo({
+    tipo: 'recibo',
+    numero: 'RC/2026/0001',
+    serieCodigo: 'RC',
+    dataVencimento: null,
+    linhas,
+    totais: calcularTotais(linhas),
+    formaPagamento: 'Transferência bancária',
+    referencia: 'TRF-2026-0451',
+    documentoRelacionado: { id: 'doc-1', numero: 'FT/2026/0001', dataEmissao: '2026-03-05', total: 1 },
+  });
+  const texto = textoDoPdf(gerarPdfFatura({ documento: recibo, empresa: EMPRESA, software: { nome: 'A&F', versao: '1.1.0' } }));
+
+  assert.match(texto, /RECIBO/);
+  assert.match(texto, /TOTAL RECEBIDO/);
+  assert.match(texto, /COMPROVATIVO DE PAGAMENTO/);
+  assert.match(texto, /Recebido contra a factura FT\/2026\/0001/);
+  assert.match(texto, /TRF-2026-0451/);
+  assert.match(texto, /RECEBIDO DE/);
+  assert.match(texto, /Factura liquidada/);
+  assert.ok(!/TOTAL A PAGAR/.test(texto));
+});
+
 test('pdf: documento longo gera várias páginas com rodapé', () => {
   const linhas = Array.from({ length: 40 }, (_, indice) => ({
     descricao: `Linha de serviço número ${indice + 1} com uma descrição suficientemente longa para ocupar duas linhas no documento`,

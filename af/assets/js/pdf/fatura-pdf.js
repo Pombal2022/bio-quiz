@@ -28,6 +28,8 @@ const COR = {
   avisoTexto: '#7A4E00',
   perigo: '#B3261E',
   perigoFundo: '#FDECEA',
+  verde: '#0E5C4A',
+  verdeFundo: '#EEF7F3',
 };
 
 const COLUNAS = [
@@ -168,7 +170,8 @@ function desenharPartes(pdf, documento, inicioY) {
 
   // Bloco cliente
   const notaCredito = documento.tipo === 'nota-credito';
-  rotulo(pdf, notaCredito ? 'Cliente (a creditar)' : 'Facturado a', MARGEM, inicioY);
+  const recibo = documento.tipo === 'recibo';
+  rotulo(pdf, notaCredito ? 'Cliente (a creditar)' : recibo ? 'Recebido de' : 'Facturado a', MARGEM, inicioY);
   let y = pdf.texto(cliente.nome || '—', MARGEM, inicioY + 12, {
     tamanho: 10.5,
     fonte: 'bold',
@@ -191,14 +194,27 @@ function desenharPartes(pdf, documento, inicioY) {
   }
 
   // Caixa de detalhes (altura calculada, porque os valores podem ocupar várias linhas)
-  const detalhes = [
-    notaCredito
-      ? ['Factura corrigida', documento.documentoRelacionado?.numero || '—']
-      : ['Forma de pagamento', documento.formaPagamento || 'A combinar'],
-    ['Local de prestação', documento.localPrestacao || '—'],
-    ['Série / exercício', `${documento.serieCodigo || '—'} · ${documento.ano || '—'}`],
-    ['Estado', documento.estado === 'anulada' ? 'ANULADA' : 'EMITIDA'],
-  ];
+  const detalhes = notaCredito
+    ? [
+      ['Factura corrigida', documento.documentoRelacionado?.numero || '—'],
+      ['Local de prestação', documento.localPrestacao || '—'],
+      ['Série / exercício', `${documento.serieCodigo || '—'} · ${documento.ano || '—'}`],
+      ['Estado', documento.estado === 'anulada' ? 'ANULADA' : 'EMITIDA'],
+    ]
+    : recibo
+      ? [
+        ['Factura liquidada', documento.documentoRelacionado?.numero || '—'],
+        ['Forma de pagamento', documento.formaPagamento || '—'],
+        ['Referência', documento.referencia || '—'],
+        ['Série / exercício', `${documento.serieCodigo || '—'} · ${documento.ano || '—'}`],
+        ['Estado', documento.estado === 'anulada' ? 'ANULADA' : 'EMITIDA'],
+      ]
+      : [
+        ['Forma de pagamento', documento.formaPagamento || 'A combinar'],
+        ['Local de prestação', documento.localPrestacao || '—'],
+        ['Série / exercício', `${documento.serieCodigo || '—'} · ${documento.ano || '—'}`],
+        ['Estado', documento.estado === 'anulada' ? 'ANULADA' : 'EMITIDA'],
+      ];
   const larguraRotulo = 74;
   const larguraValor = caixaLargura - 20 - larguraRotulo;
   const blocos = detalhes.map(([chave, valor]) => {
@@ -230,26 +246,41 @@ function desenharPartes(pdf, documento, inicioY) {
 }
 
 function desenharReferencia(pdf, documento, inicioY) {
-  if (documento.tipo !== 'nota-credito') return inicioY;
+  const notaCredito = documento.tipo === 'nota-credito';
+  const recibo = documento.tipo === 'recibo';
+  if (!notaCredito && !recibo) return inicioY;
+
   const relacionado = documento.documentoRelacionado || {};
-  const referencia = relacionado.numero
-    ? `Corrige a factura ${relacionado.numero} de ${formatarData(relacionado.dataEmissao)}`
-    : 'Nota de crédito sem factura associada';
-  const motivo = `Motivo: ${documento.motivo || '—'}`;
-  const linhas = quebrarTexto(`${referencia}. ${motivo}`, CONTEUDO - 24, 8.2, 'bold');
+  const dataOrigem = formatarData(relacionado.dataEmissao);
+  let referencia;
+  if (notaCredito) {
+    referencia = relacionado.numero
+      ? `Corrige a factura ${relacionado.numero} de ${dataOrigem}`
+      : 'Nota de crédito sem factura associada';
+  } else {
+    referencia = relacionado.numero
+      ? `Recebido contra a factura ${relacionado.numero} de ${dataOrigem}`
+      : 'Recibo sem factura associada';
+  }
+  const detalhe = notaCredito
+    ? `Motivo: ${documento.motivo || '—'}`
+    : `${documento.formaPagamento || '—'}${documento.referencia ? ` · ${documento.referencia}` : ''}`;
+  const linhas = quebrarTexto(`${referencia}. ${detalhe}`, CONTEUDO - 24, 8.2, 'bold');
   const altura = linhas.length * 11 + 22;
 
   pdf.rect(MARGEM, inicioY, CONTEUDO, altura, {
-    cor: COR.perigoFundo,
-    borda: '#F0C9C5',
+    cor: notaCredito ? COR.perigoFundo : COR.verdeFundo,
+    borda: notaCredito ? '#F0C9C5' : '#cfe4dc',
     larguraBorda: 0.7,
     raio: 4,
   });
-  rotulo(pdf, 'Documento de correcção', MARGEM + 12, inicioY + 6, { cor: COR.perigo });
+  rotulo(pdf, notaCredito ? 'Documento de correcção' : 'Comprovativo de pagamento', MARGEM + 12, inicioY + 6, {
+    cor: notaCredito ? COR.perigo : COR.verde,
+  });
   pdf.texto(linhas.join('\n'), MARGEM + 12, inicioY + 16, {
     tamanho: 8.2,
     fonte: 'bold',
-    cor: '#7d211b',
+    cor: notaCredito ? '#7d211b' : '#0f4a3c',
     alturaLinha: 11,
   });
   return inicioY + altura + 14;

@@ -547,6 +547,26 @@ textarea {
   color: var(--ambar);
   border-color: #f2e0b6;
 }
+.selo--paga {
+  background: #ecfdf3;
+  color: #067647;
+  border-color: #c9f0da;
+}
+.selo--parcial {
+  background: #eef4ff;
+  color: #1d4ed8;
+  border-color: #d5e2fb;
+}
+.selo--pendente {
+  background: var(--ambar-bg);
+  color: #7a4a08;
+  border-color: #f0dfb6;
+}
+.selo--vencida {
+  background: var(--vermelho-bg);
+  color: #8c1d18;
+  border-color: #f3cfcb;
+}
 .selo--tipo {
   background: #eef2ff;
   color: #3730a3;

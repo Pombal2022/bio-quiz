@@ -7,7 +7,7 @@ import {
   icone,
   notificar,
 } from '../dom.js';
-import { aviso, cabecalhoVista, cartao, migalhas, seloEstado, seloTipo } from '../componentes.js';
+import { aviso, cabecalhoVista, cartao, migalhas, seloEstado, seloPagamento, seloTipo } from '../componentes.js';
 import { calcularLinha, calcularTotais } from '../../core/taxes.js';
 import { formatarKz, formatarNumero, formatarPercentagem, formatarQuantidade } from '../../core/money.js';
 import { formatarData, formatarDataHora } from '../../core/format.js';
@@ -79,9 +79,14 @@ export function vistaDetalhe(ctx, { id }) {
   const emitida = fatura.estado !== ESTADO.RASCUNHO;
   const anulada = fatura.estado === ESTADO.ANULADA;
   const ehNota = fatura.tipo === 'nota-credito';
-  const notas = ehNota ? [] : repo.notasCreditoDaFatura(fatura.id);
-  const saldo = ehNota ? 0 : repo.saldoFatura(fatura.id);
-  const podeCreditar = !ehNota && fatura.estado === ESTADO.EMITIDA && saldo > 0 && repo.seriesDoTipo('nota-credito').length > 0;
+  const ehRecibo = fatura.tipo === 'recibo';
+  const ehFactura = fatura.tipo === 'factura';
+  const notas = ehFactura ? repo.notasCreditoDaFatura(fatura.id) : [];
+  const recibos = ehFactura ? repo.recibosDaFatura(fatura.id) : [];
+  const situacao = ehFactura ? repo.estadoPagamento(fatura) : null;
+  const saldo = ehFactura ? repo.saldoFatura(fatura.id) : 0;
+  const podeCreditar = ehFactura && fatura.estado === ESTADO.EMITIDA && saldo > 0 && repo.seriesDoTipo('nota-credito').length > 0;
+  const podeReceber = ehFactura && fatura.estado === ESTADO.EMITIDA && situacao.devido > 0 && repo.seriesDoTipo('recibo').length > 0;
   const historico = repo.dados.auditoria.filter((entrada) => entrada.entidadeId === fatura.id).slice(0, 8);
   const empresa = repo.empresa;
 
@@ -90,9 +95,10 @@ export function vistaDetalhe(ctx, { id }) {
       <button class="botao" data-acao="pdf">${icone('descarregar')} Descarregar PDF</button>
       <button class="botao botao--secundario" data-acao="abrir-pdf">${icone('factura')} Abrir PDF em nova janela</button>
       <button class="botao botao--secundario" data-acao="imprimir">${icone('imprimir')} Imprimir</button>
-      ${emitida && !ehNota ? `<button class="botao botao--secundario" data-acao="duplicar">${icone('duplicar')} Duplicar para novo rascunho</button>` : ''}
+      ${emitida && ehFactura ? `<button class="botao botao--secundario" data-acao="duplicar">${icone('duplicar')} Duplicar para novo rascunho</button>` : ''}
+      ${podeReceber ? `<a class="botao" href="#/facturas/${esc(fatura.id)}/recibo">${icone('verificado')} Registar pagamento</a>` : ''}
       ${podeCreditar ? `<a class="botao botao--secundario" href="#/facturas/${esc(fatura.id)}/nota-credito">${icone('anular')} Emitir nota de crédito</a>` : ''}
-      ${fatura.estado === ESTADO.EMITIDA ? `<button class="botao botao--perigo-suave" data-acao="anular">${icone('anular')} Anular ${ehNota ? 'nota de crédito' : 'factura'}</button>` : ''}
+      ${fatura.estado === ESTADO.EMITIDA ? `<button class="botao botao--perigo-suave" data-acao="anular">${icone('anular')} Anular ${ehNota ? 'nota de crédito' : ehRecibo ? 'recibo' : 'factura'}</button>` : ''}
       ${fatura.estado === ESTADO.RASCUNHO ? `
         <a class="botao botao--secundario" href="#/facturas/${esc(fatura.id)}/editar">${icone('editar')} Continuar a editar</a>
         <button class="botao" data-acao="emitir">${icone('verificado')} Emitir factura</button>
@@ -106,13 +112,14 @@ export function vistaDetalhe(ctx, { id }) {
       ${migalhas([{ rotulo: 'Facturas', href: '#/facturas' }, { rotulo: fatura.numero || 'Rascunho' }])}
       ${cabecalhoVista({
         titulo: fatura.numero || 'Rascunho de factura',
-        descricao: `${esc(fatura.cliente?.nome || 'Sem cliente')} · ${formatarData(fatura.dataEmissao)} · ${seloEstado(fatura.estado)} ${seloTipo(fatura.tipo)}`,
+        descricao: `${esc(fatura.cliente?.nome || 'Sem cliente')} · ${formatarData(fatura.dataEmissao)} · ${seloEstado(fatura.estado)} ${seloTipo(fatura.tipo)} ${situacao && fatura.estado === ESTADO.EMITIDA ? seloPagamento(situacao.estado) : ''}`,
         acoes: '',
       })}
 
       <div class="grelha" style="gap:16px">
         ${anulada ? aviso('erro', `<strong>Documento anulado.</strong> Motivo: ${esc(fatura.cancelamento?.motivo || '—')} (${formatarDataHora(fatura.cancelamento?.data)}). O número ${esc(fatura.numero)} continua consumido e não é reutilizado.`) : ''}
         ${fatura.estado === ESTADO.RASCUNHO ? aviso('atencao', '<strong>Rascunho.</strong> Este documento ainda não tem número nem impressão digital. Só existe no dispositivo até ser emitido.') : ''}
+        ${ehRecibo ? aviso('info', `<strong>Recibo de pagamento.</strong> Recebido contra a factura ${fatura.documentoRelacionado?.numero ? `<a href="#/facturas/${esc(fatura.documentoRelacionado.id)}">${esc(fatura.documentoRelacionado.numero)}</a>` : '—'} — ${esc(fatura.formaPagamento || '—')}${fatura.referencia ? ` · ${esc(fatura.referencia)}` : ''}.`) : ''}
         ${ehNota ? aviso('info', `<strong>Nota de crédito.</strong> Corrige a factura ${fatura.documentoRelacionado?.numero ? `<a href="#/facturas/${esc(fatura.documentoRelacionado.id)}">${esc(fatura.documentoRelacionado.numero)}</a>` : '—'} de ${formatarData(fatura.documentoRelacionado?.dataEmissao)}. Motivo: ${esc(fatura.motivo || '—')}.`) : ''}
 
         <div class="detalhe-grelha">
@@ -152,7 +159,7 @@ export function vistaDetalhe(ctx, { id }) {
               </div>
 
               ${tabelaLinhas(fatura.linhas)}
-              ${resumo(fatura.linhas, ehNota ? 'Total do crédito' : 'Total')}
+              ${resumo(fatura.linhas, ehNota ? 'Total do crédito' : ehRecibo ? 'Total recebido' : 'Total')}
 
               ${fatura.observacoes ? `<div style="margin-top:16px"><div class="pequeno muted" style="text-transform:uppercase;letter-spacing:.06em;font-weight:650">Observações</div><p class="pequeno" style="margin-top:4px">${esc(fatura.observacoes)}</p></div>` : ''}
 
@@ -164,31 +171,53 @@ export function vistaDetalhe(ctx, { id }) {
 
           <div class="grelha" style="gap:16px">
             ${cartao({ titulo: 'Acções', corpo: caixaAcoes })}
-            ${!ehNota && (notas.length || saldo > 0) ? cartao({
-              titulo: 'Créditos e saldo',
+            ${ehFactura && fatura.estado === ESTADO.EMITIDA ? cartao({
+              titulo: 'Cobrança',
               corpo: `
-                ${notas.length
-                  ? `<div class="lista" style="margin:-18px -20px 0">
-                      ${notas.map((nota) => `
-                        <a class="linha-lista" href="#/facturas/${esc(nota.id)}">
-                          <div class="linha-lista__principal">
-                            <div class="linha-lista__titulo">${esc(nota.numero)}</div>
-                            <div class="linha-lista__meta"><span>${formatarData(nota.dataEmissao)}</span><span>${esc(nota.motivo || '')}</span></div>
-                          </div>
-                          <div class="linha-lista__valor">- ${formatarKz(nota.totais?.total || 0)}</div>
-                        </a>
-                      `).join('')}
-                    </div>`
-                  : '<p class="pequeno muted" style="margin:-6px 0 0">Sem notas de crédito associadas.</p>'}
-                <div class="definicoes-lista" style="margin-top:12px">
+                <div class="definicoes-lista">
+                  <div class="definicoes-lista__linha"><span>Situação</span><span>${seloPagamento(situacao.estado) || '—'}</span></div>
                   <div class="definicoes-lista__linha"><span>Total da factura</span><strong class="numero">${formatarKz(fatura.totais?.total || 0)}</strong></div>
-                  <div class="definicoes-lista__linha"><span>Creditado</span><strong class="numero">- ${formatarKz(repo.totalCreditado(fatura.id))}</strong></div>
-                  <div class="definicoes-lista__linha"><span>Saldo</span><strong class="numero">${formatarKz(saldo)}</strong></div>
+                  <div class="definicoes-lista__linha"><span>Creditado</span><strong class="numero">- ${formatarKz(situacao.creditado)}</strong></div>
+                  <div class="definicoes-lista__linha"><span>Recebido</span><strong class="numero">- ${formatarKz(situacao.recebido)}</strong></div>
+                  <div class="definicoes-lista__linha"><span>Por receber</span><strong class="numero">${formatarKz(situacao.devido)}</strong></div>
+                  <div class="definicoes-lista__linha"><span>Vencimento</span><strong>${fatura.dataVencimento ? formatarData(fatura.dataVencimento) : 'à vista'}</strong></div>
+                </div>
+
+                ${notas.length ? `
+                  <p class="pequeno muted" style="margin:14px 0 4px">Notas de crédito</p>
+                  <div class="lista" style="margin:0 -20px">
+                    ${notas.map((nota) => `
+                      <a class="linha-lista" href="#/facturas/${esc(nota.id)}">
+                        <div class="linha-lista__principal">
+                          <div class="linha-lista__titulo">${esc(nota.numero)}</div>
+                          <div class="linha-lista__meta"><span>${formatarData(nota.dataEmissao)}</span><span>${esc(nota.motivo || '')}</span></div>
+                        </div>
+                        <div class="linha-lista__valor">- ${formatarKz(nota.totais?.total || 0)}</div>
+                      </a>
+                    `).join('')}
+                  </div>` : ''}
+
+                ${recibos.length ? `
+                  <p class="pequeno muted" style="margin:14px 0 4px">Recibos</p>
+                  <div class="lista" style="margin:0 -20px">
+                    ${recibos.map((recibo) => `
+                      <a class="linha-lista" href="#/facturas/${esc(recibo.id)}">
+                        <div class="linha-lista__principal">
+                          <div class="linha-lista__titulo">${esc(recibo.numero)}</div>
+                          <div class="linha-lista__meta"><span>${formatarData(recibo.dataEmissao)}</span><span>${esc(recibo.formaPagamento || '')}${recibo.referencia ? ` · ${esc(recibo.referencia)}` : ''}</span></div>
+                        </div>
+                        <div class="linha-lista__valor">+ ${formatarKz(recibo.totais?.total || 0)}</div>
+                      </a>
+                    `).join('')}
+                  </div>` : ''}
+                ${!notas.length && !recibos.length ? '<p class="pequeno muted" style="margin:14px 0 0">Sem correcções nem pagamentos registados.</p>' : ''}
+              `,
+              rodape: `
+                <div class="grupo-botoes">
+                  ${podeReceber ? `<a class="botao botao--pequeno" href="#/facturas/${esc(fatura.id)}/recibo">${icone('verificado')} Registar pagamento</a>` : ''}
+                  ${podeCreditar ? `<a class="botao botao--secundario botao--pequeno" href="#/facturas/${esc(fatura.id)}/nota-credito">${icone('anular')} Emitir nota de crédito</a>` : ''}
                 </div>
               `,
-              rodape: podeCreditar
-                ? `<a class="botao botao--secundario botao--pequeno" href="#/facturas/${esc(fatura.id)}/nota-credito">${icone('anular')} Emitir nota de crédito</a>`
-                : '',
             }) : ''}
             ${cartao({
               titulo: 'Dados do documento',
@@ -258,7 +287,7 @@ export function vistaDetalhe(ctx, { id }) {
 
   raiz.querySelector('[data-acao="anular"]')?.addEventListener('click', () => {
     const dialogo = abrirDialogo({
-      titulo: `Anular ${ehNota ? 'nota de crédito' : 'factura'} ${fatura.numero}?`,
+      titulo: `Anular ${ehNota ? 'nota de crédito' : ehRecibo ? 'recibo' : 'factura'} ${fatura.numero}?`,
       descricao: 'O número fica consumido e o documento guarda o motivo. Não é possível reverter a anulação.',
       corpo: `
         <div class="formulario">

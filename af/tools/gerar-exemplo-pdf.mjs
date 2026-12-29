@@ -62,7 +62,7 @@ const empresa = {
   regimeIva: 'geral',
 };
 
-const software = { nome: 'A&F', versao: '1.0.0' };
+const software = { nome: 'A&F', versao: '1.1.0' };
 const bytes = gerarPdfFatura({ documento, empresa, software });
 mkdirSync(join(raiz, 'docs'), { recursive: true });
 const destino = join(raiz, 'docs', 'exemplo-factura.pdf');
@@ -93,3 +93,30 @@ const bytesNota = gerarPdfFatura({ documento: nota, empresa, software });
 const destinoNota = join(raiz, 'docs', 'exemplo-nota-credito.pdf');
 writeFileSync(destinoNota, bytesNota);
 console.log(`escrito ${destinoNota} (${bytesNota.length} bytes)`);
+
+// Recibo de pagamento parcial da mesma factura.
+const linhasRecibo = [
+  { descricao: 'Recebimento da factura FT/2026/0001 (2026-03-05)', quantidade: 1000, precoUnitario: 14250000, descontoBp: 0, taxaBp: 0 },
+];
+const recibo = {
+  ...documento,
+  id: 'exemplo-rc',
+  tipo: 'recibo',
+  numero: 'RC/2026/0001',
+  serieCodigo: 'RC',
+  sequencia: 1,
+  dataEmissao: '2026-03-18',
+  dataVencimento: null,
+  linhas: linhasRecibo,
+  totais: calcularTotais(linhasRecibo),
+  formaPagamento: 'Transferência bancária',
+  referencia: 'TRF-2026-0451',
+  motivo: '',
+  documentoRelacionado: { id: documento.id, numero: documento.numero, dataEmissao: documento.dataEmissao, total: documento.totais.total },
+  observacoes: 'Pagamento de 50% do valor facturado.',
+  hash: 'exemplo-recibo-sem-valor-fiscal'.padEnd(64, '0'),
+};
+const bytesRecibo = gerarPdfFatura({ documento: recibo, empresa, software });
+const destinoRecibo = join(raiz, 'docs', 'exemplo-recibo.pdf');
+writeFileSync(destinoRecibo, bytesRecibo);
+console.log(`escrito ${destinoRecibo} (${bytesRecibo.length} bytes)`);

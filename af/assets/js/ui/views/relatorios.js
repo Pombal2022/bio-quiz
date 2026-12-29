@@ -47,6 +47,8 @@ export function vistaRelatorios(ctx) {
           <td class="agora">${semMovimento ? '—' : formatarKz(mes.base)}</td>
           <td class="agora">${semMovimento ? '—' : formatarKz(mes.imposto)}</td>
           <td class="agora agora--forte">${semMovimento ? '—' : formatarKz(mes.total)}</td>
+          <td class="agora">${mes.recibos || '—'}</td>
+          <td class="agora">${mes.recebido ? formatarKz(mes.recebido) : '—'}</td>
         </tr>
       `;
     }).join('');
@@ -62,6 +64,8 @@ export function vistaRelatorios(ctx) {
               <th class="agora">Base tributável</th>
               <th class="agora">IVA</th>
               <th class="agora">Total líquido</th>
+              <th class="agora">Recibos</th>
+              <th class="agora">Recebido</th>
             </tr>
           </thead>
           <tbody>${linhas}</tbody>
@@ -73,6 +77,8 @@ export function vistaRelatorios(ctx) {
               <td class="agora">${formatarKz(resumo.totais.base)}</td>
               <td class="agora">${formatarKz(resumo.totais.imposto)}</td>
               <td class="agora">${formatarKz(resumo.totais.total)}</td>
+              <td class="agora">${resumo.totais.recibos}</td>
+              <td class="agora">${formatarKz(resumo.totais.recebido)}</td>
             </tr>
           </tfoot>
         </table>
@@ -99,6 +105,51 @@ export function vistaRelatorios(ctx) {
               </tr>
             `).join('')}
           </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function tabelaContas() {
+    const contas = repo.contasCorrentes();
+    if (!contas.length) {
+      return '<p class="pequeno muted" style="margin:0">Sem facturas emitidas.</p>';
+    }
+    return `
+      <div class="tabela-envolvente">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th class="agora">Facturado</th>
+              <th class="agora">Creditado</th>
+              <th class="agora">Recebido</th>
+              <th class="agora">Em dívida</th>
+              <th class="agora">Vencido</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${contas.map((conta) => `
+              <tr>
+                <td>${esc(conta.nome)}</td>
+                <td class="agora">${formatarKz(conta.facturado)}</td>
+                <td class="agora">${conta.creditado ? `- ${formatarKz(conta.creditado)}` : '—'}</td>
+                <td class="agora">${conta.recebido ? formatarKz(conta.recebido) : '—'}</td>
+                <td class="agora agora--forte">${conta.emDivida ? formatarKz(conta.emDivida) : '—'}</td>
+                <td class="agora"${conta.vencido ? ' style="color:var(--vermelho)"' : ''}>${conta.vencido ? formatarKz(conta.vencido) : '—'}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>Total</td>
+              <td class="agora">${formatarKz(contas.reduce((t, c) => t + c.facturado, 0))}</td>
+              <td class="agora">- ${formatarKz(contas.reduce((t, c) => t + c.creditado, 0))}</td>
+              <td class="agora">${formatarKz(contas.reduce((t, c) => t + c.recebido, 0))}</td>
+              <td class="agora">${formatarKz(contas.reduce((t, c) => t + c.emDivida, 0))}</td>
+              <td class="agora">${formatarKz(contas.reduce((t, c) => t + c.vencido, 0))}</td>
+            </tr>
+          </tfoot>
         </table>
       </div>
     `;
@@ -150,7 +201,13 @@ export function vistaRelatorios(ctx) {
           ${kpi({ rotulo: 'Facturado no ano (líquido)', valor: formatarKz(resumo.totais.total), nota: `${resumo.totais.facturas} factura(s) menos ${resumo.totais.notas} nota(s) de crédito`, destaque: true })}
           ${kpi({ rotulo: 'Base tributável', valor: formatarKz(resumo.totais.base), nota: 'Sem IVA incluído' })}
           ${kpi({ rotulo: 'IVA liquidado', valor: formatarKz(resumo.totais.imposto), nota: 'Depois de abater os créditos' })}
-          ${kpi({ rotulo: 'Ticket médio', valor: formatarKz(resumo.totais.facturas ? Math.round(resumo.totais.total / resumo.totais.facturas) : 0), nota: 'Total líquido por factura' })}
+          ${kpi({
+            rotulo: 'Recebido no ano',
+            valor: formatarKz(resumo.totais.recebido),
+            nota: resumo.totais.facturas
+              ? `${Math.round((resumo.totais.recebido / resumo.totais.total) * 100) || 0}% do facturado líquido`
+              : 'Sem facturação',
+          })}
         </div>
 
         ${cartao({
@@ -163,6 +220,12 @@ export function vistaRelatorios(ctx) {
           ${cartao({ titulo: 'IVA por taxa', descricao: 'Base e imposto do exercício.', corpo: tabelaIva(resumo) })}
           ${cartao({ titulo: 'Principais clientes', descricao: 'Total líquido facturado no ano.', corpo: listaClientes(resumo) })}
         </div>
+
+        ${cartao({
+          titulo: 'Contas correntes',
+          descricao: 'Posição actual de cada cliente: facturado, recebido e em dívida (inclui anos anteriores).',
+          corpo: tabelaContas(),
+        })}
 
         ${aviso('atencao', `
           <strong>Mapa de gestão, não fiscal.</strong> Os valores servem para acompanhar o negócio. O apuramento

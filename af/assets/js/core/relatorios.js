@@ -26,7 +26,7 @@ function anoDeData(iso) {
   return Number.isFinite(valor) ? valor : null;
 }
 
-const vazio = () => ({ facturas: 0, notas: 0, base: 0, imposto: 0, total: 0 });
+const vazio = () => ({ facturas: 0, notas: 0, base: 0, imposto: 0, total: 0, recibos: 0, recebido: 0 });
 
 function acumular(alvo, documento, sinal) {
   alvo.base += sinal * (documento.totais?.base || 0);
@@ -59,6 +59,16 @@ export function resumoDoAno(documentos = [], ano) {
     const numeroMes = mesDeData(documento.dataEmissao);
     if (!numeroMes) continue;
     contagem += 1;
+
+    // Recibos não alteram facturação nem IVA: só o dinheiro recebido.
+    if (documento.tipo === 'recibo') {
+      const valor = documento.totais?.total || 0;
+      meses[numeroMes - 1].recibos += 1;
+      meses[numeroMes - 1].recebido += valor;
+      totais.recibos += 1;
+      totais.recebido += valor;
+      continue;
+    }
 
     const sinal = documento.tipo === 'nota-credito' ? -1 : 1;
     acumular(meses[numeroMes - 1], documento, sinal);
@@ -122,6 +132,8 @@ const CABECALHO_CSV = [
   'Base tributável (Kz)',
   'IVA (Kz)',
   'Total líquido (Kz)',
+  'Recibos',
+  'Recebido (Kz)',
 ];
 
 const decimal = (centimos) => (centimos / 100).toFixed(2).replace('.', ',');
@@ -135,6 +147,8 @@ export function linhasCsvResumo(resumo) {
     decimal(mes.base),
     decimal(mes.imposto),
     decimal(mes.total),
+    mes.recibos,
+    decimal(mes.recebido),
   ]);
   linhas.push([
     `Total ${resumo.ano}`,
@@ -143,6 +157,8 @@ export function linhasCsvResumo(resumo) {
     decimal(resumo.totais.base),
     decimal(resumo.totais.imposto),
     decimal(resumo.totais.total),
+    resumo.totais.recibos,
+    decimal(resumo.totais.recebido),
   ]);
   return { cabecalho: CABECALHO_CSV, linhas };
 }

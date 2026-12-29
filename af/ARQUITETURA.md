@@ -63,23 +63,24 @@ Forma do documento:
     empresa: { nome, nif, endereco, municipio, provincia, telefone, email, website, actividade, regimeIva },
     faturacao: { seriePredefinidaId, taxas[], taxaPredefinidaBp, diasVencimento,
                  condicoesPagamento, localPrestacao, observacoesPredefinidas },
-    series: [{ id, tipo: 'factura' | 'nota-credito', codigo, rotulo, largura, ativa }],
+    series: [{ id, tipo: 'factura' | 'nota-credito' | 'recibo', codigo, rotulo, largura, ativa }],
     software: { nome, versao, modo, validacaoAgt },
     seguranca: { ultimaCopiaEm, ultimaVerificacaoEm }
   },
   clientes: [{ id, nome, nif, endereco, municipio, telefone, email, arquivado, criadoEm, actualizadoEm }],
   produtos: [{ id, descricao, referencia, unidade, precoUnitario, taxaBp, criadoEm, actualizadoEm, arquivado }],
   faturas: [{
-    id, tipo: 'factura' | 'nota-credito', estado: 'rascunho' | 'emitida' | 'anulada',
+    id, tipo: 'factura' | 'nota-credito' | 'recibo', estado: 'rascunho' | 'emitida' | 'anulada',
     serieId, serieCodigo, serieRotulo, numero, ano, sequencia,
     clienteId, cliente: {…snapshot…}, emitente: {…snapshot…},
     linhas: [{ id, descricao, quantidade, precoUnitario, descontoBp, taxaBp }],
     totais: { bruto, desconto, base, imposto, total, porTaxa[] },
     dataEmissao, dataVencimento, localPrestacao, formaPagamento, observacoes,
     regimeIva, moeda: 'AOA',
-    // só nas notas de crédito:
+    // notas de crédito e recibos:
     documentoRelacionadoId, documentoRelacionado: { id, tipo, numero, dataEmissao, total },
-    motivo,
+    motivo,               // só notas de crédito
+    referencia,           // só recibos (transferência, cheque, …)
     criadaEm, actualizadaEm, emitidaEm,
     hash, hashVersao, hashAnterior, cancelamento: { motivo, data, registadoPor } | null
   }],
@@ -102,8 +103,13 @@ Decisões relevantes:
   (rascunho → emitida → anulada), mas cada uma com a sua série.
 - **Saldo da factura** = `total − notas de crédito emitidas`. É calculado, não
   guardado, para não haver dois valores que possam divergir.
-- **Anulação com créditos**: uma factura com notas de crédito emitidas não pode
-  ser anulada antes delas; evita notas de crédito sem documento de origem.
+- **Anulação com créditos ou pagamentos**: uma factura com notas de crédito ou
+  recibos emitidos não pode ser anulada antes deles; evita documentos sem
+  origem válida e totais incoerentes.
+- **Recibos**: têm uma linha única sem IVA (o valor recebido), para reutilizarem
+  numeração, hash, PDF e ciclo de vida. O estado de cobrança
+  (`paga`/`parcial`/`pendente`/`vencida`) é **calculado**, comparando o
+  vencimento com a data de hoje e descontando créditos e recibos.
 - **Relatórios calculados na hora** a partir dos documentos emitidos: não há
   totais materializados que possam ficar desactualizados.
 
@@ -182,6 +188,7 @@ glifos vêm de `pdf/metrics.js`, gerado a partir dos AFM oficiais por
 | --- | --- |
 | `tests/nucleo.test.js` | Dinheiro, impostos, numeração, hash, validação, datas. |
 | `tests/repositorio.test.js` | Emissão, sequência e ano, anulação, integridade, backups, auditoria, estatísticas. |
+| `tests/recibo.test.js` | Liquidação total e parcial, limites, vencimento, anulação, contas correntes, hash e CSV. |
 | `tests/relatorios.test.js` | Resumo mensal com sinais, IVA por taxa, CSV e dados de demonstração/reinício. |
 | `tests/nota-credito.test.js` | Numeração própria, ligação à factura, saldo, limites, anulação, hash, estatísticas líquidas, CSV. |
 | `tests/pdf.test.js` | Estrutura PDF (xref/objectos), acentos, conteúdo da factura, nota de crédito, multi-página, fluxo completo. |

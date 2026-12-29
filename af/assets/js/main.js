@@ -14,6 +14,7 @@ import { vistaFacturas } from './ui/views/facturas.js';
 import { vistaEditor } from './ui/views/editor.js';
 import { vistaDetalhe } from './ui/views/detalhe.js';
 import { vistaNotaCredito } from './ui/views/nota-credito.js';
+import { vistaRecibo } from './ui/views/recibo.js';
 import { vistaDefinicoes } from './ui/views/definicoes.js';
 import { vistaRelatorios } from './ui/views/relatorios.js';
 import { vistaAuditoria } from './ui/views/auditoria.js';
@@ -39,6 +40,7 @@ const ROTAS = [
   { padrao: /^#\/facturas\/nova$/, vista: (ctx) => vistaEditor(ctx, {}), titulo: 'Nova factura', chave: 'facturas' },
   { padrao: /^#\/facturas\/([^/]+)\/editar$/, vista: (ctx, m) => vistaEditor(ctx, { id: m[1] }), titulo: 'Editar rascunho', chave: 'facturas' },
   { padrao: /^#\/facturas\/([^/]+)\/nota-credito$/, vista: (ctx, m) => vistaNotaCredito(ctx, { id: m[1] }), titulo: 'Nota de crédito', chave: 'facturas' },
+  { padrao: /^#\/facturas\/([^/]+)\/recibo$/, vista: (ctx, m) => vistaRecibo(ctx, { id: m[1] }), titulo: 'Registar pagamento', chave: 'facturas' },
   { padrao: /^#\/facturas\/([^/]+)$/, vista: (ctx, m) => vistaDetalhe(ctx, { id: m[1] }), titulo: 'Factura', chave: 'facturas' },
   { padrao: /^#\/facturas$/, vista: vistaFacturas, titulo: 'Facturas', chave: 'facturas' },
   { padrao: /^#\/clientes$/, vista: vistaClientes, titulo: 'Clientes', chave: 'clientes' },

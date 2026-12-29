@@ -19,6 +19,8 @@ import { HASH_VERSAO, calcularHashDocumento, verificarCadeia } from '../core/int
 import { adicionarDias, agoraIso, hojeIso, novoId } from '../core/format.js';
 import { formatarKz } from '../core/money.js';
 import {
+  TIPOS_DOCUMENTO,
+  ehTipoLigado,
   metaTipo,
   primeiroErro,
   validarCliente,
@@ -64,6 +66,7 @@ export function configuracaoInicial() {
     series: [
       { id: 'serie-ft', tipo: 'factura', codigo: 'FT', rotulo: 'Factura', largura: 4, ativa: true },
       { id: 'serie-nc', tipo: 'nota-credito', codigo: 'NC', rotulo: 'Nota de crédito', largura: 4, ativa: true },
+      { id: 'serie-rc', tipo: 'recibo', codigo: 'RC', rotulo: 'Recibo', largura: 4, ativa: true },
     ],
     software: {
       nome: APP.nome,
@@ -146,6 +149,9 @@ export class Repositorio {
     }));
     if (!dados.configuracao.series.some((serie) => serie.tipo === 'nota-credito')) {
       dados.configuracao.series.push({ id: 'serie-nc', tipo: 'nota-credito', codigo: 'NC', rotulo: 'Nota de crédito', largura: 4, ativa: true });
+    }
+    if (!dados.configuracao.series.some((serie) => serie.tipo === 'recibo')) {
+      dados.configuracao.series.push({ id: 'serie-rc', tipo: 'recibo', codigo: 'RC', rotulo: 'Recibo', largura: 4, ativa: true });
     }
     for (const chave of ['clientes', 'produtos', 'faturas', 'auditoria']) {
       dados[chave] = Array.isArray(guardado[chave]) ? guardado[chave] : [];
@@ -248,8 +254,9 @@ export class Repositorio {
   }
 
   async guardarSerie(serie) {
-    const tipo = ['factura', 'nota-credito'].includes(serie.tipo) ? serie.tipo : 'factura';
-    const codigo = normalizarCodigoSerie(serie.codigo) || (tipo === 'nota-credito' ? 'NC' : 'FT');
+    const tiposValidos = TIPOS_DOCUMENTO.map((t) => t.id);
+    const tipo = tiposValidos.includes(serie.tipo) ? serie.tipo : 'factura';
+    const codigo = normalizarCodigoSerie(serie.codigo) || metaTipo(tipo).codigoPredefinido;
     const existente = this.dados.configuracao.series.find((s) => s.id === serie.id);
     if (existente) {
       const conflito = this.dados.configuracao.series.some(
@@ -431,6 +438,7 @@ export class Repositorio {
         cliente: { nome: cliente.nome, nif: cliente.nif, endereco: cliente.endereco },
         linhas,
         dataEmissao,
+        dataVencimento: adicionarDias(dataEmissao, 30),
         localPrestacao: local,
         formaPagamento: 'Transferência bancária',
       });
@@ -470,6 +478,29 @@ export class Repositorio {
       localPrestacao: local,
     });
 
+    // Um pagamento total e um parcial, para ver os estados de cobrança.
+    const segunda = this.faturas.find((f) => f.numero === 'FT/2026/0002');
+    if (segunda) {
+      await this.criarRecibo({
+        facturaOrigemId: segunda.id,
+        valor: segunda.totais.total,
+        dataPagamento: data(1, 27),
+        formaPagamento: 'Transferência bancária',
+        referencia: 'TRF-2026-0451',
+        observacoes: 'Pagamento integral por transferência.',
+      });
+    }
+    if (principal.ok) {
+      await this.criarRecibo({
+        facturaOrigemId: principal.fatura.id,
+        valor: Math.round(principal.fatura.totais.total / 2),
+        dataPagamento: data(0, 15),
+        formaPagamento: 'Multicaixa',
+        referencia: 'MC-88213',
+        observacoes: 'Adiantamento de 50% acordado com o cliente.',
+      });
+    }
+
     if (principal.ok) {
       await this.criarNotaCredito({
         facturaOrigemId: principal.fatura.id,
@@ -492,6 +523,152 @@ export class Repositorio {
       await this.persistencia.gravar(CHAVE_ANTERIOR, antesDaDemonstracao);
     }
     return { ok: true };
+  }
+
+  /** Recibos emitidos (não anulados) de uma factura. */
+  recibosDaFatura(faturaId) {
+    return this.dados.faturas.filter(
+      (f) => f.tipo === 'recibo'
+        && f.estado === ESTADO.EMITIDA
+        && f.documentoRelacionadoId === faturaId,
+    );
+  }
+
+  totalRecebido(faturaId) {
+    return this.recibosDaFatura(faturaId).reduce((soma, recibo) => soma + (recibo.totais?.total || 0), 0);
+  }
+
+  /** Quanto falta receber de uma factura (total − créditos − recibos). */
+  saldoAReceber(faturaId) {
+    const fatura = this.faturaPorId(faturaId);
+    if (!fatura) return 0;
+    return Math.max(0, (fatura.totais?.total || 0) - this.totalCreditado(faturaId) - this.totalRecebido(faturaId));
+  }
+
+  /**
+   * Situação de pagamento de uma factura.
+   * `vencida` compara a data de hoje com o vencimento (ou emissão, sem prazo).
+   */
+  estadoPagamento(fatura, hoje = hojeIso()) {
+    if (!fatura || fatura.tipo !== 'factura') return { estado: 'nao-aplicavel', devido: 0, recebido: 0, creditado: 0 };
+    const total = fatura.totais?.total || 0;
+    const creditado = this.totalCreditado(fatura.id);
+    const recebido = this.totalRecebido(fatura.id);
+    const devido = Math.max(0, total - creditado - recebido);
+    if (fatura.estado === ESTADO.RASCUNHO) return { estado: 'rascunho', devido, recebido, creditado, total };
+    if (fatura.estado === ESTADO.ANULADA) return { estado: 'anulada', devido: 0, recebido, creditado, total };
+    const liquidado = total - creditado;
+    if (devido === 0 && liquidado > 0) return { estado: 'paga', devido: 0, recebido, creditado, total };
+    if (liquidado === 0) return { estado: 'anulada', devido: 0, recebido, creditado, total };
+    const limite = fatura.dataVencimento || fatura.dataEmissao;
+    const vencida = Boolean(limite) && hoje > limite;
+    if (recebido > 0) return { estado: vencida ? 'parcial-vencida' : 'parcial', devido, recebido, creditado, total };
+    return { estado: vencida ? 'vencida' : 'pendente', devido, recebido, creditado, total };
+  }
+
+  /** Facturas emitidas com valor por receber (para o painel e listas). */
+  faturasPorReceber(hoje = hojeIso()) {
+    return this.faturas
+      .filter((f) => f.tipo === 'factura' && f.estado === ESTADO.EMITIDA)
+      .map((fatura) => ({ fatura, ...this.estadoPagamento(fatura, hoje) }))
+      .filter((linha) => linha.devido > 0);
+  }
+
+  /** Conta corrente por cliente: facturado, creditado, recebido e em dívida. */
+  contasCorrentes(hoje = hojeIso()) {
+    const mapa = new Map();
+    const entrada = (chave, nome) => {
+      const actual = mapa.get(chave) || {
+        id: chave, nome, facturado: 0, creditado: 0, recebido: 0, emDivida: 0, vencido: 0, documentos: 0,
+      };
+      mapa.set(chave, actual);
+      return actual;
+    };
+
+    for (const documento of this.dados.faturas) {
+      if (documento.estado !== ESTADO.EMITIDA) continue;
+      const chave = documento.clienteId || documento.cliente?.nif || 'sem-cliente';
+      const conta = entrada(chave, documento.cliente?.nome || 'Sem cliente');
+      if (documento.tipo === 'factura') {
+        conta.facturado += documento.totais?.total || 0;
+        conta.documentos += 1;
+        const situacao = this.estadoPagamento(documento, hoje);
+        conta.emDivida += situacao.devido;
+        if (situacao.estado === 'vencida' || situacao.estado === 'parcial-vencida') conta.vencido += situacao.devido;
+      } else if (documento.tipo === 'nota-credito') {
+        conta.creditado += documento.totais?.total || 0;
+      } else if (documento.tipo === 'recibo') {
+        conta.recebido += documento.totais?.total || 0;
+      }
+    }
+
+    return [...mapa.values()]
+      .map((conta) => ({ ...conta, liquido: conta.facturado - conta.creditado }))
+      .filter((conta) => conta.documentos > 0)
+      .sort((a, b) => b.emDivida - a.emDivida || b.facturado - a.faturado);
+  }
+
+  /**
+   * Emite um recibo de pagamento contra uma factura emitida.
+   * O recibo tem uma linha única (sem IVA) e numeração própria.
+   */
+  async criarRecibo({
+    facturaOrigemId,
+    valor,
+    dataPagamento = null,
+    formaPagamento = 'Transferência bancária',
+    referencia = '',
+    observacoes = '',
+    serieId = null,
+  }) {
+    const origem = this.faturaPorId(facturaOrigemId);
+    if (!origem) return { ok: false, problemas: [{ nivel: 'erro', mensagem: 'Factura não encontrada.' }] };
+    if (origem.tipo !== 'factura') {
+      return { ok: false, problemas: [{ nivel: 'erro', mensagem: 'Só facturas podem ser liquidadas por recibo.' }] };
+    }
+    if (origem.estado !== ESTADO.EMITIDA) {
+      return { ok: false, problemas: [{ nivel: 'erro', mensagem: 'A factura tem de estar emitida e não anulada.' }] };
+    }
+    if (!this.seriesDoTipo('recibo').length) {
+      return { ok: false, problemas: [{ nivel: 'erro', mensagem: 'Crie primeiro uma série de recibos nas definições.' }] };
+    }
+    const montante = Math.round(Number(valor) || 0);
+    const devido = this.saldoAReceber(origem.id);
+    if (montante <= 0) {
+      return { ok: false, problemas: [{ nivel: 'erro', campo: 'valor', mensagem: 'Indique um valor recebido superior a zero.' }] };
+    }
+    if (montante > devido) {
+      return {
+        ok: false,
+        problemas: [{
+          nivel: 'erro',
+          campo: 'valor',
+          mensagem: `O valor excede o que está por receber na factura ${origem.numero} (${formatarKz(devido)}).`,
+        }],
+      };
+    }
+
+    const data = dataPagamento || hojeIso();
+    const rascunho = await this.guardarRascunho({
+      tipo: 'recibo',
+      documentoRelacionadoId: origem.id,
+      linhas: [{
+        descricao: `Recebimento da factura ${origem.numero} (${origem.dataEmissao})`,
+        quantidade: 1000,
+        precoUnitario: montante,
+        descontoBp: 0,
+        taxaBp: 0,
+      }],
+      dataEmissao: data,
+      formaPagamento,
+      referencia,
+      observacoes,
+      serieId,
+    });
+    if (!rascunho.ok) return rascunho;
+    const resultado = await this.emitirFatura(rascunho.fatura.id);
+    if (!resultado.ok) await this.eliminarRascunho(rascunho.fatura.id);
+    return resultado;
   }
 
   /* --------------------------------------------------------------------- clientes */
@@ -650,11 +827,14 @@ export class Repositorio {
     return this.notasCreditoDaFatura(faturaId).reduce((soma, nota) => soma + (nota.totais?.total || 0), 0);
   }
 
-  /** Quanto ainda pode ser creditado numa factura (total − notas de crédito). */
+  /**
+   * Quanto ainda pode ser creditado numa factura:
+   * total − notas de crédito − recibos já emitidos.
+   */
   saldoFatura(faturaId) {
     const fatura = this.faturaPorId(faturaId);
     if (!fatura) return 0;
-    return Math.max(0, (fatura.totais?.total || 0) - this.totalCreditado(faturaId));
+    return Math.max(0, (fatura.totais?.total || 0) - this.totalCreditado(faturaId) - this.totalRecebido(faturaId));
   }
 
   /**
@@ -700,9 +880,9 @@ export class Repositorio {
     const tipo = entrada.tipo || existente?.tipo || 'factura';
     const serie = this.serieParaTipo(entrada.serieId || existente?.serieId, tipo);
 
-    // Notas de crédito herdam o cliente da factura que corrigem.
+    // Notas de crédito e recibos herdam o cliente da factura que referem.
     let relacionado = null;
-    if (tipo === 'nota-credito') {
+    if (ehTipoLigado(tipo)) {
       const origemId = entrada.documentoRelacionadoId || existente?.documentoRelacionadoId
         || entrada.documentoRelacionado?.id || null;
       const origem = origemId ? this.faturaPorId(origemId) : null;
@@ -718,7 +898,8 @@ export class Repositorio {
     }
 
     const agora = agoraIso();
-    const cliente = relacionado ? clonar(this.faturaPorId(relacionado.id).cliente || {}) : clonar(entrada.cliente || {});
+    const origem = relacionado ? this.faturaPorId(relacionado.id) : null;
+    const cliente = origem ? clonar(origem.cliente || {}) : clonar(entrada.cliente || {});
     const rascunho = {
       id: existente?.id || novoId(),
       tipo,
@@ -729,11 +910,12 @@ export class Repositorio {
       numero: null,
       ano: null,
       sequencia: null,
-      clienteId: relacionado ? this.faturaPorId(relacionado.id).clienteId || null : entrada.clienteId || entrada.cliente?.id || null,
+      clienteId: origem ? origem.clienteId || null : entrada.clienteId || entrada.cliente?.id || null,
       cliente,
       documentoRelacionadoId: relacionado?.id || null,
       documentoRelacionado: relacionado,
       motivo: normalizarTexto(entrada.motivo),
+      referencia: normalizarTexto(entrada.referencia),
       linhas: clonar(entrada.linhas || []).map((linha) => ({
         id: linha.id || novoId(),
         descricao: normalizarTexto(linha.descricao),
@@ -743,9 +925,11 @@ export class Repositorio {
         taxaBp: Math.round(Number(linha.taxaBp) || 0),
       })),
       dataEmissao: entrada.dataEmissao || existente?.dataEmissao || hojeIso(),
-      dataVencimento: relacionado ? null : entrada.dataVencimento || null,
+      dataVencimento: tipo === 'factura' ? entrada.dataVencimento || null : null,
       localPrestacao: normalizarTexto(entrada.localPrestacao) || this.dados.configuracao.faturacao.localPrestacao || '',
-      formaPagamento: relacionado ? '' : normalizarTexto(entrada.formaPagamento) || this.dados.configuracao.faturacao.condicoesPagamento || '',
+      formaPagamento: tipo === 'factura'
+        ? normalizarTexto(entrada.formaPagamento) || this.dados.configuracao.faturacao.condicoesPagamento || ''
+        : normalizarTexto(entrada.formaPagamento),
       observacoes: normalizarTexto(entrada.observacoes),
       moeda: 'AOA',
       criadaEm: existente?.criadaEm || agora,
@@ -882,6 +1066,38 @@ export class Repositorio {
       };
     }
 
+    // Regras específicas dos recibos de pagamento.
+    if (documento.tipo === 'recibo') {
+      const origem = documento.documentoRelacionadoId ? this.faturaPorId(documento.documentoRelacionadoId) : null;
+      if (!origem || origem.tipo !== 'factura' || origem.estado !== ESTADO.EMITIDA) {
+        return { ok: false, problemas: [{ nivel: 'erro', campo: 'documentoRelacionado', mensagem: 'A factura a liquidar tem de estar emitida e não anulada.' }] };
+      }
+      if (!String(documento.formaPagamento || '').trim()) {
+        return { ok: false, problemas: [{ nivel: 'erro', campo: 'formaPagamento', mensagem: 'Indique a forma de pagamento recebida.' }] };
+      }
+      if (documento.totais.total <= 0) {
+        return { ok: false, problemas: [{ nivel: 'erro', campo: 'linhas', mensagem: 'O valor recebido tem de ser superior a zero.' }] };
+      }
+      const devido = this.saldoAReceber(origem.id);
+      if (documento.totais.total > devido) {
+        return {
+          ok: false,
+          problemas: [{
+            nivel: 'erro',
+            campo: 'linhas',
+            mensagem: `O valor excede o que está por receber na factura ${origem.numero} (${formatarKz(devido)}).`,
+          }],
+        };
+      }
+      documento.documentoRelacionado = {
+        id: origem.id,
+        tipo: origem.tipo,
+        numero: origem.numero,
+        dataEmissao: origem.dataEmissao,
+        total: origem.totais?.total ?? 0,
+      };
+    }
+
     try {
       documento.hash = await calcularHashDocumento(documento);
     } catch (erro) {
@@ -927,6 +1143,15 @@ export class Repositorio {
     }
     // Anular a factura com créditos pendentes deixaria notas de crédito sem
     // documento de origem válido. O caminho correcto é anular as notas primeiro.
+    if (fatura.tipo === 'factura') {
+      const recibos = this.recibosDaFatura(fatura.id);
+      if (recibos.length) {
+        return {
+          ok: false,
+          mensagem: `Esta factura tem ${recibos.length} recibo(s) emitido(s) (${recibos.map((r) => r.numero).join(', ')}). Anule primeiro os recibos.`,
+        };
+      }
+    }
     if (fatura.tipo !== 'nota-credito') {
       const notas = this.notasCreditoDaFatura(fatura.id);
       if (notas.length) {
@@ -960,6 +1185,9 @@ export class Repositorio {
     if (!original) return { ok: false, mensagem: 'Documento não encontrado.' };
     if (original.tipo === 'nota-credito') {
       return { ok: false, mensagem: 'Notas de crédito não são duplicadas: crie uma nova a partir da factura.' };
+    }
+    if (original.tipo === 'recibo') {
+      return { ok: false, mensagem: 'Recibos não são duplicados: registe um novo pagamento na factura.' };
     }
     const serie = this.serie(original.serieId);
     const resultado = await this.guardarRascunho({
@@ -1074,8 +1302,9 @@ export class Repositorio {
     const emitidas = this.dados.faturas.filter((f) => f.estado === ESTADO.EMITIDA);
     const anuladas = this.dados.faturas.filter((f) => f.estado === ESTADO.ANULADA);
     const rascunhos = this.dados.faturas.filter((f) => f.estado === ESTADO.RASCUNHO);
-    const facturas = emitidas.filter((f) => f.tipo !== 'nota-credito');
+    const facturas = emitidas.filter((f) => f.tipo === 'factura');
     const notas = emitidas.filter((f) => f.tipo === 'nota-credito');
+    const recibos = emitidas.filter((f) => f.tipo === 'recibo');
     const doMes = facturas.filter((f) => (f.dataEmissao || '').slice(0, 7) === periodo.mes);
     const notasDoMes = notas.filter((f) => (f.dataEmissao || '').slice(0, 7) === periodo.mes);
     const soma = (lista, campo) => lista.reduce((total, f) => total + (f.totais?.[campo] || 0), 0);
@@ -1084,11 +1313,22 @@ export class Repositorio {
     const totalMes = soma(doMes, 'total') - soma(notasDoMes, 'total');
     const totalAno = soma(facturas.filter(noAno), 'total') - soma(notas.filter(noAno), 'total');
     const ivaMes = soma(doMes, 'imposto') - soma(notasDoMes, 'imposto');
+    const recibosDoMes = recibos.filter((f) => (f.dataEmissao || '').slice(0, 7) === periodo.mes);
     const clientesActivos = new Set(doMes.map((f) => f.clienteId).filter(Boolean));
+    const porReceber = this.faturasPorReceber();
 
     return {
       facturasMes: doMes.length,
       notasCreditoMes: notasDoMes.length,
+      recibosMes: recibosDoMes.length,
+      recebidoMes: soma(recibosDoMes, 'total'),
+      totalRecebidoAno: soma(recibos.filter(noAno), 'total'),
+      porReceber: porReceber.reduce((total, linha) => total + linha.devido, 0),
+      porReceberDocumentos: porReceber.length,
+      vencidas: porReceber.filter((linha) => linha.estado === 'vencida' || linha.estado === 'parcial-vencida').length,
+      vencidoTotal: porReceber
+        .filter((linha) => linha.estado === 'vencida' || linha.estado === 'parcial-vencida')
+        .reduce((total, linha) => total + linha.devido, 0),
       totalMes,
       totalAno,
       ivaMes,

@@ -44,7 +44,7 @@ const CABECALHO = [
   'Base tributável (Kz)',
   'IVA (Kz)',
   'Total (Kz)',
-  'Corrige documento',
+  'Documento relacionado',
   'Motivo / anulação',
   'Impressão digital',
 ];
@@ -58,6 +58,7 @@ const ESTADOS = {
 const TIPOS = {
   factura: 'Factura',
   'nota-credito': 'Nota de crédito',
+  recibo: 'Recibo',
 };
 
 /** Converte documentos do repositório em linhas CSV. */

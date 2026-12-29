@@ -200,9 +200,39 @@ test('interface: fluxo completo de facturação', { skip: JSDOM ? false : 'jsdom
     facturaLink.click();
     await espera(200);
     const vista = textoVista();
-    assert.match(vista, /Créditos e saldo/);
+    assert.match(vista, /Cobrança/);
     assert.match(vista, /NC\/2026\/0001/);
     assert.match(vista, /142\.500,00/);
+  });
+
+  await t.test('regista o pagamento do valor em falta', async () => {
+    q('a[href$="/recibo"]').click();
+    await espera(220);
+    assert.match(textoVista(), /Registar pagamento/);
+    assert.match(textoVista(), /142\.500,00/, 'valor em falta pré-preenchido');
+
+    escrever(q('[data-campo="referencia"]'), 'TRF-2026-0451');
+    q('[data-acao="emitir"]').click();
+    await espera(120);
+    const dialogo = q('dialog');
+    assert.match(dialogo.textContent, /Emitir recibo\?/);
+    ultimoBotao(dialogo).click();
+    await espera(500);
+
+    const vista = textoVista();
+    assert.match(vista, /RC\/2026\/0001/);
+    assert.match(vista, /Recibo de pagamento/);
+    assert.match(vista, /TRF-2026-0451/);
+  });
+
+  await t.test('a factura fica paga e mostra o recibo', async () => {
+    await navegar('#/facturas');
+    ql('a.linha-lista').find((a) => /FT\/2026\/0001/.test(a.textContent)).click();
+    await espera(220);
+    const vista = textoVista();
+    assert.match(vista, /Paga/);
+    assert.match(vista, /RC\/2026\/0001/);
+    assert.match(vista, /Por receber\s*Kz 0,00/);
   });
 
   await t.test('exporta CSV com facturas e notas de crédito', async () => {
@@ -213,6 +243,7 @@ test('interface: fluxo completo de facturação', { skip: JSDOM ? false : 'jsdom
     assert.match(csv, /Tipo;Número;Estado/);
     assert.match(csv, /Factura;FT\/2026\/0001/);
     assert.match(csv, /Nota de crédito;NC\/2026\/0001/);
+    assert.match(csv, /Recibo;RC\/2026\/0001/);
   });
 
   await t.test('relatórios mostram o mapa mensal e exportam CSV', async () => {
@@ -231,7 +262,19 @@ test('interface: fluxo completo de facturação', { skip: JSDOM ? false : 'jsdom
     assert.match(csv, /142500,00/);
   });
 
-  await t.test('anula primeiro a nota de crédito e depois a factura', async () => {
+  await t.test('anula o recibo, a nota de crédito e por fim a factura', async () => {
+    await navegar('#/facturas');
+    ql('a.linha-lista').find((a) => /RC\/2026\/0001/.test(a.textContent)).click();
+    await espera(220);
+    q('[data-acao="anular"]').click();
+    await espera(80);
+    const dialogoRecibo = q('dialog');
+    assert.match(dialogoRecibo.textContent, /Anular recibo/);
+    escrever(q('[data-campo="motivo"]', dialogoRecibo), 'Transferência devolvida pelo banco');
+    ultimoBotao(dialogoRecibo).click();
+    await espera(420);
+    assert.match(textoVista(), /Anulada/);
+
     await navegar('#/facturas');
     ql('a.linha-lista').find((a) => /NC\/2026\/0001/.test(a.textContent)).click();
     await espera(220);
@@ -273,14 +316,18 @@ test('interface: fluxo completo de facturação', { skip: JSDOM ? false : 'jsdom
     await espera(220);
     const guardado = JSON.parse(window.localStorage.getItem('af.estado.actual'));
     assert.ok(guardado.configuracao.seguranca.ultimaCopiaEm, 'a exportação fica registada');
-    assert.equal(guardado.faturas.length, 2);
+    assert.equal(guardado.faturas.length, 3);
     const factura = guardado.faturas.find((f) => f.tipo === 'factura');
     const nota = guardado.faturas.find((f) => f.tipo === 'nota-credito');
+    const recibo = guardado.faturas.find((f) => f.tipo === 'recibo');
     assert.equal(factura.numero, 'FT/2026/0001');
     assert.equal(factura.estado, 'anulada');
     assert.equal(nota.numero, 'NC/2026/0001');
     assert.equal(nota.estado, 'anulada');
     assert.equal(nota.documentoRelacionado.numero, 'FT/2026/0001');
+    assert.equal(recibo.numero, 'RC/2026/0001');
+    assert.equal(recibo.estado, 'anulada');
+    assert.equal(recibo.documentoRelacionado.numero, 'FT/2026/0001');
   });
 
   await t.test('ajuda e mais mostram o estado de conformidade', async () => {

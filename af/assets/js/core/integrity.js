@@ -96,13 +96,17 @@ export function dadosParaHash(documento, versao = HASH_VERSAO) {
   if (Number(versao) >= 2) {
     base.serieCodigo = documento.serieCodigo || '';
   }
-  // Documentos de correcção (notas de crédito) ligam-se à factura original.
-  if (documento.tipo === 'nota-credito') {
+  // Documentos ligados à factura (notas de crédito e recibos).
+  if (documento.tipo === 'nota-credito' || documento.tipo === 'recibo') {
     base.documentoRelacionado = {
       numero: documento.documentoRelacionado?.numero || '',
       dataEmissao: documento.documentoRelacionado?.dataEmissao || '',
     };
-    base.motivo = documento.motivo || '';
+  }
+  if (documento.tipo === 'nota-credito') base.motivo = documento.motivo || '';
+  if (documento.tipo === 'recibo') {
+    base.formaPagamento = documento.formaPagamento || '';
+    base.referencia = documento.referencia || '';
   }
   return base;
 }

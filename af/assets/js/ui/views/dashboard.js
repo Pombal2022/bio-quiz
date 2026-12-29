@@ -29,6 +29,12 @@ export function vistaDashboard(ctx) {
       <a href="#/definicoes">Exportar cópia agora</a>.
     `));
   }
+  if (stats.vencidas > 0) {
+    alertas.push(aviso('erro', `
+      <strong>${stats.vencidas} factura(s) vencida(s)</strong> — ${formatarKz(stats.vencidoTotal)} por receber.
+      <a href="#/facturas">Ver facturas</a>.
+    `));
+  }
   if (stats.rascunhos > 0) {
     alertas.push(aviso('info', `
       Tem <strong>${stats.rascunhos}</strong> ${stats.rascunhos === 1 ? 'rascunho' : 'rascunhos'} por emitir.
@@ -63,7 +69,13 @@ export function vistaDashboard(ctx) {
               : 'Somatório do imposto das facturas emitidas',
           })}
           ${kpi({ rotulo: `Faturação em ${ano}`, valor: formatarKz(stats.totalAno), nota: `${stats.anuladas} anulada(s) no total` })}
-          ${kpi({ rotulo: 'Por emitir', valor: String(stats.rascunhos), nota: stats.rascunhos ? 'Rascunhos sem número atribuído' : 'Nenhum rascunho pendente' })}
+          ${kpi({
+            rotulo: 'Por receber',
+            valor: formatarKz(stats.porReceber),
+            nota: stats.porReceberDocumentos
+              ? `${stats.porReceberDocumentos} factura(s)${stats.vencidas ? ` · ${stats.vencidas} vencida(s)` : ''}`
+              : 'Tudo liquidado',
+          })}
         </div>
 
         ${alertas.length ? `<div class="grelha" style="gap:10px">${alertas.join('')}</div>` : ''}
@@ -74,7 +86,11 @@ export function vistaDashboard(ctx) {
             descricao: 'Os 6 documentos mais recentes desta empresa.',
             accoes: `<a class="botao botao--fantasma botao--pequeno" href="#/facturas">Ver todos</a>`,
             corpo: ultimas.length
-              ? `<div class="lista" style="margin:-18px -20px -20px">${ultimas.map((f) => linhaFactura(f, formatarKz(f.totais?.total || 0))).join('')}</div>`
+              ? `<div class="lista" style="margin:-18px -20px -20px">${ultimas.map((f) => linhaFactura(
+                f,
+                formatarKz(f.totais?.total || 0),
+                f.tipo === 'factura' ? repo.estadoPagamento(f) : null,
+              )).join('')}</div>`
               : vazio({
                   iconeNome: 'factura',
                   titulo: 'Ainda não há facturas',

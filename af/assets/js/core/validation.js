@@ -27,6 +27,29 @@ export const TIPOS_DOCUMENTO = [
     tituloPdf: 'NOTA DE CRÉDITO',
     totalPdf: 'TOTAL DO CRÉDITO',
   },
+  {
+    id: 'recibo',
+    rotulo: 'Recibo',
+    codigoPredefinido: 'RC',
+    tituloPdf: 'RECIBO',
+    totalPdf: 'TOTAL RECEBIDO',
+  },
+];
+
+/** Tipos que se ligam a uma factura (correcções e pagamentos). */
+export const TIPOS_LIGADOS = ['nota-credito', 'recibo'];
+
+export function ehTipoLigado(tipo) {
+  return TIPOS_LIGADOS.includes(tipo);
+}
+
+export const FORMAS_PAGAMENTO = [
+  'Transferência bancária',
+  'Numerário',
+  'Multicaixa',
+  'Cheque',
+  'Depósito',
+  'Compensação',
 ];
 
 export function metaTipo(tipo) {
@@ -129,7 +152,7 @@ export function validarDocumento(documento = {}) {
       problemas.push({ nivel: 'erro', campo: `linha-${indice}`, mensagem: `Linha ${indice + 1}: preço unitário inválido.` });
     }
   });
-  if (!documento.localPrestacao) {
+  if (!documento.localPrestacao && documento.tipo === 'factura') {
     problemas.push({ nivel: 'aviso', campo: 'localPrestacao', mensagem: 'A factura deve indicar o local onde os bens/serviços foram colocados à disposição.' });
   }
   if (documento.tipo === 'nota-credito') {
@@ -138,6 +161,14 @@ export function validarDocumento(documento = {}) {
     }
     if (String(documento.motivo || '').trim().length < 8) {
       problemas.push({ nivel: 'erro', campo: 'motivo', mensagem: 'Indique o motivo da nota de crédito (mínimo 8 caracteres).' });
+    }
+  }
+  if (documento.tipo === 'recibo') {
+    if (!documento.documentoRelacionado?.numero) {
+      problemas.push({ nivel: 'erro', campo: 'documentoRelacionado', mensagem: 'O recibo tem de indicar a factura que liquida.' });
+    }
+    if (!documento.formaPagamento) {
+      problemas.push({ nivel: 'erro', campo: 'formaPagamento', mensagem: 'Indique a forma de pagamento recebida.' });
     }
   }
   return problemas;

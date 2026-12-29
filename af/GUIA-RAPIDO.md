@@ -72,14 +72,30 @@ Regras que a aplicação aplica:
 - a nota pode ser anulada (com motivo) e aí o saldo volta à factura;
 - o painel passa a mostrar a facturação **líquida** de notas de crédito.
 
+## Receber pagamentos (recibo)
+
+1. Abra a factura emitida e escolha **Registar pagamento** (ou no cartão
+   «Cobrança»).
+2. Confirme o valor (vem pré-preenchido com o que falta receber — pode receber
+   só parte), a data, a forma de pagamento e uma referência (transferência,
+   cheque).
+3. **Emitir recibo**. Fica com número próprio da série `RC` e liga-se à factura.
+
+A factura passa a mostrar **Paga**, **Parcial**, **Pendente** ou **Vencida**
+(conforme a data de vencimento) e a lista dos recibos. Um recibo anulado devolve
+a dívida à factura. Uma factura com recibos só se anula depois de anular os
+recibos.
+
 ## Relatórios e mapa de IVA
 
 Em **Relatórios** escolha o exercício (ano) e veja:
 
-- o **mapa mensal** — facturas, notas de crédito, base tributável, IVA e total
-  líquido, com a linha do total do ano;
+- o **mapa mensal** — facturas, notas de crédito, base tributável, IVA, total
+  líquido, recibos e recebido, com a linha do total do ano;
 - o **IVA por taxa** (base e imposto, já líquido de créditos);
-- os **principais clientes** do ano e o ticket médio.
+- os **principais clientes** do ano e o ticket médio;
+- as **contas correntes** por cliente (facturado, creditado, recebido, em dívida
+  e vencido).
 
 **Exportar CSV** gera `af-mapa-mensal-ANO.csv`. É um mapa de gestão: confirme
 sempre o IVA a entregar com o contabilista.

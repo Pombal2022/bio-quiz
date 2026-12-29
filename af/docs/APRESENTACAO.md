@@ -14,7 +14,7 @@ servidor, conta, subscrição nem telemetria**.
 ```bash
 cd af
 npm run dev      # http://localhost:4173
-npm test         # 59 testes (núcleo, repositório, PDF, interface)
+npm test         # 70 testes (núcleo, repositório, PDF, interface)
 ```
 
 Também serve qualquer alojamento estático (GitHub Pages, Netlify, Cloudflare
@@ -33,7 +33,8 @@ No primeiro ecrã pode configurar a empresa em dois passos **ou** escolher
 | Facturas | Rascunho → emissão → anulação com motivo; duplicação; PDF A4. |
 | Numeração | `FT/2026/0001` por série e ano, sem reutilização; séries configuráveis. |
 | Notas de crédito | Série própria (`NC`), ligadas à factura, limitadas ao saldo. |
-| Relatórios | Mapa mensal, IVA por taxa, principais clientes, ticket médio. |
+| Recibos e cobrança | Série própria (`RC`), pagamentos totais ou parciais, estado paga/parcial/pendente/vencida. |
+| Relatórios | Mapa mensal (inclui recebimentos), IVA por taxa, clientes e contas correntes. |
 | Exportações | CSV de documentos e CSV do mapa mensal (Excel em português). |
 | Integridade | Impressão digital SHA-256 encadeada e verificação de alterações. |
 | Auditoria | Registo de criações, emissões, anulações, cópias e configurações. |
@@ -49,14 +50,15 @@ No primeiro ecrã pode configurar a empresa em dois passos **ou** escolher
    preço, desconto, IVA), emitir.
 4. **PDF** — descarregar, abrir em nova janela ou imprimir.
 5. **Correcção** — «Emitir nota de crédito» a partir da factura, com motivo.
-6. **Fecho do mês** — «Relatórios» → mapa mensal → exportar CSV.
+6. **Pagamento** — «Registar pagamento» → valor, forma e referência → recibo.
+7. **Fecho do mês** — «Relatórios» → mapa mensal → exportar CSV.
 
 ## Decisões que interessam a quem usa
 
 - **Dinheiro em inteiros** (cêntimos e milésimos): não há erros de vírgula
   flutuante nos totais.
 - **Nada se apaga depois de emitido**: documentos anulam-se com motivo e número
-  consumido; correcções fazem-se por nota de crédito.
+  consumido; correcções fazem-se por nota de crédito e pagamentos por recibo.
 - **Tudo local**: a cópia de segurança JSON é a única rede de protecção — exporte
   com regularidade (Definições → Dados e segurança).
 - **Criptografia exige HTTPS ou localhost**: sem contexto seguro a emissão é
@@ -65,7 +67,8 @@ No primeiro ecrã pode configurar a empresa em dois passos **ou** escolher
 ## Limites conhecidos
 
 - Um emitente por instalação; sem multi-utilizador nem sincronização.
-- Sem recibos, notas de débito, retenções na fonte ou gestão de dívidas.
+- Sem notas de débito nem retenções na fonte; a cobrança é registada à mão
+  (sem pagamentos online nem reconciliação bancária).
 - Sem assinatura digital, transmissão à AGT, séries atribuídas pela AGT ou
   ficheiro SAF-T (AO).
 - Sem logótipo no PDF (usa monograma com as iniciais).
@@ -78,5 +81,6 @@ No primeiro ecrã pode configurar a empresa em dois passos **ou** escolher
 - [`../ARQUITETURA.md`](../ARQUITETURA.md) — camadas, modelo de dados, hash, PDF.
 - [`../CONFORMIDADE-AGT.md`](../CONFORMIDADE-AGT.md) — requisitos legais,
   o que está implementado e o que falta para a validação.
-- Exemplos de PDF: [`exemplo-factura.pdf`](exemplo-factura.pdf) e
-  [`exemplo-nota-credito.pdf`](exemplo-nota-credito.pdf) (dados fictícios).
+- Exemplos de PDF: [`exemplo-factura.pdf`](exemplo-factura.pdf),
+  [`exemplo-nota-credito.pdf`](exemplo-nota-credito.pdf) e
+  [`exemplo-recibo.pdf`](exemplo-recibo.pdf) (dados fictícios).
