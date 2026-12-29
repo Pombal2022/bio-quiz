@@ -56,6 +56,10 @@ npm test
 
 Se só quiser os testes sem jsdom, `node --test tests/nucleo.test.js tests/repositorio.test.js tests/pdf.test.js`.
 
+Exemplo de PDF gerado pela aplicação (dados fictícios):
+[`docs/exemplo-factura.pdf`](docs/exemplo-factura.pdf) — regenerar com
+`node tools/gerar-exemplo-pdf.mjs`.
+
 ## Funcionalidades do MVP
 
 - **Empresa**: nome, NIF, endereço, município/província, contactos, website,
@@ -121,8 +125,10 @@ af/
 │       ├── data/               persistência (IndexedDB/memória) e repositório
 │       ├── pdf/                escritor de PDF e composição da factura
 │       └── ui/                 utilitários de DOM, componentes e vistas
+├── docs/                       exemplo de PDF gerado
 ├── tests/                      node:test (núcleo, repositório, PDF, interface)
-└── tools/                      geradores (métricas PDF, ícones)
+└── tools/                      servidor de desenvolvimento e geradores
+                                (métricas PDF, ícones, exemplo de factura)
 ```
 
 ## Decisões técnicas em resumo

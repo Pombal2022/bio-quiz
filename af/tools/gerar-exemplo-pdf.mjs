@@ -1,0 +1,69 @@
+#!/usr/bin/env node
+/**
+ * Gera uma factura de exemplo (dados fictícios) para revisão de layout.
+ *
+ *   node tools/gerar-exemplo-pdf.mjs
+ *   → docs/exemplo-factura.pdf
+ *
+ * O documento sai sempre com a marca de «documento de preparação»: não é, nem
+ * pode ser confundido com, uma factura válida para efeitos fiscais.
+ */
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { gerarPdfFatura } from '../assets/js/pdf/fatura-pdf.js';
+import { calcularTotais } from '../assets/js/core/taxes.js';
+
+const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+const linhas = [
+  { descricao: 'Consultoria em gestão financeira — acompanhamento mensal, relatórios e apoio à decisão', quantidade: 3000, precoUnitario: 25000, descontoBp: 500, taxaBp: 1400 },
+  { descricao: 'Formação em Excel avançado (turma de 10 colaboradores)', quantidade: 1000, precoUnitario: 450000, descontoBp: 0, taxaBp: 1400 },
+  { descricao: 'Deslocações e ajudas de custo', quantidade: 4500, precoUnitario: 12000, descontoBp: 0, taxaBp: 0 },
+  { descricao: 'Cadeira ergonómica', quantidade: 2000, precoUnitario: 185000, descontoBp: 1000, taxaBp: 500 },
+  { descricao: 'Papel A4 (resma)', quantidade: 10000, precoUnitario: 4500, descontoBp: 0, taxaBp: 1400 },
+];
+
+const documento = {
+  id: 'exemplo',
+  tipo: 'factura',
+  estado: 'emitida',
+  numero: 'FT/2026/0001',
+  serieCodigo: 'FT',
+  ano: 2026,
+  sequencia: 1,
+  dataEmissao: '2026-03-05',
+  dataVencimento: '2026-04-04',
+  cliente: {
+    nome: 'Kianda Logística, Lda. (exemplo)',
+    nif: '5417000123',
+    endereco: 'Rua Rainha Ginga, n.º 45, 2.º andar',
+  },
+  localPrestacao: 'Luanda — Angola',
+  formaPagamento: 'Transferência bancária',
+  observacoes: 'Dados fictícios para revisão de layout. Pagamento até à data de vencimento.',
+  linhas,
+  totais: calcularTotais(linhas),
+  moeda: 'AOA',
+  hash: 'exemplo-sem-valor-fiscal'.repeat(3).slice(0, 64),
+  hashAnterior: null,
+  cancelamento: null,
+  regimeIva: 'geral',
+};
+
+const empresa = {
+  nome: 'A&F Demonstração, Lda.',
+  nif: '5417123456',
+  endereco: 'Av. 4 de Fevereiro, n.º 120',
+  municipio: 'Luanda, Angola',
+  telefone: '+244 222 000 000',
+  email: 'exemplo@af.ao',
+  regimeIva: 'geral',
+};
+
+const bytes = gerarPdfFatura({ documento, empresa, software: { nome: 'A&F', versao: '0.3.0' } });
+mkdirSync(join(raiz, 'docs'), { recursive: true });
+const destino = join(raiz, 'docs', 'exemplo-factura.pdf');
+writeFileSync(destino, bytes);
+console.log(`escrito ${destino} (${bytes.length} bytes)`);
