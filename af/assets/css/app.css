@@ -964,9 +964,16 @@ dialog.dialogo--largo {
   flex-direction: column;
   gap: 10px;
 }
+.editor-grelha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+  align-items: start;
+}
+
 .linha-editor {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 84px 116px 84px 96px 104px 40px;
+  grid-template-columns: minmax(0, 1fr) 76px 108px 76px 84px 100px 36px;
   gap: 8px;
   align-items: start;
   padding: 10px;
@@ -1248,6 +1255,12 @@ dialog.dialogo--largo {
 }
 
 /* ---------------------------------------------------------------- responsivo */
+
+@media (max-width: 1180px) {
+  .editor-grelha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 
 @media (max-width: 1000px) {
   .grelha--lado,

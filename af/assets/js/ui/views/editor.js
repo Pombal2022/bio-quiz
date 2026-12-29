@@ -87,7 +87,7 @@ export function vistaEditor(ctx, { id = null } = {}) {
         acoes: `<a class="botao botao--secundario" href="#/facturas">${icone('voltar')} Cancelar</a>`,
       })}
 
-      <div class="grelha grelha--lado">
+      <div class="editor-grelha">
         <div class="editor">
           ${cartao({
             titulo: 'Documento',
