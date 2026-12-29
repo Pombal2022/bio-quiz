@@ -1610,6 +1610,284 @@
     ]);
   })();
 
+  /* Completar Informática: 25 perguntas por nível em cada classe. */
+  (function () {
+    var extras = {
+      "7ª Classe": {
+        "Fácil": [
+          ["Quais destes são dispositivos de saída?", ["Teclado e rato", "Monitor e impressora", "CPU e RAM", "Pen drive e disco"], 1, "Monitor e impressora apresentam informação ao utilizador."],
+          ["O que é hardware?", ["Os programas", "Os dados guardados", "A parte física do computador", "A Internet"], 2, "Hardware inclui processador, memória, discos e periféricos."],
+          ["O que é software?", ["Os cabos", "O monitor", "Os discos", "Os programas e instruções"], 3, "Software é o conjunto de programas e instruções usados pelo computador."],
+          ["Qual é a função do teclado?", ["Introduzir dados e comandos", "Mostrar imagens", "Imprimir documentos", "Armazenar ficheiros"], 0, "O teclado permite introduzir texto, números e comandos."],
+          ["Qual é a função do rato?", ["Processar cálculos", "Apontar e selecionar opções", "Guardar dados", "Gerar som"], 1, "O rato permite apontar, clicar e selecionar."],
+          ["O que faz o processador (CPU)?", ["Armazena ficheiros para sempre", "Gera energia", "Executa instruções", "Conecta a Internet"], 2, "A CPU executa as instruções dos programas."],
+          ["Qual é a função da memória?", ["Imprimir papel", "Mostrar o ecrã", "Ligar cabos", "Guardar dados e instruções para uso do processador"], 3, "A memória guarda a informação que o processador utiliza."],
+          ["Qual extensão corresponde a uma imagem?", [".png", ".mp3", ".txt", ".zip"], 0, ".png é um formato de imagem."],
+          ["Qual extensão corresponde a um ficheiro de áudio?", [".png", ".wav", ".docx", ".pdf"], 1, ".wav é um formato de áudio."],
+          ["Para que serve um processador de texto?", ["Calcular fórmulas", "Editar vídeos", "Escrever e formatar documentos", "Gerir redes"], 2, "Processadores de texto são usados para documentos."],
+          ["Para que serve uma folha de cálculo?", ["Desenhar páginas", "Gravar sons", "Gerir utilizadores", "Organizar dados e fazer cálculos"], 3, "Folhas de cálculo organizam dados e executam fórmulas."],
+          ["Qual tecla apaga o carácter à esquerda do cursor?", ["Backspace", "Enter", "Esc", "Tab"], 0, "Backspace apaga o carácter anterior ao cursor."],
+          ["Qual tecla move o cursor para o início da linha?", ["End", "Home", "Page Down", "Insert"], 1, "Home leva o cursor ao início da linha."],
+          ["O que faz o atalho Ctrl+S?", ["Imprimir", "Copiar", "Guardar o documento", "Fechar o programa"], 2, "Ctrl+S guarda o documento atual."],
+          ["Qual símbolo representa multiplicação numa fórmula?", ["+", "/", "=", "*"], 3, "O asterisco representa multiplicação em muitas folhas de cálculo."],
+          ["O que é um píxel?", ["A menor unidade de uma imagem digital", "Um tipo de memória", "Um caractere de texto", "Um dispositivo de entrada"], 0, "Uma imagem digital é formada por muitos píxeis."],
+          ["O que significa guardar um trabalho?", ["Apagar o conteúdo", "Gravar o conteúdo para o recuperar depois", "Imprimir sem guardar", "Desligar o computador"], 1, "Guardar preserva o trabalho no armazenamento."],
+        ],
+        "Médio": [
+          ["Qual é a diferença entre RAM e ROM?", ["RAM é permanente; ROM é volátil", "Ambas guardam ficheiros de texto", "RAM é volátil; ROM guarda dados mesmo sem energia", "ROM é um disco externo"], 2, "RAM perde o conteúdo ao desligar; ROM mantém a informação."],
+          ["O que é um sistema de ficheiros?", ["Um tipo de impressora", "Um cabo de rede", "Um jogo", "A forma como o sistema operativo organiza e acede aos dados"], 3, "O sistema de ficheiros define nomes, diretorias e acesso aos dados."],
+          ["Qual é a diferença entre um ficheiro e uma pasta?", ["O ficheiro contém dados; a pasta organiza ficheiros", "São sinónimos", "A pasta contém apenas programas", "O ficheiro é sempre maior"], 0, "Ficheiros guardam dados e pastas agrupam ficheiros."],
+          ["O que faz Ctrl+X?", ["Copia sem remover", "Corta o conteúdo selecionado", "Cola o conteúdo", "Guarda o documento"], 1, "Ctrl+X remove o conteúdo do local e coloca-o na área de transferência."],
+          ["O que faz Ctrl+C?", ["Corta o conteúdo", "Cola o conteúdo", "Copia o conteúdo selecionado", "Apaga o documento"], 2, "Ctrl+C copia para a área de transferência."],
+          ["O que faz Ctrl+V?", ["Copia o conteúdo", "Apaga o conteúdo", "Imprime o documento", "Cola o conteúdo copiado ou cortado"], 3, "Ctrl+V insere o conteúdo na área de transferência."],
+          ["Qual é a extensão habitual de uma apresentação?", [".pptx", ".xlsx", ".mp3", ".zip"], 0, ".pptx é usado por apresentações do PowerPoint."],
+          ["Qual é a extensão habitual de uma folha de cálculo?", [".docx", ".xlsx", ".jpg", ".mp4"], 1, ".xlsx é usado por folhas de cálculo do Excel."],
+          ["O que é um endereço de e-mail?", ["Um endereço físico", "Um tipo de impressora", "O identificador de uma conta de correio eletrónico", "Um ficheiro de imagem"], 2, "O endereço identifica a conta de e-mail, como nome@exemplo.com."],
+          ["O que é Wi-Fi?", ["Um tipo de memória", "Um programa de texto", "Um cabo de força", "Uma tecnologia de rede sem fios"], 3, "Wi-Fi liga dispositivos sem cabos de rede."],
+          ["Qual é uma boa prática para proteger uma conta?", ["Usar uma password longa e diferente em cada conta", "Usar o nome do animal de estimação", "Partilhar a password por mensagem", "Usar sempre 1234"], 0, "Passwords únicas e robustas reduzem o risco de acesso indevido."],
+          ["O que é uma cópia de segurança?", ["Um vírus informático", "Uma cópia dos dados para os poder recuperar", "Um cabo de rede", "Uma impressora"], 1, "A cópia de segurança permite recuperar dados perdidos."],
+          ["O que é um bit?", ["Um byte de 8 bits", "Um tipo de memória RAM", "A menor unidade de informação, que pode assumir 0 ou 1", "Um endereço de rede"], 2, "Os computadores representam informação usando bits."],
+          ["Qual é o equivalente decimal do binário 1010?", ["2", "8", "16", "10"], 3, "1010 binário = 8 + 2 = 10 em decimal."],
+          ["Quantos bits tem um byte?", ["8", "4", "16", "32"], 0, "Um byte é composto por oito bits."],
+          ["O que é um navegador?", ["Um processador de texto", "Um programa para aceder a páginas Web", "Um disco rígido", "Um antivírus"], 1, "Navegadores como Chrome e Firefox apresentam páginas Web."],
+        ],
+        "Difícil": [
+          ["O que faz a BIOS durante a inicialização?", ["Edita documentos", "Gera vírus", "Testa o hardware e carrega o sistema operativo", "Apaga ficheiros"], 2, "A BIOS executa o teste inicial e inicia o carregamento do sistema."],
+          ["O que é UEFI?", ["Um antivírus", "Uma folha de cálculo", "Um cabo de rede", "Um firmware moderno que inicia o computador"], 3, "UEFI substitui o firmware BIOS em muitos computadores."],
+          ["Qual é a principal diferença entre SSD e HDD?", ["O SSD não tem partes móveis e normalmente é mais rápido", "O HDD não guarda dados", "O SSD usa apenas RAM", "São exatamente iguais"], 0, "SSD usa memória flash; HDD usa discos magnéticos em rotação."],
+          ["O que é fragmentação num disco?", ["O disco fica mais rápido", "Os dados de um ficheiro ficam dispersos pelo armazenamento", "Os ficheiros são comprimidos", "O ecrã fica preto"], 1, "Fragmentação pode tornar o acesso aos dados mais lento."],
+          ["Qual é o efeito da compactação de ficheiros?", ["Aumentar a RAM", "Apagar vírus", "Reduzir o tamanho dos dados para ocupar menos espaço", "Melhorar o ecrã"], 2, "Ficheiros comprimidos ocupam menos espaço de armazenamento."],
+          ["O que é uma base de dados?", ["Um tipo de cabo", "Um programa de desenho", "Uma memória RAM", "Um conjunto organizado de informação que pode ser consultado"], 3, "Bases de dados organizam informação para consulta e atualização."],
+          ["O que é uma tabela numa base de dados?", ["Uma estrutura com linhas e colunas para organizar registos", "Um tipo de documento de texto", "Uma rede sem fios", "Um antivírus"], 0, "As tabelas organizam registos em linhas e campos em colunas."],
+          ["O que é uma chave primária?", ["Um campo que pode repetir-se livremente", "Um campo que identifica cada registo de forma única", "Um cabo de alimentação", "Um programa de navegação"], 1, "A chave primária identifica cada registo sem repetições."],
+          ["O que é uma variável num programa?", ["Um componente do computador", "Um tipo de rede", "Um nome que guarda um valor que pode mudar", "Uma impressora"], 2, "Variáveis associam nomes a valores durante a execução."],
+          ["O que é um ciclo num algoritmo?", ["Uma pausa obrigatória", "Um cabo de dados", "Um tipo de ficheiro", "Uma repetição de instruções enquanto uma condição for verdadeira"], 3, "Ciclos repetem um bloco enquanto a condição se mantém."],
+          ["O que é uma condição num algoritmo?", ["Uma verificação que determina qual caminho seguir", "Uma cor do ecrã", "Um tipo de memória", "Um comando de impressão"], 0, "Condições permitem que o algoritmo tome decisões."],
+          ["Como se deve agir perante uma mensagem de phishing?", ["Responder com a password", "Não clicar nem partilhar dados e verificar a origem", "Abrir todos os anexos", "Encaminhar para contactos"], 1, "Mensagens suspeitas devem ser verificadas antes de qualquer interação."],
+          ["O que caracteriza uma password forte?", ["Ser o nome do utilizador", "Ter sempre o mesmo valor", "Comprimento, variedade de caracteres e exclusividade da conta", "Ser partilhada com colegas"], 2, "Passwords longas e diferentes dificultam o acesso indevido."],
+          ["O que é cifragem?", ["Comprimir uma imagem", "Aumentar a memória", "Desligar o computador", "Transformar dados para que apenas quem tem a chave os leia"], 3, "A cifragem protege a confidencialidade dos dados."],
+          ["O que é uma URL?", ["O endereço de um recurso na Web", "Um tipo de processador", "Um ficheiro de som", "Uma password"], 0, "URL identifica a localização de um recurso Web."],
+          ["O que é uma rede sem fios?", ["Uma rede só com cabos", "Uma rede que liga dispositivos sem cabos de rede", "Um tipo de disco", "Um programa de escritório"], 1, "Redes sem fios usam ondas de rádio para comunicar."],
+          ["O que é uma base de dados relacional?", ["Um único ficheiro de texto", "Um tipo de RAM", "Dados organizados em tabelas relacionadas por chaves", "Uma rede local"], 2, "Tabelas relacionadas por chaves formam uma base relacional."],
+        ],
+        "Muito Difícil": [
+          ["O que significa um processador de 64 bits?", ["Que tem 64 núcleos", "Que tem 64 GB de RAM", "Que funciona só a 64 Hz", "Que a arquitetura processa dados em palavras de 64 bits"], 3, "A arquitetura de 64 bits utiliza palavras de 64 bits no processamento."],
+          ["O que é memória cache?", ["Memória rápida usada para aceder mais depressa a dados frequentes", "Memória que apaga o disco", "Armazenamento permanente de documentos", "Um tipo de rede"], 0, "A cache reduz o tempo de acesso do processador."],
+          ["O que é paginação de memória?", ["Dividir ficheiros por extensões", "Dividir o espaço de memória em blocos de tamanho fixo", "Ordenar imagens por data", "Comprimir vídeos"], 1, "A paginação facilita a gestão da memória virtual."],
+          ["O que é RAID?", ["Um tipo de processador", "Um programa de antivírus", "Uma tecnologia que combina discos para redundância ou desempenho", "Uma rede sem fios"], 2, "RAID pode melhorar o desempenho, a segurança ou ambos."],
+          ["O que é uma função hash?", ["Uma cópia exata dos dados", "Um tipo de comprimido", "Uma password pública", "Uma transformação que produz um resumo de tamanho fixo dos dados"], 3, "O hash representa os dados por um valor de comprimento fixo."],
+          ["Qual é a diferença entre hash e criptografia?", ["Hash resume dados; criptografia permite cifrar e decifrar com uma chave", "São sinónimos", "Hash cifra com chave pública; criptografia não", "Criptografia apaga dados"], 0, "Hash não é reversível; a criptografia usa chaves."],
+          ["O que é criptografia assimétrica?", ["Usa sempre a mesma chave", "Usa um par de chaves: pública para cifrar e privada para decifrar", "Não usa chaves", "Só comprime ficheiros"], 1, "A criptografia assimétrica usa chaves pública e privada."],
+          ["O que é um certificado digital?", ["Um tipo de disco", "Um antivírus", "Uma identidade eletrónica associada a uma chave pública", "Uma folha de cálculo"], 2, "Certificados ligam identidades a chaves públicas."],
+          ["O que é PKI?", ["Um programa de edição", "Um tipo de memória", "Uma rede local", "Infraestrutura que gere certificados e chaves públicas"], 3, "PKI gere a emissão, uso e validade de certificados."],
+          ["O que é uma firewall de aplicação?", ["Filtra tráfego com base nas regras da aplicação", "Aumenta a RAM", "Comprime discos", "Gera documentos"], 0, "A firewall de aplicação controla comunicações de aplicações."],
+          ["O que é NAT?", ["Um tipo de cabo de rede", "Técnica que traduz endereços IP entre uma rede privada e a Internet", "Uma memória cache", "Um programa antivírus"], 1, "NAT permite partilhar um endereço IP público entre dispositivos de uma rede privada."],
+          ["O que é uma sub-rede?", ["Um tipo de cabo de rede", "Uma memória cache", "Uma divisão lógica de uma rede para organizar endereços e tráfego", "Um programa antivírus"], 2, "As sub-redes ajudam a organizar e proteger o tráfego de uma rede."],
+          ["O que é computação distribuída?", ["Usar apenas um processador", "Apagar dados remotos", "Desligar a rede", "Dividir um problema entre vários computadores que colaboram"], 3, "A computação distribuída coordena recursos em vários nós."],
+          ["O que é big data?", ["Conjuntos de dados grandes e diversos que exigem ferramentas específicas de tratamento", "Apenas texto pequeno", "Um tipo de RAM", "Uma rede de impressoras"], 0, "Big data envolve volume, variedade e velocidade dos dados."],
+          ["O que é machine learning?", ["Programas que não aprendem de dados", "Técnicas que permitem aos sistemas identificar padrões a partir de dados", "Hardware que repara discos", "Redes sem configuração"], 1, "Machine learning aprende padrões a partir de exemplos, em vez de seguir regras fixas para cada caso."],
+          ["O que é uma pesquisa binária?", ["Um algoritmo de comprimido", "Um tipo de rede", "Método de pesquisa em dados ordenados que divide o intervalo a cada passo", "Um programa antivírus"], 2, "A pesquisa binária reduz progressivamente o intervalo onde pode estar o elemento."],
+          ["O que é uma API?", ["Um componente físico", "Um tipo de ficheiro de imagem", "Uma password", "Um conjunto de regras que permite a programas comunicar entre si"], 3, "APIs definem interfaces para partilha de dados e funções."],
+        ],
+      },
+      "8ª Classe": {
+        "Fácil": [
+          ["Qual destes é um periférico?", ["Teclado", "CPU", "RAM", "placa-mãe"], 0, "O teclado é um periférico de entrada."],
+          ["Qual é a função do monitor?", ["Armazenar documentos", "Mostrar informação ao utilizador", "Executar programas", "Proteger a rede"], 1, "O monitor apresenta a saída visual."],
+          ["O que é um disco rígido?", ["Dispositivo de entrada", "Tipo de memória volátil", "Dispositivo de armazenamento de dados", "Placa de rede"], 2, "Discos rígidos guardam dados de forma permanente."],
+          ["O que é uma pen drive?", ["Tipo de processador", "Programa de texto", "Rede sem fios", "Dispositivo portátil de armazenamento"], 3, "Pen drives guardam dados e podem ser transportados."],
+          ["O que é um SSD?", ["Dispositivo de armazenamento sem partes móveis", "Memória que perde dados ao desligar", "Tipo de teclado", "Programa antivírus"], 0, "SSD usa memória flash para guardar dados."],
+          ["O que é RAM?", ["Armazenamento permanente", "Memória volátil usada pelo computador em execução", "Tipo de rede", "Dispositivo de saída"], 1, "A RAM guarda dados temporários dos programas em execução."],
+          ["O que é um sistema operativo?", ["Tipo de impressora", "Ficheiro de imagem", "Software que gere hardware, programas e recursos", "Cabo de rede"], 2, "O sistema operativo coordena os recursos do computador."],
+          ["Qual destes é uma aplicação de escritório?", ["Linux", "Windows", "Android", "Word"], 3, "Word é um processador de texto; Linux, Windows e Android são sistemas operativos."],
+          ["O que é um atalho?", ["Uma referência rápida a um ficheiro ou programa", "Uma cópia de segurança", "Um tipo de vírus", "Um cabo"], 0, "Atalhos facilitam o acesso a itens frequentes."],
+          ["O que faz Ctrl+P?", ["Guarda o documento", "Abre a opção de impressão", "Copia texto", "Desliga o computador"], 1, "Ctrl+P abre normalmente o diálogo de impressão."],
+          ["O que é uma apresentação?", ["Folha de cálculo", "Base de dados", "Conjunto de diapositivos para comunicar uma ideia", "Rede local"], 2, "Apresentações organizam conteúdo em diapositivos."],
+          ["Qual extensão é habitual de vídeo?", [".txt", ".png", ".pdf", ".mp4"], 3, ".mp4 é um formato de vídeo."],
+          ["Qual extensão é habitual de apresentação?", [".pptx", ".mp3", ".jpg", ".zip"], 0, ".pptx é um formato de apresentação."],
+          ["O que é a Internet?", ["Um programa de escritório", "Uma rede global de redes", "Um tipo de disco", "Uma impressora"], 1, "A Internet interliga redes de todo o mundo."],
+          ["O que é correio eletrónico?", ["Serviço de impressão", "Tipo de armazenamento", "Serviço de envio e receção de mensagens", "Programa de antivírus"], 2, "O correio eletrónico permite trocar mensagens."],
+          ["O que é uma rede local?", ["Rede global de satélites", "Tipo de memória", "Programa de edição", "Rede que liga dispositivos numa área limitada"], 3, "LAN cobre uma área como um edifício ou campus."],
+          ["Qual programa permite aceder e visualizar páginas Web?", ["Um navegador", "Um processador de texto", "Um disco rígido", "Um antivírus"], 0, "Navegadores como Chrome e Firefox acedem às páginas da Web."],
+          ["O que é um motor de busca?", ["Programa de cálculo", "Sistema que encontra páginas a partir de palavras-chave", "Dispositivo de armazenamento", "Cabo de rede"], 1, "Motores de busca indexam e recuperam páginas Web."],
+          ["O que é um site?", ["Um programa de cálculo", "Um tipo de disco", "Um conjunto de páginas Web ligadas entre si", "Uma rede sem fios"], 2, "Um site pode reunir várias páginas sobre um tema ou organização."],
+          ["O que é um vírus informático?", ["Peça física do computador", "Tipo de monitor", "Programa de backup", "Programa malicioso que pode prejudicar dados ou sistemas"], 3, "Vírus são programas maliciosos."],
+          ["O que é uma password?", ["Credencial secreta usada para autenticar um utilizador", "Nome de um ficheiro", "Tipo de rede", "Peça de hardware"], 0, "A password comprova a identidade do utilizador."],
+        ],
+        "Médio": [
+          ["Qual é a diferença entre RAM e armazenamento permanente?", ["Ambos perdem dados ao desligar", "RAM guarda dados temporários; o armazenamento mantém dados sem energia", "RAM é sempre mais lenta", "Armazenamento é volátil"], 1, "RAM é volátil; discos e SSD mantêm os dados."],
+          ["O que é cache do processador?", ["Disco externo", "Tipo de rede", "Memória rápida que guarda dados frequentemente usados", "Programa de antivírus"], 2, "A cache aproxima dados do processador."],
+          ["O que é fragmentação?", ["Aumento da RAM", "Compactação de vídeos", "Ligação Wi-Fi", "Dispersão de partes de ficheiros no armazenamento"], 3, "Fragmentação dispersa os blocos de um ficheiro."],
+          ["O que é desfragmentação?", ["Reorganização dos dados para melhorar o acesso ao disco", "Apagar ficheiros", "Aumentar a resolução", "Instalar antivírus"], 0, "Desfragmentar organiza blocos para melhorar o acesso."],
+          ["O que é compactação?", ["Aumento da memória", "Redução do tamanho de dados para ocupar menos espaço", "Cifragem de passwords", "Ligação à Internet"], 1, "Compactação reduz o tamanho dos dados."],
+          ["O que permite uma base de dados?", ["Tipo de cabo", "Programa de desenho", "Armazenar e organizar informação para consulta e atualização", "Memória RAM"], 2, "Bases de dados organizam informação para consulta e atualização."],
+          ["O que é uma tabela de base de dados?", ["Diapositivo de apresentação", "Tipo de rede", "Ficheiro executável", "Estrutura de linhas e colunas que organiza registos"], 3, "Tabelas organizam registos em linhas e campos."],
+          ["Qual campo identifica um registo?", ["A chave primária", "A chave estrangeira", "Uma célula de apresentação", "Um endereço IP"], 0, "A chave primária identifica cada registo de forma única."],
+          ["O que é SQL?", ["Linguagem de programação de jogos", "Linguagem usada para consultar e gerir bases de dados", "Tipo de rede", "Formato de imagem"], 1, "SQL permite consultar, inserir, atualizar e apagar dados."],
+          ["O que é uma consulta numa base de dados?", ["Cópia de segurança", "Tipo de impressora", "Pedido de informação a partir dos dados guardados", "Compressão de ficheiros"], 2, "Consultas recuperam dados segundo critérios."],
+          ["O que é uma função numa folha de cálculo?", ["Diapositivo", "Tipo de rede", "Ficheiro de som", "Fórmula predefinida que executa um cálculo"], 3, "Funções como SOMA e MÉDIA executam cálculos."],
+          ["Qual fórmula soma o intervalo A1:A5?", ["=SOMA(A1:A5)", "=MÉDIA(A1:A5)", "=MAX(A1:A5)", "=SOMA(A1,A5)"], 0, "O intervalo A1:A5 inclui as cinco células."],
+          ["Qual fórmula calcula a média de A1:A5?", ["=SOMA(A1:A5)", "=MÉDIA(A1:A5)", "=MAX(A1:A5)", "=CONT.NÚM(A1:A5)"], 1, "MÉDIA calcula a média dos valores do intervalo."],
+          ["Qual fórmula devolve o maior valor de A1:A5?", ["=MÍN(A1:A5)", "=SOMA(A1:A5)", "=MAX(A1:A5)", "=MÉDIA(A1:A5)"], 2, "MAX devolve o maior valor do intervalo."],
+          ["O que é um diapositivo?", ["Linha de uma base de dados", "Tipo de rede", "Ficheiro executável", "Uma página individual de uma apresentação"], 3, "Cada diapositivo é uma página da apresentação."],
+          ["O que é um hyperlink?", ["Elemento que leva a outro recurso ou página", "Tipo de memória", "Cabo de rede", "Ficheiro comprimido"], 0, "Hyperlinks ligam páginas ou recursos."],
+          ["Qual elemento indica o endereço de um recurso Web?", ["Um tipo de processador", "Uma URL", "Um ficheiro de vídeo", "Uma password"], 1, "A URL apresenta o endereço completo do recurso na Web."],
+          ["O que é DNS?", ["Tipo de memória", "Programa de antivírus", "Sistema que traduz nomes de domínio em endereços IP", "Dispositivo de impressão"], 2, "DNS traduz nomes como exemplo.com em IP."],
+          ["O que é uma WLAN?", ["Rede global com cabos", "Tipo de armazenamento", "Programa de texto", "Rede local sem fios"], 3, "WLAN é a rede local sem fios."],
+          ["O que é uma boa prática de password?", ["Usar passwords diferentes e ativar autenticação em dois passos quando disponível", "Reutilizar a mesma password em todas as contas", "Partilhar passwords por e-mail", "Usar apenas o nome"], 0, "Passwords únicas e 2FA protegem melhor as contas."],
+          ["Para que serve uma cópia de segurança dos dados?", ["Prejudicar o sistema", "Recuperar dados depois de perda, avaria ou ataque", "Aumentar a RAM", "Ligar a rede"], 1, "Cópias de segurança permitem restaurar os dados."],
+        ],
+        "Difícil": [
+          ["O que é virtualização?", ["Aumentar a RAM", "Comprimir discos", "Criar versões digitais de recursos como servidores ou sistemas", "Ligar impressoras"], 2, "Virtualização executa ambientes isolados por software."],
+          ["O que é uma máquina virtual?", ["Peça física de hardware", "Tipo de rede", "Ficheiro de imagem", "Computador simulado por software dentro de outro sistema"], 3, "Máquinas virtuais funcionam como computadores independentes."],
+          ["Qual é a função de um sistema de ficheiros?", ["Organizar, nomear e aceder a dados", "Executar programas", "Ligar redes", "Imprimir documentos"], 0, "O sistema de ficheiros define como os dados são organizados e recuperados."],
+          ["O que é jurnalização num sistema de ficheiros?", ["Compressão de imagens", "Registo de alterações para recuperar a consistência após falhas", "Aumento da RAM", "Cópia de e-mails"], 1, "O journal ajuda a recuperar o sistema após uma falha."],
+          ["O que é RAID 1?", ["Combinação de três discos para desempenho", "Tipo de memória cache", "Espelhamento de discos para manter cópias dos dados", "Rede privada"], 2, "RAID 1 mantém uma cópia idêntica em outro disco."],
+          ["O que é RAID 5?", ["Espelhamento de dois discos", "Tipo de processador", "Rede sem fios", "Conjunto de discos com distribuição de dados e informação de paridade"], 3, "RAID 5 distribui dados e paridade entre os discos."],
+          ["Como se organizam os dados num modelo relacional?", ["Em tabelas relacionadas por chaves", "Ficheiro de texto único", "Tipo de RAM", "Rede local"], 0, "Tabelas relacionadas por chaves formam o modelo relacional."],
+          ["O que é uma chave estrangeira?", ["Identificador único da própria tabela", "Campo que referencia a chave de outro registo ou tabela", "Tipo de cabo", "Programa de antivírus"], 1, "Chaves estrangeiras ligam registos entre tabelas."],
+          ["O que é normalização de bases de dados?", ["Aumento da velocidade da rede", "Compressão de vídeos", "Organização de dados para reduzir redundância e anomalias", "Cifragem de passwords"], 2, "Normalização organiza os dados e reduz repetições."],
+          ["O que é uma transação?", ["Tipo de impressora", "Ficheiro de som", "Rede sem fios", "Conjunto de operações que devem ser concluídas como uma unidade"], 3, "Transações garantem que todas as operações são concluídas."],
+          ["O que é um índice numa base de dados?", ["Estrutura que acelera a procura de registos", "Cópia de segurança", "Tipo de memória", "Programa de apresentação"], 0, "Índices melhoram a velocidade das consultas."],
+          ["O que é uma referência absoluta numa folha de cálculo?", ["Referência que muda automaticamente", "Referência que não muda ao copiar a fórmula, como $A$1", "Tipo de gráfico", "Função de soma"], 1, "O símbolo $ fixa a referência ao copiar."],
+          ["O que é uma referência relativa?", ["Referência fixa em $A$1", "Tipo de rede", "Referência que se ajusta ao copiar a fórmula", "Ficheiro executável"], 2, "Referências relativas mudam conforme a fórmula é copiada."],
+          ["O que é um macro?", ["Tipo de cabo", "Programa antivírus", "Dispositivo de armazenamento", "Sequência de ações gravada para automatizar tarefas"], 3, "Macros automatizam sequências de ações."],
+          ["O que significa HTTPS?", ["HTTP com ligação cifrada por TLS", "HTTP sem segurança", "Tipo de rede local", "Formato de imagem"], 0, "HTTPS protege a comunicação com o site."],
+          ["O que é TLS?", ["Tipo de disco", "Protocolo que proporciona segurança e confidencialidade na comunicação", "Linguagem SQL", "Programa de texto"], 1, "TLS cifra e autentica a comunicação."],
+          ["O que é uma rede privada virtual?", ["Rede sem qualquer cifragem", "Tipo de armazenamento", "Ligação segura e cifrada através de uma rede pública", "Programa de antivírus"], 2, "VPN cria um túnel seguro sobre a rede."],
+          ["Para que serve a criptografia assimétrica?", ["Cifrar dados sempre com uma única chave", "Comprimir ficheiros sem perda", "Gerar resumos de ficheiros", "Cifrar e decifrar dados com um par de chaves"], 3, "A criptografia assimétrica utiliza chaves pública e privada."],
+          ["Que informação associa um certificado digital?", ["Uma identidade a uma chave pública", "Tipo de disco", "Programa de edição", "Rede local"], 0, "Certificados validam identidades digitais."],
+          ["O que é um gateway de rede?", ["Um tipo de cabo de rede", "Dispositivo ou nó que liga redes diferentes e encaminha tráfego entre elas", "Uma memória cache", "Um programa de edição"], 1, "O gateway encaminha pacotes entre redes com endereços diferentes."],
+          ["Para que serve uma assinatura digital?", ["Imprimir documentos", "Fazer cópias de segurança", "Verificar autoria e integridade de um documento", "Aumentar a velocidade da rede"], 2, "Assinaturas digitais permitem verificar autoria e alterações."],
+        ],
+        "Muito Difícil": [
+          ["O que é um processador multinúcleo?", ["Processador com uma só função", "Memória externa", "Tipo de rede", "Processador com vários núcleos capazes de executar tarefas em paralelo"], 3, "Núcleos distintos permitem execução paralela."],
+          ["O que é um thread?", ["Unidade de execução dentro de um processo", "Tipo de disco", "Programa antivírus", "Rede local"], 0, "Threads partilham recursos do processo."],
+          ["O que é um processo?", ["Ficheiro de texto", "Programa em execução com recursos atribuídos pelo sistema operativo", "Tipo de rede", "Peça de hardware"], 1, "Processos são programas em execução."],
+          ["O que é escalonamento de processos?", ["Ordenação de ficheiros", "Compressão de dados", "Decisão do sistema sobre qual processo executa e quando", "Cifragem de passwords"], 2, "O escalonador distribui o tempo do processador."],
+          ["O que é paginação?", ["Divisão de ficheiros por nome", "Ordenação de imagens", "Compactação de discos", "Divisão da memória virtual em páginas de tamanho fixo"], 3, "Páginas facilitam a gestão da memória virtual."],
+          ["O que é swap?", ["Área de armazenamento usada para trocar dados entre memória e disco", "Tipo de processador", "Rede privada", "Programa de antivírus"], 0, "Swap usa disco quando a RAM é insuficiente."],
+          ["O que é um sistema de ficheiros distribuído?", ["Disco local sem rede", "Sistema que permite aceder a ficheiros através de vários servidores", "Tipo de memória", "Programa de edição"], 1, "Sistemas distribuídos partilham ficheiros entre servidores."],
+          ["O que é uma base de dados NoSQL?", ["Base de dados apenas em texto", "Tipo de rede", "Base de dados com modelos flexíveis além das tabelas relacionais", "Memória RAM"], 2, "NoSQL inclui documentos, chaves-valor e grafos."],
+          ["O que é uma transação ACID?", ["Tipos de redes", "Formatos de imagem", "Programas antivírus", "Propriedades de atomicidade, consistência, isolamento e durabilidade"], 3, "ACID garante fiabilidade das transações."],
+          ["O que é um índice composto?", ["Índice criado sobre vários campos de uma tabela", "Índice de um livro apenas", "Tipo de rede", "Ficheiro comprimido"], 0, "Índices compostos aceleram consultas por vários campos."],
+          ["O que é uma stored procedure (procedimento guardado)?", ["Ficheiro de imagem", "Bloco de SQL guardado e executado no servidor da base de dados", "Tipo de cabo", "Programa de apresentação"], 1, "Procedimentos guardados executam lógica no servidor da base de dados."],
+          ["O que é uma view?", ["Tipo de memória", "Rede sem fios", "Consulta guardada que apresenta dados como se fossem uma tabela", "Dispositivo de saída"], 2, "Views simplificam consultas e apresentam dados."],
+          ["O que é uma trigger?", ["Tipo de rede", "Ficheiro de som", "Peça de hardware", "Código executado automaticamente em resposta a uma alteração na base de dados"], 3, "Disparadores (triggers) reagem a inserções, atualizações ou apagamentos."],
+          ["O que é uma função hash criptográfica?", ["Função que produz um resumo a partir do qual não é possível recuperar os dados originais", "Função reversível sem chave", "Tipo de comprimido", "Programa de edição"], 0, "Hash criptográfico é usado para verificar integridade e proteger passwords."],
+          ["O que é um nonce?", ["Nome de um ficheiro", "Valor usado uma vez num protocolo criptográfico", "Tipo de rede", "Memória cache"], 1, "Nonce evita reutilização em protocolos de segurança."],
+          ["Para que serve uma infraestrutura de chaves públicas (PKI)?", ["Proteger discos rígidos", "Aumentar a RAM", "Gerir certificados digitais e chaves públicas", "Criar redes locais"], 2, "PKI suporta identidades e certificados digitais."],
+          ["Como funciona uma VPN entre duas filiais?", ["Liga apenas duas impressoras", "Substitui os discos", "Aumenta a resolução", "Cria uma ligação cifrada entre as redes das filiais"], 3, "VPN site-to-site liga redes de forma segura."],
+          ["O que é uma rede overlay?", ["Rede lógica construída sobre outra rede física", "Rede sem cabos", "Tipo de processador", "Dispositivo de impressão"], 0, "Overlay cria uma topologia lógica sobre a infraestrutura."],
+          ["O que é containerização?", ["Aumento da RAM", "Empacotar uma aplicação e as suas dependências para execução isolada", "Compressão de discos", "Cifragem de redes"], 1, "Contentores isolam aplicações e dependências."],
+          ["O que é Docker?", ["Tipo de processador", "Programa antivírus", "Plataforma para criar, distribuir e executar contentores", "Dispositivo de armazenamento"], 2, "Docker facilita a execução em contentores."],
+          ["Para que serve o machine learning?", ["Reparar discos", "Aumentar a memória", "Gerir cabos", "Identificar padrões em dados para fazer previsões ou decisões"], 3, "Machine learning aprende a partir de exemplos."],
+        ],
+      },
+      "9ª Classe": {
+        "Fácil": [
+          ["O que é CPU?", ["Unidade central de processamento", "Memória de armazenamento", "Dispositivo de saída", "Tipo de rede"], 0, "CPU executa instruções dos programas."],
+          ["O que é GPU?", ["Disco rígido", "Processador especializado em cálculos paralelos, especialmente gráficos", "Fonte de alimentação", "Teclado"], 1, "GPU é especialmente útil em gráficos e paralelismo."],
+          ["O que é a placa-mãe?", ["Tipo de memória", "Programa de antivírus", "Placa principal que liga os componentes do computador", "Rede sem fios"], 2, "A placa-mãe interliga os componentes."],
+          ["O que é fonte de alimentação?", ["Dispositivo de entrada", "Tipo de armazenamento", "Placa de rede", "Componente que fornece energia aos componentes"], 3, "A fonte converte e fornece energia elétrica."],
+          ["Para que serve a memória cache do processador?", ["Acelerar o acesso a dados frequentemente usados", "Armazenar documentos permanentemente", "Ligar a Internet", "Imprimir documentos"], 0, "Cache aproxima dados do processador."],
+          ["Qual é a função de um SSD?", ["Perder dados ao desligar", "Armazenar dados sem partes móveis", "Mostrar imagens", "Gerir redes"], 1, "SSD usa memória flash."],
+          ["O que é kernel?", ["Aplicação de escritório", "Tipo de impressora", "Parte central do sistema operativo que gere recursos", "Ficheiro de imagem"], 2, "Kernel gere memória, processos e dispositivos."],
+          ["O que é driver?", ["Tipo de cabo", "Ficheiro comprimido", "Rede local", "Programa que permite ao sistema comunicar com um dispositivo"], 3, "Drivers permitem o funcionamento de hardware."],
+          ["O que é uma aplicação?", ["Programa destinado a realizar tarefas para o utilizador", "Componente físico", "Tipo de rede", "Memória cache"], 0, "Aplicações executam tarefas concretas."],
+          ["Que tipo de ficheiro contém um programa pronto para executar?", ["Um ficheiro de texto", "Um ficheiro executável", "Uma imagem", "Uma pasta vazia"], 1, "Ficheiros executáveis contêm instruções que o sistema pode executar."],
+          ["Para que serve a compactação de ficheiros?", ["Aumentar a RAM", "Cifrar passwords", "Reduzir o tamanho dos dados para ocupar menos espaço", "Ligar Wi-Fi"], 2, "Compactação facilita armazenamento e transporte."],
+          ["Para que serve uma base de dados?", ["Ligar impressoras", "Gerar energia", "Criar vírus", "Organizar informação para consulta e atualização"], 3, "Bases de dados guardam informação de forma estruturada."],
+          ["O que representa uma tabela numa base de dados?", ["Linhas e colunas que organizam registos", "Diapositivo", "Tipo de rede", "Ficheiro executável"], 0, "Tabelas organizam dados em registos e campos."],
+          ["O que é Intranet?", ["Rede global pública", "Rede privada de uma organização", "Tipo de disco", "Programa antivírus"], 1, "Intranet é acedida por membros da organização."],
+          ["Para que serve Wi-Fi?", ["Armazenar dados", "Imprimir documentos", "Ligar dispositivos a uma rede sem fios", "Gerar energia"], 2, "Wi-Fi usa ligações sem fios."],
+          ["O que é um domínio?", ["Um tipo de memória", "Um cabo de rede", "Uma password", "Nome que identifica um site ou serviço na Internet"], 3, "O domínio é usado, por exemplo, em endereços como exemplo.com."],
+          ["O que é um servidor?", ["Computador ou programa que fornece serviços a outros dispositivos", "Um tipo de monitor", "Uma memória RAM", "Um cabo de rede"], 0, "Um servidor responde a pedidos de outros dispositivos na rede."],
+          ["O que é antivírus?", ["Tipo de hardware", "Programa usado para detetar e remover software malicioso", "Rede sem fios", "Dispositivo de saída"], 1, "Antivírus protege contra software malicioso."],
+          ["O que é uma rede LAN?", ["Rede global de satélites", "Tipo de armazenamento", "Rede que liga dispositivos numa área limitada", "Programa de edição"], 2, "LAN cobre uma área limitada."],
+          ["O que é um download?", ["Carregar um ficheiro para a Internet", "Apagar um ficheiro do disco", "Imprimir um documento", "Transferir um ficheiro da Internet para o computador"], 3, "No download, os dados são copiados da Internet para o dispositivo local."],
+          ["Para que serve a autenticação em dois passos?", ["Pedir uma segunda verificação além da password", "Aumentar a memória do computador", "Criar cópias de ficheiros", "Ligar a impressora"], 0, "A autenticação em dois passos junta uma camada de segurança à conta."],
+        ],
+        "Médio": [
+          ["O que é sistema binário?", ["Sistema com dez algarismos", "Representação de dados usando apenas 0 e 1", "Tipo de rede", "Formato de imagem"], 1, "Computadores representam dados em binário."],
+          ["Qual é o equivalente decimal do binário 1011?", ["9", "13", "11", "15"], 2, "1011 binário = 8 + 2 + 1 = 11."],
+          ["O que é hexadecimal?", ["Sistema de base 2", "Tipo de rede", "Formato de áudio", "Sistema de numeração de base 16"], 3, "Hexadecimal usa os símbolos 0–9 e A–F."],
+          ["Qual é o equivalente hexadecimal do número decimal 255?", ["FF", "100", "FE", "AA"], 0, "255 = 15 × 16 + 15 = FF hexadecimal."],
+          ["O que é ASCII?", ["Tipo de rede", "Conjunto de códigos para representar caracteres em computadores", "Formato de vídeo", "Memória RAM"], 1, "ASCII representa caracteres com códigos."],
+          ["O que é Unicode?", ["Tipo de processador", "Rede local", "Padrão que atribui códigos a uma grande variedade de caracteres", "Programa antivírus"], 2, "Unicode suporta muitos alfabetos e símbolos."],
+          ["O que é uma variável?", ["Peça de hardware", "Tipo de rede", "Ficheiro de imagem", "Nome associado a um valor que pode mudar durante a execução"], 3, "Variáveis guardam valores durante a execução."],
+          ["O que é uma constante?", ["Valor que não muda durante a execução do programa", "Valor que muda sempre", "Tipo de cabo", "Programa antivírus"], 0, "Constantes mantêm o mesmo valor."],
+          ["O que é uma condição?", ["Tipo de memória", "Verificação que determina o caminho de execução", "Ficheiro comprimido", "Dispositivo de saída"], 1, "Condições permitem tomadas de decisão."],
+          ["O que é um ciclo?", ["Pausa do computador", "Tipo de rede", "Estrutura que repete instruções", "Ficheiro de texto"], 2, "Ciclos repetem blocos de instruções."],
+          ["O que é uma função?", ["Tipo de impressora", "Ficheiro de áudio", "Rede local", "Bloco de instruções com um nome que pode ser chamado"], 3, "Funções reutilizam blocos de código."],
+          ["Que sequência permite resolver um problema?", ["Um algoritmo", "Um componente físico", "Um tipo de ecrã", "Um vírus"], 0, "Um algoritmo descreve os passos necessários para chegar a uma solução."],
+          ["Para que serve uma base de dados relacional?", ["Criar vírus", "Organizar e relacionar dados em tabelas", "Gerar energia", "Ligar cabos"], 1, "Bases relacionais ligam tabelas por chaves."],
+          ["Para que serve uma chave primária?", ["Repetir dados", "Ligar redes", "Identificar cada registo de forma única", "Comprimir imagens"], 2, "Chaves primárias evitam registos duplicados."],
+          ["Para que serve uma chave estrangeira?", ["Identificar tabelas isoladas", "Criar redes", "Apagar dados", "Relacionar registos entre tabelas"], 3, "Chaves estrangeiras mantêm relações entre tabelas."],
+          ["O que faz o comando SQL SELECT?", ["Seleciona dados de uma ou mais tabelas", "Apaga todos os dados", "Cria hardware", "Instala antivírus"], 0, "SELECT recupera dados segundo os campos indicados."],
+          ["O que é uma consulta SQL?", ["Cópia de segurança", "Pedido de dados que satisfaz as condições indicadas", "Tipo de impressora", "Compressão de ficheiros"], 1, "Consultas SQL recuperam informação."],
+          ["O que é uma rede WAN?", ["Rede apenas dentro de um edifício", "Tipo de memória", "Rede que cobre uma área geográfica ampla", "Programa de texto"], 2, "WAN liga redes e locais distantes."],
+          ["Para que serve o DNS?", ["Armazenar ficheiros", "Gerar vírus", "Imprimir documentos", "Traduzir nomes de domínio em endereços IP"], 3, "DNS facilita o acesso a sites pelo nome."],
+          ["O que é HTTPS?", ["HTTP protegido por cifragem TLS", "HTTP sem cifragem", "Tipo de rede local", "Formato de vídeo"], 0, "HTTPS protege a transmissão de dados."],
+          ["O que é uma password forte?", ["Password curta e previsível", "Password longa, variada e diferente para cada conta", "Password partilhada publicamente", "Password igual ao nome"], 1, "Passwords robustas e únicas protegem contas."],
+        ],
+        "Difícil": [
+          ["O que é arquitetura von Neumann?", ["Modelo sem memória", "Tipo de rede", "Modelo que separa memória e processador e usa o mesmo barramento para instruções e dados", "Programa antivírus"], 2, "Von Neumann usa memória e processador ligados por barramento."],
+          ["O que é pipeline de instruções?", ["Tipo de disco", "Compressão de ficheiros", "Rede sem fios", "Técnica de sobrepor etapas de execução de várias instruções"], 3, "Pipeline permite executar várias etapas ao mesmo tempo."],
+          ["O que são caches L1, L2 e L3?", ["Níveis de memória cache com tempos e capacidades diferentes", "Tipos de discos rígidos", "Programas antivírus", "Redes locais"], 0, "Caches têm diferentes distâncias do processador."],
+          ["O que é memória virtual?", ["Memória que não usa disco", "Técnica que combina RAM e armazenamento para ampliar o espaço de endereçamento", "Tipo de rede", "Programa de edição"], 1, "Memória virtual usa disco como extensão da RAM."],
+          ["Para que serve a paginação da memória virtual?", ["Ordenar documentos", "Comprimir vídeos", "Dividir a memória virtual em blocos de tamanho fixo", "Criar redes"], 2, "Páginas facilitam a gestão da memória virtual."],
+          ["Para que serve swap?", ["Aumentar a CPU", "Criar redes", "Compactar ficheiros", "Trocar dados entre RAM e armazenamento quando a memória é insuficiente"], 3, "Swap usa armazenamento como extensão temporária."],
+          ["O que é escalonamento de CPU?", ["Decisão sobre qual processo usa o processador e por quanto tempo", "Ordenação de ficheiros", "Compressão de dados", "Cifragem de redes"], 0, "Escalonamento distribui o tempo de CPU."],
+          ["O que é deadlock?", ["Velocidade da CPU", "Situação em que processos ficam bloqueados à espera de recursos retidos uns pelos outros", "Tipo de rede", "Ficheiro comprimido"], 1, "Deadlock ocorre quando há espera circular de recursos."],
+          ["Para que serve uma transação ACID?", ["Aumentar a rede", "Comprimir imagens", "Garantir operações fiáveis na base de dados", "Criar antivírus"], 2, "ACID garante atomicidade, consistência, isolamento e durabilidade."],
+          ["O que é primeira forma normal?", ["Regra de cifragem", "Tipo de rede", "Formato de ficheiro", "Regra que exige valores atómicos e ausência de grupos repetidos"], 3, "Primeira forma normal elimina grupos repetidos."],
+          ["Para que serve uma stored procedure?", ["Executar lógica SQL no servidor da base de dados", "Armazenar imagens", "Criar cabos", "Editar apresentações"], 0, "Procedimentos guardados executam instruções no servidor."],
+          ["Para que serve uma trigger?", ["Ligar redes", "Executar código automaticamente após alterações na base de dados", "Gerar som", "Imprimir documentos"], 1, "Disparadores (triggers) reagem a eventos de dados."],
+          ["Para que serve uma view?", ["Armazenar memória", "Criar redes", "Apresentar dados de uma consulta guardada como uma tabela", "Imprimir"], 2, "Views simplificam o acesso a dados."],
+          ["Para que serve um índice composto?", ["Ler livros", "Criar cabos", "Comprimir ficheiros", "Acelerar consultas que usam vários campos"], 3, "Índices compostos melhoram consultas multi-campo."],
+          ["Para que serve uma função hash?", ["Produzir um resumo de tamanho fixo dos dados", "Criar cópias exatas", "Comprimir vídeos", "Criar passwords"], 0, "Hash é usado para integridade e senhas."],
+          ["O que é uma cifra de bloco?", ["Função que nunca usa chave", "Cifra que transforma dados em blocos de tamanho fixo com uma chave", "Tipo de comprimido", "Rede local"], 1, "Cifras de bloco processam dados em blocos."],
+          ["O que é uma chave pública?", ["Chave secreta que nunca se partilha", "Tipo de disco", "Chave que pode ser partilhada para cifrar ou verificar assinaturas", "Programa antivírus"], 2, "Chave pública faz parte do par assimétrico."],
+          ["Para que serve um certificado digital?", ["Armazenar discos", "Editar textos", "Criar redes", "Associar uma identidade a uma chave pública"], 3, "Certificados validam identidades digitais."],
+          ["O que é uma VPN?", ["Ligação segura e cifrada através de uma rede pública", "Rede sem cifragem", "Tipo de armazenamento", "Programa antivírus"], 0, "VPN cria um canal seguro."],
+          ["Para que serve uma firewall de aplicação?", ["Aumentar RAM", "Filtrar comunicações com base nas regras da aplicação", "Comprimir discos", "Gerar documentos"], 1, "Firewalls de aplicação filtram comunicações segundo regras definidas."],
+          ["O que é IDS/IPS?", ["Tipos de discos", "Programas de edição", "Sistemas que detetam ou previnem intrusões na rede", "Formatos de imagem"], 2, "IDS deteta intrusões; IPS pode bloqueá-las."],
+        ],
+        "Muito Difícil": [
+          ["Para que serve o algoritmo quicksort?", ["Comprimir dados", "Criar redes", "Proteger passwords", "Ordenar elementos dividindo-os em partições em torno de pivôs"], 3, "Quicksort escolhe pivôs e organiza as partições."],
+          ["Qual é a complexidade média do quicksort?", ["O(n log n)", "O(n²) sempre", "O(1)", "O(2ⁿ)"], 0, "A ordenação média do quicksort é O(n log n)."],
+          ["O que é uma pilha?", ["Estrutura com acesso pelo fundo apenas", "Estrutura de dados com acesso no topo, segundo o princípio LIFO", "Tipo de rede", "Ficheiro comprimido"], 1, "Pilha: o último a entrar é o primeiro a sair."],
+          ["O que é uma fila?", ["Estrutura sem ordem", "Tipo de memória", "Estrutura de dados com remoção pelo início, segundo o princípio FIFO", "Programa antivírus"], 2, "Fila: o primeiro a entrar é o primeiro a sair."],
+          ["O que é uma árvore binária?", ["Tabela de duas colunas", "Tipo de rede", "Ficheiro executável", "Estrutura em que cada nó tem no máximo dois filhos"], 3, "Árvores binárias têm até dois filhos por nó."],
+          ["O que é uma tabela hash?", ["Estrutura que usa uma função hash para aceder rapidamente a registos", "Tabela sem índices", "Tipo de cabo", "Programa de edição"], 0, "Tabelas hash permitem acesso rápido por chave."],
+          ["O que é um grafo?", ["Tabela relacional", "Estrutura formada por vértices conectados por arestas", "Tipo de memória", "Ficheiro de som"], 1, "Grafos representam relações entre entidades."],
+          ["O que é um caminho mínimo?", ["Caminho mais longo", "Tipo de rede", "Caminho entre nós com o menor custo num grafo", "Ficheiro comprimido"], 2, "Caminhos mínimos têm o menor custo total."],
+          ["O que é uma rede neural?", ["Tipo de hardware", "Rede de cabos", "Base de dados", "Modelo de IA inspirado em neurónios artificiais conectados"], 3, "Redes neurais aprendem padrões a partir de dados."],
+          ["O que é machine learning supervisionado?", ["Aprendizagem a partir de exemplos com respostas conhecidas", "Aprendizagem sem dados", "Tipo de rede", "Programa antivírus"], 0, "Aprendizagem supervisionada usa exemplos rotulados."],
+          ["O que é machine learning não supervisionado?", ["Aprendizagem apenas com respostas corretas", "Identificação de padrões em dados sem rótulos previamente definidos", "Tipo de disco", "Rede local"], 1, "Aprendizagem não supervisionada encontra estruturas nos dados."],
+          ["O que é deep learning?", ["Tipo de processador", "Compressão de dados", "Aprendizagem profunda com redes neurais de muitas camadas", "Rede sem fios"], 2, "Deep learning usa muitas camadas de redes neurais."],
+          ["O que é um contentor?", ["Tipo de disco", "Rede local", "Ficheiro comprimido", "Ambiente izolado que inclui aplicação e dependências"], 3, "Contentores isolam aplicações e dependências."],
+          ["O que é Kubernetes?", ["Plataforma para gerir contentores em vários servidores", "Tipo de processador", "Programa antivírus", "Dispositivo de impressão"], 0, "Kubernetes orquestra contentores."],
+          ["O que é uma API REST?", ["Tipo de rede", "API que usa métodos HTTP e recursos identificados por URLs", "Ficheiro JSON", "Programa antivírus"], 1, "API REST usa HTTP para comunicar recursos."],
+          ["O que é JSON?", ["Tipo de processador", "Rede local", "Formato textual para representar dados estruturados", "Memória RAM"], 2, "JSON representa objetos, listas e valores."],
+          ["Para que serve uma base de dados NoSQL?", ["Armazenar apenas texto", "Criar redes", "Gerar energia", "Armazenar dados com modelos flexíveis além das tabelas relacionais"], 3, "NoSQL oferece modelos documentais, chave-valor e grafo."],
+          ["O que é uma transação distribuída?", ["Transação que envolve vários sistemas ou bases de dados", "Tipo de impressora", "Ficheiro de texto", "Rede sem fios"], 0, "Transações distribuídas coordenam vários recursos."],
+          ["O que é blockchain?", ["Tipo de disco", "Registo distribuído de blocos ligados criptograficamente", "Programa de edição", "Rede local"], 1, "Blockchain mantém registos ligados e verificáveis."],
+          ["O que é criptografia homomórfica?", ["Compressão sem perda", "Hash reversível", "Cifragem que permite cálculos sobre dados cifrados sem os decifrar", "Rede sem configuração"], 2, "Criptografia homomórfica permite processamento sobre dados cifrados."],
+          ["Para que serve uma rede SDN?", ["Criar cabos", "Aumentar RAM", "Imprimir documentos", "Centralizar o controlo da rede por software"], 3, "SDN separa o controlo do encaminhamento."],
+        ],
+      },
+    };
+    BLOCO.classes.forEach(function (cla) {
+      BLOCO.dados[cla] = BLOCO.dados[cla] || {};
+      var info = BLOCO.dados[cla]["Informática"] = BLOCO.dados[cla]["Informática"] || {};
+      BLOCO.niveis.forEach(function (niv) {
+        info[niv] = (info[niv] || []).concat((extras[cla] && extras[cla][niv]) || []);
+      });
+    });
+  })();
+
   /* ======================= API de leitura ============================= */
 
   /* Devolve a lista de perguntas (formato Firestore) que correspondem ao filtro.
@@ -1873,22 +2151,22 @@
   }
 
   /* Decide sozinho: emoji -> desenha grande; link/caminho -> tenta carregar */
-  function mostrarMidia(el, valor, ehOpcao) {
+  function mostrarMidia(el, valor, ehOpcao, descricao) {
     var v = String(valor == null ? "" : valor).trim();
     if (!v) return false;
-    if (pareceUrlOuCaminho(v)) return carregarImagem(el, v, ehOpcao);
+    if (pareceUrlOuCaminho(v)) return carregarImagem(el, v, ehOpcao, descricao);
     mostrarEmoji(el, v, ehOpcao);
     return true;
   }
 
   /* Mostra a imagem com todas as alternativas; só no fim dá erro.
      (não usa onerror inline: não há CSP, mas mantém-se isolado do app)   */
-  function carregarImagem(el, valor, ehOpcao) {
+  function carregarImagem(el, valor, ehOpcao, descricao) {
     var urls = candidatosDeImagem(valor);
     if (!urls.length) return false;
     var i = 0;
     var img = document.createElement("img");
-    img.alt = ehOpcao ? "Opção" : "Imagem da pergunta";
+    img.alt = descricao || (ehOpcao ? "Imagem de uma opção de resposta" : "Imagem ilustrativa da pergunta");
     img.loading = "lazy";
     img.referrerPolicy = "no-referrer";
     img.style.cssText = ehOpcao
@@ -1925,7 +2203,7 @@
           "⚠️ A imagem desta pergunta não carregou." +
           '<br><a href="' +
           escaparAttr(valor) +
-          '" target="_blank" rel="noopener" style="color:#2563eb">Abrir o link da imagem</a>' +
+          '" target="_blank" rel="noopener noreferrer" style="color:#2563eb">Abrir o link da imagem</a>' +
           '<br><span style="font-size:10px;color:#94a3b8;word-break:break-all">' +
           escaparAttr(String(valor).slice(0, 120)) +
           "</span>";
@@ -1990,7 +2268,10 @@
         txt.textContent = "";
       }
     }
-    if (url) mostrarMidia(caixa, url, false);
+    if (url) {
+      var descricaoPergunta = p.pergunta ? "Imagem associada à pergunta: " + p.pergunta : "";
+      mostrarMidia(caixa, url, false, descricaoPergunta);
+    }
 
     /* opções que são desenhos (pré-escolar) */
     if (opcoes) {
@@ -2002,8 +2283,9 @@
             fonte = String(p.opcoesImagens[i]).trim();
           else if (ehUrlImagem(textoDe(el))) fonte = textoDe(el);
           if (fonte) {
+            var descricaoOpcao = textoDe(el);
             el.innerHTML = "";
-            mostrarMidia(el, fonte, true);
+            mostrarMidia(el, fonte, true, "Imagem da opção: " + descricaoOpcao);
           } else if (temEmoji(textoDe(el)) && contarSimbolos(textoDe(el)) <= 4) {
             var so = textoDe(el);
             el.innerHTML = "";
@@ -2138,7 +2420,7 @@
      anti-cache, a app verifica versao.txt: se o ficheiro publicado for
      mais recente, aparece um aviso para actualizar com um toque.        */
 
-  var APP_VERSAO = "2026-12-27.20";
+  var APP_VERSAO = "2026-12-27.23";
 
   function mostrarVersao() {
     var el = document.getElementById("versaoApp");
