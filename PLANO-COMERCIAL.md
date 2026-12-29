@@ -55,7 +55,7 @@ Se a escola quiser vender a 2 500 Kz (preço de universitário), ganha ainda mai
 ### Guião de 90 segundos para o gestor
 
 > «Bom dia, Sr. Director. Sou professor e trabalho também no hospital. Tenho uma aplicação com
-> **7 670 perguntas do currículo angolano**, por classe e disciplina, que **funciona sem internet**
+> **7 795 perguntas do currículo angolano**, por classe e disciplina, que **funciona sem internet**
 > e explica cada resposta. A escola **não paga nada**: eu entrego os códigos, a escola vende aos
 > alunos a 2 000 Kz e **fica com uma margem** — num pacote de 30 alunos são **21 000 Kz para a
 > escola**, num de 50 são **45 000 Kz**. Posso deixar já 3 códigos grátis para o senhor e dois
@@ -142,7 +142,7 @@ contratos grandes.
 ## 6. Mensagens prontas (copiar e enviar)
 
 **Para aluno da área da Saúde (2 000 Kz)**
-> «Olá! Sou o prof. do Bio Quiz. Tenho uma app com 7 670 perguntas de Enfermagem, Anatomia,
+> «Olá! Sou o prof. do Bio Quiz. Tenho uma app com 7 795 perguntas de Enfermagem, Anatomia,
 > Fisiologia, Farmácia, Análises… **funciona sem internet** e explica cada resposta.
 > Para alunos da área da Saúde são 2 000 Kz por 30 dias. Queres testar 3 dias grátis?»
 
@@ -181,7 +181,7 @@ contratos grandes.
 | Escola não paga depois de receber códigos | **cobrar antes de gerar**; os códigos só saem depois do dinheiro |
 | Códigos partilhados entre alunos | 1 código = 1 telemóvel (já implementado) |
 | Vendedor entrega código fiado | regra escrita + comissão só com venda registada |
-| Concorrência copiar o modelo | a vantagem é o banco (7 670 perguntas) e o teu acesso às escolas |
+| Concorrência copiar o modelo | a vantagem é o banco (7 795 perguntas) e o teu acesso às escolas |
 | Época baixa (férias) | pacotes de 90 dias e venda de "preparação de exames" |
 
 ---

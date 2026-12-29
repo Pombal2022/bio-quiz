@@ -32,7 +32,7 @@ Em **WhatsApp Business → Configurações**:
 |---|---|
 | **Perfil → Nome** | `Bio Quiz Angola` |
 | **Perfil → Categoria** | Educação |
-| **Perfil → Descrição** | `Perguntas do currículo angolano (7 670), com explicação e sem internet. Acesso de 30 dias. Escolas e alunos.` |
+| **Perfil → Descrição** | `Perguntas do currículo angolano (7 795), com explicação e sem internet. Acesso de 30 dias. Escolas e alunos.` |
 | **Catálogo** | 1 serviço: «Acesso Bio Quiz — 30 dias», 2 500 Kz, descrição: todas as disciplinas, offline, com explicação |
 | **Mensagem de saudação** | `Olá! 👋 Bem-vindo ao Bio Quiz. Diz-me: 1) que classe/curso 2) que disciplinas queres treinar. Respondo já.` |
 | **Mensagem de ausência** | `Obrigado pela mensagem! Estou em serviço e respondo até ao fim do dia. Se quiseres adiantar: preços — Saúde 2 000 Kz, meu aluno 1 500 Kz, universitário 2 500 Kz, escolas por pacote.` |

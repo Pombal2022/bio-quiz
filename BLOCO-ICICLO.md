@@ -25,14 +25,18 @@ Ficheiro novo: **`perguntas-iciclo.js`** (já incluído no `index.html` depois d
 
 ## Perguntas que já existem
 
-**951 perguntas**, todas validadas (4 opções, resposta correcta, explicação, sem repetições):
+**1 186 perguntas** no bloco:
 
-- 7ª Classe — 457 (todas as 14 disciplinas já com **8 ou mais por nível**)
-- 8ª Classe — 251
-- 9ª Classe — 243
+- 7ª Classe — 524 (todas as 14 disciplinas já com **8 ou mais por nível**)
+- 8ª Classe — 335
+- 9ª Classe — 327
 
-O alvo que definiste é **25 por nível, por disciplina e por classe** (4 200 no total). O que falta está a ser
-acrescentado célula a célula; vê o estado real em **Praticar → Bloco I Ciclo → 📊 Ver progresso do bloco**
+**Informática está completa nas três classes:** 100 perguntas por classe, com 25 em cada um dos
+quatro níveis — 300 perguntas no total. Estas perguntas foram validadas (4 opções, resposta correcta,
+explicação e sem repetições exactas na disciplina).
+
+O alvo que definiste é **25 por nível, por disciplina e por classe** (4 200 no total). As restantes
+células continuam a ser completadas; vê o estado real em **Praticar → Bloco I Ciclo → 📊 Ver progresso do bloco**
 (verde = nível completo, laranja = a crescer, cinzento = ainda vazio).
 
 ## Como jogar
@@ -111,9 +115,9 @@ lista as imagens das perguntas guardadas no telemóvel e marca cada uma ✅ abre
 
 ## Versão / cache (se o telemóvel mostrar a versão antiga)
 
-- O fundo da página mostra `Bloco I Ciclo · versão 2026-12-27.5`.
+- O fundo da página mostra `Bloco I Ciclo · versão 2026-12-27.23`.
 - Se aparecer no topo **“🔄 Versão nova disponível”**, basta tocar para actualizar.
-- À mão: abrir `https://pombal2022.github.io/bio-quiz/?v=5` uma vez (muda o endereço,
+- À mão: abrir `https://pombal2022.github.io/bio-quiz/?v=23` uma vez (muda o endereço,
   logo o browser não usa a cópia em cache).
 
 ## Ficheiros alterados

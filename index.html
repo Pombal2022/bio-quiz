@@ -1,15 +1,53 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-AO">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Bio Quiz Pro — Estuda em casa</title>
+<title>Bio Quiz Pro | Quiz do currículo angolano offline</title>
+<meta name="description" content="Bio Quiz Pro: 7 795 perguntas do currículo angolano por classe e disciplina, com explicações e modo offline. Estuda no telemóvel.">
+<meta name="author" content="Bio Quiz Pro">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#102a43">
-<link rel="stylesheet" href="styles.css?v=2">
-<link rel="stylesheet" href="quiz-theme.css?v=1">
+<link rel="canonical" href="https://pombal2022.github.io/bio-quiz/">
+<link rel="icon" href="imagens/logo-mark.png">
+<meta property="og:locale" content="pt_AO">
+<meta property="og:site_name" content="Bio Quiz Pro">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bio Quiz Pro | Estuda em casa">
+<meta property="og:description" content="Perguntas por classe e disciplina, explicações e estudo offline em Angola.">
+<meta property="og:url" content="https://pombal2022.github.io/bio-quiz/">
+<meta property="og:image" content="https://pombal2022.github.io/bio-quiz/imagens/bio-quiz-social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bio Quiz Pro: perguntas, explicações e estudo offline em Angola">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bio Quiz Pro | Estuda em casa">
+<meta name="twitter:description" content="Perguntas por classe e disciplina, explicações e estudo offline.">
+<meta name="twitter:image" content="https://pombal2022.github.io/bio-quiz/imagens/bio-quiz-social.png">
+<meta name="twitter:image:alt" content="Identidade visual do Bio Quiz Pro">
+<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="quiz-theme.css?v=2">
+<link rel="stylesheet" href="marketing.css?v=1">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"WebSite","name":"Bio Quiz Pro","url":"https://pombal2022.github.io/bio-quiz/","inLanguage":"pt-AO"},
+    {"@type":"SoftwareApplication","name":"Bio Quiz Pro","url":"https://pombal2022.github.io/bio-quiz/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"pt-AO","description":"Quiz do currículo angolano com perguntas por classe e disciplina e modo offline."},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://pombal2022.github.io/bio-quiz/"}]},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"Preciso de internet?","acceptedAnswer":{"@type":"Answer","text":"Só para carregar ou sincronizar conteúdo. Depois de carregares ou guardares as perguntas, podes jogar offline."}},
+      {"@type":"Question","name":"Serve para que classes e cursos?","acceptedAnswer":{"@type":"Answer","text":"O app organiza o conteúdo por ministério, nível, curso, classe e disciplina. A quantidade de perguntas disponível pode variar conforme o banco."}},
+      {"@type":"Question","name":"Posso usar o código noutro telemóvel?","acceptedAnswer":{"@type":"Answer","text":"O código fica associado a um dispositivo. Se mudares de aparelho, fala comigo no WhatsApp para libertares o acesso."}},
+      {"@type":"Question","name":"E se não gostar?","acceptedAnswer":{"@type":"Answer","text":"Testa 3 dias grátis antes de pagar. Se pagaste e não te serve, devolvo o valor."}},
+      {"@type":"Question","name":"Sou escola ou colégio. Como funciona?","acceptedAnswer":{"@type":"Answer","text":"Temos pacotes de 10 a 50 alunos. Fala comigo no WhatsApp para confirmares o número de alunos, o preço e as condições da escola."}}
+    ]}
+  ]
+}
+</script>
 </head>
 <body class="app">
 <div id="offlineBar" class="offlineBar">📴 Offline — a jogar com as perguntas guardadas.</div>
@@ -33,14 +71,16 @@
   <div class="headerMeta"><span id="statusFirebase">A ligar ao Firebase...</span><span>Offline: <b id="qtdOffline">0</b></span></div>
 </div>
 </div>
+<nav class="breadcrumbs appBreadcrumbs" aria-label="Navegação estrutural"><ol><li aria-current="page">Início</li></ol></nav>
 <div id="telaHome">
 <div id="homeTabPraticar" class="browsePanel">
 <div class="card continueCard weeklyCard">
   <div class="weeklyTop"><span class="weeklyLabel">Ranking da semana</span><span class="weeklyCrown" aria-hidden="true">♛</span></div>
-  <div class="weeklyUser"><span class="weeklyAvatar"><img src="imagens/logo-mark.png?v=2" alt=""></span><div><b id="weeklyName">Visitante</b><small id="weeklyScore">0 estrelas · 0 XP</small></div></div>
+  <div class="weeklyUser"><span class="weeklyAvatar"><img src="imagens/logo-mark.png?v=2" alt="Logótipo do Bio Quiz Pro"></span><div><b id="weeklyName">Visitante</b><small id="weeklyScore">0 estrelas · 0 XP</small></div></div>
   <div class="weeklyFooter"><button type="button" class="weeklyButton" onclick="irPara('ranking')">Ver ranking <span aria-hidden="true">→</span></button></div>
   <div class="continueData hide" aria-hidden="true"><p id="contTitulo">Continuar de onde parou</p><p id="contSub">Escolhe uma disciplina para começar.</p></div>
 </div>
+<p class="appResponseTime">⏱ <strong>Respondo em menos de 1 hora</strong> · 08:00–21:00 · <a href="contacto.html">Atendimento no WhatsApp</a></p>
 <div class="actionGrid" aria-label="Atalhos de estudo">
   <button type="button" class="actionTile actionPurple" onclick="irPara('praticar')"><span class="actionIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><b>Estudar</b></button>
   <button type="button" class="actionTile actionGreen" onclick="irPara('ranking')"><span class="actionIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><b>Ranking</b></button>
@@ -62,6 +102,15 @@
 <div id="homeTabConquistas" class="card hide"><span class="cardKicker">O teu progresso</span><h3>Conquistas</h3><div id="conquistas">Ainda sem conquistas. Joga para ganhar!</div><button type="button" class="sec small" onclick="homeTab('praticar')">Voltar ao início</button></div>
 <div id="homeTabOffline" class="card hide"><span class="cardKicker">Estuda sem internet</span><h3>Modo Offline</h3><p>Liga à net uma vez, joga um quiz e depois podes estudar sem net.</p><button class="orange" onclick="guardarParaOffline()">Guardar disciplina para offline</button><button class="blue" onclick="descarregarTudoOffline()">Descarregar tudo para offline</button><p id="infoOffline" style="font-size:12px;color:#64748b"></p><button type="button" class="sec small" onclick="homeTab('praticar')">Voltar ao início</button></div>
 <div id="homeTabPartilhar" class="card hide"><span class="cardKicker">Estuda em conjunto</span><h3>Partilhar com um colega</h3><p>Cada colega que entra contigo ganha <b>7 dias extra</b> e tu também (traz 2 pagantes e o teu próximo mês fica com desconto).</p><button class="orange" onclick="partilharApp()">Partilhar o Bio Quiz no WhatsApp</button><button type="button" class="sec small" onclick="homeTab('praticar')">Voltar ao início</button></div>
+  <section class="card appFaq" id="faq" aria-labelledby="appFaqTitle">
+    <span class="cardKicker">Dúvidas rápidas</span><h2 id="appFaqTitle">Perguntas frequentes</h2>
+    <details class="faqItem"><summary>Preciso de internet?</summary><p>Só para carregar ou sincronizar conteúdo. Depois de carregares ou guardares as perguntas, podes jogar offline.</p></details>
+    <details class="faqItem"><summary>Serve para que classes e cursos?</summary><p>O app organiza o conteúdo por ministério, nível, curso, classe e disciplina. A quantidade de perguntas disponível pode variar conforme o banco.</p></details>
+    <details class="faqItem"><summary>Posso usar o código noutro telemóvel?</summary><p>O código fica associado a um dispositivo. Se mudares de aparelho, fala comigo no WhatsApp para libertares o acesso.</p></details>
+    <details class="faqItem"><summary>E se não gostar?</summary><p>Testa 3 dias grátis antes de pagar. Se pagaste e não te serve, devolvo o valor.</p></details>
+    <details class="faqItem"><summary>Sou escola ou colégio. Como funciona?</summary><p>Temos pacotes de 10 a 50 alunos. Fala comigo no WhatsApp para confirmares o número de alunos, o preço e as condições da escola.</p></details>
+    <p class="appSupportLinks"><a href="vender.html">Preços e acesso</a> · <a href="contacto.html">Atendimento</a> · <a href="privacidade.html">Privacidade</a></p>
+  </section>
 </div>
 
 <div id="telaPraticar" class="hide">
@@ -118,7 +167,7 @@
   <button type="button" class="red" onclick="sairDaConta()">Sair da conta</button>
 </div></div>
 <div id="telaAcesso" class="modal"><div class="modalBox">
-  <div class="accessBrand"><img class="accessLogo" src="imagens/logo-mark.png?v=2" alt=""><div><h3 id="acTitulo">Bio Quiz Pro</h3><p>ESTUDO EM CASA · ANGOLA</p></div></div>
+  <div class="accessBrand"><img class="accessLogo" src="imagens/logo-mark.png?v=2" alt="Bio Quiz Pro"><div><h3 id="acTitulo">Bio Quiz Pro</h3><p>ESTUDO EM CASA · ANGOLA</p></div></div>
   <p>Escreve o teu nome e o código de acesso que recebeste no WhatsApp para entrares.</p>
   <label for="acNome">O teu nome</label><input id="acNome" placeholder="O teu nome" autocomplete="name">
   <label for="acCodigo">Código de acesso</label><input id="acCodigo" placeholder="Ex: BIO-ANDRE-30D-K7P2" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase">
@@ -202,7 +251,7 @@
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-<script src="curriculo.js?v=22"></script>
+<script src="curriculo.js?v=23"></script>
 <script src="perguntas-app.js?v=6"></script>
 <script src="gerador-perguntas.js?v=1"></script>
 <script>
@@ -457,7 +506,7 @@ function msgAtendimento(tipo,sit,nome){
 const n=(nome||"").trim()||"amigo(a)";
 const p=kz(precoAt(tipo));
 const M={
-apresentacao:"Olá "+n+"! 👋 Sou o professor do Bio Quiz.\n\nÉ uma aplicação com *7 670 perguntas* do currículo angolano (todas as disciplinas da tua classe), com explicação em cada resposta e cronómetro tipo exame.\n\nO melhor: *funciona sem internet*.\n\nPara "+rotuloAt(tipo)+" são *"+p+" por 30 dias*. Queres experimentar 3 dias grátis?",
+apresentacao:"Olá "+n+"! 👋 Sou o professor do Bio Quiz.\n\nÉ uma aplicação com *7 795 perguntas* do currículo angolano (todas as disciplinas da tua classe), com explicação em cada resposta e cronómetro tipo exame.\n\nO melhor: *funciona sem internet*.\n\nPara "+rotuloAt(tipo)+" são *"+p+" por 30 dias*. Queres experimentar 3 dias grátis?",
 preco:"Olá "+n+"! O acesso ao Bio Quiz é *"+p+" por 30 dias* (todas as disciplinas, sem limite de perguntas, com explicação e funciona offline).\n\nInclui actualizações e perguntas novas. Queres que te mande o código?",
 teste:"Boa, "+n+"! Vou dar-te *3 dias grátis* para experimentares.\n\n1️⃣ Instala/abre o app\n2️⃣ Escolhe nível, classe e disciplina\n3️⃣ Quando pedir código, escreve o que te mando a seguir\n\nUm teste por pessoa, está bem? 🙂",
 pagamento:"Perfeito, "+n+"! Para *"+p+"* podes pagar por:\n\n• Multicaixa Express — 950 379 385\n• Unitel Money — 950 379 385\n• Transferência bancária (peço os dados)\n\nAssim que o pagamento entrar, mando-te *o código na hora*. Envia-me o comprovativo por aqui, por favor. 🙏",
@@ -467,7 +516,7 @@ renovar:"Olá "+n+"! O teu acesso ao Bio Quiz termina em *3 dias* ⏳\n\nSe reno
 caro:"Entendo, "+n+". Vê assim: são *"+p+" por 30 dias*, ou seja, cerca de *83 Kz por dia* — menos que uma recarga.\n\nUm explicador cobra muito mais por uma hora, e este funciona sem internet, a qualquer hora, com explicação em todas as respostas.\n\nAlém disso podes testar 3 dias grátis antes de pagar. Queres?",
 net:"Boa notícia, "+n+": *não precisas de internet para estudar*.\n\nSó usas net uma vez para instalar/abrir. Depois as perguntas ficam no telemóvel e jogas sempre offline — inclusive na escola ou em casa sem dados. 🙂",
 livros:"Os livros são importantes, "+n+", mas não te corrigem nem te dizem por que erraste.\n\nO Bio Quiz dá-te a resposta certa *com explicação*, cronómetro tipo exame e perguntas novas sempre que quiseres. É treino, não é leitura. Queres experimentar 3 dias?",
-escola:"Bom dia, Sr.(a) Director(a)! Sou professor e trabalho também no hospital. Tenho o *Bio Quiz*, uma aplicação com 7 670 perguntas do currículo angolano, por classe e disciplina, que *funciona sem internet* e explica cada resposta.\n\nA escola *não paga nada*: eu entrego os códigos, a escola vende aos alunos a 2 000 Kz e fica com a margem — num pacote de 30 alunos são *21 000 Kz para a escola*, num de 50 são *45 000 Kz*.\n\nPosso deixar já 3 códigos grátis para o senhor(a) e dois professores testarem esta semana. Quando posso passar?",
+escola:"Bom dia, Sr.(a) Director(a)! Sou professor e trabalho também no hospital. Tenho o *Bio Quiz*, uma aplicação com 7 795 perguntas do currículo angolano, por classe e disciplina, que *funciona sem internet* e explica cada resposta.\n\nA escola *não paga nada*: eu entrego os códigos, a escola vende aos alunos a 2 000 Kz e fica com a margem — num pacote de 30 alunos são *21 000 Kz para a escola*, num de 50 são *45 000 Kz*.\n\nPosso deixar já 3 códigos grátis para o senhor(a) e dois professores testarem esta semana. Quando posso passar?",
 vendedor:"Regras do Bio Quiz (para vendedores):\n\n• *500 Kz* por cliente novo, *250 Kz* por renovação\n• Pagamento às *sextas-feiras*\n• Código *só depois do dinheiro confirmado*\n• A venda tem de ficar registada com o teu nome na app — sem isso não há comissão\n• Teste grátis: 3 dias, um por pessoa\n• Cada um tem a sua zona/turma\n\nPreços: aluno da Saúde 2 000 Kz · meu aluno 1 500 Kz · universitário 2 500 Kz · escolas por pacote.",
 indicacao:"Obrigado, "+n+"! 🙌 Fico contente que esteja a ajudar.\n\nUma ajuda: quem são os *2 colegas* que mais precisam disto? Se me passares os contactos, eu falo com eles — e se entrarem, o teu próximo mês fica com desconto.",
 reembolso:"Sem problema, "+n+". Se não te está a servir, devolvo o valor.\n\nSó te peço duas coisas: (1) diz-me o que falhou, para eu melhorar; (2) o código deixa de funcionar no momento da devolução.\n\nFaço a devolução por Multicaixa/Unitel no mesmo dia. Obrigado pela sinceridade."
@@ -481,12 +530,12 @@ function abrirWhatsAppCliente(){const tel=((document.getElementById("atTel")||{}
 function homeTab(nome){try{["praticar","codigo","conquistas","offline","partilhar"].forEach(function(t){var el=document.getElementById("homeTab"+t.charAt(0).toUpperCase()+t.slice(1));if(el)el.classList.toggle("hide",t!==nome);});var bs=document.querySelectorAll("#telaHome .hTab");for(var i=0;i<bs.length;i++){bs[i].classList.toggle("on",bs[i].getAttribute("data-t")===nome);}localStorage.setItem("brain_home_tab",nome);}catch(e){}}
 function linkVendas(){try{return new URL("vender.html",location.href).href;}catch(e){return "vender.html";}}
 function partilharApp(){const l=linkVendas();
-const msg="Olá! 👋 Encontrei o *Bio Quiz* — 7 670 perguntas do currículo angolano, com explicação em cada resposta e *funciona sem internet*.\n\nEstou a estudar por aqui e está a ajudar muito. Dá uma vista: "+l;
+const msg="Olá! 👋 Encontrei o *Bio Quiz* — 7 795 perguntas do currículo angolano, com explicação em cada resposta e *funciona sem internet*.\n\nEstou a estudar por aqui e está a ajudar muito. Dá uma vista: "+l;
 if(navigator.share){navigator.share({title:"Bio Quiz",text:msg,url:l}).catch(()=>{});return;}
 window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");}
 function partilharResultado(){const r=(document.getElementById("resultado")||{}).textContent||"";
 const l=linkVendas();
-const msg="Acabei de treinar no *Bio Quiz* 🎯"+(r?" — "+r:"")+"\n\n7 670 perguntas do currículo angolano, com explicação e *sem gastar dados*. Dá uma vista: "+l;
+const msg="Acabei de treinar no *Bio Quiz* 🎯"+(r?" — "+r:"")+"\n\n7 795 perguntas do currículo angolano, com explicação e *sem gastar dados*. Dá uma vista: "+l;
 if(navigator.share){navigator.share({title:"Bio Quiz",text:msg,url:l}).catch(()=>{});return;}
 window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");}
 function kz(n){var v=Math.round(Number(n)||0);return String(v).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" Kz";}
@@ -568,7 +617,12 @@ async function publicarAtualizacao(){if(!exigirAdmin())return;const m=document.g
 async function checarAtualizacao(){if(!navigator.onLine)return;try{const ag=Date.now(),ult=Number(localStorage.getItem("brain_v_check")||0);if(ag-ult<1800000)return;localStorage.setItem("brain_v_check",String(ag));const d=await db.collection("config").doc("perguntas").get();if(!d.exists)return;const v=String(d.data().v||"");if(v&&v!==localStorage.getItem("brain_v_perguntas")){localStorage.setItem("brain_v_perguntas",v);localStorage.setItem("brain_sync_v1","{}");}}catch(e){}}
 checarAtualizacao();
 </script>
-<script src="perguntas-iciclo.js?v=20">try{var _ht=localStorage.getItem("brain_home_tab");if(_ht&&["praticar","conquistas","offline"].indexOf(_ht)>=0)homeTab(_ht);}catch(e){}
+<script src="perguntas-tecnicas.js?v=2"></script>
+<script src="perguntas-iciclo.js?v=23"></script>
+<script>
+try{var _ht=localStorage.getItem("brain_home_tab");if(_ht&&["praticar","conquistas","offline"].indexOf(_ht)>=0)homeTab(_ht);}catch(e){}
 </script>
+<script src="site-config.js?v=1"></script>
+<script src="site.js?v=1"></script>
 </body>
 </html>

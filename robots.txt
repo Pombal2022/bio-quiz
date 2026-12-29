@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# A página 404 e a página de agradecimento contêm noindex.
+Sitemap: https://pombal2022.github.io/bio-quiz/sitemap.xml
