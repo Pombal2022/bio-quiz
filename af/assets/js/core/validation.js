@@ -1,0 +1,123 @@
+/**
+ * Validação de dados de cadastro e de documentos.
+ *
+ * As validações produzem listas de problemas com nível:
+ *   - 'erro'  bloqueia a gravação/emissão;
+ *   - 'aviso' não bloqueia mas é mostrado ao utilizador.
+ */
+
+export const REGIMES_IVA = [
+  { id: 'geral', rotulo: 'Regime Geral do IVA', descricao: 'Liquida IVA nas facturas e deduz o imposto suportado.' },
+  { id: 'simplificado', rotulo: 'Regime Simplificado do IVA', descricao: 'Imposto apurado sobre o valor efectivamente recebido.' },
+  { id: 'exclusao', rotulo: 'Regime de Exclusão do IVA', descricao: 'Não liquida IVA; as facturas devem conter a menção ao regime.' },
+];
+
+export const TIPOS_DOCUMENTO = [
+  { id: 'factura', rotulo: 'Factura', codigo: 'FT', artigo: 'Factura' },
+];
+
+export function validarNif(nif, { obrigatorio = true, rotulo = 'NIF' } = {}) {
+  const problemas = [];
+  const valor = String(nif || '').replace(/[\s.-]/g, '');
+  if (!valor) {
+    if (obrigatorio) problemas.push({ nivel: 'erro', campo: 'nif', mensagem: `${rotulo} é obrigatório.` });
+    return problemas;
+  }
+  if (!/^\d{9,10}$/.test(valor)) {
+    problemas.push({
+      nivel: 'aviso',
+      campo: 'nif',
+      mensagem: `${rotulo} com ${valor.length} dígitos: confirme o número no cartão de contribuinte (o NIF angolano tem habitualmente 10 dígitos).`,
+    });
+  }
+  return problemas;
+}
+
+export function validarEmail(email) {
+  if (!email) return [];
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email));
+  return ok ? [] : [{ nivel: 'aviso', campo: 'email', mensagem: 'O e-mail parece inválido.' }];
+}
+
+export function validarEmpresa(empresa = {}) {
+  const problemas = [];
+  if (!String(empresa.nome || '').trim()) {
+    problemas.push({ nivel: 'erro', campo: 'nome', mensagem: 'O nome da empresa é obrigatório.' });
+  }
+  problemas.push(...validarNif(empresa.nif, { rotulo: 'NIF da empresa' }));
+  if (!String(empresa.endereco || '').trim()) {
+    problemas.push({ nivel: 'erro', campo: 'endereco', mensagem: 'Indique o endereço da sede (obrigatório nas facturas).' });
+  }
+  if (!String(empresa.municipio || '').trim()) {
+    problemas.push({ nivel: 'aviso', campo: 'municipio', mensagem: 'Indique o município/província para completar o endereço fiscal.' });
+  }
+  if (!REGIMES_IVA.some((r) => r.id === empresa.regimeIva)) {
+    problemas.push({ nivel: 'erro', campo: 'regimeIva', mensagem: 'Escolha o regime de IVA da empresa.' });
+  }
+  problemas.push(...validarEmail(empresa.email));
+  return problemas;
+}
+
+export function validarCliente(cliente = {}) {
+  const problemas = [];
+  if (!String(cliente.nome || '').trim()) {
+    problemas.push({ nivel: 'erro', campo: 'nome', mensagem: 'O nome do cliente é obrigatório.' });
+  }
+  problemas.push(...validarNif(cliente.nif, { obrigatorio: false, rotulo: 'NIF do cliente' }));
+  if (!String(cliente.nif || '').trim()) {
+    problemas.push({
+      nivel: 'aviso',
+      campo: 'nif',
+      mensagem: 'Sem NIF, a factura não identifica fiscalmente o adquirente. Confirme se é aceitável para esta operação.',
+    });
+  }
+  problemas.push(...validarEmail(cliente.email));
+  return problemas;
+}
+
+export function validarProduto(produto = {}) {
+  const problemas = [];
+  if (!String(produto.descricao || '').trim()) {
+    problemas.push({ nivel: 'erro', campo: 'descricao', mensagem: 'A descrição é obrigatória.' });
+  }
+  if (!Number.isInteger(produto.precoUnitario) || produto.precoUnitario < 0) {
+    problemas.push({ nivel: 'erro', campo: 'precoUnitario', mensagem: 'Indique um preço válido (igual ou superior a zero).' });
+  }
+  return problemas;
+}
+
+export function validarDocumento(documento = {}) {
+  const problemas = [];
+  if (!String(documento.cliente?.nome || '').trim()) {
+    problemas.push({ nivel: 'erro', campo: 'cliente', mensagem: 'Escolha ou crie o cliente da factura.' });
+  }
+  if (!documento.dataEmissao) {
+    problemas.push({ nivel: 'erro', campo: 'dataEmissao', mensagem: 'Indique a data de emissão.' });
+  }
+  if (documento.dataVencimento && documento.dataEmissao && documento.dataVencimento < documento.dataEmissao) {
+    problemas.push({ nivel: 'aviso', campo: 'dataVencimento', mensagem: 'O vencimento é anterior à data de emissão.' });
+  }
+  const linhas = documento.linhas || [];
+  if (linhas.length === 0) {
+    problemas.push({ nivel: 'erro', campo: 'linhas', mensagem: 'A factura precisa de pelo menos uma linha.' });
+  }
+  linhas.forEach((linha, indice) => {
+    if (!String(linha.descricao || '').trim()) {
+      problemas.push({ nivel: 'erro', campo: `linha-${indice}`, mensagem: `Linha ${indice + 1}: descrição em falta.` });
+    }
+    if (!Number.isInteger(linha.quantidade) || linha.quantidade <= 0) {
+      problemas.push({ nivel: 'erro', campo: `linha-${indice}`, mensagem: `Linha ${indice + 1}: quantidade deve ser maior que zero.` });
+    }
+    if (!Number.isInteger(linha.precoUnitario) || linha.precoUnitario < 0) {
+      problemas.push({ nivel: 'erro', campo: `linha-${indice}`, mensagem: `Linha ${indice + 1}: preço unitário inválido.` });
+    }
+  });
+  if (!documento.localPrestacao) {
+    problemas.push({ nivel: 'aviso', campo: 'localPrestacao', mensagem: 'A factura deve indicar o local onde os bens/serviços foram colocados à disposição.' });
+  }
+  return problemas;
+}
+
+export function primeiroErro(problemas = []) {
+  return problemas.find((p) => p.nivel === 'erro') || null;
+}

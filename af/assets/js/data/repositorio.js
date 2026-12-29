@@ -1,0 +1,770 @@
+/**
+ * Repositório do A&F: regras de negócio por cima da persistência.
+ *
+ * Toda a escrita passa por aqui, para que:
+ *   - a numeração seja atribuída apenas na emissão e nunca reutilizada;
+ *   - cada operação relevante fique registada na auditoria;
+ *   - a cadeia de integridade dos documentos seja mantida.
+ */
+import { APP } from '../app-config.js';
+import { TAXAS_PREDEFINIDAS, taxaPadraoPorRegime, calcularTotais } from '../core/taxes.js';
+import {
+  anoDe,
+  contadorDepoisDeEmitir,
+  formatarNumeroDocumento,
+  proximaSequencia,
+  normalizarCodigoSerie,
+} from '../core/numbering.js';
+import { calcularHashDocumento, verificarCadeia } from '../core/integrity.js';
+import { adicionarDias, agoraIso, hojeIso, novoId } from '../core/format.js';
+import {
+  primeiroErro,
+  validarCliente,
+  validarDocumento,
+  validarEmpresa,
+  validarProduto,
+} from '../core/validation.js';
+import { CHAVE_ACTUAL, CHAVE_ANTERIOR } from './persistencia.js';
+
+export const ESTADO = {
+  RASCUNHO: 'rascunho',
+  EMITIDA: 'emitida',
+  ANULADA: 'anulada',
+};
+
+export const ESQUEMA = APP.esquemaDados;
+
+export function configuracaoInicial() {
+  return {
+    esquema: ESQUEMA,
+    onboardingConcluido: false,
+    empresa: {
+      nome: '',
+      nif: '',
+      endereco: '',
+      municipio: '',
+      provincia: 'Luanda',
+      telefone: '',
+      email: '',
+      website: '',
+      actividade: '',
+      regimeIva: 'geral',
+    },
+    faturacao: {
+      seriePredefinidaId: 'serie-ft',
+      taxas: TAXAS_PREDEFINIDAS.map((t) => ({ ...t })),
+      taxaPredefinidaBp: 1400,
+      diasVencimento: 30,
+      condicoesPagamento: 'Transferência bancária',
+      localPrestacao: '',
+      observacoesPredefinidas: '',
+    },
+    series: [
+      { id: 'serie-ft', tipo: 'factura', codigo: 'FT', rotulo: 'Factura', largura: 4, ativa: true },
+    ],
+    software: {
+      nome: APP.nome,
+      versao: APP.versao,
+      modo: APP.modo,
+      validacaoAgt: null,
+    },
+    seguranca: {
+      ultimaCopiaEm: null,
+      ultimaVerificacaoEm: null,
+    },
+  };
+}
+
+function novoDados() {
+  return {
+    esquema: ESQUEMA,
+    configuracao: configuracaoInicial(),
+    clientes: [],
+    produtos: [],
+    faturas: [],
+    contadores: {},
+    auditoria: [],
+    meta: {
+      criadoEm: agoraIso(),
+      revisao: 0,
+      ultimoHash: null,
+    },
+  };
+}
+
+function clonar(valor) {
+  if (typeof structuredClone === 'function') return structuredClone(valor);
+  return JSON.parse(JSON.stringify(valor));
+}
+
+function normalizarTexto(valor) {
+  return String(valor ?? '').trim();
+}
+
+export class Repositorio {
+  constructor(persistencia) {
+    this.persistencia = persistencia;
+    this.dados = novoDados();
+    this.ultimoGravado = null;
+    this.ouvintes = new Set();
+  }
+
+  /* ---------------------------------------------------------------- ciclo de vida */
+
+  async iniciar() {
+    const guardado = await this.persistencia.ler(CHAVE_ACTUAL);
+    if (guardado && typeof guardado === 'object') {
+      this.dados = this.migrar(guardado);
+      this.ultimoGravado = clonar(guardado);
+    } else {
+      this.dados = novoDados();
+      await this.persistir({ silencioso: true });
+    }
+    return this;
+  }
+
+  migrar(guardado) {
+    const base = novoDados();
+    const dados = { ...base, ...guardado };
+    dados.configuracao = {
+      ...base.configuracao,
+      ...(guardado.configuracao || {}),
+      empresa: { ...base.configuracao.empresa, ...(guardado.configuracao?.empresa || {}) },
+      faturacao: { ...base.configuracao.faturacao, ...(guardado.configuracao?.faturacao || {}) },
+      software: { ...base.configuracao.software, ...(guardado.configuracao?.software || {}), versao: APP.versao, modo: APP.modo },
+    };
+    dados.meta = { ...base.meta, ...(guardado.meta || {}) };
+    dados.contadores = guardado.contadores || {};
+    for (const chave of ['clientes', 'produtos', 'faturas', 'auditoria']) {
+      dados[chave] = Array.isArray(guardado[chave]) ? guardado[chave] : [];
+    }
+    dados.esquema = ESQUEMA;
+    return dados;
+  }
+
+  subscrever(ouvinte) {
+    this.ouvintes.add(ouvinte);
+    return () => this.ouvintes.delete(ouvinte);
+  }
+
+  notificar(evento = {}) {
+    for (const ouvinte of this.ouvintes) {
+      try {
+        ouvinte(evento);
+      } catch (erro) {
+        console.error('[A&F] ouvinte do repositório falhou', erro);
+      }
+    }
+  }
+
+  async persistir({ silencioso = false, evento = null } = {}) {
+    this.dados.meta.revisao = (this.dados.meta.revisao || 0) + 1;
+    this.dados.meta.actualizadoEm = agoraIso();
+    if (this.ultimoGravado) {
+      await this.persistencia.gravar(CHAVE_ANTERIOR, this.ultimoGravado);
+    }
+    const instantaneo = clonar(this.dados);
+    await this.persistencia.gravar(CHAVE_ACTUAL, instantaneo);
+    this.ultimoGravado = instantaneo;
+    if (!silencioso) this.notificar(evento || {});
+  }
+
+  /* ------------------------------------------------------------------- auditoria */
+
+  registar(tipo, entidade, entidadeId, resumo, extra = {}) {
+    this.dados.auditoria.unshift({
+      id: novoId(),
+      em: agoraIso(),
+      tipo,
+      entidade,
+      entidadeId,
+      resumo,
+      ...extra,
+    });
+    if (this.dados.auditoria.length > 2000) this.dados.auditoria.length = 2000;
+  }
+
+  /* ---------------------------------------------------------------- configuração */
+
+  get configuracao() {
+    return this.dados.configuracao;
+  }
+
+  get empresa() {
+    return this.dados.configuracao.empresa;
+  }
+
+  get modo() {
+    return this.dados.configuracao.software?.modo || APP.modo;
+  }
+
+  async guardarEmpresa(dadosEmpresa, { concluirOnboarding = false, regimeAnterior = null } = {}) {
+    const empresa = {
+      ...this.empresa,
+      ...dadosEmpresa,
+      nome: normalizarTexto(dadosEmpresa.nome),
+      nif: normalizarTexto(dadosEmpresa.nif).replace(/[\s.-]/g, ''),
+      endereco: normalizarTexto(dadosEmpresa.endereco),
+      municipio: normalizarTexto(dadosEmpresa.municipio),
+      email: normalizarTexto(dadosEmpresa.email),
+      telefone: normalizarTexto(dadosEmpresa.telefone),
+    };
+    const problemas = validarEmpresa(empresa);
+    const erro = primeiroErro(problemas);
+    if (erro) return { ok: false, problemas };
+
+    const regimeMudou = dadosEmpresa.regimeIva && dadosEmpresa.regimeIva !== regimeAnterior;
+    if (regimeMudou) {
+      this.dados.configuracao.faturacao.taxaPredefinidaBp = taxaPadraoPorRegime(dadosEmpresa.regimeIva);
+    }
+
+    this.dados.configuracao.empresa = empresa;
+    if (concluirOnboarding) this.dados.configuracao.onboardingConcluido = true;
+    if (!this.dados.configuracao.faturacao.localPrestacao && empresa.municipio) {
+      this.dados.configuracao.faturacao.localPrestacao = `${empresa.municipio}${empresa.provincia ? ` — ${empresa.provincia}` : ''}`;
+    }
+    this.registar('empresa.actualizar', 'empresa', 'empresa', `Dados da empresa actualizados (${empresa.nome}).`);
+    await this.persistir({ evento: { tipo: 'configuracao' } });
+    return { ok: true, problemas, empresa };
+  }
+
+  async guardarFaturacao(parcial) {
+    this.dados.configuracao.faturacao = { ...this.dados.configuracao.faturacao, ...parcial };
+    this.registar('configuracao.actualizar', 'configuracao', 'faturacao', 'Definições de facturação actualizadas.');
+    await this.persistir({ evento: { tipo: 'configuracao' } });
+    return this.dados.configuracao.faturacao;
+  }
+
+  async guardarSerie(serie) {
+    const codigo = normalizarCodigoSerie(serie.codigo) || 'FT';
+    const existente = this.dados.configuracao.series.find((s) => s.id === serie.id);
+    if (existente) {
+      const conflito = this.dados.configuracao.series.some(
+        (s) => s.id !== serie.id && s.codigo === codigo,
+      );
+      if (conflito) return { ok: false, mensagem: 'Já existe uma série com esse código.' };
+      // O código de uma série com documentos emitidos não pode mudar (altera os números já impressos).
+      const temDocumentos = this.dados.faturas.some((f) => f.serieId === serie.id && f.estado !== ESTADO.RASCUNHO);
+      if (temDocumentos && existente.codigo !== codigo) {
+        return { ok: false, mensagem: 'Esta série já tem documentos emitidos: o código não pode ser alterado. Crie uma nova série.' };
+      }
+      Object.assign(existente, {
+        codigo,
+        rotulo: normalizarTexto(serie.rotulo) || 'Factura',
+        largura: Math.min(8, Math.max(3, Number(serie.largura) || 4)),
+        ativa: serie.ativa !== false,
+      });
+      this.registar('serie.actualizar', 'serie', serie.id, `Série ${codigo} actualizada.`);
+      await this.persistir({ evento: { tipo: 'configuracao' } });
+      return { ok: true, serie: existente };
+    }
+    const novaSerie = {
+      id: serie.id || novoId(),
+      tipo: 'factura',
+      codigo,
+      rotulo: normalizarTexto(serie.rotulo) || 'Factura',
+      largura: Math.min(8, Math.max(3, Number(serie.largura) || 4)),
+      ativa: true,
+    };
+    this.dados.configuracao.series.push(novaSerie);
+    this.registar('serie.criar', 'serie', novaSerie.id, `Série ${codigo} criada.`);
+    await this.persistir({ evento: { tipo: 'configuracao' } });
+    return { ok: true, serie: novaSerie };
+  }
+
+  serie(serieId) {
+    return this.dados.configuracao.series.find((s) => s.id === serieId)
+      || this.dados.configuracao.series.find((s) => s.ativa)
+      || this.dados.configuracao.series[0];
+  }
+
+  /** Pré-visualização do próximo número de uma série numa data. */
+  preverNumero(serieId, dataIso = hojeIso()) {
+    const serie = this.serie(serieId);
+    const ano = anoDe(dataIso);
+    const contador = this.dados.contadores[serie.id];
+    const sequencia = proximaSequencia(contador, ano);
+    return {
+      serie,
+      ano,
+      sequencia,
+      numero: formatarNumeroDocumento({ codigo: serie.codigo, ano, sequencia, largura: serie.largura }),
+    };
+  }
+
+  /* --------------------------------------------------------------------- clientes */
+
+  pesquisaClientes(termo = '') {
+    const alvo = normalizarTexto(termo).toLowerCase();
+    const lista = this.dados.clientes.filter((c) => !c.arquivado);
+    if (!alvo) return lista.sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
+    return lista
+      .filter((c) => `${c.nome} ${c.nif} ${c.email} ${c.telefone}`.toLowerCase().includes(alvo))
+      .sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
+  }
+
+  clientePorId(id) {
+    return this.dados.clientes.find((c) => c.id === id) || null;
+  }
+
+  async guardarCliente(dadosCliente) {
+    const cliente = {
+      ...dadosCliente,
+      nome: normalizarTexto(dadosCliente.nome),
+      nif: normalizarTexto(dadosCliente.nif).replace(/[\s.-]/g, ''),
+      endereco: normalizarTexto(dadosCliente.endereco),
+      municipio: normalizarTexto(dadosCliente.municipio),
+      telefone: normalizarTexto(dadosCliente.telefone),
+      email: normalizarTexto(dadosCliente.email),
+    };
+    const problemas = validarCliente(cliente);
+    const erro = primeiroErro(problemas);
+    if (erro) return { ok: false, problemas };
+
+    if (cliente.id) {
+      const indice = this.dados.clientes.findIndex((c) => c.id === cliente.id);
+      if (indice < 0) return { ok: false, problemas: [{ nivel: 'erro', mensagem: 'Cliente não encontrado.' }] };
+      const anterior = this.dados.clientes[indice];
+      this.dados.clientes[indice] = { ...anterior, ...cliente, actualizadoEm: agoraIso() };
+      this.registar('cliente.actualizar', 'cliente', cliente.id, `Cliente «${cliente.nome}» actualizado.`);
+      await this.persistir({ evento: { tipo: 'cliente', id: cliente.id } });
+      return { ok: true, problemas, cliente: this.dados.clientes[indice] };
+    }
+
+    const novo = {
+      ...cliente,
+      id: novoId(),
+      criadoEm: agoraIso(),
+      actualizadoEm: agoraIso(),
+      arquivado: false,
+    };
+    this.dados.clientes.push(novo);
+    this.registar('cliente.criar', 'cliente', novo.id, `Cliente «${novo.nome}» criado.`);
+    await this.persistir({ evento: { tipo: 'cliente', id: novo.id } });
+    return { ok: true, problemas, cliente: novo };
+  }
+
+  clienteEmUso(id) {
+    return this.dados.faturas.some((f) => f.clienteId === id && f.estado !== ESTADO.RASCUNHO);
+  }
+
+  async eliminarCliente(id) {
+    const indice = this.dados.clientes.findIndex((c) => c.id === id);
+    if (indice < 0) return { ok: false, mensagem: 'Cliente não encontrado.' };
+    const cliente = this.dados.clientes[indice];
+    if (this.clienteEmUso(id)) {
+      this.dados.clientes[indice] = { ...cliente, arquivado: true, actualizadoEm: agoraIso() };
+      this.registar('cliente.arquivar', 'cliente', id, `Cliente «${cliente.nome}» arquivado (tem facturas emitidas).`);
+      await this.persistir({ evento: { tipo: 'cliente', id } });
+      return { ok: true, arquivado: true };
+    }
+    this.dados.clientes.splice(indice, 1);
+    this.registar('cliente.eliminar', 'cliente', id, `Cliente «${cliente.nome}» eliminado.`);
+    await this.persistir({ evento: { tipo: 'cliente', id } });
+    return { ok: true, arquivado: false };
+  }
+
+  /* --------------------------------------------------------------------- produtos */
+
+  get produtos() {
+    return this.dados.produtos.filter((p) => !p.arquivado);
+  }
+
+  pesquisaProdutos(termo = '') {
+    const alvo = normalizarTexto(termo).toLowerCase();
+    const lista = this.produtos;
+    if (!alvo) return [...lista].sort((a, b) => a.descricao.localeCompare(b.descricao, 'pt'));
+    return lista
+      .filter((p) => `${p.descricao} ${p.referencia || ''}`.toLowerCase().includes(alvo))
+      .sort((a, b) => a.descricao.localeCompare(b.descricao, 'pt'));
+  }
+
+  produtoPorId(id) {
+    return this.dados.produtos.find((p) => p.id === id) || null;
+  }
+
+  async guardarProduto(dadosProduto) {
+    const produto = {
+      ...dadosProduto,
+      descricao: normalizarTexto(dadosProduto.descricao),
+      referencia: normalizarTexto(dadosProduto.referencia),
+      unidade: normalizarTexto(dadosProduto.unidade) || 'un',
+      precoUnitario: Math.round(Number(dadosProduto.precoUnitario) || 0),
+      taxaBp: Math.round(Number(dadosProduto.taxaBp) || 0),
+    };
+    const problemas = validarProduto(produto);
+    const erro = primeiroErro(problemas);
+    if (erro) return { ok: false, problemas };
+
+    if (produto.id) {
+      const indice = this.dados.produtos.findIndex((p) => p.id === produto.id);
+      if (indice < 0) return { ok: false, problemas: [{ nivel: 'erro', mensagem: 'Artigo não encontrado.' }] };
+      this.dados.produtos[indice] = { ...this.dados.produtos[indice], ...produto, actualizadoEm: agoraIso() };
+      this.registar('produto.actualizar', 'produto', produto.id, `Artigo «${produto.descricao}» actualizado.`);
+      await this.persistir({ evento: { tipo: 'produto', id: produto.id } });
+      return { ok: true, problemas, produto: this.dados.produtos[indice] };
+    }
+    const novo = { ...produto, id: novoId(), criadoEm: agoraIso(), actualizadoEm: agoraIso(), arquivado: false };
+    this.dados.produtos.push(novo);
+    this.registar('produto.criar', 'produto', novo.id, `Artigo «${novo.descricao}» criado.`);
+    await this.persistir({ evento: { tipo: 'produto', id: novo.id } });
+    return { ok: true, problemas, produto: novo };
+  }
+
+  async eliminarProduto(id) {
+    const indice = this.dados.produtos.findIndex((p) => p.id === id);
+    if (indice < 0) return { ok: false, mensagem: 'Artigo não encontrado.' };
+    const produto = this.dados.produtos[indice];
+    this.dados.produtos.splice(indice, 1);
+    this.registar('produto.eliminar', 'produto', id, `Artigo «${produto.descricao}» eliminado.`);
+    await this.persistir({ evento: { tipo: 'produto', id } });
+    return { ok: true };
+  }
+
+  /* ---------------------------------------------------------------------- facturas */
+
+  get faturas() {
+    return [...this.dados.faturas].sort((a, b) => {
+      const dataA = a.emitidaEm || a.criadaEm || '';
+      const dataB = b.emitidaEm || b.criadaEm || '';
+      return dataB.localeCompare(dataA);
+    });
+  }
+
+  faturaPorId(id) {
+    return this.dados.faturas.find((f) => f.id === id) || null;
+  }
+
+  /** Cria (ou actualiza) um rascunho. Rascunhos não consomem numeração. */
+  async guardarRascunho(entrada, id = null) {
+    const existente = id ? this.faturaPorId(id) : null;
+    if (existente && existente.estado !== ESTADO.RASCUNHO) {
+      return { ok: false, problemas: [{ nivel: 'erro', mensagem: 'Documentos emitidos não podem ser editados. Emita uma nota de crédito/anulação.' }] };
+    }
+    const serie = this.serie(entrada.serieId || this.dados.configuracao.faturacao.seriePredefinidaId);
+    const agora = agoraIso();
+    const rascunho = {
+      id: existente?.id || novoId(),
+      tipo: 'factura',
+      estado: ESTADO.RASCUNHO,
+      serieId: serie.id,
+      serieCodigo: serie.codigo,
+      serieRotulo: serie.rotulo,
+      numero: null,
+      ano: null,
+      sequencia: null,
+      clienteId: entrada.clienteId || entrada.cliente?.id || null,
+      cliente: clonar(entrada.cliente || {}),
+      linhas: clonar(entrada.linhas || []).map((linha) => ({
+        id: linha.id || novoId(),
+        descricao: normalizarTexto(linha.descricao),
+        quantidade: Math.round(Number(linha.quantidade) || 0),
+        precoUnitario: Math.round(Number(linha.precoUnitario) || 0),
+        descontoBp: Math.round(Number(linha.descontoBp) || 0),
+        taxaBp: Math.round(Number(linha.taxaBp) || 0),
+      })),
+      dataEmissao: entrada.dataEmissao || hojeIso(),
+      dataVencimento: entrada.dataVencimento || null,
+      localPrestacao: normalizarTexto(entrada.localPrestacao) || this.dados.configuracao.faturacao.localPrestacao || '',
+      formaPagamento: normalizarTexto(entrada.formaPagamento) || this.dados.configuracao.faturacao.condicoesPagamento || '',
+      observacoes: normalizarTexto(entrada.observacoes),
+      moeda: 'AOA',
+      criadaEm: existente?.criadaEm || agora,
+      actualizadaEm: agora,
+      emitidaEm: null,
+      emitente: null,
+      totais: null,
+      hash: null,
+      hashAnterior: null,
+      cancelamento: null,
+      regimeIva: this.empresa.regimeIva,
+    };
+    rascunho.totais = calcularTotais(rascunho.linhas);
+
+    if (existente) {
+      const indice = this.dados.faturas.findIndex((f) => f.id === existente.id);
+      this.dados.faturas[indice] = rascunho;
+      this.registar('factura.rascunho.actualizar', 'factura', rascunho.id, 'Rascunho de factura actualizado.');
+      await this.persistir({ evento: { tipo: 'factura', id: rascunho.id } });
+      return { ok: true, fatura: rascunho };
+    }
+    this.dados.faturas.push(rascunho);
+    this.registar('factura.rascunho.criar', 'factura', rascunho.id, 'Rascunho de factura criado.');
+    await this.persistir({ evento: { tipo: 'factura', id: rascunho.id } });
+    return { ok: true, fatura: rascunho };
+  }
+
+  async eliminarRascunho(id) {
+    const indice = this.dados.faturas.findIndex((f) => f.id === id);
+    if (indice < 0) return { ok: false, mensagem: 'Documento não encontrado.' };
+    if (this.dados.faturas[indice].estado !== ESTADO.RASCUNHO) {
+      return { ok: false, mensagem: 'Só rascunhos podem ser eliminados. Documentos emitidos anulam-se com registo.' };
+    }
+    this.dados.faturas.splice(indice, 1);
+    this.registar('factura.rascunho.eliminar', 'factura', id, 'Rascunho eliminado.');
+    await this.persistir({ evento: { tipo: 'factura', id } });
+    return { ok: true };
+  }
+
+  /**
+   * Emite uma factura: atribui número de forma sequencial, calcula a impressão
+   * digital de integridade e regista a operação. Não há forma de "voltar atrás":
+   * depois de emitido, o documento só pode ser anulado com motivo.
+   */
+  async emitirFatura(id, { dataEmissao = null } = {}) {
+    const indice = this.dados.faturas.findIndex((f) => f.id === id);
+    if (indice < 0) return { ok: false, problemas: [{ nivel: 'erro', mensagem: 'Documento não encontrado.' }] };
+    const fatura = this.dados.faturas[indice];
+    if (fatura.estado !== ESTADO.RASCUNHO) {
+      return { ok: false, problemas: [{ nivel: 'erro', mensagem: 'Este documento já foi emitido.' }] };
+    }
+
+    const problemas = validarDocumento(fatura);
+    const problemasEmpresa = validarEmpresa(this.empresa);
+    const erro = primeiroErro([...problemasEmpresa, ...problemas]);
+    if (erro) return { ok: false, problemas: [...problemasEmpresa, ...problemas] };
+
+    const serie = this.serie(fatura.serieId);
+    const emissao = dataEmissao || fatura.dataEmissao || hojeIso();
+    const ano = anoDe(emissao);
+    const contador = this.dados.contadores[serie.id];
+    let sequencia = proximaSequencia(contador, ano);
+    // Salvaguarda contra duplicação de números (ex.: restauro de cópia antiga).
+    while (this.dados.faturas.some(
+      (f) => f.serieId === serie.id && f.ano === ano && f.sequencia === sequencia,
+    )) {
+      sequencia += 1;
+    }
+
+    const emitidaEm = agoraIso();
+    const numero = formatarNumeroDocumento({ codigo: serie.codigo, ano, sequencia, largura: serie.largura });
+
+    const documento = {
+      ...fatura,
+      serieId: serie.id,
+      serieCodigo: serie.codigo,
+      serieRotulo: serie.rotulo,
+      numero,
+      ano,
+      sequencia,
+      estado: ESTADO.EMITIDA,
+      dataEmissao: emissao,
+      emitidaEm,
+      actualizadaEm: emitidaEm,
+      emitente: {
+        nome: this.empresa.nome,
+        nif: this.empresa.nif,
+        endereco: [this.empresa.endereco, this.empresa.municipio].filter(Boolean).join(', '),
+        telefone: this.empresa.telefone,
+        email: this.empresa.email,
+      },
+      regimeIva: this.empresa.regimeIva,
+      hashAnterior: this.dados.meta.ultimoHash || null,
+      software: {
+        nome: APP.nome,
+        versao: APP.versao,
+        modo: this.modo,
+        validacaoAgt: null,
+      },
+    };
+    documento.totais = calcularTotais(documento.linhas);
+    try {
+      documento.hash = await calcularHashDocumento(documento);
+    } catch (erro) {
+      return {
+        ok: false,
+        problemas: [{
+          nivel: 'erro',
+          mensagem: 'Não foi possível calcular a impressão digital do documento. A aplicação precisa de HTTPS ou localhost para usar a criptografia do navegador.',
+        }],
+        erro,
+      };
+    }
+
+    this.dados.faturas[indice] = documento;
+    this.dados.contadores[serie.id] = contadorDepoisDeEmitir(contador, ano, sequencia);
+    this.dados.meta.ultimoHash = documento.hash;
+    this.registar(
+      'factura.emitir',
+      'factura',
+      documento.id,
+      `Factura ${numero} emitida (${documento.totais.total / 100} Kz).`,
+      { numero, hash: documento.hash },
+    );
+    await this.persistir({ evento: { tipo: 'factura-emitida', id: documento.id } });
+    return { ok: true, problemas, fatura: documento };
+  }
+
+  /** Anula uma factura emitida. O número mantém-se consumido; fica tudo registado. */
+  async anularFatura(id, motivo) {
+    const indice = this.dados.faturas.findIndex((f) => f.id === id);
+    if (indice < 0) return { ok: false, mensagem: 'Documento não encontrado.' };
+    const fatura = this.dados.faturas[indice];
+    if (fatura.estado === ESTADO.RASCUNHO) {
+      return { ok: false, mensagem: 'Um rascunho não tem número atribuído: elimine-o em vez de anular.' };
+    }
+    if (fatura.estado === ESTADO.ANULADA) {
+      return { ok: false, mensagem: 'Esta factura já está anulada.' };
+    }
+    const texto = normalizarTexto(motivo);
+    if (texto.length < 8) {
+      return { ok: false, mensagem: 'Indique o motivo da anulação (mínimo 8 caracteres) para ficar registado.' };
+    }
+    const cancelamento = { motivo: texto, data: agoraIso(), registadoPor: 'operador local' };
+    this.dados.faturas[indice] = {
+      ...fatura,
+      estado: ESTADO.ANULADA,
+      cancelamento,
+      actualizadaEm: cancelamento.data,
+    };
+    this.registar(
+      'factura.anular',
+      'factura',
+      fatura.id,
+      `Factura ${fatura.numero} anulada: ${texto}`,
+      { numero: fatura.numero, hash: fatura.hash },
+    );
+    await this.persistir({ evento: { tipo: 'factura-anulada', id: fatura.id } });
+    return { ok: true, fatura: this.dados.faturas[indice] };
+  }
+
+  /** Cria um novo rascunho a partir de um documento existente. */
+  async duplicarFatura(id) {
+    const original = this.faturaPorId(id);
+    if (!original) return { ok: false, mensagem: 'Documento não encontrado.' };
+    const serie = this.serie(original.serieId);
+    const resultado = await this.guardarRascunho({
+      serieId: serie.id,
+      clienteId: original.clienteId,
+      cliente: original.cliente,
+      linhas: original.linhas.map((linha) => ({ ...linha, id: novoId() })),
+      dataEmissao: hojeIso(),
+      dataVencimento: adicionarDias(hojeIso(), this.dados.configuracao.faturacao.diasVencimento),
+      localPrestacao: original.localPrestacao,
+      formaPagamento: original.formaPagamento,
+      observacoes: original.observacoes,
+    });
+    if (resultado.ok) {
+      this.registar('factura.duplicar', 'factura', resultado.fatura.id, `Novo rascunho a partir de ${original.numero || 'rascunho'}.`);
+      await this.persistir({ evento: { tipo: 'factura', id: resultado.fatura.id } });
+    }
+    return resultado;
+  }
+
+  /* -------------------------------------------------------------- integridade/backup */
+
+  documentosEmitidos() {
+    return this.dados.faturas
+      .filter((f) => f.estado !== ESTADO.RASCUNHO)
+      .sort((a, b) => (a.emitidaEm || '').localeCompare(b.emitidaEm || '') || (a.sequencia || 0) - (b.sequencia || 0));
+  }
+
+  async verificarIntegridade() {
+    let resultado;
+    try {
+      resultado = await verificarCadeia(this.documentosEmitidos());
+    } catch (erro) {
+      resultado = {
+        ok: false,
+        falhas: [{
+          id: 'sistema',
+          numero: '—',
+          motivo: `Não foi possível calcular as impressões digitais (${erro.message}). Use HTTPS ou localhost.`,
+        }],
+      };
+    }
+    this.dados.configuracao.seguranca.ultimaVerificacaoEm = agoraIso();
+    this.registar(
+      'integridade.verificar',
+      'sistema',
+      'cadeia',
+      resultado.ok ? 'Cadeia de integridade verificada sem falhas.' : `Verificação encontrou ${resultado.falhas.length} problema(s).`,
+    );
+    await this.persistir({ evento: { tipo: 'integridade' } });
+    return resultado;
+  }
+
+  exportarBackup() {
+    return {
+      aplicacao: APP.nome,
+      versao: APP.versao,
+      esquema: ESQUEMA,
+      modo: this.modo,
+      exportadoEm: agoraIso(),
+      dados: clonar(this.dados),
+    };
+  }
+
+  async registarExportacaoBackup() {
+    this.dados.configuracao.seguranca.ultimaCopiaEm = agoraIso();
+    this.registar('backup.exportar', 'sistema', 'backup', 'Cópia de segurança exportada.');
+    await this.persistir({ silencioso: true });
+  }
+
+  /**
+   * Importa uma cópia de segurança, substituindo os dados actuais.
+   * A cópia anterior fica guardada no slot de segurança da persistência.
+   */
+  async importarBackup(conteudo) {
+    let pacote;
+    try {
+      pacote = typeof conteudo === 'string' ? JSON.parse(conteudo) : conteudo;
+    } catch {
+      return { ok: false, mensagem: 'O ficheiro não é um JSON válido.' };
+    }
+    if (!pacote || pacote.aplicacao !== APP.nome) {
+      return { ok: false, mensagem: 'Este ficheiro não foi criado pelo A&F.' };
+    }
+    if (!pacote.dados || typeof pacote.dados !== 'object') {
+      return { ok: false, mensagem: 'A cópia de segurança não contém dados.' };
+    }
+    if (Number(pacote.esquema) > ESQUEMA) {
+      return { ok: false, mensagem: 'A cópia foi criada por uma versão mais recente do A&F. Actualize a aplicação.' };
+    }
+    const dadosImportados = this.migrar(pacote.dados);
+    await this.persistencia.gravar(CHAVE_ANTERIOR, clonar(this.dados));
+    this.dados = dadosImportados;
+    this.registar('backup.importar', 'sistema', 'backup', `Cópia de segurança de ${pacote.exportadoEm || 'data desconhecida'} importada.`);
+    await this.persistir({ silencioso: true });
+    this.notificar({ tipo: 'importacao' });
+    return { ok: true, dados: this.dados };
+  }
+
+  async restaurarAnterior() {
+    const anterior = await this.persistencia.ler(CHAVE_ANTERIOR);
+    if (!anterior) return { ok: false, mensagem: 'Não existe cópia anterior guardada.' };
+    this.dados = this.migrar(anterior);
+    await this.persistir({ silencioso: true });
+    this.notificar({ tipo: 'importacao' });
+    return { ok: true };
+  }
+
+  /* ------------------------------------------------------------------ estatísticas */
+
+  estatisticas(periodo = {}) {
+    const emitidas = this.dados.faturas.filter((f) => f.estado === ESTADO.EMITIDA);
+    const anuladas = this.dados.faturas.filter((f) => f.estado === ESTADO.ANULADA);
+    const rascunhos = this.dados.faturas.filter((f) => f.estado === ESTADO.RASCUNHO);
+    const doMes = emitidas.filter((f) => (f.dataEmissao || '').slice(0, 7) === periodo.mes);
+    const totalMes = doMes.reduce((soma, f) => soma + (f.totais?.total || 0), 0);
+    const totalAno = emitidas
+      .filter((f) => String(f.ano) === String(periodo.ano))
+      .reduce((soma, f) => soma + (f.totais?.total || 0), 0);
+    const ivaMes = doMes.reduce((soma, f) => soma + (f.totais?.imposto || 0), 0);
+    const clientesActivos = new Set(
+      emitidas.filter((f) => (f.dataEmissao || '').slice(0, 7) === periodo.mes).map((f) => f.clienteId).filter(Boolean),
+    );
+    return {
+      facturasMes: doMes.length,
+      totalMes,
+      totalAno,
+      ivaMes,
+      clientesMes: clientesActivos.size,
+      rascunhos: rascunhos.length,
+      anuladas: anuladas.length,
+      totalClientes: this.dados.clientes.filter((c) => !c.arquivado).length,
+      totalProdutos: this.produtos.length,
+      ultimaCopiaEm: this.dados.configuracao.seguranca.ultimaCopiaEm,
+    };
+  }
+}

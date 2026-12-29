@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-AO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>A&F — Facturação para empresários em Angola</title>
+    <meta
+      name="description"
+      content="A&F é uma aplicação de facturação para empresários e empreendedores em Angola: empresa, clientes, artigos, facturas em PDF e controlo de numeração. Versão de preparação, não validada pela AGT."
+    />
+    <meta name="theme-color" content="#0E5C4A" />
+    <meta name="color-scheme" content="light" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="A&F" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/img/icone.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/img/icone-192.png" />
+    <link rel="stylesheet" href="assets/css/app.css" />
+  </head>
+  <body>
+    <a class="salto-conteudo" href="#vista">Saltar para o conteúdo</a>
+    <div id="app" aria-busy="true">
+      <div class="arranque">
+        <div class="arranque__marca">A<span>&amp;</span>F</div>
+        <p class="arranque__texto">A preparar a sua facturação…</p>
+      </div>
+    </div>
+    <div id="notificacoes" class="notificacoes" role="status" aria-live="polite"></div>
+    <noscript>
+      <div class="sem-js">
+        <h1>A&F precisa de JavaScript</h1>
+        <p>
+          Esta aplicação funciona inteiramente no seu dispositivo e necessita de JavaScript activo para
+          guardar dados e gerar facturas em PDF.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="assets/js/main.js"></script>
+  </body>
+</html>

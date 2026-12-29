@@ -1,0 +1,93 @@
+import { criar, esc, icone } from '../dom.js';
+import { cabecalhoVista, cartao, linhaFactura, vazio } from '../componentes.js';
+import { formatarKz } from '../../core/money.js';
+import { normalizarPesquisa } from '../../core/format.js';
+import { ESTADO } from '../../data/repositorio.js';
+
+const FILTROS = [
+  { id: 'todas', rotulo: 'Todas' },
+  { id: ESTADO.EMITIDA, rotulo: 'Emitidas' },
+  { id: ESTADO.ANULADA, rotulo: 'Anuladas' },
+  { id: ESTADO.RASCUNHO, rotulo: 'Rascunhos' },
+];
+
+export function vistaFacturas(ctx) {
+  const { repo } = ctx;
+  const estado = { pesquisa: '', filtro: 'todas' };
+  const raiz = criar(`
+    <div>
+      ${cabecalhoVista({
+        titulo: 'Facturas',
+        descricao: 'Documentos emitidos, anulados e rascunhos por emitir.',
+        acoes: `<a class="botao" href="#/facturas/nova">${icone('adicionar')} Nova factura</a>`,
+      })}
+      <div data-zona-lista></div>
+    </div>
+  `);
+
+  function filtrar() {
+    const termo = normalizarPesquisa(estado.pesquisa);
+    return repo.faturas.filter((fatura) => {
+      if (estado.filtro !== 'todas' && fatura.estado !== estado.filtro) return false;
+      if (!termo) return true;
+      const alvo = normalizarPesquisa(`${fatura.numero || 'rascunho'} ${fatura.cliente?.nome || ''} ${fatura.cliente?.nif || ''}`);
+      return alvo.includes(termo);
+    });
+  }
+
+  function renderLista() {
+    const lista = filtrar();
+    const total = lista
+      .filter((f) => f.estado === ESTADO.EMITIDA)
+      .reduce((soma, f) => soma + (f.totais?.total || 0), 0);
+    const zona = raiz.querySelector('[data-zona-lista]');
+
+    zona.innerHTML = cartao({
+      titulo: `${lista.length} documento(s)`,
+      descricao: lista.length ? `Total emitido nesta vista: ${formatarKz(total)}` : '',
+      corpo: `
+        <div style="margin:-18px -20px -20px">
+          <div class="filtros">
+            <div class="pesquisa">
+              ${icone('lupa')}
+              <input class="entrada" data-pesquisa placeholder="Pesquisar por número, cliente ou NIF" value="${esc(estado.pesquisa)}" />
+            </div>
+            <div class="chips" role="group" aria-label="Filtrar por estado">
+              ${FILTROS.map((filtro) => `
+                <button class="chip" data-filtro="${filtro.id}" aria-pressed="${estado.filtro === filtro.id}">${filtro.rotulo}</button>
+              `).join('')}
+            </div>
+          </div>
+          ${lista.length
+            ? `<div class="lista">${lista.map((fatura) => linhaFactura(fatura, formatarKz(fatura.totais?.total || 0))).join('')}</div>`
+            : vazio({
+                iconeNome: 'factura',
+                titulo: repo.faturas.length ? 'Nada encontrado com estes filtros' : 'Ainda não há facturas',
+                texto: repo.faturas.length
+                  ? 'Experimente limpar a pesquisa ou escolher outro estado.'
+                  : 'Crie a primeira factura: pode guardá-la como rascunho e emitir depois.',
+                acao: '<a class="botao" href="#/facturas/nova">Nova factura</a>',
+              })}
+        </div>
+      `,
+    });
+
+    zona.querySelector('[data-pesquisa]')?.addEventListener('input', (evento) => {
+      estado.pesquisa = evento.target.value;
+      const posicao = evento.target.selectionStart;
+      renderLista();
+      const campo = zona.querySelector('[data-pesquisa]');
+      campo.focus();
+      campo.setSelectionRange(posicao, posicao);
+    });
+    zona.querySelectorAll('[data-filtro]').forEach((botao) => {
+      botao.addEventListener('click', () => {
+        estado.filtro = botao.dataset.filtro;
+        renderLista();
+      });
+    });
+  }
+
+  renderLista();
+  return raiz;
+}

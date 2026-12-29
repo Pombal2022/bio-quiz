@@ -1,0 +1,22 @@
+{
+  "name": "af-facturacao",
+  "version": "0.3.0",
+  "private": true,
+  "description": "A&F — facturação para empresários e empreendedores em Angola (MVP web/PWA, modo de preparação, não validado pela AGT).",
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/servidor-dev.mjs",
+    "test": "node --test tests/*.test.js",
+    "icones": "python3 tools/gerar-icones.py"
+  },
+  "keywords": [
+    "facturacao",
+    "angola",
+    "pwa",
+    "pdf"
+  ],
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}

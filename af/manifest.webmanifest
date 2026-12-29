@@ -1,0 +1,34 @@
+{
+  "name": "A&F — Facturação para Angola",
+  "short_name": "A&F",
+  "description": "Facturação para empresários e empreendedores em Angola: empresa, clientes, artigos, facturas em PDF e controlo de numeração. Modo de preparação, não validado pela AGT.",
+  "lang": "pt-AO",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f5f7f6",
+  "theme_color": "#0E5C4A",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    { "src": "assets/img/icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/img/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nova factura",
+      "short_name": "Factura",
+      "url": "./#/facturas/nova",
+      "icons": [{ "src": "assets/img/icone-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Clientes",
+      "url": "./#/clientes",
+      "icons": [{ "src": "assets/img/icone-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

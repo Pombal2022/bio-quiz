@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="A&amp;F">
+  <rect width="512" height="512" rx="112" fill="#0E5C4A"/>
+  <rect x="46" y="46" width="420" height="420" rx="76" fill="none" stroke="#0A3F33" stroke-width="6"/>
+  <text x="256" y="330" text-anchor="middle" font-family="Helvetica, 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="200" letter-spacing="-6" fill="#FFFFFF">A<tspan fill="#D4A017">&amp;</tspan>F</text>
+</svg>
