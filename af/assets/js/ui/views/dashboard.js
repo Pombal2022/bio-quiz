@@ -54,8 +54,14 @@ export function vistaDashboard(ctx) {
         `)}
 
         <div class="grelha grelha--kpi">
-          ${kpi({ rotulo: 'Faturado em ' + nomeMes.split(' ')[0], valor: formatarKz(stats.totalMes), nota: `${stats.facturasMes} factura(s) emitida(s)`, destaque: true })}
-          ${kpi({ rotulo: 'IVA liquidado no mês', valor: formatarKz(stats.ivaMes), nota: 'Somatório do imposto das facturas emitidas' })}
+          ${kpi({ rotulo: 'Faturado em ' + nomeMes.split(' ')[0], valor: formatarKz(stats.totalMes), nota: `${stats.facturasMes} factura(s)${stats.notasCreditoMes ? ` · ${stats.notasCreditoMes} nota(s) de crédito` : ''}`, destaque: true })}
+          ${kpi({
+            rotulo: 'IVA liquidado no mês',
+            valor: formatarKz(stats.ivaMes),
+            nota: stats.creditadoMes
+              ? `Facturas ${formatarKz(stats.faturadoBrutoMes)} − créditos ${formatarKz(stats.creditadoMes)}`
+              : 'Somatório do imposto das facturas emitidas',
+          })}
           ${kpi({ rotulo: `Faturação em ${ano}`, valor: formatarKz(stats.totalAno), nota: `${stats.anuladas} anulada(s) no total` })}
           ${kpi({ rotulo: 'Por emitir', valor: String(stats.rascunhos), nota: stats.rascunhos ? 'Rascunhos sem número atribuído' : 'Nenhum rascunho pendente' })}
         </div>

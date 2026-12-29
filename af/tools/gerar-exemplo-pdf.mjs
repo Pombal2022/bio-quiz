@@ -62,8 +62,34 @@ const empresa = {
   regimeIva: 'geral',
 };
 
-const bytes = gerarPdfFatura({ documento, empresa, software: { nome: 'A&F', versao: '0.3.0' } });
+const software = { nome: 'A&F', versao: '0.4.0' };
+const bytes = gerarPdfFatura({ documento, empresa, software });
 mkdirSync(join(raiz, 'docs'), { recursive: true });
 const destino = join(raiz, 'docs', 'exemplo-factura.pdf');
 writeFileSync(destino, bytes);
 console.log(`escrito ${destino} (${bytes.length} bytes)`);
+
+// Nota de crédito de exemplo, a corrigir parcialmente a factura acima.
+const linhasCredito = [
+  { descricao: 'Formação em Excel avançado — cancelada pelo cliente (1 de 10 vagas)', quantidade: 100, precoUnitario: 450000, descontoBp: 0, taxaBp: 1400 },
+];
+const nota = {
+  ...documento,
+  id: 'exemplo-nc',
+  tipo: 'nota-credito',
+  numero: 'NC/2026/0001',
+  serieCodigo: 'NC',
+  sequencia: 1,
+  dataEmissao: '2026-03-12',
+  dataVencimento: null,
+  linhas: linhasCredito,
+  totais: calcularTotais(linhasCredito),
+  motivo: 'Cancelamento parcial da formação contratada na factura FT/2026/0001',
+  documentoRelacionado: { id: documento.id, numero: documento.numero, dataEmissao: documento.dataEmissao, total: documento.totais.total },
+  observacoes: 'O valor será abatido na próxima liquidação.',
+  hash: 'exemplo-nota-credito-sem-valor-fiscal'.padEnd(64, '0'),
+};
+const bytesNota = gerarPdfFatura({ documento: nota, empresa, software });
+const destinoNota = join(raiz, 'docs', 'exemplo-nota-credito.pdf');
+writeFileSync(destinoNota, bytesNota);
+console.log(`escrito ${destinoNota} (${bytesNota.length} bytes)`);

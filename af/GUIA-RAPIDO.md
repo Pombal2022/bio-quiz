@@ -52,6 +52,33 @@ Na página da factura: **Descarregar PDF**, **Abrir PDF em nova janela** ou
 Se quiser repetir a factura com correcções: **Duplicar para novo rascunho** e
 emita com um número novo.
 
+## Nota de crédito (corrigir uma factura emitida)
+
+A nota de crédito é o documento certo quando a factura está **certa na forma mas
+errada no valor** (devolução, desconto posterior, preço a mais). A factura não se
+apaga nem se reescreve: emite-se uma nota de crédito contra ela.
+
+1. Abra a factura emitida.
+2. **Emitir nota de crédito** (na barra de acções ou no cartão «Créditos e saldo»).
+3. Escreva o **motivo** (mínimo 8 caracteres) e ajuste as **quantidades a
+   creditar** — pode ser parcial (ex.: 0,5 de 1 unidade).
+4. Confirme. A nota recebe número próprio da série `NC` (ex.: `NC/2026/0001`).
+
+Regras que a aplicação aplica:
+
+- só se credita o que **resta** da factura; o cartão «Créditos e saldo» mostra
+  o total, o já creditado e o saldo;
+- facturas em rascunho ou anuladas não aceitam nota de crédito;
+- a nota pode ser anulada (com motivo) e aí o saldo volta à factura;
+- o painel passa a mostrar a facturação **líquida** de notas de crédito.
+
+## Exportar para Excel
+
+Em **Facturas → Exportar CSV** sai um ficheiro com os documentos que estão a ser
+mostrados (respeita pesquisa e filtros): tipo, número, estado, datas, cliente,
+NIF, base, IVA, total, documento corrigido, motivo e impressão digital. Abre
+directamente no Excel em português (separador `;`, decimais com vírgula).
+
 ## Não perder dados
 
 **Definições → Dados e segurança → Exportar cópia**. Guarde o ficheiro `.json`

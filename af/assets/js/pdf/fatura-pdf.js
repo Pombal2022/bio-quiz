@@ -8,6 +8,7 @@
 import { A4, PDF, medirTexto, quebrarTexto } from './pdf.js';
 import { formatarKz, formatarNumero, formatarPercentagem, formatarQuantidade } from '../core/money.js';
 import { calcularLinha } from '../core/taxes.js';
+import { metaTipo } from '../core/validation.js';
 import { formatarData, formatarDataHora, iniciais } from '../core/format.js';
 
 const LARGURA = A4.largura;
@@ -117,7 +118,7 @@ function desenharCabecalho(pdf, documento, empresa) {
   }
 
   // Bloco do título
-  pdf.texto('FACTURA', LARGURA - MARGEM, 32, {
+  pdf.texto(metaTipo(documento.tipo).tituloPdf, LARGURA - MARGEM, 32, {
     tamanho: 19,
     fonte: 'bold',
     cor: COR.tinta,
@@ -166,7 +167,8 @@ function desenharPartes(pdf, documento, inicioY) {
   const cliente = documento.cliente || {};
 
   // Bloco cliente
-  rotulo(pdf, 'Facturado a', MARGEM, inicioY);
+  const notaCredito = documento.tipo === 'nota-credito';
+  rotulo(pdf, notaCredito ? 'Cliente (a creditar)' : 'Facturado a', MARGEM, inicioY);
   let y = pdf.texto(cliente.nome || '—', MARGEM, inicioY + 12, {
     tamanho: 10.5,
     fonte: 'bold',
@@ -190,7 +192,9 @@ function desenharPartes(pdf, documento, inicioY) {
 
   // Caixa de detalhes (altura calculada, porque os valores podem ocupar várias linhas)
   const detalhes = [
-    ['Forma de pagamento', documento.formaPagamento || 'A combinar'],
+    notaCredito
+      ? ['Factura corrigida', documento.documentoRelacionado?.numero || '—']
+      : ['Forma de pagamento', documento.formaPagamento || 'A combinar'],
     ['Local de prestação', documento.localPrestacao || '—'],
     ['Série / exercício', `${documento.serieCodigo || '—'} · ${documento.ano || '—'}`],
     ['Estado', documento.estado === 'anulada' ? 'ANULADA' : 'EMITIDA'],
@@ -225,10 +229,36 @@ function desenharPartes(pdf, documento, inicioY) {
   return Math.max(y, inicioY - 2 + alturaCaixa) + 18;
 }
 
-function desenharCabecalhoTabela(pdf, y, continuacao = false) {
+function desenharReferencia(pdf, documento, inicioY) {
+  if (documento.tipo !== 'nota-credito') return inicioY;
+  const relacionado = documento.documentoRelacionado || {};
+  const referencia = relacionado.numero
+    ? `Corrige a factura ${relacionado.numero} de ${formatarData(relacionado.dataEmissao)}`
+    : 'Nota de crédito sem factura associada';
+  const motivo = `Motivo: ${documento.motivo || '—'}`;
+  const linhas = quebrarTexto(`${referencia}. ${motivo}`, CONTEUDO - 24, 8.2, 'bold');
+  const altura = linhas.length * 11 + 22;
+
+  pdf.rect(MARGEM, inicioY, CONTEUDO, altura, {
+    cor: COR.perigoFundo,
+    borda: '#F0C9C5',
+    larguraBorda: 0.7,
+    raio: 4,
+  });
+  rotulo(pdf, 'Documento de correcção', MARGEM + 12, inicioY + 6, { cor: COR.perigo });
+  pdf.texto(linhas.join('\n'), MARGEM + 12, inicioY + 16, {
+    tamanho: 8.2,
+    fonte: 'bold',
+    cor: '#7d211b',
+    alturaLinha: 11,
+  });
+  return inicioY + altura + 14;
+}
+
+function desenharCabecalhoTabela(pdf, y, continuacao = '') {
   if (continuacao) {
     pdf.texto(
-      `Factura ${continuacao} — continuação`,
+      `${continuacao} — continuação`,
       MARGEM,
       y,
       { tamanho: 8, fonte: 'bold', cor: COR.suave },
@@ -315,7 +345,7 @@ function desenharTotais(pdf, documento, y) {
   pdf.linha(x, yAtual, x + largura, yAtual, { cor: COR.linha, largura: 0.8 });
   yAtual += 8;
   pdf.rect(x, yAtual, largura, 26, { cor: COR.marca, raio: 4 });
-  pdf.texto('TOTAL A PAGAR', x + 10, yAtual + 9, { tamanho: 8.2, fonte: 'bold', cor: '#FFFFFF' });
+  pdf.texto(metaTipo(documento.tipo).totalPdf, x + 10, yAtual + 9, { tamanho: 8.2, fonte: 'bold', cor: '#FFFFFF' });
   pdf.texto(formatarKz(totais.total ?? 0), x + largura - 10, yAtual + 8, {
     tamanho: 10.5,
     fonte: 'bold',
@@ -390,10 +420,11 @@ function desenharMarcaAnulada(pdf) {
  * @returns {Uint8Array}
  */
 export function gerarPdfFatura({ documento, empresa, software }) {
+  const tipo = metaTipo(documento.tipo);
   const pdf = new PDF({
     titulo: `${documento.numero || 'Rascunho'} — ${empresa.nome || 'A&F'}`,
     autor: empresa.nome || 'A&F',
-    assunto: 'Factura (software em modo de preparação, não validado pela AGT)',
+    assunto: `${tipo.rotulo} (software em modo de preparação, não validado pela AGT)`,
     criador: `A&F ${software.versao}`,
     produtor: 'A&F — gerador de PDF interno',
   });
@@ -402,6 +433,7 @@ export function gerarPdfFatura({ documento, empresa, software }) {
   let y = desenharCabecalho(pdf, documento, empresa);
   y = desenharAvisoPreparacao(pdf, y);
   y = desenharPartes(pdf, documento, y);
+  y = desenharReferencia(pdf, documento, y);
   y = desenharCabecalhoTabela(pdf, y);
 
   const linhas = documento.linhas || [];
@@ -414,7 +446,7 @@ export function gerarPdfFatura({ documento, empresa, software }) {
     if (y + alturaEstimada > ALTURA - ESPACO_RODAPE - 150) {
       pdf.novaPagina();
       barraMarca(pdf, pdf.paginaAtual);
-      y = desenharCabecalhoTabela(pdf, 40, documento.numero || '');
+      y = desenharCabecalhoTabela(pdf, 40, `${metaTipo(documento.tipo).tituloPdf} ${documento.numero || ''}`);
     }
     y = desenharLinhaTabela(pdf, linhas[i], i, y);
   }

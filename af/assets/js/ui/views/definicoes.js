@@ -13,7 +13,7 @@ import {
 import { aviso, cabecalhoVista, cartao } from '../componentes.js';
 import { formatarDataHora, hojeIso } from '../../core/format.js';
 import { formatarPercentagem } from '../../core/money.js';
-import { REGIMES_IVA } from '../../core/validation.js';
+import { REGIMES_IVA, TIPOS_DOCUMENTO } from '../../core/validation.js';
 import { APP } from '../../app-config.js';
 
 function formEmpresa(repo) {
@@ -64,6 +64,7 @@ function tabelaSeries(repo) {
       <table class="tabela">
         <thead>
           <tr>
+            <th>Tipo</th>
             <th>Código</th>
             <th>Designação</th>
             <th>Dígitos</th>
@@ -78,6 +79,7 @@ function tabelaSeries(repo) {
             const ultimo = repo.faturas.find((f) => f.serieId === serie.id && f.numero);
             return `
               <tr>
+                <td>${esc((TIPOS_DOCUMENTO.find((t) => t.id === serie.tipo) || TIPOS_DOCUMENTO[0]).rotulo)}</td>
                 <td class="mono">${esc(serie.codigo)}</td>
                 <td>${esc(serie.rotulo)}</td>
                 <td class="numero">${esc(serie.largura)}</td>
@@ -194,6 +196,14 @@ export function vistaDefinicoes(ctx) {
       descricao: 'A numeração é independente por série e reinicia em cada ano económico.',
       corpo: `
         <div class="formulario formulario--2" data-formulario-serie>
+          ${campo({
+            rotulo: 'Tipo de documento',
+            nome: 'tipo',
+            valor: serie?.tipo || 'factura',
+            opcoes: TIPOS_DOCUMENTO.map((t) => ({ valor: t.id, rotulo: t.rotulo })),
+            atributos: serie ? 'disabled' : '',
+            ajuda: serie ? 'O tipo não pode ser alterado numa série existente.' : '',
+          })}
           ${campo({ rotulo: 'Código *', nome: 'codigo', valor: serie?.codigo || 'FT', ajuda: 'Letras e números, até 8 caracteres.' })}
           ${campo({ rotulo: 'Designação', nome: 'rotulo', valor: serie?.rotulo || 'Factura' })}
           ${campo({ rotulo: 'Dígitos do número', nome: 'largura', valor: serie?.largura || 4, opcoes: [3, 4, 5, 6].map((n) => ({ valor: n, rotulo: `${n} dígitos` })) })}
@@ -209,6 +219,7 @@ export function vistaDefinicoes(ctx) {
             const valores = lerCampos(corpo);
             const resultado = await repo.guardarSerie({
               id: serie?.id,
+              tipo: serie?.tipo || valores.tipo || 'factura',
               codigo: valores.codigo,
               rotulo: valores.rotulo,
               largura: Number(valores.largura),
@@ -233,6 +244,7 @@ export function vistaDefinicoes(ctx) {
     });
   });
   raiz.querySelector('[data-acao="nova-serie"]').addEventListener('click', () => editarSerie(null));
+
 
   /* ------------------------------------------------------------------ backup */
 

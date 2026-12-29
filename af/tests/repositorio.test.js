@@ -205,9 +205,9 @@ test('auditoria: operações relevantes ficam registadas', async () => {
   await repo.anularFatura(emitida.fatura.id, 'Documento emitido por engano');
   const tipos = repo.dados.auditoria.map((entrada) => entrada.tipo);
   assert.ok(tipos.includes('empresa.actualizar'));
-  assert.ok(tipos.includes('factura.emitir'));
-  assert.ok(tipos.includes('factura.anular'));
-  const registo = repo.dados.auditoria.find((e) => e.tipo === 'factura.anular');
+  assert.ok(tipos.includes('documento.emitir'));
+  assert.ok(tipos.includes('documento.anular'));
+  const registo = repo.dados.auditoria.find((e) => e.tipo === 'documento.anular');
   assert.match(registo.resumo, /FT\/2026\/0001/);
 });
 
@@ -222,4 +222,40 @@ test('estatísticas: mês e ano consideram apenas documentos válidos', async ()
   assert.equal(stats.anuladas, 1);
   assert.equal(stats.totalAno, 285000);
   assert.equal(stats.ivaMes, 35000);
+});
+
+test('migração: estados da v0.3 ganham série de notas de crédito e continuam íntegros', async () => {
+  const armazenamento = criarPersistenciaMemoria();
+  const primeiro = new Repositorio(armazenamento);
+  await primeiro.iniciar();
+  await primeiro.guardarEmpresa(EMPRESA, { concluirOnboarding: true });
+  const emitida = await emitir(primeiro);
+
+  // Simula um estado gravado pela versão anterior: sem tipo, sem série de NC
+  // e com a impressão digital calculada sobre o conjunto de campos v1.
+  const dados = JSON.parse(JSON.stringify(primeiro.dados));
+  dados.configuracao.series = dados.configuracao.series.filter((serie) => serie.tipo !== 'nota-credito');
+  dados.faturas = dados.faturas.map((fatura) => {
+    const { tipo, hashVersao, ...resto } = fatura;
+    return resto;
+  });
+  const { calcularHashDocumento } = await import('../assets/js/core/integrity.js');
+  dados.faturas[0].hash = await calcularHashDocumento(dados.faturas[0]);
+
+  await armazenamento.gravar('af.estado.actual', dados);
+
+  const segundo = new Repositorio(armazenamento);
+  await segundo.iniciar();
+
+  assert.ok(segundo.seriesDoTipo('nota-credito').some((serie) => serie.codigo === 'NC'));
+  const verificacao = await segundo.verificarIntegridade();
+  assert.equal(verificacao.ok, true, JSON.stringify(verificacao.falhas));
+
+  // O documento antigo continua a poder ser corrigido por nota de crédito.
+  const nota = await segundo.criarNotaCredito({
+    facturaOrigemId: emitida.fatura.id,
+    linhas: [{ descricao: 'Correcção', quantidade: 1000, precoUnitario: 1000, descontoBp: 0, taxaBp: 0 }],
+    motivo: 'Correcção após migração',
+  });
+  assert.equal(nota.ok, true, (nota.problemas || []).map((p) => p.mensagem).join(' | '));
 });

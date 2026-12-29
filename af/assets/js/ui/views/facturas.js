@@ -1,7 +1,8 @@
-import { criar, esc, icone } from '../dom.js';
+import { criar, descarregarFicheiro, esc, icone, notificar } from '../dom.js';
 import { cabecalhoVista, cartao, linhaFactura, vazio } from '../componentes.js';
 import { formatarKz } from '../../core/money.js';
-import { normalizarPesquisa } from '../../core/format.js';
+import { hojeIso, normalizarPesquisa } from '../../core/format.js';
+import { csvDeDocumentos } from '../../core/csv.js';
 import { ESTADO } from '../../data/repositorio.js';
 
 const FILTROS = [
@@ -13,13 +14,16 @@ const FILTROS = [
 
 export function vistaFacturas(ctx) {
   const { repo } = ctx;
-  const estado = { pesquisa: '', filtro: 'todas' };
+  const estado = { pesquisa: '', filtro: 'todas', tipo: 'todos' };
   const raiz = criar(`
     <div>
       ${cabecalhoVista({
         titulo: 'Facturas',
         descricao: 'Documentos emitidos, anulados e rascunhos por emitir.',
-        acoes: `<a class="botao" href="#/facturas/nova">${icone('adicionar')} Nova factura</a>`,
+        acoes: `
+          <button class="botao botao--secundario" data-acao="exportar">${icone('descarregar')} Exportar CSV</button>
+          <a class="botao" href="#/facturas/nova">${icone('adicionar')} Nova factura</a>
+        `,
       })}
       <div data-zona-lista></div>
     </div>
@@ -29,6 +33,8 @@ export function vistaFacturas(ctx) {
     const termo = normalizarPesquisa(estado.pesquisa);
     return repo.faturas.filter((fatura) => {
       if (estado.filtro !== 'todas' && fatura.estado !== estado.filtro) return false;
+      if (estado.tipo === 'factura' && fatura.tipo === 'nota-credito') return false;
+      if (estado.tipo === 'nota-credito' && fatura.tipo !== 'nota-credito') return false;
       if (!termo) return true;
       const alvo = normalizarPesquisa(`${fatura.numero || 'rascunho'} ${fatura.cliente?.nome || ''} ${fatura.cliente?.nif || ''}`);
       return alvo.includes(termo);
@@ -57,6 +63,11 @@ export function vistaFacturas(ctx) {
                 <button class="chip" data-filtro="${filtro.id}" aria-pressed="${estado.filtro === filtro.id}">${filtro.rotulo}</button>
               `).join('')}
             </div>
+            <select class="seleccao" data-tipo style="max-width:220px" aria-label="Filtrar por tipo de documento">
+              <option value="todos" ${estado.tipo === 'todos' ? 'selected' : ''}>Todos os documentos</option>
+              <option value="factura" ${estado.tipo === 'factura' ? 'selected' : ''}>Só facturas</option>
+              <option value="nota-credito" ${estado.tipo === 'nota-credito' ? 'selected' : ''}>Só notas de crédito</option>
+            </select>
           </div>
           ${lista.length
             ? `<div class="lista">${lista.map((fatura) => linhaFactura(fatura, formatarKz(fatura.totais?.total || 0))).join('')}</div>`
@@ -86,7 +97,21 @@ export function vistaFacturas(ctx) {
         renderLista();
       });
     });
+    zona.querySelector('[data-tipo]')?.addEventListener('change', (evento) => {
+      estado.tipo = evento.target.value;
+      renderLista();
+    });
   }
+
+  raiz.querySelector('[data-acao="exportar"]').addEventListener('click', () => {
+    const lista = filtrar();
+    if (!lista.length) {
+      notificar('Não há documentos para exportar nesta vista.', 'erro');
+      return;
+    }
+    descarregarFicheiro(csvDeDocumentos(lista), `af-documentos-${hojeIso()}.csv`, 'text/csv;charset=utf-8');
+    notificar(`${lista.length} documento(s) exportados para CSV.`, 'sucesso');
+  });
 
   renderLista();
   return raiz;

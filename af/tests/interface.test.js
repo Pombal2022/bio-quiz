@@ -44,7 +44,11 @@ test('interface: fluxo completo de facturação', { skip: JSDOM ? false : 'jsdom
   global.Blob = window.Blob;
   global.structuredClone = globalThis.structuredClone;
   global.indexedDB = undefined;
-  URL.createObjectURL = () => 'blob:teste';
+  const descarregamentos = [];
+  URL.createObjectURL = (blob) => {
+    descarregamentos.push(blob);
+    return 'blob:teste';
+  };
   URL.revokeObjectURL = () => {};
   window.scrollTo = () => {};
   window.HTMLDialogElement.prototype.showModal = function mostrar() {
@@ -156,7 +160,56 @@ test('interface: fluxo completo de facturação', { skip: JSDOM ? false : 'jsdom
     assert.match(textoVista(), /FT\/2026\/0001/);
   });
 
+  await t.test('emite nota de crédito parcial sobre a factura', async () => {
+    const hashFactura = window.location.hash;
+    await navegar(`${hashFactura}/nota-credito`);
+    assert.match(textoVista(), /Nota de crédito/);
+    assert.match(textoVista(), /Corrige a factura FT\/2026\/0001/);
+
+    escrever(q('[data-campo="motivo"]'), 'Devolução parcial acordada com o cliente');
+    escrever(q('[data-quantidade]'), '0,5');
+    await espera(80);
+    assert.match(q('[data-resumo]').textContent.replace(/\s+/g, ' '), /142\.500,00/);
+
+    q('[data-acao="emitir"]').click();
+    await espera(120);
+    const dialogo = q('dialog');
+    assert.match(dialogo.textContent, /Emitir nota de crédito\?/);
+    ultimoBotao(dialogo).click();
+    await espera(500);
+
+    assert.match(window.location.hash, /^#\/facturas\/[^/]+$/);
+    const vista = textoVista();
+    assert.match(vista, /NC\/2026\/0001/);
+    assert.match(vista, /142\.500,00/);
+    assert.match(vista, /Devolução parcial acordada/);
+  });
+
+  await t.test('a factura mostra o crédito associado e o saldo', async () => {
+    await navegar('#/facturas');
+    const facturaLink = ql('a.linha-lista').find((a) => /FT\/2026\/0001/.test(a.textContent));
+    facturaLink.click();
+    await espera(200);
+    const vista = textoVista();
+    assert.match(vista, /Créditos e saldo/);
+    assert.match(vista, /NC\/2026\/0001/);
+    assert.match(vista, /142\.500,00/);
+  });
+
+  await t.test('exporta CSV com facturas e notas de crédito', async () => {
+    await navegar('#/facturas');
+    q('[data-acao="exportar"]').click();
+    await espera(150);
+    const csv = await descarregamentos.at(-1).text();
+    assert.match(csv, /Tipo;Número;Estado/);
+    assert.match(csv, /Factura;FT\/2026\/0001/);
+    assert.match(csv, /Nota de crédito;NC\/2026\/0001/);
+  });
+
   await t.test('gera PDF e anula com motivo', async () => {
+    const facturaLink = ql('a.linha-lista').find((a) => /FT\/2026\/0001/.test(a.textContent));
+    facturaLink.click();
+    await espera(200);
     q('[data-acao="pdf"]').click();
     await espera(120);
 
@@ -186,9 +239,13 @@ test('interface: fluxo completo de facturação', { skip: JSDOM ? false : 'jsdom
     await espera(220);
     const guardado = JSON.parse(window.localStorage.getItem('af.estado.actual'));
     assert.ok(guardado.configuracao.seguranca.ultimaCopiaEm, 'a exportação fica registada');
-    assert.equal(guardado.faturas.length, 1);
-    assert.equal(guardado.faturas[0].numero, 'FT/2026/0001');
-    assert.equal(guardado.faturas[0].estado, 'anulada');
+    assert.equal(guardado.faturas.length, 2);
+    const factura = guardado.faturas.find((f) => f.tipo === 'factura');
+    const nota = guardado.faturas.find((f) => f.tipo === 'nota-credito');
+    assert.equal(factura.numero, 'FT/2026/0001');
+    assert.equal(factura.estado, 'anulada');
+    assert.equal(nota.numero, 'NC/2026/0001');
+    assert.equal(nota.documentoRelacionado.numero, 'FT/2026/0001');
   });
 
   await t.test('ajuda e mais mostram o estado de conformidade', async () => {

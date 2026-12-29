@@ -1,8 +1,8 @@
 # A&F — Facturação para empresários e empreendedores em Angola
 
 MVP de uma aplicação de facturação independente, pensada para o mercado angolano:
-empresa, clientes, artigos/serviços, facturas em PDF, controlo de numeração e
-anulação com registo. Funciona como **web app responsiva e PWA instalável**,
+empresa, clientes, artigos/serviços, facturas em PDF, notas de crédito, controlo
+de numeração e anulação com registo. Funciona como **web app responsiva e PWA instalável**,
 sem servidor e sem dependências em tempo de execução.
 
 > **Aviso importante — leia antes de usar**
@@ -17,19 +17,22 @@ sem servidor e sem dependências em tempo de execução.
 
 ---
 
-## Estado actual (v0.3.0)
+## Estado actual (v0.4.0)
 
 | Área | Estado |
 | --- | --- |
 | Cadastro da empresa (NIF, endereço, regime de IVA) | ✅ |
 | Clientes e artigos/serviços | ✅ |
 | Facturas: rascunho → emissão → anulação | ✅ |
+| Notas de crédito com série própria e ligação à factura corrigida | ✅ |
+| Exportação CSV de documentos (Excel, separador `;`) | ✅ |
 | Numeração sequencial por série e ano, sem reutilização | ✅ |
 | PDF A4 gerado no dispositivo (sem internet, sem bibliotecas) | ✅ |
 | Impressão digital SHA-256 encadeada + verificação de integridade | ✅ |
 | Registo de auditoria e cópia de segurança (exportar/importar) | ✅ |
 | PWA offline instalável | ✅ |
-| Validação/certificação AGT, transmissão, SAF-T, notas de crédito | ❌ (ver roadmap) |
+| Retenções na fonte, recibos e notas de débito | ❌ (ver roadmap) |
+| Validação/certificação AGT, transmissão, SAF-T (AO) | ❌ (ver roadmap) |
 
 ## Como correr
 
@@ -56,9 +59,10 @@ npm test
 
 Se só quiser os testes sem jsdom, `node --test tests/nucleo.test.js tests/repositorio.test.js tests/pdf.test.js`.
 
-Exemplo de PDF gerado pela aplicação (dados fictícios):
-[`docs/exemplo-factura.pdf`](docs/exemplo-factura.pdf) — regenerar com
-`node tools/gerar-exemplo-pdf.mjs`.
+Exemplos de PDF gerados pela aplicação (dados fictícios):
+[`docs/exemplo-factura.pdf`](docs/exemplo-factura.pdf) e
+[`docs/exemplo-nota-credito.pdf`](docs/exemplo-nota-credito.pdf) — regenerar
+com `node tools/gerar-exemplo-pdf.mjs`.
 
 ## Funcionalidades do MVP
 
@@ -75,12 +79,24 @@ Exemplo de PDF gerado pela aplicação (dados fictícios):
   - duplicação para novo rascunho;
   - PDF A4 com cabeçalho da empresa, dados do cliente, linhas, resumo de IVA,
     observações, rodapé de software/hash e marca de água quando anulada.
+- **Notas de crédito** (a correcção de documentos emitidos):
+  - criadas a partir da factura, com **série própria** (`NC`) e numeração
+    independente — a factura mantém número e data;
+  - motivo obrigatório, impresso no PDF e no registo de auditoria;
+  - **credita-se apenas o que resta** da factura (`total − notas já emitidas`);
+    quantidades limitadas às facturadas;
+  - anuláveis como qualquer documento; a anulação devolve o crédito ao saldo;
+  - o PDF identifica a factura corrigida e assinala `TOTAL DO CRÉDITO`.
+- **Exportação CSV**: todos os documentos visíveis na lista (respeitando
+  pesquisa e filtros), pronta para Excel em português.
 - **Controlo de numeração**: `PREFIXO/ANO/0001`, contínuo por série e por ano;
   pré-visualização do próximo número; séries configuráveis; detecção de falhas
   e duplicados na auditoria.
 - **Integridade**: cada documento emitido tem uma impressão digital SHA-256 que
   inclui a impressão do documento anterior (cadeia). A verificação acusa
-  alterações ou remoções.
+  alterações ou remoções. Nas notas de crédito a impressão cobre também o
+  documento relacionado e o motivo (versão 2 do cálculo; os documentos antigos
+  continuam a verificar-se com a versão 1, gravada em cada documento).
 - **Auditoria**: registo de criação/alteração/emissão/anulação, cópias de
   segurança, verificações e alterações de configuração.
 - **Definições**: empresa, regras de facturação, séries, exportar/importar
@@ -146,7 +162,7 @@ af/
 
 - Um único emitente (empresa) por instalação.
 - Sem multi-utilizador, sem sincronização entre dispositivos.
-- Sem notas de crédito/débito nem recibos (apenas factura).
+- Sem notas de débito nem recibos (factura e nota de crédito apenas).
 - Sem envio por e-mail, sem pagamentos e sem gestão de dívidas.
 - Sem logótipo no PDF (usa monograma com as iniciais).
 - Sem assinatura digital, transmissão à AGT, SAF-T (AO) ou exportações fiscais.
@@ -156,9 +172,8 @@ af/
 
 1. **Consolidar o MVP** com utilizadores reais: testes de usabilidade,
    correcções de fluxo, mais validações de NIF e de moradas.
-2. **Notas de crédito e recibos** com séries próprias e ligação ao documento
-   original (a anulação passa a ser sempre documentada).
-3. **Exportações**: CSV/Excel mensal e ficheiro no formato SAF-T (AO).
+2. **Recibos e notas de débito**, retenções na fonte e gestão de dívidas.
+3. **Exportações fiscais**: ficheiro no formato SAF-T (AO) e mapa mensal de IVA.
 4. **Validação AGT**: só com processo formal — contrato, especificações
    técnicas, testes e certificado. Nada disso é simulado neste repositório.
 5. **Sincronização opcional** com backend próprio e cópias de segurança

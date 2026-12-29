@@ -3,6 +3,11 @@ import { esc, icone } from './dom.js';
 import { formatarData, formatarDataHora } from '../core/format.js';
 import { ESTADO } from '../data/repositorio.js';
 
+export function seloTipo(tipo) {
+  if (tipo === 'nota-credito') return '<span class="selo selo--tipo">Nota de crédito</span>';
+  return '';
+}
+
 export function seloEstado(estado) {
   if (estado === ESTADO.EMITIDA) return '<span class="selo selo--emitida">Emitida</span>';
   if (estado === ESTADO.ANULADA) return '<span class="selo selo--anulada">Anulada</span>';
@@ -66,6 +71,7 @@ export function linhaFactura(fatura, valorFormatado) {
         <div class="linha-lista__titulo">
           <span>${esc(fatura.numero || 'Rascunho')}</span>
           ${seloEstado(fatura.estado)}
+          ${seloTipo(fatura.tipo)}
         </div>
         <div class="linha-lista__meta">
           <span>${esc(fatura.cliente?.nome || 'Sem cliente')}</span>

@@ -45,7 +45,7 @@ export function vistaEditor(ctx, { id = null } = {}) {
   const modelo = existente
     ? JSON.parse(JSON.stringify(existente))
     : {
-        serieId: config.faturacao.seriePredefinidaId,
+        serieId: repo.serieParaTipo(config.faturacao.seriePredefinidaId, 'factura').id,
         clienteId: null,
         cliente: { nome: '', nif: '' },
         linhas: [],

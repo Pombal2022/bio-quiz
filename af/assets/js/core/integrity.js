@@ -12,6 +12,15 @@
 
 const encoder = new TextEncoder();
 
+/**
+ * Versão do conjunto de campos cobertos pela impressão digital.
+ * 1 — documentos emitidos até à v0.3 (sem código de série nem vínculo a factura).
+ * 2 — acrescenta o código de série e, nas notas de crédito, o documento
+ *     relacionado e o motivo. Documentos com versão 1 continuam a verificar
+ *     correctamente porque a versão fica gravada em cada documento.
+ */
+export const HASH_VERSAO = 2;
+
 /** JSON canónico: chaves ordenadas, sem espaços, para hashes reprodutíveis. */
 export function jsonCanonico(valor) {
   if (valor === null || typeof valor !== 'object') {
@@ -50,8 +59,8 @@ export async function sha256Hex(texto) {
  * pode mudar legitimamente depois da emissão (estado de anulação, por exemplo)
  * para que a anulação não invalide a integridade do documento original.
  */
-export function dadosParaHash(documento) {
-  return {
+export function dadosParaHash(documento, versao = HASH_VERSAO) {
+  const base = {
     tipo: documento.tipo,
     numero: documento.numero,
     serie: documento.serie,
@@ -84,10 +93,22 @@ export function dadosParaHash(documento) {
     moeda: documento.moeda,
     hashAnterior: documento.hashAnterior || null,
   };
+  if (Number(versao) >= 2) {
+    base.serieCodigo = documento.serieCodigo || '';
+  }
+  // Documentos de correcção (notas de crédito) ligam-se à factura original.
+  if (documento.tipo === 'nota-credito') {
+    base.documentoRelacionado = {
+      numero: documento.documentoRelacionado?.numero || '',
+      dataEmissao: documento.documentoRelacionado?.dataEmissao || '',
+    };
+    base.motivo = documento.motivo || '';
+  }
+  return base;
 }
 
 export async function calcularHashDocumento(documento) {
-  return sha256Hex(jsonCanonico(dadosParaHash(documento)));
+  return sha256Hex(jsonCanonico(dadosParaHash(documento, Number(documento.hashVersao) || 1)));
 }
 
 /**

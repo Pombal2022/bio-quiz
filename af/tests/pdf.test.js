@@ -132,6 +132,28 @@ test('pdf: factura anulada fica marcada e mantém o número', () => {
   assert.ok(conteudo.includes('FT/2026/0001'));
 });
 
+test('pdf: nota de crédito identifica a factura corrigida e o motivo', () => {
+  const nota = documentoExemplo({
+    tipo: 'nota-credito',
+    numero: 'NC/2026/0001',
+    serieCodigo: 'NC',
+    dataVencimento: null,
+    motivo: 'Cancelamento parcial da formação contratada',
+    documentoRelacionado: { id: 'doc-1', numero: 'FT/2026/0001', dataEmissao: '2026-03-05', total: 1 },
+  });
+  const texto = textoDoPdf(gerarPdfFatura({ documento: nota, empresa: EMPRESA, software: { nome: 'A&F', versao: '0.4.0' } }));
+
+  assert.match(texto, /NOTA DE CR[EÉ]DITO/);
+  assert.match(texto, /TOTAL DO CR[EÉ]DITO/);
+  assert.match(texto, /DOCUMENTO DE CORREC/);
+  assert.match(texto, /Corrige a factura FT\/2026\/0001/);
+  assert.match(texto, /Cancelamento parcial da forma/);
+  assert.match(texto, /CLIENTE \(A CREDITAR\)/);
+  assert.match(texto, /NC\/2026\/0001/);
+  // Uma nota de crédito não tem "TOTAL A PAGAR" nem linha de vencimento.
+  assert.ok(!/TOTAL A PAGAR/.test(texto));
+});
+
 test('pdf: documento longo gera várias páginas com rodapé', () => {
   const linhas = Array.from({ length: 40 }, (_, indice) => ({
     descricao: `Linha de serviço número ${indice + 1} com uma descrição suficientemente longa para ocupar duas linhas no documento`,

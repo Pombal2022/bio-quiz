@@ -547,6 +547,11 @@ textarea {
   color: var(--ambar);
   border-color: #f2e0b6;
 }
+.selo--tipo {
+  background: #eef2ff;
+  color: #3730a3;
+  border-color: #dbe1fb;
+}
 .selo--neutro {
   background: #eef2f6;
   color: var(--tinta-2);

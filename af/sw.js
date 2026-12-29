@@ -9,7 +9,7 @@
  * PRECACHE — caso contrário o cliente antigo pode ficar preso a uma versão.
  */
 
-const VERSION = 'af-v0.3.0-1';
+const VERSION = 'af-v0.4.0-1';
 
 const PRECACHE = [
   './',
@@ -18,6 +18,7 @@ const PRECACHE = [
   './assets/css/app.css',
   './assets/js/app-config.js',
   './assets/js/main.js',
+  './assets/js/core/csv.js',
   './assets/js/core/format.js',
   './assets/js/core/integrity.js',
   './assets/js/core/money.js',
@@ -41,6 +42,7 @@ const PRECACHE = [
   './assets/js/ui/views/editor.js',
   './assets/js/ui/views/facturas.js',
   './assets/js/ui/views/mais.js',
+  './assets/js/ui/views/nota-credito.js',
   './assets/js/ui/views/onboarding.js',
   './assets/js/ui/views/produtos.js',
   './assets/img/icone.svg',

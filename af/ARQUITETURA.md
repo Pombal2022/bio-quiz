@@ -55,28 +55,31 @@ Forma do documento:
 
 ```js
 {
-  esquema: 3,
+  esquema: 3,                     // 4 quando o formato mudar de novo
   configuracao: {
     onboardingConcluido: bool,
     empresa: { nome, nif, endereco, municipio, provincia, telefone, email, website, actividade, regimeIva },
     faturacao: { seriePredefinidaId, taxas[], taxaPredefinidaBp, diasVencimento,
                  condicoesPagamento, localPrestacao, observacoesPredefinidas },
-    series: [{ id, tipo, codigo, rotulo, largura, ativa }],
+    series: [{ id, tipo: 'factura' | 'nota-credito', codigo, rotulo, largura, ativa }],
     software: { nome, versao, modo, validacaoAgt },
     seguranca: { ultimaCopiaEm, ultimaVerificacaoEm }
   },
   clientes: [{ id, nome, nif, endereco, municipio, telefone, email, arquivado, criadoEm, actualizadoEm }],
   produtos: [{ id, descricao, referencia, unidade, precoUnitario, taxaBp, criadoEm, actualizadoEm, arquivado }],
   faturas: [{
-    id, tipo: 'factura', estado: 'rascunho' | 'emitida' | 'anulada',
+    id, tipo: 'factura' | 'nota-credito', estado: 'rascunho' | 'emitida' | 'anulada',
     serieId, serieCodigo, serieRotulo, numero, ano, sequencia,
     clienteId, cliente: {…snapshot…}, emitente: {…snapshot…},
     linhas: [{ id, descricao, quantidade, precoUnitario, descontoBp, taxaBp }],
     totais: { bruto, desconto, base, imposto, total, porTaxa[] },
     dataEmissao, dataVencimento, localPrestacao, formaPagamento, observacoes,
     regimeIva, moeda: 'AOA',
+    // só nas notas de crédito:
+    documentoRelacionadoId, documentoRelacionado: { id, tipo, numero, dataEmissao, total },
+    motivo,
     criadaEm, actualizadaEm, emitidaEm,
-    hash, hashAnterior, cancelamento: { motivo, data, registadoPor } | null
+    hash, hashVersao, hashAnterior, cancelamento: { motivo, data, registadoPor } | null
   }],
   contadores: { [serieId]: { ano, ultimaSequencia } },
   auditoria: [{ id, em, tipo, entidade, entidadeId, resumo, … }],
@@ -92,6 +95,11 @@ Decisões relevantes:
 - **Eliminação**: rascunhos podem ser apagados; emitidos nunca. Clientes com
   facturas passam a `arquivado` em vez de desaparecerem.
 - **Contadores por série** (não globais) e reinício em cada ano económico.
+- **Duas famílias de documentos** na mesma tabela `faturas` (`tipo`): a factura
+  e a nota de crédito que a corrige. Partilham numeração, hash e ciclo de vida
+  (rascunho → emitida → anulada), mas cada uma com a sua série.
+- **Saldo da factura** = `total − notas de crédito emitidas`. É calculado, não
+  guardado, para não haver dois valores que possam divergir.
 
 ## 4. Numeração
 
@@ -106,6 +114,13 @@ usa `auditarSequencia` para listar números em falta e duplicados.
 `dadosParaHash` escolhe apenas campos que **não mudam depois da emissão**
 (identificação, datas, partes, linhas, totais, `hashAnterior`). O estado de
 anulação fica de fora, para que anular não invalide o documento original.
+
+O conjunto de campos é versionado (`HASH_VERSAO`, actualmente 2) e a versão
+usada fica gravada em cada documento (`hashVersao`). A v1 não cobria o código
+da série; a v2 cobre ainda, nas notas de crédito, o número e a data da factura
+corrigida e o motivo. Documentos antigos sem `hashVersao` continuam a ser
+verificados com a v1, por isso nada quebra ao actualizar — mas a nota de
+crédito não pode "trocar" de factura sem acusar.
 O hash é `SHA-256(JSON canónico)`, com chaves ordenadas e sem espaços, o que
 torna a verificação reprodutível em qualquer máquina.
 
@@ -161,8 +176,9 @@ glifos vêm de `pdf/metrics.js`, gerado a partir dos AFM oficiais por
 | --- | --- |
 | `tests/nucleo.test.js` | Dinheiro, impostos, numeração, hash, validação, datas. |
 | `tests/repositorio.test.js` | Emissão, sequência e ano, anulação, integridade, backups, auditoria, estatísticas. |
-| `tests/pdf.test.js` | Estrutura PDF (xref/objectos), acentos, conteúdo da factura, multi-página, fluxo completo. |
-| `tests/interface.test.js` | Percurso completo no DOM com jsdom: onboarding → cliente → artigo → factura → PDF → anulação → auditoria → backup. |
+| `tests/nota-credito.test.js` | Numeração própria, ligação à factura, saldo, limites, anulação, hash, estatísticas líquidas, CSV. |
+| `tests/pdf.test.js` | Estrutura PDF (xref/objectos), acentos, conteúdo da factura, nota de crédito, multi-página, fluxo completo. |
+| `tests/interface.test.js` | Percurso completo no DOM com jsdom: onboarding → cliente → artigo → factura → nota de crédito → CSV → PDF → anulação → auditoria → backup. |
 
 ## 10. Evolução prevista
 
@@ -170,7 +186,7 @@ glifos vêm de `pdf/metrics.js`, gerado a partir dos AFM oficiais por
   mantendo `Repositorio`. As regras de numeração teriam de passar a ser
   transaccionais no servidor (a salvaguarda local não chega para múltiplos
   utilizadores).
-- **Notas de crédito**: novo `tipo` e campo `documentoRelacionado`; séries
+- ~~**Notas de crédito**~~ (feito na v0.4): `tipo: 'nota-credito'` e campo `documentoRelacionado`; séries
   próprias; a anulação passaria a ser sempre documentada por nota de crédito.
 - **SAF-T / AGT**: novo módulo `core/fiscal/` com validadores e exportadores,
   activado apenas depois da validação formal.

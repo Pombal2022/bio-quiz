@@ -13,8 +13,25 @@ export const REGIMES_IVA = [
 ];
 
 export const TIPOS_DOCUMENTO = [
-  { id: 'factura', rotulo: 'Factura', codigo: 'FT', artigo: 'Factura' },
+  {
+    id: 'factura',
+    rotulo: 'Factura',
+    codigoPredefinido: 'FT',
+    tituloPdf: 'FACTURA',
+    totalPdf: 'TOTAL A PAGAR',
+  },
+  {
+    id: 'nota-credito',
+    rotulo: 'Nota de crédito',
+    codigoPredefinido: 'NC',
+    tituloPdf: 'NOTA DE CRÉDITO',
+    totalPdf: 'TOTAL DO CRÉDITO',
+  },
 ];
+
+export function metaTipo(tipo) {
+  return TIPOS_DOCUMENTO.find((t) => t.id === tipo) || TIPOS_DOCUMENTO[0];
+}
 
 export function validarNif(nif, { obrigatorio = true, rotulo = 'NIF' } = {}) {
   const problemas = [];
@@ -99,7 +116,7 @@ export function validarDocumento(documento = {}) {
   }
   const linhas = documento.linhas || [];
   if (linhas.length === 0) {
-    problemas.push({ nivel: 'erro', campo: 'linhas', mensagem: 'A factura precisa de pelo menos uma linha.' });
+    problemas.push({ nivel: 'erro', campo: 'linhas', mensagem: 'O documento precisa de pelo menos uma linha.' });
   }
   linhas.forEach((linha, indice) => {
     if (!String(linha.descricao || '').trim()) {
@@ -114,6 +131,14 @@ export function validarDocumento(documento = {}) {
   });
   if (!documento.localPrestacao) {
     problemas.push({ nivel: 'aviso', campo: 'localPrestacao', mensagem: 'A factura deve indicar o local onde os bens/serviços foram colocados à disposição.' });
+  }
+  if (documento.tipo === 'nota-credito') {
+    if (!documento.documentoRelacionado?.numero) {
+      problemas.push({ nivel: 'erro', campo: 'documentoRelacionado', mensagem: 'A nota de crédito tem de indicar a factura que corrige.' });
+    }
+    if (String(documento.motivo || '').trim().length < 8) {
+      problemas.push({ nivel: 'erro', campo: 'motivo', mensagem: 'Indique o motivo da nota de crédito (mínimo 8 caracteres).' });
+    }
   }
   return problemas;
 }

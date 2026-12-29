@@ -15,9 +15,11 @@ import {
   proximaSequencia,
   normalizarCodigoSerie,
 } from '../core/numbering.js';
-import { calcularHashDocumento, verificarCadeia } from '../core/integrity.js';
+import { HASH_VERSAO, calcularHashDocumento, verificarCadeia } from '../core/integrity.js';
 import { adicionarDias, agoraIso, hojeIso, novoId } from '../core/format.js';
+import { formatarKz } from '../core/money.js';
 import {
+  metaTipo,
   primeiroErro,
   validarCliente,
   validarDocumento,
@@ -61,6 +63,7 @@ export function configuracaoInicial() {
     },
     series: [
       { id: 'serie-ft', tipo: 'factura', codigo: 'FT', rotulo: 'Factura', largura: 4, ativa: true },
+      { id: 'serie-nc', tipo: 'nota-credito', codigo: 'NC', rotulo: 'Nota de crédito', largura: 4, ativa: true },
     ],
     software: {
       nome: APP.nome,
@@ -135,6 +138,14 @@ export class Repositorio {
     };
     dados.meta = { ...base.meta, ...(guardado.meta || {}) };
     dados.contadores = guardado.contadores || {};
+    dados.configuracao.series = (dados.configuracao.series || base.configuracao.series).map((serie) => ({
+      ...serie,
+      tipo: serie.tipo || 'factura',
+      ativa: serie.ativa !== false,
+    }));
+    if (!dados.configuracao.series.some((serie) => serie.tipo === 'nota-credito')) {
+      dados.configuracao.series.push({ id: 'serie-nc', tipo: 'nota-credito', codigo: 'NC', rotulo: 'Nota de crédito', largura: 4, ativa: true });
+    }
     for (const chave of ['clientes', 'produtos', 'faturas', 'auditoria']) {
       dados[chave] = Array.isArray(guardado[chave]) ? guardado[chave] : [];
     }
@@ -236,13 +247,17 @@ export class Repositorio {
   }
 
   async guardarSerie(serie) {
-    const codigo = normalizarCodigoSerie(serie.codigo) || 'FT';
+    const tipo = ['factura', 'nota-credito'].includes(serie.tipo) ? serie.tipo : 'factura';
+    const codigo = normalizarCodigoSerie(serie.codigo) || (tipo === 'nota-credito' ? 'NC' : 'FT');
     const existente = this.dados.configuracao.series.find((s) => s.id === serie.id);
     if (existente) {
       const conflito = this.dados.configuracao.series.some(
         (s) => s.id !== serie.id && s.codigo === codigo,
       );
       if (conflito) return { ok: false, mensagem: 'Já existe uma série com esse código.' };
+      if (serie.tipo && serie.tipo !== existente.tipo) {
+        return { ok: false, mensagem: 'O tipo de documento de uma série existente não pode ser alterado.' };
+      }
       // O código de uma série com documentos emitidos não pode mudar (altera os números já impressos).
       const temDocumentos = this.dados.faturas.some((f) => f.serieId === serie.id && f.estado !== ESTADO.RASCUNHO);
       if (temDocumentos && existente.codigo !== codigo) {
@@ -258,9 +273,12 @@ export class Repositorio {
       await this.persistir({ evento: { tipo: 'configuracao' } });
       return { ok: true, serie: existente };
     }
+    if (this.dados.configuracao.series.some((s) => s.codigo === codigo)) {
+      return { ok: false, mensagem: 'Já existe uma série com esse código. Escolha outro (ex.: NC2).' };
+    }
     const novaSerie = {
       id: serie.id || novoId(),
-      tipo: 'factura',
+      tipo,
       codigo,
       rotulo: normalizarTexto(serie.rotulo) || 'Factura',
       largura: Math.min(8, Math.max(3, Number(serie.largura) || 4)),
@@ -276,6 +294,19 @@ export class Repositorio {
     return this.dados.configuracao.series.find((s) => s.id === serieId)
       || this.dados.configuracao.series.find((s) => s.ativa)
       || this.dados.configuracao.series[0];
+  }
+
+  /** Série adequada ao tipo de documento (uma factura nunca usa a série de NC). */
+  serieParaTipo(serieId, tipo = 'factura') {
+    const candidata = serieId ? this.dados.configuracao.series.find((s) => s.id === serieId) : null;
+    if (candidata && candidata.tipo === tipo) return candidata;
+    return this.dados.configuracao.series.find((s) => s.ativa && s.tipo === tipo)
+      || this.dados.configuracao.series.find((s) => s.tipo === tipo)
+      || this.serie(serieId);
+  }
+
+  seriesDoTipo(tipo) {
+    return this.dados.configuracao.series.filter((serie) => serie.tipo === tipo && serie.ativa !== false);
   }
 
   /** Pré-visualização do próximo número de uma série numa data. */
@@ -435,17 +466,91 @@ export class Repositorio {
     return this.dados.faturas.find((f) => f.id === id) || null;
   }
 
+  /** Notas de crédito emitidas (não anuladas) que corrigem uma factura. */
+  notasCreditoDaFatura(faturaId) {
+    return this.dados.faturas.filter(
+      (f) => f.tipo === 'nota-credito'
+        && f.estado === ESTADO.EMITIDA
+        && f.documentoRelacionadoId === faturaId,
+    );
+  }
+
+  totalCreditado(faturaId) {
+    return this.notasCreditoDaFatura(faturaId).reduce((soma, nota) => soma + (nota.totais?.total || 0), 0);
+  }
+
+  /** Quanto ainda pode ser creditado numa factura (total − notas de crédito). */
+  saldoFatura(faturaId) {
+    const fatura = this.faturaPorId(faturaId);
+    if (!fatura) return 0;
+    return Math.max(0, (fatura.totais?.total || 0) - this.totalCreditado(faturaId));
+  }
+
+  /**
+   * Emite uma nota de crédito contra uma factura emitida.
+   * Cria o documento e emite-o de imediato; se a validação falhar, o rascunho
+   * é descartado para não deixar lixo na listagem.
+   */
+  async criarNotaCredito({ facturaOrigemId, linhas = [], motivo = '', dataEmissao = null, observacoes = '', serieId = null }) {
+    const origem = this.faturaPorId(facturaOrigemId);
+    if (!origem) return { ok: false, problemas: [{ nivel: 'erro', mensagem: 'Factura de origem não encontrada.' }] };
+    if (origem.tipo === 'nota-credito') {
+      return { ok: false, problemas: [{ nivel: 'erro', mensagem: 'Só facturas podem ser corrigidas por nota de crédito.' }] };
+    }
+    if (origem.estado !== ESTADO.EMITIDA) {
+      return { ok: false, problemas: [{ nivel: 'erro', mensagem: 'A factura tem de estar emitida e não anulada para ser corrigida.' }] };
+    }
+    if (!this.seriesDoTipo('nota-credito').length) {
+      return { ok: false, problemas: [{ nivel: 'erro', mensagem: 'Crie primeiro uma série de notas de crédito nas definições.' }] };
+    }
+    const rascunho = await this.guardarRascunho({
+      tipo: 'nota-credito',
+      documentoRelacionadoId: origem.id,
+      linhas,
+      motivo,
+      dataEmissao: dataEmissao || hojeIso(),
+      observacoes,
+      serieId,
+    });
+    if (!rascunho.ok) return rascunho;
+    const resultado = await this.emitirFatura(rascunho.fatura.id);
+    if (!resultado.ok) {
+      await this.eliminarRascunho(rascunho.fatura.id);
+    }
+    return resultado;
+  }
+
   /** Cria (ou actualiza) um rascunho. Rascunhos não consomem numeração. */
   async guardarRascunho(entrada, id = null) {
     const existente = id ? this.faturaPorId(id) : null;
     if (existente && existente.estado !== ESTADO.RASCUNHO) {
-      return { ok: false, problemas: [{ nivel: 'erro', mensagem: 'Documentos emitidos não podem ser editados. Emita uma nota de crédito/anulação.' }] };
+      return { ok: false, problemas: [{ nivel: 'erro', mensagem: 'Documentos emitidos não podem ser editados. Emita uma nota de crédito ou anule com motivo.' }] };
     }
-    const serie = this.serie(entrada.serieId || this.dados.configuracao.faturacao.seriePredefinidaId);
+    const tipo = entrada.tipo || existente?.tipo || 'factura';
+    const serie = this.serieParaTipo(entrada.serieId || existente?.serieId, tipo);
+
+    // Notas de crédito herdam o cliente da factura que corrigem.
+    let relacionado = null;
+    if (tipo === 'nota-credito') {
+      const origemId = entrada.documentoRelacionadoId || existente?.documentoRelacionadoId
+        || entrada.documentoRelacionado?.id || null;
+      const origem = origemId ? this.faturaPorId(origemId) : null;
+      if (origem) {
+        relacionado = {
+          id: origem.id,
+          tipo: origem.tipo,
+          numero: origem.numero,
+          dataEmissao: origem.dataEmissao,
+          total: origem.totais?.total ?? 0,
+        };
+      }
+    }
+
     const agora = agoraIso();
+    const cliente = relacionado ? clonar(this.faturaPorId(relacionado.id).cliente || {}) : clonar(entrada.cliente || {});
     const rascunho = {
       id: existente?.id || novoId(),
-      tipo: 'factura',
+      tipo,
       estado: ESTADO.RASCUNHO,
       serieId: serie.id,
       serieCodigo: serie.codigo,
@@ -453,8 +558,11 @@ export class Repositorio {
       numero: null,
       ano: null,
       sequencia: null,
-      clienteId: entrada.clienteId || entrada.cliente?.id || null,
-      cliente: clonar(entrada.cliente || {}),
+      clienteId: relacionado ? this.faturaPorId(relacionado.id).clienteId || null : entrada.clienteId || entrada.cliente?.id || null,
+      cliente,
+      documentoRelacionadoId: relacionado?.id || null,
+      documentoRelacionado: relacionado,
+      motivo: normalizarTexto(entrada.motivo),
       linhas: clonar(entrada.linhas || []).map((linha) => ({
         id: linha.id || novoId(),
         descricao: normalizarTexto(linha.descricao),
@@ -463,10 +571,10 @@ export class Repositorio {
         descontoBp: Math.round(Number(linha.descontoBp) || 0),
         taxaBp: Math.round(Number(linha.taxaBp) || 0),
       })),
-      dataEmissao: entrada.dataEmissao || hojeIso(),
-      dataVencimento: entrada.dataVencimento || null,
+      dataEmissao: entrada.dataEmissao || existente?.dataEmissao || hojeIso(),
+      dataVencimento: relacionado ? null : entrada.dataVencimento || null,
       localPrestacao: normalizarTexto(entrada.localPrestacao) || this.dados.configuracao.faturacao.localPrestacao || '',
-      formaPagamento: normalizarTexto(entrada.formaPagamento) || this.dados.configuracao.faturacao.condicoesPagamento || '',
+      formaPagamento: relacionado ? '' : normalizarTexto(entrada.formaPagamento) || this.dados.configuracao.faturacao.condicoesPagamento || '',
       observacoes: normalizarTexto(entrada.observacoes),
       moeda: 'AOA',
       criadaEm: existente?.criadaEm || agora,
@@ -481,15 +589,16 @@ export class Repositorio {
     };
     rascunho.totais = calcularTotais(rascunho.linhas);
 
+    const rotulo = metaTipo(tipo).rotulo.toLowerCase();
     if (existente) {
       const indice = this.dados.faturas.findIndex((f) => f.id === existente.id);
       this.dados.faturas[indice] = rascunho;
-      this.registar('factura.rascunho.actualizar', 'factura', rascunho.id, 'Rascunho de factura actualizado.');
+      this.registar('documento.rascunho.actualizar', 'documento', rascunho.id, `Rascunho de ${rotulo} actualizado.`);
       await this.persistir({ evento: { tipo: 'factura', id: rascunho.id } });
       return { ok: true, fatura: rascunho };
     }
     this.dados.faturas.push(rascunho);
-    this.registar('factura.rascunho.criar', 'factura', rascunho.id, 'Rascunho de factura criado.');
+    this.registar('documento.rascunho.criar', 'documento', rascunho.id, `Rascunho de ${rotulo} criado.`);
     await this.persistir({ evento: { tipo: 'factura', id: rascunho.id } });
     return { ok: true, fatura: rascunho };
   }
@@ -524,7 +633,7 @@ export class Repositorio {
     const erro = primeiroErro([...problemasEmpresa, ...problemas]);
     if (erro) return { ok: false, problemas: [...problemasEmpresa, ...problemas] };
 
-    const serie = this.serie(fatura.serieId);
+    const serie = this.serieParaTipo(fatura.serieId, fatura.tipo || 'factura');
     const emissao = dataEmissao || fatura.dataEmissao || hojeIso();
     const ano = anoDe(emissao);
     const contador = this.dados.contadores[serie.id];
@@ -548,6 +657,7 @@ export class Repositorio {
       ano,
       sequencia,
       estado: ESTADO.EMITIDA,
+      hashVersao: HASH_VERSAO,
       dataEmissao: emissao,
       emitidaEm,
       actualizadaEm: emitidaEm,
@@ -568,6 +678,39 @@ export class Repositorio {
       },
     };
     documento.totais = calcularTotais(documento.linhas);
+
+    // Regras específicas das notas de crédito.
+    if (documento.tipo === 'nota-credito') {
+      const origem = documento.documentoRelacionadoId ? this.faturaPorId(documento.documentoRelacionadoId) : null;
+      if (!origem || origem.estado === ESTADO.RASCUNHO) {
+        return { ok: false, problemas: [{ nivel: 'erro', campo: 'documentoRelacionado', mensagem: 'A factura de origem tem de estar emitida.' }] };
+      }
+      if (origem.estado === ESTADO.ANULADA) {
+        return { ok: false, problemas: [{ nivel: 'erro', campo: 'documentoRelacionado', mensagem: `A factura ${origem.numero} está anulada: não é necessário emitir nota de crédito.` }] };
+      }
+      const saldo = this.saldoFatura(origem.id);
+      if (documento.totais.total <= 0) {
+        return { ok: false, problemas: [{ nivel: 'erro', campo: 'linhas', mensagem: 'O valor do crédito tem de ser superior a zero.' }] };
+      }
+      if (documento.totais.total > saldo) {
+        return {
+          ok: false,
+          problemas: [{
+            nivel: 'erro',
+            campo: 'linhas',
+            mensagem: `O crédito excede o que resta da factura ${origem.numero} (saldo de ${formatarKz(saldo)}).`,
+          }],
+        };
+      }
+      documento.documentoRelacionado = {
+        id: origem.id,
+        tipo: origem.tipo,
+        numero: origem.numero,
+        dataEmissao: origem.dataEmissao,
+        total: origem.totais?.total ?? 0,
+      };
+    }
+
     try {
       documento.hash = await calcularHashDocumento(documento);
     } catch (erro) {
@@ -584,12 +727,13 @@ export class Repositorio {
     this.dados.faturas[indice] = documento;
     this.dados.contadores[serie.id] = contadorDepoisDeEmitir(contador, ano, sequencia);
     this.dados.meta.ultimoHash = documento.hash;
+    const rotuloTipo = metaTipo(documento.tipo).rotulo;
     this.registar(
-      'factura.emitir',
-      'factura',
+      'documento.emitir',
+      'documento',
       documento.id,
-      `Factura ${numero} emitida (${documento.totais.total / 100} Kz).`,
-      { numero, hash: documento.hash },
+      `${rotuloTipo} ${numero} emitida (${formatarKz(documento.totais.total)})${documento.documentoRelacionado ? ` — corrige ${documento.documentoRelacionado.numero}` : ''}.`,
+      { numero, hash: documento.hash, tipoDocumento: documento.tipo },
     );
     await this.persistir({ evento: { tipo: 'factura-emitida', id: documento.id } });
     return { ok: true, problemas, fatura: documento };
@@ -618,11 +762,11 @@ export class Repositorio {
       actualizadaEm: cancelamento.data,
     };
     this.registar(
-      'factura.anular',
-      'factura',
+      'documento.anular',
+      'documento',
       fatura.id,
-      `Factura ${fatura.numero} anulada: ${texto}`,
-      { numero: fatura.numero, hash: fatura.hash },
+      `${metaTipo(fatura.tipo).rotulo} ${fatura.numero} anulada: ${texto}`,
+      { numero: fatura.numero, hash: fatura.hash, tipoDocumento: fatura.tipo },
     );
     await this.persistir({ evento: { tipo: 'factura-anulada', id: fatura.id } });
     return { ok: true, fatura: this.dados.faturas[indice] };
@@ -632,6 +776,9 @@ export class Repositorio {
   async duplicarFatura(id) {
     const original = this.faturaPorId(id);
     if (!original) return { ok: false, mensagem: 'Documento não encontrado.' };
+    if (original.tipo === 'nota-credito') {
+      return { ok: false, mensagem: 'Notas de crédito não são duplicadas: crie uma nova a partir da factura.' };
+    }
     const serie = this.serie(original.serieId);
     const resultado = await this.guardarRascunho({
       serieId: serie.id,
@@ -745,23 +892,30 @@ export class Repositorio {
     const emitidas = this.dados.faturas.filter((f) => f.estado === ESTADO.EMITIDA);
     const anuladas = this.dados.faturas.filter((f) => f.estado === ESTADO.ANULADA);
     const rascunhos = this.dados.faturas.filter((f) => f.estado === ESTADO.RASCUNHO);
-    const doMes = emitidas.filter((f) => (f.dataEmissao || '').slice(0, 7) === periodo.mes);
-    const totalMes = doMes.reduce((soma, f) => soma + (f.totais?.total || 0), 0);
-    const totalAno = emitidas
-      .filter((f) => String(f.ano) === String(periodo.ano))
-      .reduce((soma, f) => soma + (f.totais?.total || 0), 0);
-    const ivaMes = doMes.reduce((soma, f) => soma + (f.totais?.imposto || 0), 0);
-    const clientesActivos = new Set(
-      emitidas.filter((f) => (f.dataEmissao || '').slice(0, 7) === periodo.mes).map((f) => f.clienteId).filter(Boolean),
-    );
+    const facturas = emitidas.filter((f) => f.tipo !== 'nota-credito');
+    const notas = emitidas.filter((f) => f.tipo === 'nota-credito');
+    const doMes = facturas.filter((f) => (f.dataEmissao || '').slice(0, 7) === periodo.mes);
+    const notasDoMes = notas.filter((f) => (f.dataEmissao || '').slice(0, 7) === periodo.mes);
+    const soma = (lista, campo) => lista.reduce((total, f) => total + (f.totais?.[campo] || 0), 0);
+    const noAno = (f) => String(f.ano) === String(periodo.ano);
+
+    const totalMes = soma(doMes, 'total') - soma(notasDoMes, 'total');
+    const totalAno = soma(facturas.filter(noAno), 'total') - soma(notas.filter(noAno), 'total');
+    const ivaMes = soma(doMes, 'imposto') - soma(notasDoMes, 'imposto');
+    const clientesActivos = new Set(doMes.map((f) => f.clienteId).filter(Boolean));
+
     return {
       facturasMes: doMes.length,
+      notasCreditoMes: notasDoMes.length,
       totalMes,
       totalAno,
       ivaMes,
+      faturadoBrutoMes: soma(doMes, 'total'),
+      creditadoMes: soma(notasDoMes, 'total'),
       clientesMes: clientesActivos.size,
       rascunhos: rascunhos.length,
       anuladas: anuladas.length,
+      notasCreditoTotal: notas.length,
       totalClientes: this.dados.clientes.filter((c) => !c.arquivado).length,
       totalProdutos: this.produtos.length,
       ultimaCopiaEm: this.dados.configuracao.seguranca.ultimaCopiaEm,

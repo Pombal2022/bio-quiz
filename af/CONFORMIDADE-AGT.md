@@ -96,6 +96,7 @@ Fontes públicas consultadas (para revisão):
 | Numeração sequencial por série e ano | Sim: `core/numbering.js`, contadores por série/ano, número só na emissão | Não — é um controlo interno, não comunicado à AGT |
 | Não reutilização de números | Sim: anulação mantém o número consumido | Não |
 | Imutabilidade após emissão | Sim: emitidos não são editáveis nem apagáveis; só anulados com motivo | Não — sem garantia legal/certificada |
+| Correcção por nota de crédito | Sim: `tipo: 'nota-credito'`, série própria, documento relacionado, motivo, limite ao saldo da factura | Não — o valor probatório depende da validação do software |
 | Rasto de auditoria | Sim: registo local de operações | Não |
 | Impressão digital por documento | Sim: SHA-256 encadeado (`core/integrity.js`) | **Não** — não é o código/hash definido pela AGT |
 | Menções da factura (emitente, adquirente, NIF, série, datas, descrição, quantidades, preços, descontos, base, taxa, imposto, total, local de prestação) | Sim, no PDF | Parcialmente — falta a identificação do software validado |
