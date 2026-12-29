@@ -704,6 +704,92 @@ textarea {
 .tabela .agora {
   text-align: right;
 }
+.tabela--relatorio td {
+  font-variant-numeric: tabular-nums;
+}
+.tabela--relatorio tfoot td {
+  border-top: 1px solid var(--linha-forte, #dbe3e0);
+  border-bottom: 0;
+  background: var(--verde-50);
+  font-weight: 680;
+  color: var(--tinta);
+}
+.tabela--relatorio tfoot tr:hover td,
+.tabela--relatorio tbody tr.tabela__linha--vazia:hover td {
+  background: var(--verde-50);
+}
+.tabela__linha--vazia td {
+  color: #9aa8a3;
+}
+.agora--forte {
+  font-weight: 640;
+}
+
+/* --------------------------------------------------------- barras (relatórios) */
+
+.barras {
+  display: grid;
+  gap: 14px;
+}
+.barras__topo {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.barras__nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.barras__valor {
+  font-variant-numeric: tabular-nums;
+  font-weight: 620;
+  white-space: nowrap;
+}
+.barras__trilho {
+  height: 7px;
+  border-radius: 99px;
+  background: var(--verde-50);
+  overflow: hidden;
+}
+.barras__preenchimento {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--verde-600, #2f7d68), var(--verde-700));
+}
+
+/* --------------------------------------------------------- faixa de demonstração */
+
+.faixa-demo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 20px;
+  background: #eef2ff;
+  border-bottom: 1px solid #dbe1fb;
+  color: #3730a3;
+  font-size: 12.5px;
+}
+.faixa-demo svg {
+  flex: 0 0 auto;
+}
+.faixa-demo a {
+  margin-left: auto;
+  color: inherit;
+  font-weight: 620;
+  text-decoration: underline;
+}
+.campo-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.campo-inline .seleccao {
+  min-width: 110px;
+}
 
 /* ---------------------------------------------------------------- formulários */
 
@@ -1348,6 +1434,12 @@ dialog.dialogo--largo {
   .barra-inferior__link[aria-current="page"] {
     color: var(--verde-700);
     background: var(--verde-50);
+  }
+  .barra-inferior__link span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .linha-editor {
     grid-template-columns: repeat(2, minmax(0, 1fr));

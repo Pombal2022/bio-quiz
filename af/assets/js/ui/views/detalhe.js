@@ -12,6 +12,7 @@ import { calcularLinha, calcularTotais } from '../../core/taxes.js';
 import { formatarKz, formatarNumero, formatarPercentagem, formatarQuantidade } from '../../core/money.js';
 import { formatarData, formatarDataHora } from '../../core/format.js';
 import { ESTADO } from '../../data/repositorio.js';
+import { metaTipo } from '../../core/validation.js';
 import { abrirPdfFatura, descarregarPdfFatura } from '../pdf-utils.js';
 
 function tabelaLinhas(linhas) {
@@ -91,7 +92,7 @@ export function vistaDetalhe(ctx, { id }) {
       <button class="botao botao--secundario" data-acao="imprimir">${icone('imprimir')} Imprimir</button>
       ${emitida && !ehNota ? `<button class="botao botao--secundario" data-acao="duplicar">${icone('duplicar')} Duplicar para novo rascunho</button>` : ''}
       ${podeCreditar ? `<a class="botao botao--secundario" href="#/facturas/${esc(fatura.id)}/nota-credito">${icone('anular')} Emitir nota de crédito</a>` : ''}
-      ${fatura.estado === ESTADO.EMITIDA ? `<button class="botao botao--perigo-suave" data-acao="anular">${icone('anular')} Anular factura</button>` : ''}
+      ${fatura.estado === ESTADO.EMITIDA ? `<button class="botao botao--perigo-suave" data-acao="anular">${icone('anular')} Anular ${ehNota ? 'nota de crédito' : 'factura'}</button>` : ''}
       ${fatura.estado === ESTADO.RASCUNHO ? `
         <a class="botao botao--secundario" href="#/facturas/${esc(fatura.id)}/editar">${icone('editar')} Continuar a editar</a>
         <button class="botao" data-acao="emitir">${icone('verificado')} Emitir factura</button>
@@ -126,7 +127,7 @@ export function vistaDetalhe(ctx, { id }) {
                   <span>${esc([empresa.telefone, empresa.email].filter(Boolean).join(' · '))}</span>
                 </div>
                 <div style="text-align:right">
-                  <div style="font-size:20px;font-weight:700;letter-spacing:-.02em">FACTURA</div>
+                  <div style="font-size:20px;font-weight:700;letter-spacing:-.02em">${esc(metaTipo(fatura.tipo).tituloPdf)}</div>
                   <div class="mono" style="font-weight:600;color:var(--verde-700)">${esc(fatura.numero || 'sem número')}</div>
                   <div class="pequeno muted">Emissão ${formatarData(fatura.dataEmissao)}</div>
                   ${fatura.dataVencimento ? `<div class="pequeno muted">Vencimento ${formatarData(fatura.dataVencimento)}</div>` : ''}
@@ -257,7 +258,7 @@ export function vistaDetalhe(ctx, { id }) {
 
   raiz.querySelector('[data-acao="anular"]')?.addEventListener('click', () => {
     const dialogo = abrirDialogo({
-      titulo: `Anular ${fatura.numero}?`,
+      titulo: `Anular ${ehNota ? 'nota de crédito' : 'factura'} ${fatura.numero}?`,
       descricao: 'O número fica consumido e o documento guarda o motivo. Não é possível reverter a anulação.',
       corpo: `
         <div class="formulario">

@@ -40,6 +40,8 @@ const CAMINHOS = {
   copia: '<path d="M4 7V5.5A2.5 2.5 0 0 1 6.5 3H8"/><path d="M20 17v1.5a2.5 2.5 0 0 1-2.5 2.5H16"/><rect x="8" y="8" width="10" height="10" rx="2"/><path d="M4 11v6"/><path d="M11 4h6"/>',
   sair: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/>',
   guardar: '<path d="M5 3h11l4 4v14H5z"/><path d="M8 3v6h8V3"/><path d="M8 14h8v7H8z"/>',
+  relatorio: '<path d="M4 4v16h16"/><rect x="7.5" y="12" width="3" height="5" rx="0.8"/><rect x="12.5" y="8.5" width="3" height="8.5" rx="0.8"/><rect x="17.5" y="4.5" width="3" height="12.5" rx="0.8"/>',
+  reiniciar: '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>',
 };
 
 export function icone(nome, classe = '') {

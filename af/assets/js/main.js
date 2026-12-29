@@ -15,6 +15,7 @@ import { vistaEditor } from './ui/views/editor.js';
 import { vistaDetalhe } from './ui/views/detalhe.js';
 import { vistaNotaCredito } from './ui/views/nota-credito.js';
 import { vistaDefinicoes } from './ui/views/definicoes.js';
+import { vistaRelatorios } from './ui/views/relatorios.js';
 import { vistaAuditoria } from './ui/views/auditoria.js';
 import { vistaAjuda } from './ui/views/ajuda.js';
 import { vistaMais } from './ui/views/mais.js';
@@ -24,6 +25,7 @@ const MENU = [
   { href: '#/facturas', rotulo: 'Facturas', icone: 'factura', chave: 'facturas' },
   { href: '#/clientes', rotulo: 'Clientes', icone: 'cliente', chave: 'clientes' },
   { href: '#/produtos', rotulo: 'Artigos', icone: 'artigo', chave: 'produtos' },
+  { href: '#/relatorios', rotulo: 'Relatórios', icone: 'relatorio', chave: 'relatorios' },
 ];
 
 const MENU_GESTAO = [
@@ -41,6 +43,7 @@ const ROTAS = [
   { padrao: /^#\/facturas$/, vista: vistaFacturas, titulo: 'Facturas', chave: 'facturas' },
   { padrao: /^#\/clientes$/, vista: vistaClientes, titulo: 'Clientes', chave: 'clientes' },
   { padrao: /^#\/produtos$/, vista: vistaProdutos, titulo: 'Artigos', chave: 'produtos' },
+  { padrao: /^#\/relatorios$/, vista: vistaRelatorios, titulo: 'Relatórios', chave: 'relatorios' },
   { padrao: /^#\/definicoes$/, vista: vistaDefinicoes, titulo: 'Definições', chave: 'definicoes' },
   { padrao: /^#\/auditoria$/, vista: vistaAuditoria, titulo: 'Auditoria', chave: 'auditoria' },
   { padrao: /^#\/ajuda$/, vista: vistaAjuda, titulo: 'Conformidade', chave: 'ajuda' },
@@ -111,6 +114,12 @@ function construirMoldura() {
         </a>
         <a class="botao botao--pequeno" href="#/facturas/nova">${icone('adicionar')} Factura</a>
       </header>
+      ${config.demonstracao ? `
+        <div class="faixa-demo" role="status">
+          ${icone('info')}
+          <span><strong>Dados de demonstração.</strong> Empresa e documentos fictícios — não emita documentos reais nesta instalação.</span>
+          <a href="#/definicoes">Limpar e começar do zero</a>
+        </div>` : ''}
       <main id="vista" class="vista" tabindex="-1"></main>
     </div>
 
@@ -120,6 +129,7 @@ function construirMoldura() {
         .join('')}
     </nav>
   `;
+  conteudo.dataset.demo = String(Boolean(config.demonstracao));
   elementoApp.replaceChildren(conteudo);
   moldura = conteudo;
 }
@@ -170,6 +180,8 @@ function renderizarVista() {
     renderizar();
     return;
   }
+  // A faixa de demonstração faz parte da moldura: reconstruir quando o modo muda.
+  if (moldura && moldura.dataset.demo !== String(repo.emDemonstracao)) moldura = null;
   if (!moldura) construirMoldura();
   const endereco = location.hash || '#/';
   const rota = ROTAS.find((candidata) => candidata.padrao.test(endereco));

@@ -1,8 +1,8 @@
 # A&F — Facturação para empresários e empreendedores em Angola
 
-MVP de uma aplicação de facturação independente, pensada para o mercado angolano:
-empresa, clientes, artigos/serviços, facturas em PDF, notas de crédito, controlo
-de numeração e anulação com registo. Funciona como **web app responsiva e PWA instalável**,
+Aplicação de facturação independente, pensada para o mercado angolano: empresa,
+clientes, artigos/serviços, facturas em PDF, notas de crédito, controlo de
+numeração, anulação com registo e relatório mensal de facturação/IVA. Funciona como **web app responsiva e PWA instalável**,
 sem servidor e sem dependências em tempo de execução.
 
 > **Aviso importante — leia antes de usar**
@@ -15,9 +15,12 @@ sem servidor e sem dependências em tempo de execução.
 > Para documentos fiscais, use um programa que conste da lista oficial de
 > software validado pela AGT. Ver [`CONFORMIDADE-AGT.md`](CONFORMIDADE-AGT.md).
 
+**Apresentação rápida:** [`docs/APRESENTACAO.md`](docs/APRESENTACAO.md) — o que a
+aplicação faz, como abrir e o percurso de três minutos.
+
 ---
 
-## Estado actual (v0.4.0)
+## Estado actual (v1.0.0)
 
 | Área | Estado |
 | --- | --- |
@@ -26,6 +29,8 @@ sem servidor e sem dependências em tempo de execução.
 | Facturas: rascunho → emissão → anulação | ✅ |
 | Notas de crédito com série própria e ligação à factura corrigida | ✅ |
 | Exportação CSV de documentos (Excel, separador `;`) | ✅ |
+| Relatório anual: mapa mensal de facturação/IVA, IVA por taxa, principais clientes | ✅ |
+| Dados de demonstração e reinício limpo, nas definições | ✅ |
 | Numeração sequencial por série e ano, sem reutilização | ✅ |
 | PDF A4 gerado no dispositivo (sem internet, sem bibliotecas) | ✅ |
 | Impressão digital SHA-256 encadeada + verificação de integridade | ✅ |
@@ -89,6 +94,12 @@ com `node tools/gerar-exemplo-pdf.mjs`.
   - o PDF identifica a factura corrigida e assinala `TOTAL DO CRÉDITO`.
 - **Exportação CSV**: todos os documentos visíveis na lista (respeitando
   pesquisa e filtros), pronta para Excel em português.
+- **Relatórios**: mapa mensal de um exercício (facturas, notas, base, IVA,
+  total líquido), IVA por taxa, principais clientes e ticket médio, com
+  exportação CSV. É um mapa de gestão — não substitui o apuramento fiscal.
+- **Dados de demonstração**: um clique cria empresa fictícia, quatro clientes,
+  cinco artigos, facturas (uma anulada, uma em rascunho) e uma nota de crédito,
+  com uma faixa de aviso permanente e um botão para apagar tudo e recomeçar.
 - **Controlo de numeração**: `PREFIXO/ANO/0001`, contínuo por série e por ano;
   pré-visualização do próximo número; séries configuráveis; detecção de falhas
   e duplicados na auditoria.
@@ -165,7 +176,8 @@ af/
 - Sem notas de débito nem recibos (factura e nota de crédito apenas).
 - Sem envio por e-mail, sem pagamentos e sem gestão de dívidas.
 - Sem logótipo no PDF (usa monograma com as iniciais).
-- Sem assinatura digital, transmissão à AGT, SAF-T (AO) ou exportações fiscais.
+- Sem assinatura digital, transmissão à AGT nem ficheiro SAF-T (AO). Os
+  relatórios e exportações são de gestão, não fiscais.
 - Sem certificação AGT — ver [`CONFORMIDADE-AGT.md`](CONFORMIDADE-AGT.md).
 
 ## Roadmap sugerido
@@ -173,7 +185,9 @@ af/
 1. **Consolidar o MVP** com utilizadores reais: testes de usabilidade,
    correcções de fluxo, mais validações de NIF e de moradas.
 2. **Recibos e notas de débito**, retenções na fonte e gestão de dívidas.
-3. **Exportações fiscais**: ficheiro no formato SAF-T (AO) e mapa mensal de IVA.
+3. **Exportações fiscais**: ficheiro no formato SAF-T (AO) — só com o esquema
+   oficial e o processo de validação à frente — e ligação ao Portal do
+   Contribuinte.
 4. **Validação AGT**: só com processo formal — contrato, especificações
    técnicas, testes e certificado. Nada disso é simulado neste repositório.
 5. **Sincronização opcional** com backend próprio e cópias de segurança

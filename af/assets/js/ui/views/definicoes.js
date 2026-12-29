@@ -139,6 +139,20 @@ export function vistaDefinicoes(ctx) {
         })}
 
         ${cartao({
+          titulo: 'Dados de demonstração',
+          descricao: 'Experimente a aplicação com uma empresa fictícia antes de introduzir os seus dados.',
+          corpo: `
+            ${repo.emDemonstracao
+              ? aviso('info', '<strong>Está a usar dados de demonstração.</strong> Nada aqui é real: pode apagar tudo e recomeçar quando quiser.')
+              : '<p class="pequeno muted" style="margin:0 0 12px">Carregar a demonstração substitui os dados actuais por uma empresa, clientes e documentos fictícios (com uma nota de crédito e uma factura anulada).</p>'}
+            <div class="grupo-botoes">
+              <button class="botao botao--secundario" data-acao="demo">${icone('relatorio')} Carregar dados de demonstração</button>
+              <button class="botao botao--fantasma" data-acao="apagar-tudo">${icone('apagar')} Apagar tudo e recomeçar</button>
+            </div>
+          `,
+        })}
+
+        ${cartao({
           titulo: 'Modo de funcionamento',
           descricao: 'Estado de validação do software — não editável nesta versão.',
           corpo: `
@@ -247,6 +261,49 @@ export function vistaDefinicoes(ctx) {
 
 
   /* ------------------------------------------------------------------ backup */
+
+  raiz.querySelector('[data-acao="demo"]').addEventListener('click', () => {
+    abrirDialogo({
+      titulo: 'Carregar dados de demonstração?',
+      corpo: `<p class="limitado">Os dados actuais (empresa, clientes, artigos e documentos) são substituídos por um conjunto fictício. A versão anterior fica guardada e pode ser recuperada em «Restaurar versão anterior».</p>`,
+      acoes: [
+        { rotulo: 'Cancelar' },
+        {
+          rotulo: 'Carregar demonstração',
+          tipo: 'primario',
+          fechar: false,
+          accao: async ({ fechar }) => {
+            await repo.carregarDemonstracao();
+            notificar('Dados de demonstração carregados.', 'sucesso');
+            fechar(true);
+            ctx.ir('#/');
+            ctx.recarregar();
+          },
+        },
+      ],
+    });
+  });
+
+  raiz.querySelector('[data-acao="apagar-tudo"]').addEventListener('click', () => {
+    abrirDialogo({
+      titulo: 'Apagar todos os dados?',
+      corpo: `<p class="limitado">São apagados a empresa, clientes, artigos, documentos, séries e auditoria, e volta ao ecrã de configuração inicial. A versão anterior fica em «Restaurar versão anterior» até à próxima gravação — se os dados têm valor, exporte a cópia de segurança antes.</p>`,
+      acoes: [
+        { rotulo: 'Cancelar' },
+        {
+          rotulo: 'Apagar tudo',
+          tipo: 'perigo',
+          fechar: false,
+          accao: async ({ fechar }) => {
+            await repo.reiniciar();
+            notificar('Dados apagados. Vamos começar de novo.', 'sucesso');
+            fechar(true);
+            ctx.recarregar();
+          },
+        },
+      ],
+    });
+  });
 
   raiz.querySelector('[data-acao="exportar"]').addEventListener('click', async () => {
     const pacote = repo.exportarBackup();

@@ -160,6 +160,15 @@ test('interface: fluxo completo de facturação', { skip: JSDOM ? false : 'jsdom
     assert.match(textoVista(), /FT\/2026\/0001/);
   });
 
+  await t.test('gera o PDF da factura', async () => {
+    q('[data-acao="pdf"]').click();
+    await espera(160);
+    const pdf = descarregamentos.at(-1);
+    assert.ok(pdf, 'foi gerado um ficheiro');
+    assert.equal(pdf.type, 'application/pdf');
+    assert.ok(pdf.size > 1000, 'o PDF tem conteúdo');
+  });
+
   await t.test('emite nota de crédito parcial sobre a factura', async () => {
     const hashFactura = window.location.hash;
     await navegar(`${hashFactura}/nota-credito`);
@@ -206,18 +215,43 @@ test('interface: fluxo completo de facturação', { skip: JSDOM ? false : 'jsdom
     assert.match(csv, /Nota de crédito;NC\/2026\/0001/);
   });
 
-  await t.test('gera PDF e anula com motivo', async () => {
-    const facturaLink = ql('a.linha-lista').find((a) => /FT\/2026\/0001/.test(a.textContent));
-    facturaLink.click();
-    await espera(200);
-    q('[data-acao="pdf"]').click();
-    await espera(120);
+  await t.test('relatórios mostram o mapa mensal e exportam CSV', async () => {
+    await navegar('#/relatorios');
+    const vista = textoVista();
+    assert.match(vista, /Mapa mensal/);
+    assert.match(vista, /IVA por taxa/);
+    // Factura 285.000,00 menos nota de crédito de 142.500,00.
+    assert.match(q('tfoot').textContent.replace(/\s+/g, ' '), /142\.500,00/);
 
+    q('[data-acao="exportar"]').click();
+    await espera(150);
+    const csv = await descarregamentos.at(-1).text();
+    assert.match(csv, /Mês;Facturas emitidas/);
+    assert.match(csv, /Total \d{4}/);
+    assert.match(csv, /142500,00/);
+  });
+
+  await t.test('anula primeiro a nota de crédito e depois a factura', async () => {
+    await navegar('#/facturas');
+    ql('a.linha-lista').find((a) => /NC\/2026\/0001/.test(a.textContent)).click();
+    await espera(220);
     q('[data-acao="anular"]').click();
     await espera(80);
-    const dialogo = q('dialog');
-    escrever(q('[data-campo="motivo"]', dialogo), 'Preço incorrecto na segunda linha');
-    ultimoBotao(dialogo).click();
+    const dialogoNota = q('dialog');
+    assert.match(dialogoNota.textContent, /Anular nota de crédito/);
+    escrever(q('[data-campo="motivo"]', dialogoNota), 'Nota emitida com valor errado');
+    ultimoBotao(dialogoNota).click();
+    await espera(420);
+    assert.match(textoVista(), /Anulada/);
+
+    await navegar('#/facturas');
+    ql('a.linha-lista').find((a) => /FT\/2026\/0001/.test(a.textContent)).click();
+    await espera(220);
+    q('[data-acao="anular"]').click();
+    await espera(80);
+    const dialogoFactura = q('dialog');
+    escrever(q('[data-campo="motivo"]', dialogoFactura), 'Preço incorrecto na segunda linha');
+    ultimoBotao(dialogoFactura).click();
     await espera(420);
     assert.match(textoVista(), /Anulada/);
     assert.match(textoVista(), /Preço incorrecto na segunda linha/);
@@ -245,6 +279,7 @@ test('interface: fluxo completo de facturação', { skip: JSDOM ? false : 'jsdom
     assert.equal(factura.numero, 'FT/2026/0001');
     assert.equal(factura.estado, 'anulada');
     assert.equal(nota.numero, 'NC/2026/0001');
+    assert.equal(nota.estado, 'anulada');
     assert.equal(nota.documentoRelacionado.numero, 'FT/2026/0001');
   });
 

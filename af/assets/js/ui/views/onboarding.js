@@ -152,9 +152,36 @@ export function vistaOnboarding(ctx) {
           <p class="onboarding__nota" style="color:#64748b">
             Os dados ficam guardados apenas neste dispositivo. Faça cópias de segurança regulares.
           </p>
+          ${passo === 1 ? `
+            <p class="onboarding__nota" style="margin-top:6px">
+              <button class="botao botao--fantasma botao--pequeno" data-acao="demo">
+                ${icone('relatorio')} Só quero experimentar — usar dados de demonstração
+              </button>
+            </p>` : ''}
         </div>
       </div>
     `;
+
+    raiz.querySelector('[data-acao="demo"]')?.addEventListener('click', () => {
+      abrirDialogo({
+        titulo: 'Experimentar com dados de demonstração?',
+        corpo: `<p class="limitado">A aplicação fica com uma empresa fictícia (Kianda Serviços, Lda.), quatro clientes, cinco artigos, facturas, uma factura anulada e uma nota de crédito. Nada é real e pode apagar tudo nas definições.</p>`,
+        acoes: [
+          { rotulo: 'Cancelar' },
+          {
+            rotulo: 'Carregar demonstração',
+            tipo: 'primario',
+            fechar: false,
+            accao: async ({ fechar }) => {
+              await repo.carregarDemonstracao();
+              notificar('Dados de demonstração carregados.', 'sucesso');
+              fechar(true);
+              ctx.ir('#/');
+            },
+          },
+        ],
+      });
+    });
 
     raiz.querySelector('[data-acao="ajuda"]')?.addEventListener('click', () => {
       abrirDialogo({

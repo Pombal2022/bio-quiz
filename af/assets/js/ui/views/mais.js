@@ -7,6 +7,7 @@ export function vistaMais(ctx) {
   const empresa = repo.empresa;
   const ligacoes = [
     { href: '#/definicoes', icone: 'definicoes', titulo: 'Definições', texto: 'Empresa, séries, cópias de segurança.' },
+    { href: '#/relatorios', icone: 'relatorio', titulo: 'Relatórios', texto: 'Mapa mensal de facturação e IVA, exportável para Excel.' },
     { href: '#/auditoria', icone: 'auditoria', titulo: 'Auditoria e integridade', texto: 'Sequências, registos e verificação dos documentos.' },
     { href: '#/ajuda', icone: 'ajuda', titulo: 'Conformidade e limites', texto: 'O que falta para a validação da AGT.' },
   ];
@@ -22,6 +23,7 @@ export function vistaMais(ctx) {
               <div class="definicoes-lista__linha"><span>NIF</span><strong class="mono">${esc(empresa.nif || '—')}</strong></div>
               <div class="definicoes-lista__linha"><span>Modo</span><strong>${esc(APP.modoRotulo)}</strong></div>
               <div class="definicoes-lista__linha"><span>Versão</span><strong>${esc(APP.versao)}</strong></div>
+              <div class="definicoes-lista__linha"><span>Dados</span><strong>${repo.emDemonstracao ? 'demonstração' : 'reais'}</strong></div>
             </div>
           `,
         })}

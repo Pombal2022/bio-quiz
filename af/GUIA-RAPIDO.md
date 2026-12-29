@@ -72,6 +72,26 @@ Regras que a aplicação aplica:
 - a nota pode ser anulada (com motivo) e aí o saldo volta à factura;
 - o painel passa a mostrar a facturação **líquida** de notas de crédito.
 
+## Relatórios e mapa de IVA
+
+Em **Relatórios** escolha o exercício (ano) e veja:
+
+- o **mapa mensal** — facturas, notas de crédito, base tributável, IVA e total
+  líquido, com a linha do total do ano;
+- o **IVA por taxa** (base e imposto, já líquido de créditos);
+- os **principais clientes** do ano e o ticket médio.
+
+**Exportar CSV** gera `af-mapa-mensal-ANO.csv`. É um mapa de gestão: confirme
+sempre o IVA a entregar com o contabilista.
+
+## Experimentar com dados de demonstração
+
+No arranque, escolha **«Só quero experimentar»**; mais tarde, em
+**Definições → Dados de demonstração**. Fica com uma empresa fictícia, clientes,
+artigos, facturas (uma anulada, uma em rascunho) e uma nota de crédito. Aparece
+uma faixa azul no topo enquanto estiver em demonstração, com o atalho para
+**apagar tudo e recomeçar** (a versão anterior fica recuperável).
+
 ## Exportar para Excel
 
 Em **Facturas → Exportar CSV** sai um ficheiro com os documentos que estão a ser

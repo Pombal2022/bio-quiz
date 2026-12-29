@@ -62,7 +62,7 @@ const empresa = {
   regimeIva: 'geral',
 };
 
-const software = { nome: 'A&F', versao: '0.4.0' };
+const software = { nome: 'A&F', versao: '1.0.0' };
 const bytes = gerarPdfFatura({ documento, empresa, software });
 mkdirSync(join(raiz, 'docs'), { recursive: true });
 const destino = join(raiz, 'docs', 'exemplo-factura.pdf');

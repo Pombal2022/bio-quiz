@@ -1,0 +1,82 @@
+# A&F — aplicação de facturação para Angola
+
+Aplicação web (PWA) de facturação para empresários e empreendedores em Angola.
+Corre no navegador, funciona offline e guarda tudo no dispositivo: **não há
+servidor, conta, subscrição nem telemetria**.
+
+> **Modo de preparação.** O A&F não é software validado nem certificado pela AGT.
+> Os PDF saem marcados como documento de preparação e **não substituem uma
+> factura válida para efeitos fiscais**. Nenhum certificado é simulado.
+> Detalhe em [`../CONFORMIDADE-AGT.md`](../CONFORMIDADE-AGT.md).
+
+## Abrir
+
+```bash
+cd af
+npm run dev      # http://localhost:4173
+npm test         # 59 testes (núcleo, repositório, PDF, interface)
+```
+
+Também serve qualquer alojamento estático (GitHub Pages, Netlify, Cloudflare
+Pages): não há build nem dependências em tempo de execução.
+
+No primeiro ecrã pode configurar a empresa em dois passos **ou** escolher
+«Só quero experimentar» e ver a aplicação já preenchida com dados fictícios.
+
+## O que está incluído
+
+| Área | O que faz |
+| --- | --- |
+| Empresa | Nome, NIF, endereço, contactos, actividade e regime de IVA. |
+| Clientes | Cadastro, pesquisa, arquivo automático quando há documentos. |
+| Artigos | Descrição, referência, unidade, preço e taxa de IVA. |
+| Facturas | Rascunho → emissão → anulação com motivo; duplicação; PDF A4. |
+| Numeração | `FT/2026/0001` por série e ano, sem reutilização; séries configuráveis. |
+| Notas de crédito | Série própria (`NC`), ligadas à factura, limitadas ao saldo. |
+| Relatórios | Mapa mensal, IVA por taxa, principais clientes, ticket médio. |
+| Exportações | CSV de documentos e CSV do mapa mensal (Excel em português). |
+| Integridade | Impressão digital SHA-256 encadeada e verificação de alterações. |
+| Auditoria | Registo de criações, emissões, anulações, cópias e configurações. |
+| Cópias de segurança | Exportar/importar JSON e restaurar a versão anterior. |
+| PWA | Instalável, offline, atalhos para nova factura e clientes. |
+
+## Percurso de três minutos
+
+1. **Configuração** — nome, NIF, endereço e regime de IVA; de seguida, série e
+   taxa por omissão.
+2. **Cliente** — «Novo cliente» com nome e NIF.
+3. **Factura** — «Nova factura», escolher cliente, adicionar linhas (quantidade,
+   preço, desconto, IVA), emitir.
+4. **PDF** — descarregar, abrir em nova janela ou imprimir.
+5. **Correcção** — «Emitir nota de crédito» a partir da factura, com motivo.
+6. **Fecho do mês** — «Relatórios» → mapa mensal → exportar CSV.
+
+## Decisões que interessam a quem usa
+
+- **Dinheiro em inteiros** (cêntimos e milésimos): não há erros de vírgula
+  flutuante nos totais.
+- **Nada se apaga depois de emitido**: documentos anulam-se com motivo e número
+  consumido; correcções fazem-se por nota de crédito.
+- **Tudo local**: a cópia de segurança JSON é a única rede de protecção — exporte
+  com regularidade (Definições → Dados e segurança).
+- **Criptografia exige HTTPS ou localhost**: sem contexto seguro a emissão é
+  bloqueada com mensagem clara, em vez de emitir sem impressão digital.
+
+## Limites conhecidos
+
+- Um emitente por instalação; sem multi-utilizador nem sincronização.
+- Sem recibos, notas de débito, retenções na fonte ou gestão de dívidas.
+- Sem assinatura digital, transmissão à AGT, séries atribuídas pela AGT ou
+  ficheiro SAF-T (AO).
+- Sem logótipo no PDF (usa monograma com as iniciais).
+- Relatórios e exportações são de **gestão**, não fiscais.
+
+## Documentação
+
+- [`../README.md`](../README.md) — visão geral, estado e roadmap.
+- [`../GUIA-RAPIDO.md`](../GUIA-RAPIDO.md) — primeiro uso, passo a passo.
+- [`../ARQUITETURA.md`](../ARQUITETURA.md) — camadas, modelo de dados, hash, PDF.
+- [`../CONFORMIDADE-AGT.md`](../CONFORMIDADE-AGT.md) — requisitos legais,
+  o que está implementado e o que falta para a validação.
+- Exemplos de PDF: [`exemplo-factura.pdf`](exemplo-factura.pdf) e
+  [`exemplo-nota-credito.pdf`](exemplo-nota-credito.pdf) (dados fictícios).

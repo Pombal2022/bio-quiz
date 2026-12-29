@@ -75,6 +75,7 @@ export function configuracaoInicial() {
       ultimaCopiaEm: null,
       ultimaVerificacaoEm: null,
     },
+    demonstracao: false,
   };
 }
 
@@ -321,6 +322,176 @@ export class Repositorio {
       sequencia,
       numero: formatarNumeroDocumento({ codigo: serie.codigo, ano, sequencia, largura: serie.largura }),
     };
+  }
+
+  /* ----------------------------------------------------------------- demonstração */
+
+  get emDemonstracao() {
+    return this.dados.configuracao.demonstracao === true;
+  }
+
+  /**
+   * Apaga tudo. A empresa pode ser mantida, para quem só quer recomeçar a
+   * parte operacional sem repetir a configuração inicial.
+   */
+  async reiniciar({ manterEmpresa = false } = {}) {
+    const manter = manterEmpresa && this.configuracao.onboardingConcluido;
+    const empresa = manter ? clonar(this.empresa) : null;
+    const faturacao = manter ? clonar(this.configuracao.faturacao) : null;
+    this.dados = novoDados();
+    if (manter) {
+      this.dados.configuracao.empresa = empresa;
+      this.dados.configuracao.faturacao = faturacao;
+      this.dados.configuracao.onboardingConcluido = true;
+    }
+    this.registar(
+      'dados.reiniciar',
+      'sistema',
+      'estado',
+      manterEmpresa ? 'Documentos e cadastros apagados; empresa mantida.' : 'Todos os dados foram apagados.',
+    );
+    await this.persistir({ evento: { tipo: 'configuracao' } });
+    return { ok: true };
+  }
+
+  /**
+   * Estado de exemplo, para experimentar a aplicação sem dados reais:
+   * empresa fictícia, clientes, artigos, facturas (uma anulada, uma em
+   * rascunho) e uma nota de crédito parcial.
+   */
+  async carregarDemonstracao() {
+    // Guardar o estado real antes de tudo: as operações seguintes escrevem
+    // várias vezes no slot "anterior" e apagariam esta rede de segurança.
+    const antesDaDemonstracao = this.ultimoGravado ? clonar(this.ultimoGravado) : null;
+    await this.reiniciar();
+    const hoje = hojeIso();
+    const [ano, mes] = hoje.split('-').map(Number);
+    const data = (mesesAtras, dia) => {
+      let m = mes - mesesAtras;
+      let a = ano;
+      while (m < 1) {
+        m += 12;
+        a -= 1;
+      }
+      return `${a}-${String(m).padStart(2, '0')}-${String(Math.min(dia, 28)).padStart(2, '0')}`;
+    };
+    const local = 'Luanda — Angola';
+
+    await this.guardarEmpresa({
+      nome: 'Kianda Serviços, Lda. (exemplo)',
+      nif: '5417123456',
+      endereco: 'Rua da Missão, n.º 12, 3.º andar',
+      municipio: 'Luanda',
+      provincia: 'Luanda',
+      telefone: '+244 923 111 222',
+      email: 'geral@kianda.ao',
+      website: 'kianda.ao',
+      actividade: 'Consultoria e formação',
+      regimeIva: 'geral',
+    }, { concluirOnboarding: true });
+    await this.guardarFaturacao({
+      localPrestacao: local,
+      condicoesPagamento: 'Transferência bancária',
+      diasVencimento: 30,
+    });
+
+    const clientes = [
+      { nome: 'Kianda Logística, Lda.', nif: '5417000123', endereco: 'Rua Rainha Ginga, n.º 45', municipio: 'Luanda', telefone: '+244 923 000 111', email: 'financeiro@kianda-log.ao' },
+      { nome: 'Benguela Fresh, Lda.', nif: '5417000999', endereco: 'Av. Marginal, n.º 8', municipio: 'Lobito', telefone: '+244 923 000 222', email: 'contas@benguelafresh.ao' },
+      { nome: 'Ngola Tech, Lda.', nif: '5417000777', endereco: 'Talatona, Via S8', municipio: 'Belas', telefone: '+244 923 000 333', email: 'geral@ngolatech.ao' },
+      { nome: 'Maria Domingos', nif: '004123456LA041', endereco: 'Bairro Morro Bento, casa 14', municipio: 'Luanda' },
+    ];
+    const clientesGravados = [];
+    for (const cliente of clientes) {
+      const resultado = await this.guardarCliente(cliente);
+      if (resultado.ok) clientesGravados.push(resultado.cliente);
+    }
+
+    const artigos = [
+      { descricao: 'Consultoria mensal de gestão', referencia: 'CONS-MES', unidade: 'mês', precoUnitario: 25000000, taxaBp: 1400 },
+      { descricao: 'Formação em Excel avançado (por formando)', referencia: 'FORM-EXCEL', unidade: 'un', precoUnitario: 4500000, taxaBp: 1400 },
+      { descricao: 'Deslocação em Luanda', referencia: 'DESL-LDA', unidade: 'un', precoUnitario: 1250000, taxaBp: 1400 },
+      { descricao: 'Aluguer de equipamento industrial', referencia: 'ALUQ-IND', unidade: 'mês', precoUnitario: 90000000, taxaBp: 500 },
+      { descricao: 'Manutenção de website (isenção art. 12.º)', referencia: 'WEB-MAN', unidade: 'mês', precoUnitario: 18000000, taxaBp: 0 },
+    ];
+    for (const artigo of artigos) await this.guardarProduto(artigo);
+
+    const linha = (artigo, quantidade) => ({
+      descricao: artigo.descricao,
+      quantidade,
+      precoUnitario: artigo.precoUnitario,
+      descontoBp: 0,
+      taxaBp: artigo.taxaBp,
+    });
+
+    // Duas facturas emitidas no mês anterior, três no mês corrente.
+    const emitir = async ({ cliente, linhas, dataEmissao, anular = null }) => {
+      const rascunho = await this.guardarRascunho({
+        clienteId: cliente.id,
+        cliente: { nome: cliente.nome, nif: cliente.nif, endereco: cliente.endereco },
+        linhas,
+        dataEmissao,
+        localPrestacao: local,
+        formaPagamento: 'Transferência bancária',
+      });
+      const resultado = await this.emitirFatura(rascunho.fatura.id, { dataEmissao });
+      if (resultado.ok && anular) {
+        await this.anularFatura(resultado.fatura.id, anular);
+      }
+      return resultado;
+    };
+
+    await emitir({
+      cliente: clientesGravados[1],
+      linhas: [linha(artigos[0], 1000), linha(artigos[2], 2000)],
+      dataEmissao: data(1, 18),
+    });
+    await emitir({
+      cliente: clientesGravados[3],
+      linhas: [linha(artigos[4], 1000)],
+      dataEmissao: data(1, 26),
+    });
+    const principal = await emitir({
+      cliente: clientesGravados[0],
+      linhas: [linha(artigos[0], 1000), linha(artigos[2], 4000), linha(artigos[1], 3000)],
+      dataEmissao: data(0, 5),
+    });
+    await emitir({
+      cliente: clientesGravados[2],
+      linhas: [linha(artigos[1], 2000)],
+      dataEmissao: data(0, 9),
+      anular: 'Formação cancelada pelo cliente antes do início',
+    });
+    await this.guardarRascunho({
+      clienteId: clientesGravados[3].id,
+      cliente: { nome: clientesGravados[3].nome, nif: clientesGravados[3].nif, endereco: clientesGravados[3].endereco },
+      linhas: [linha(artigos[3], 1000)],
+      dataEmissao: hoje,
+      localPrestacao: local,
+    });
+
+    if (principal.ok) {
+      await this.criarNotaCredito({
+        facturaOrigemId: principal.fatura.id,
+        linhas: [{
+          descricao: 'Deslocação cancelada pelo cliente',
+          quantidade: 1000,
+          precoUnitario: artigos[2].precoUnitario,
+          descontoBp: 0,
+          taxaBp: artigos[2].taxaBp,
+        }],
+        motivo: 'Uma deslocação prevista não se realizou',
+        dataEmissao: data(0, 12),
+      });
+    }
+
+    this.dados.configuracao.demonstracao = true;
+    this.registar('demonstracao.carregar', 'sistema', 'estado', 'Dados de demonstração carregados (empresa fictícia).');
+    await this.persistir({ evento: { tipo: 'configuracao' } });
+    if (antesDaDemonstracao) {
+      await this.persistencia.gravar(CHAVE_ANTERIOR, antesDaDemonstracao);
+    }
+    return { ok: true };
   }
 
   /* --------------------------------------------------------------------- clientes */
@@ -753,6 +924,17 @@ export class Repositorio {
     const texto = normalizarTexto(motivo);
     if (texto.length < 8) {
       return { ok: false, mensagem: 'Indique o motivo da anulação (mínimo 8 caracteres) para ficar registado.' };
+    }
+    // Anular a factura com créditos pendentes deixaria notas de crédito sem
+    // documento de origem válido. O caminho correcto é anular as notas primeiro.
+    if (fatura.tipo !== 'nota-credito') {
+      const notas = this.notasCreditoDaFatura(fatura.id);
+      if (notas.length) {
+        return {
+          ok: false,
+          mensagem: `Esta factura tem ${notas.length} nota(s) de crédito emitida(s) (${notas.map((n) => n.numero).join(', ')}). Anule primeiro as notas de crédito.`,
+        };
+      }
     }
     const cancelamento = { motivo: texto, data: agoraIso(), registadoPor: 'operador local' };
     this.dados.faturas[indice] = {

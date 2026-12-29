@@ -271,3 +271,24 @@ test('CSV: exporta documentos com escape e sem símbolo de moeda', async () => {
   assert.match(linhas[2], /;2861,40;/);
   assert.ok(!linhas.slice(1).join('\r\n').includes('Kz'));
 });
+
+test('factura com nota de crédito emitida não pode ser anulada directamente', async () => {
+  const repo = await repoPronto();
+  const factura = await facturaEmitida(repo);
+  const nota = await repo.criarNotaCredito({
+    facturaOrigemId: factura.id,
+    linhas: linhaParcial(1000),
+    motivo: 'Correcção pequena do total',
+  });
+  assert.equal(nota.ok, true);
+
+  const tentativa = await repo.anularFatura(factura.id, 'Tentativa de anular a factura');
+  assert.equal(tentativa.ok, false);
+  assert.match(tentativa.mensagem, /nota\(s\) de crédito/);
+  assert.match(tentativa.mensagem, /NC\/2026\/0001/);
+
+  // Anulando primeiro a nota, a factura passa a poder ser anulada.
+  assert.equal((await repo.anularFatura(nota.fatura.id, 'Nota emitida por engano')).ok, true);
+  assert.equal((await repo.anularFatura(factura.id, 'Factura substituída por outra')).ok, true);
+  assert.equal(repo.faturaPorId(factura.id).estado, ESTADO.ANULADA);
+});

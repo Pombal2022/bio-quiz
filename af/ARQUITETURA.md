@@ -33,6 +33,8 @@ ui/  ──►  pdf/fatura-pdf ──►  pdf/pdf (+ pdf/metrics)
 | `core/money.js` | Leitura/escrita de valores no formato angolano, arredondamento inteiro. |
 | `core/taxes.js` | Cálculo por linha (quantidade × preço − desconto + imposto) e agregação por taxa. |
 | `core/numbering.js` | Formato `PREFIXO/ANO/0001`, sequência por série/ano, auditoria de falhas. |
+| `core/relatorios.js` | Agregações puras: resumo mensal, IVA por taxa, clientes, anos disponíveis, linhas de CSV. |
+| `core/csv.js` | CSV para Excel em português (separador `;`, vírgula decimal, BOM, CRLF). |
 | `core/integrity.js` | JSON canónico, SHA-256 (Web Crypto), cadeia de documentos. |
 | `core/validation.js` | Regras de empresa, cliente, artigo e documento (erro vs aviso). |
 | `core/format.js` | Datas (fuso `Africa/Luanda`), identificadores, iniciais. |
@@ -100,6 +102,10 @@ Decisões relevantes:
   (rascunho → emitida → anulada), mas cada uma com a sua série.
 - **Saldo da factura** = `total − notas de crédito emitidas`. É calculado, não
   guardado, para não haver dois valores que possam divergir.
+- **Anulação com créditos**: uma factura com notas de crédito emitidas não pode
+  ser anulada antes delas; evita notas de crédito sem documento de origem.
+- **Relatórios calculados na hora** a partir dos documentos emitidos: não há
+  totais materializados que possam ficar desactualizados.
 
 ## 4. Numeração
 
@@ -176,6 +182,7 @@ glifos vêm de `pdf/metrics.js`, gerado a partir dos AFM oficiais por
 | --- | --- |
 | `tests/nucleo.test.js` | Dinheiro, impostos, numeração, hash, validação, datas. |
 | `tests/repositorio.test.js` | Emissão, sequência e ano, anulação, integridade, backups, auditoria, estatísticas. |
+| `tests/relatorios.test.js` | Resumo mensal com sinais, IVA por taxa, CSV e dados de demonstração/reinício. |
 | `tests/nota-credito.test.js` | Numeração própria, ligação à factura, saldo, limites, anulação, hash, estatísticas líquidas, CSV. |
 | `tests/pdf.test.js` | Estrutura PDF (xref/objectos), acentos, conteúdo da factura, nota de crédito, multi-página, fluxo completo. |
 | `tests/interface.test.js` | Percurso completo no DOM com jsdom: onboarding → cliente → artigo → factura → nota de crédito → CSV → PDF → anulação → auditoria → backup. |
