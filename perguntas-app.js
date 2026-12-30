@@ -52,7 +52,7 @@
       disciplina: p.disciplina,
       dificuldade: p.dificuldade || "Médio",
       imagem: p.imagem,
-      bloco: "banco"
+      bloco: p.bloco || "banco"
     };
   }
 
@@ -78,6 +78,31 @@
       if (ref0 && ref0.cursos.length) f.curso = ref0.cursos[0];
     }
     var exatas = [], mesma = [], curso = [], cursoOutras = [], todos = [];
+
+    /* O banco do I Ciclo vive num ficheiro separado (perguntas-iciclo.js),
+       à parte deste BANCO. Sem isto o quiz principal não via as perguntas de
+       Inglês, Matemática, História, Geografia, Química, Física etc. do I Ciclo
+       e completava a lista com perguntas de OUTRA disciplina — era o caso de
+       escolher "Inglês" e sair "Biologia". */
+    if (
+      f.nivel === "I Ciclo do Ensino Secundário" &&
+      f.disciplina &&
+      typeof window.perguntasDoBlocoICiclo === "function"
+    ) {
+      try {
+        var doBloco = window.perguntasDoBlocoICiclo({
+          classe: "*",
+          disciplina: f.disciplina,
+          nivel: f.dificuldade || "*",
+        });
+        for (var bi = 0; bi < doBloco.length; bi++) {
+          var bp = doBloco[bi];
+          if (!f.classe || !bp.classe || bp.classe === f.classe) exatas.push(bp);
+          else mesma.push(bp);
+        }
+      } catch (e) {}
+    }
+
     for (var i = 0; i < BANCO.length; i++) {
       var p = BANCO[i];
       if (f.nivel && p.nivel && p.nivel !== f.nivel) continue;
