@@ -68,6 +68,20 @@ No ensino superior estas mesmas perguntas cobrem as cadeiras equivalentes
 (`Anatomia I`, `Fisiologia II`, `Bioquímica I`, `Metodologia de Investigação Científica`, …)
 através de uma tabela de equivalências em `fact.py`.
 
+## Níveis de dificuldade (2026-12-30.3)
+
+Todo o app tem o mesmo seletor **6. Nível de dificuldade**: Todos os níveis, Fácil, Médio, Difícil, Muito Difícil. Exceção: o **Pré-Escolar** não tem níveis, por isso o campo fica escondido.
+Vale para o quiz normal (Praticar), o **Modo Preparatório** e as perguntas geradas. O I Ciclo já tinha o seu próprio cartão com níveis.
+
+- Sem nível escolhido, o quiz usa todas as perguntas, como antes.
+- Pergunta sem campo `dificuldade` conta como **Médio**.
+- O valor antigo `Super Difícil` (25 perguntas) conta como **Muito Difícil**.
+- Se o nível não tiver perguntas nessa disciplina, o quiz não arranca e a app diz qual nível faltou.
+- Se tiver menos de 25, o quiz joga com as que há e avisa o número.
+- O gerador (`gerador-perguntas.js`) só cria Fácil, Médio e Difícil. Muito Difícil depende do banco.
+
+**Lacuna de conteúdo:** nem todas as classes têm os quatro níveis. Por exemplo, o Pré-Escolar, a Formação Média-Técnica e algumas classes do Ensino Primário não têm Muito Difícil, e algumas combinações têm poucas perguntas por nível. Para chegar a 8 por nível em cada disciplina de cada classe faltam cerca de 31 000 perguntas.
+
 ## Perguntas geradas na hora (`gerador-perguntas.js`)
 
 Algumas disciplinas **não precisam de banco**: as perguntas são calculadas no telemóvel no
