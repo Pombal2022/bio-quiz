@@ -68,9 +68,9 @@ No ensino superior estas mesmas perguntas cobrem as cadeiras equivalentes
 (`Anatomia I`, `Fisiologia II`, `Bioquímica I`, `Metodologia de Investigação Científica`, …)
 através de uma tabela de equivalências em `fact.py`.
 
-## Níveis de dificuldade (2026-12-30.2)
+## Níveis de dificuldade (2026-12-30.3)
 
-Todo o app tem o mesmo seletor **6. Nível de dificuldade**: Todos os níveis, Fácil, Médio, Difícil, Muito Difícil.
+Todo o app tem o mesmo seletor **6. Nível de dificuldade**: Todos os níveis, Fácil, Médio, Difícil, Muito Difícil. Exceção: o **Pré-Escolar** não tem níveis, por isso o campo fica escondido.
 Vale para o quiz normal (Praticar), o **Modo Preparatório** e as perguntas geradas. O I Ciclo já tinha o seu próprio cartão com níveis.
 
 - Sem nível escolhido, o quiz usa todas as perguntas, como antes.

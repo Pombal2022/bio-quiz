@@ -454,7 +454,9 @@ function atualizarNivel(){const m=document.getElementById("selMinisterio").value
 function atualizarCurso(){const m=document.getElementById("selMinisterio").value,n=document.getElementById("selNivel").value;if(!CURRICULO[m][n])return;preencher(document.getElementById("selCurso"),Object.keys(CURRICULO[m][n]));atualizarClasse();}
 function atualizarClasse(){const m=document.getElementById("selMinisterio").value,n=document.getElementById("selNivel").value,c=document.getElementById("selCurso").value;if(!CURRICULO[m][n][c])return;preencher(document.getElementById("selClasse"),Object.keys(CURRICULO[m][n][c]));atualizarDisciplina();}
 function atualizarDisciplina(){const m=document.getElementById("selMinisterio").value,n=document.getElementById("selNivel").value,c=document.getElementById("selCurso").value,cl=document.getElementById("selClasse").value;if(!CURRICULO[m][n][c][cl])return;preencher(document.getElementById("selDisciplina"),CURRICULO[m][n][c][cl]);atualizarCaminho();}
-function atualizarCaminho(){const m=document.getElementById("selMinisterio").value,n=document.getElementById("selNivel").value,c=document.getElementById("selCurso").value,cl=document.getElementById("selClasse").value,d=document.getElementById("selDisciplina").value;document.getElementById("caminhoEscolhido").innerText=`${m} > ${n} > ${c} > ${cl} > ${d}`;document.getElementById("totalDisc").innerText=`Esta classe tem ${CURRICULO[m][n][c][cl].length} disciplinas.`;}
+function atualizarCaminho(){const m=document.getElementById("selMinisterio").value,n=document.getElementById("selNivel").value,c=document.getElementById("selCurso").value,cl=document.getElementById("selClasse").value,d=document.getElementById("selDisciplina").value;document.getElementById("caminhoEscolhido").innerText=`${m} > ${n} > ${c} > ${cl} > ${d}`;document.getElementById("totalDisc").innerText=`Esta classe tem ${CURRICULO[m][n][c][cl].length} disciplinas.`;atualizarSeletorNivel();}
+/* Níveis de dificuldade: todas as classes, EXCEPTO o Pré-Escolar (não tem níveis) */
+function atualizarSeletorNivel(){const n=document.getElementById("selNivel").value,cl=document.getElementById("selClasse").value;const preEscolar=/pré-escolar|jardim/i.test(n+" "+cl);const campo=document.getElementById("selDificuldade");if(!campo)return;const bloco=campo.closest(".field");if(bloco)bloco.style.display=preEscolar?"none":"";if(preEscolar)campo.value="";}
 document.getElementById("selDisciplina").onchange=atualizarCaminho;atualizarNivel();carregarPerfil();atualizarHeader();atualizarQtdOffline();
 async function comecarQuiz(){ministerioAtual=document.getElementById("selMinisterio").value;nivelAtual=document.getElementById("selNivel").value;cursoAtual=document.getElementById("selCurso").value;classeAtual=document.getElementById("selClasse").value;disciplinaAtual=document.getElementById("selDisciplina").value;await carregarDoFirebase({ministerio:ministerioAtual,nivel:nivelAtual,curso:cursoAtual,classe:classeAtual,disciplina:disciplinaAtual,dificuldade:(document.getElementById("selDificuldade")||{}).value||""});}
 async function quizRapido(d){irPara('praticar');disciplinaAtual=d;classeAtual="";ministerioAtual="";nivelAtual="";cursoAtual="";document.getElementById("contTitulo").innerText=d;await carregarDoFirebase({disciplina:d});}
@@ -619,7 +621,7 @@ async function checarAtualizacao(){if(!navigator.onLine)return;try{const ag=Date
 checarAtualizacao();
 </script>
 <script src="perguntas-tecnicas.js?v=2"></script>
-<script src="perguntas-iciclo.js?v=24"></script>
+<script src="perguntas-iciclo.js?v=25"></script>
 <script>
 try{var _ht=localStorage.getItem("brain_home_tab");if(_ht&&["praticar","conquistas","offline"].indexOf(_ht)>=0)homeTab(_ht);}catch(e){}
 </script>
