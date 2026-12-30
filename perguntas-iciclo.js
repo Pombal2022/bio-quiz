@@ -2420,7 +2420,7 @@
      anti-cache, a app verifica versao.txt: se o ficheiro publicado for
      mais recente, aparece um aviso para actualizar com um toque.        */
 
-  var APP_VERSAO = "2026-12-27.23";
+  var APP_VERSAO = "2026-12-30.1";
 
   function mostrarVersao() {
     var el = document.getElementById("versaoApp");
