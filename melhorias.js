@@ -2022,7 +2022,7 @@
     const c = document.createElement("div");
     c.className = "card";
     c.innerHTML =
-      '<h3>\ud83c\udfaf Modo Preparat\u00f3rio</h3><label>Exame</label><select id="selExame"></select><label>Disciplina</label><select id="selPrepDisc"></select><button class="purple" onclick="comecarPrep()">\ud83c\udfaf COME\u00c7AR PREPARAT\u00d3RIO - 25 PERGUNTAS</button>';
+      '<h3>\ud83c\udfaf Modo Preparat\u00f3rio</h3><label>Exame</label><select id="selExame"></select><label>Disciplina</label><select id="selPrepDisc"></select><label>N\u00edvel de dificuldade</label><select id="selPrepNivel"><option value="">Todos os n\u00edveis</option><option>F\u00e1cil</option><option>M\u00e9dio</option><option>Dif\u00edcil</option><option>Muito Dif\u00edcil</option></select><button class="purple" onclick="comecarPrep()">\ud83c\udfaf COME\u00c7AR PREPARAT\u00d3RIO - 25 PERGUNTAS</button>';
     ref.after(c);
     const sx = document.getElementById("selExame"),
       sd = document.getElementById("selPrepDisc");
@@ -2061,6 +2061,8 @@
       const e = P[sx.value],
         d = sd.value,
         f = { ministerio: e.min, nivel: e.niv, curso: e.cur, classe: e.cla };
+      const selN = document.getElementById("selPrepNivel");
+      if (selN && selN.value) f.dificuldade = selN.value;
       disciplinaAtual = d === "*" ? e.nome : d;
       if (d === "*") {
         let l = e.dis.slice();
@@ -2086,9 +2088,18 @@
       _ir(t);
     };
     // 6c. Carregar perguntas: mensagens vis\u00edveis, perguntas aleat\u00f3rias (n\u00e3o sempre as 25 primeiras), suporta v\u00e1rias disciplinas
+    /* Nível de dificuldade (Fácil, Médio, Difícil, Muito Difícil) para TODAS as classes.
+       Sem nível escolhido = todas as perguntas, como antes. Perguntas sem campo
+       dificuldade contam como Médio. "Super Difícil" (valor antigo) = Muito Difícil. */
+    const normNivel = (x) => {
+      if (x === "Super Dif\u00edcil") return "Muito Dif\u00edcil";
+      return x || "M\u00e9dio";
+    };
     carregarDoFirebase = async function (f) {
       const st = document.getElementById("status"),
         ds = f.disciplinas || [f.disciplina];
+      const nivelF = f.dificuldade ? normNivel(f.dificuldade) : "";
+      const doNivel = (p) => !nivelF || normNivel(p.dificuldade) === nivelF;
       const say = (m) => {
         st.innerText = m;
         if (document.getElementById("telaPraticar").classList.contains("hide"))
@@ -2110,6 +2121,11 @@
         ].forEach((i) => document.getElementById(i).classList.add("hide"));
         document.getElementById("telaQuiz").classList.remove("hide");
         mostrarPergunta();
+        /* Aviso honesto: nível com menos de 25 perguntas nesta disciplina */
+        if (nivelF && perguntas.length < 25)
+          st.innerText =
+            "S\u00f3 h\u00e1 " + perguntas.length + " perguntas de n\u00edvel " + nivelF + " nesta disciplina.";
+        else if (!/offline/.test(st.innerText || "")) st.innerText = "";
       };
       /* As perguntas ficam guardadas no telem\u00f3vel do aluno. S\u00f3 se vai ao Firebase na 1.\u00aa vez, 1x por semana, ou quando o ADM avisa que h\u00e1 perguntas novas. */
       const SEMANA = 7 * 86400000,
@@ -2147,7 +2163,7 @@
         return l;
       };
       /* Banco do app: entra já, para funcionar mesmo sem net/Firestore. */
-      let local = getCachePerguntas().filter(doCaminho);
+      let local = getCachePerguntas().filter(doCaminho).filter(doNivel);
       try {
         if (typeof perguntasDoBancoApp === "function") {
           const banco = perguntasDoBancoApp({
@@ -2156,6 +2172,7 @@
             curso: f.curso,
             classe: f.classe,
             disciplina: ds[0],
+            dificuldade: nivelF || undefined,
           });
           if (banco.length) {
             const vistos = {};
@@ -2197,9 +2214,13 @@
         fresco = !!(e && e.t > Date.now() - SEMANA);
       const vazio = () =>
         say(
-          "\u26a0\ufe0f Ainda n\u00e3o h\u00e1 perguntas para " +
+          "\u26a0\ufe0f Ainda n\u00e3o h\u00e1 perguntas " +
+            (nivelF ? "de n\u00edvel " + nivelF + " " : "") +
+            "para " +
             ds.join(", ") +
-            ". Adiciona no ADM (3 toques no topo)."
+            ". " +
+            (nivelF ? "Experimenta outro n\u00edvel ou \u201cTodos os n\u00edveis\u201d. " : "") +
+            "Adiciona no ADM (3 toques no topo)."
         );
       if (fresco && e.n === 0 && !local.length) {
         vazio();
@@ -2222,10 +2243,11 @@
         try {
           const l = await buscar();
           marcar(l.length);
-          if (l.length) {
+          const lf = l.filter(doNivel);
+          if (lf.length) {
             setCachePerguntas(l);
             st.innerText = "";
-            iniciar(l);
+            iniciar(lf);
             return;
           }
         } catch (err) {}

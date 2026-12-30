@@ -35,6 +35,13 @@
     r.cursos.forEach(function (c) { CURSOS_NIVEL[r.nivel][c] = 1; });
   });
 
+  /* Nível de dificuldade: vazio = Médio; "Super Difícil" (valor antigo) = Muito Difícil */
+  function nivelDe(p) {
+    var d = p.dificuldade;
+    if (d === "Super Dif\u00edcil") return "Muito Dif\u00edcil";
+    return d || "M\u00e9dio";
+  }
+
   function normaliza(p) {
     var k = (p.nivel || "") + "|" + (p.classe || "") + "|" + (p.disciplina || "");
     var ref = IDX[k];
@@ -50,7 +57,7 @@
       curso: curso,
       classe: p.classe,
       disciplina: p.disciplina,
-      dificuldade: p.dificuldade || "Médio",
+      dificuldade: nivelDe(p),
       imagem: p.imagem,
       bloco: "banco"
     };
@@ -81,7 +88,7 @@
     for (var i = 0; i < BANCO.length; i++) {
       var p = BANCO[i];
       if (f.nivel && p.nivel && p.nivel !== f.nivel) continue;
-      if (f.dificuldade && p.dificuldade !== f.dificuldade) continue;
+      if (f.dificuldade && nivelDe(p) !== f.dificuldade) continue;
       if (f.disciplina && p.disciplina !== f.disciplina) {
         var mesmaClasse = !f.classe || !p.classe || p.classe === f.classe;
         if (f.curso && p.curso !== f.curso) {
@@ -121,9 +128,10 @@
           classe: f.classe,
           disciplina: f.disciplina,
           nivel: f.nivel,
-          quantidade: 25 - out.length,
+          quantidade: f.dificuldade ? 80 : 25 - out.length,
         });
         for (var gi = 0; gi < geradas.length && out.length < 25; gi++) {
+          if (f.dificuldade && nivelDe(geradas[gi]) !== f.dificuldade) continue;
           var gk = String(geradas[gi].pergunta).toLowerCase();
           if (vistos[gk]) continue;
           vistos[gk] = 1;
